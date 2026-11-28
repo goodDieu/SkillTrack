@@ -1,0 +1,25 @@
+package com.skilltrack.dao;
+
+import com.skilltrack.model.Jalon;
+import com.skilltrack.model.Objectif;
+import java.util.List;
+
+public interface ObjectifDao {
+  Objectif create(Objectif objectif);
+
+  List<Objectif> findAllForUser(long userId);
+
+  Objectif update(Objectif objectif);
+
+  boolean delete(long userId, long id);
+
+  List<Jalon> findMilestones(long userId, long objectifId);
+
+  Jalon addMilestone(long userId, long objectifId, String label);
+
+  Jalon setMilestoneDone(long userId, long milestoneId, boolean done);
+
+  List<Long> findCompetenceIds(long userId, long objectifId);
+
+  void replaceCompetences(long userId, long objectifId, List<Long> competenceIds);
+}

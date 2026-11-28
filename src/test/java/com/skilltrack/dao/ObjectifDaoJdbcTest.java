@@ -1,0 +1,82 @@
+package com.skilltrack.dao;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.skilltrack.model.Objectif;
+import com.skilltrack.model.ObjectifStatut;
+import com.skilltrack.model.ObjectifType;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class ObjectifDaoJdbcTest {
+  @Test
+  void persistsObjectivesAndCompletesTheirMilestonesAtomically() throws Exception {
+    try (Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        Statement statement = connection.createStatement()) {
+      statement.execute(
+          "CREATE TABLE objectif (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, titre TEXT NOT NULL, "
+              + "description TEXT, type TEXT NOT NULL, date_debut TEXT NOT NULL, date_cible TEXT NOT NULL, "
+              + "statut TEXT NOT NULL, priorite INTEGER NOT NULL, motif_abandon TEXT, "
+              + "date_creation TEXT NOT NULL, date_maj TEXT NOT NULL)");
+      statement.execute(
+          "CREATE TABLE jalon (id INTEGER PRIMARY KEY, objectif_id INTEGER NOT NULL, libelle TEXT NOT NULL, "
+              + "fait INTEGER NOT NULL DEFAULT 0, date_fait TEXT, ordre INTEGER NOT NULL)");
+      statement.execute(
+          "CREATE TABLE objectif_competence (objectif_id INTEGER NOT NULL, competence_id INTEGER NOT NULL, "
+              + "PRIMARY KEY(objectif_id, competence_id))");
+      connection.setAutoCommit(false);
+      ObjectifDaoJdbc dao = new ObjectifDaoJdbc(connection);
+      LocalDate today = LocalDate.now();
+      LocalDateTime now = LocalDateTime.now();
+      Objectif goal =
+          dao.create(
+              new Objectif(
+                  0,
+                  4,
+                  "Apprendre Java",
+                  "Plan d’étude",
+                  ObjectifType.MOYEN_TERME,
+                  today,
+                  today.plusMonths(2).atTime(18, 30),
+                  ObjectifStatut.PLANIFIÉ,
+                  4,
+                  null,
+                  now,
+                  now));
+      dao.addMilestone(4, goal.id(), "Terminer le premier module");
+      dao.replaceCompetences(4, goal.id(), List.of(2L, 3L));
+      assertThat(dao.findCompetenceIds(4, goal.id())).containsExactly(2L, 3L);
+      assertThat(dao.findCompetenceIds(5, goal.id())).isEmpty();
+      assertThat(dao.findMilestones(5, goal.id())).isEmpty();
+      assertThat(dao.delete(5, goal.id())).isFalse();
+      assertThat(dao.findAllForUser(4)).extracting(Objectif::id).containsExactly(goal.id());
+      assertThat(dao.findAllForUser(4))
+          .extracting(Objectif::titre)
+          .containsExactly("Apprendre Java");
+
+      Objectif reached =
+          new Objectif(
+              goal.id(),
+              goal.userId(),
+              goal.titre(),
+              goal.description(),
+              goal.type(),
+              goal.dateDebut(),
+              goal.dateCible(),
+              ObjectifStatut.ATTEINT,
+              goal.priorite(),
+              null,
+              goal.dateCreation(),
+              now.plusMinutes(1));
+      dao.update(reached);
+      assertThat(dao.findMilestones(4, goal.id()).getFirst().fait()).isTrue();
+      assertThat(dao.delete(4, goal.id())).isTrue();
+      assertThat(dao.findMilestones(4, goal.id())).isEmpty();
+    }
+  }
+}
