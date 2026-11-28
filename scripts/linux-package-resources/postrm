@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+launcher=/opt/skilltrack/bin/SkillTrack
+command_link=/usr/bin/skilltrack
+desktop_file=/opt/skilltrack/lib/skilltrack-SkillTrack.desktop
+
+case "${1:-}" in
+  remove|purge)
+    xdg-desktop-menu uninstall "$desktop_file" || true
+    if [ -L "$command_link" ] && [ "$(readlink "$command_link")" = "$launcher" ]; then
+      rm "$command_link"
+    fi
+    ;;
+esac

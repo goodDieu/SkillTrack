@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+launcher=/opt/skilltrack/bin/SkillTrack
+command_link=/usr/bin/skilltrack
+desktop_file=/opt/skilltrack/lib/skilltrack-SkillTrack.desktop
+
+case "${1:-}" in
+  configure)
+    if { [ -e "$command_link" ] || [ -L "$command_link" ]; } \
+      && { [ ! -L "$command_link" ] || [ "$(readlink "$command_link")" != "$launcher" ]; }; then
+      echo "Cannot install the skilltrack command: $command_link already exists." >&2
+      exit 1
+    fi
+    xdg-desktop-menu install "$desktop_file"
+    if [ ! -L "$command_link" ]; then
+      ln -s "$launcher" "$command_link"
+    fi
+    ;;
+esac

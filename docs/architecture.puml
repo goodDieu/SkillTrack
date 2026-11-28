@@ -1,0 +1,21 @@
+@startuml
+skinparam packageStyle rectangle
+package ui
+package controller
+package service
+package dao
+package model
+package notification
+package config
+
+ui --> controller
+ui --> model
+controller --> service
+controller --> model
+service --> dao
+service --> model
+dao --> model
+service --> notification
+notification --> model
+controller --> config
+@enduml

@@ -1,0 +1,7 @@
+services:
+  skilltrack-builder:
+    image: eclipse-temurin:25-jdk
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: bash -lc "./scripts/package-linux.sh"

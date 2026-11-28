@@ -1,0 +1,18 @@
+@startuml
+entity utilisateur
+entity defi
+entity demarche
+entity methode
+entity objectif
+entity jalon
+entity competence
+entity notification
+utilisateur ||--o{ defi
+utilisateur ||--o{ objectif
+objectif ||--o{ jalon
+objectif }o--o{ competence
+objectif ||--o{ defi
+defi ||--o{ demarche
+defi ||--o{ methode
+demarche ||--o{ methode
+@enduml
