@@ -1,0 +1,61 @@
+# Changelog
+
+## Unreleased
+
+### Security
+
+- SQLite databases and managed backups now use the SQLCipher v4-compatible cipher provided by
+  SQLite3 Multiple Ciphers. Startup requests a dedicated database passphrase (at least 14
+  characters), separate from the account password; it is not stored by the application.
+- Existing plaintext databases, pending restores and managed backups are migrated to encrypted
+  files during startup. Encrypted snapshots are retained for 30 days and restores are validated
+  with the database passphrase before they are scheduled.
+- The startup passphrase fields have an accessible show/hide control. JSON exports remain
+  plaintext and are not encrypted database backups.
+- Authentication SQL is isolated in a JDBC DAO, and password recovery consumes the verified code
+  atomically so concurrent reset attempts cannot reuse it.
+- Authentication actions open and close their own SQLite connections, and failed-login counters
+  increment atomically so concurrent attempts cannot bypass the lockout threshold.
+- Account registration no longer overwrites an existing account (the "create account" link was
+  reachable from the login screen and silently replaced the stored credentials).
+- Password reset now requires a one-time recovery code (100 bits, shown once at registration or via
+  *Mot de passe → Générer un nouveau code de récupération*). The code is stored hashed and rotated
+  after each use. Accounts created before this version must generate a code while logged in.
+- Login lockout is progressive: 5 failed attempts are tolerated, then 5, 10, 20, 40, 60 minutes.
+  Previously a single wrong password locked the account for 5 minutes.
+- Password verification honours the iteration count stored with the hash and transparently re-hashes
+  old hashes at the current cost.
+- JSON export no longer includes the `remembered_session` table or the new recovery/lockout columns.
+
+### Fixed
+
+- Interactive controls now use the hand cursor; notification refresh and career profile actions
+  retain compact sizing, the profile goal editor is multi-line, and settings opens at the top.
+- Authentication screens use theme-aware accent text and a contrast-tested button color in both
+  light and dark themes.
+- SQLite backups use a consistent snapshot while writes are in progress.
+- SQLite connections enable WAL, foreign-key enforcement and a 5-second busy timeout.
+- Weekly recaps are guarded by a database-level unique index, so concurrent refreshes cannot
+  persist duplicates.
+- Objectives and challenges validate field limits and priority/difficulty in the service layer.
+- Challenge, objective, milestone, method, process and notification reads and mutations are scoped
+  to the active profile.
+- Deadline reminders include the objective's date and time; a weekly recap is generated at most
+  once per profile and week.
+- Unused notification strategy scaffolding was removed; legacy `corbeille` and `parametre` tables
+  remain intact because deleting them could discard data from existing installations.
+- Markdown method export no longer prints `null` for missing fields and survives snippets that
+  contain code fences.
+- `dependency-reduced-pom.xml` is no longer generated into the source tree and is git-ignored
+  (run `git rm --cached dependency-reduced-pom.xml` once).
+- Profile dialog no longer claims that no password is required.
+
+## 1.0.0
+
+- Initial SkillTrack desktop application
+- SQLite and Flyway storage
+- Challenge, objective, method and career foundations
+- Notification engine and channels
+- Swing navigation and FlatLaf themes
+- Backup, AES-GCM and Markdown utilities
+- Maven test and coverage setup
