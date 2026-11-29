@@ -1,11 +1,11 @@
 package com.skilltrack;
 
-import com.formdev.flatlaf.FlatLightLaf;
 import com.skilltrack.config.AppPaths;
 import com.skilltrack.config.DatabaseEncryption;
 import com.skilltrack.config.DatabaseManager;
 import com.skilltrack.service.AuthService;
 import com.skilltrack.service.RememberedSessionStore;
+import com.skilltrack.ui.AppThemePalette;
 import com.skilltrack.ui.AuthDialog;
 import com.skilltrack.ui.DatabasePassphraseDialog;
 import com.skilltrack.ui.MainFrame;
@@ -15,7 +15,6 @@ import java.awt.EventQueue;
 import java.lang.Thread.UncaughtExceptionHandler;
 import java.nio.file.Files;
 import java.util.Arrays;
-import java.util.prefs.Preferences;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
 import org.slf4j.Logger;
@@ -30,9 +29,7 @@ public final class Main {
     System.setProperty("sun.java2d.uiScale", "auto");
     System.setProperty("awtAppClassName", "SkillTrack");
     Thread.setDefaultUncaughtExceptionHandler(new GlobalExceptionHandler());
-    boolean darkTheme = Preferences.userNodeForPackage(Main.class).getBoolean("darkTheme", true);
-    if (darkTheme) com.formdev.flatlaf.FlatDarkLaf.setup();
-    else FlatLightLaf.setup();
+    AppThemePalette.applyToFlatLaf(AppThemePalette.loadSavedStyle());
     UiComponents.installInteractiveCursors();
     EventQueue.invokeLater(Main::showStartupSplash);
   }
@@ -73,18 +70,17 @@ public final class Main {
           AuthService authService = new AuthService(DatabaseManager.getInstance()::openConnection);
           RememberedSessionStore rememberedSessionStore = new RememberedSessionStore();
           String rememberedToken = rememberedSessionStore.load();
-          boolean authenticated = false;
+          boolean validSession = false;
           if (rememberedToken != null) {
-            var renewedToken = authService.rotateRememberedSession(rememberedToken);
-            if (renewedToken.isPresent()) {
-              rememberedSessionStore.save(renewedToken.get());
-              authenticated = true;
+            if (authService.hasValidRememberedSession(rememberedToken)) {
+              validSession = true;
             } else {
               authService.revokeRememberedSession();
               rememberedSessionStore.clear();
+              rememberedToken = null;
             }
           }
-          return new StartupState(authService, rememberedSessionStore, authenticated);
+          return new StartupState(authService, rememberedSessionStore, validSession, rememberedToken);
         }
 
         @Override
@@ -103,9 +99,17 @@ public final class Main {
                       continueRememberedSessionAvailable);
               authDialog.setVisible(true);
               if (authDialog.isContinueRememberedSessionRequested()) {
-                splash.dispose();
-                new MainFrame().setVisible(true);
-                return;
+                var renewedToken = authService.rotateRememberedSession(state.rememberedToken());
+                if (renewedToken.isPresent()) {
+                  state.rememberedSessionStore().save(renewedToken.get());
+                  splash.dispose();
+                  new MainFrame().setVisible(true);
+                  return;
+                }
+                authService.revokeRememberedSession();
+                state.rememberedSessionStore().clear();
+                continueRememberedSessionAvailable = false;
+                continue;
               }
               if (authDialog.isRestoreRequested()) {
                 state.rememberedSessionStore().clear();
@@ -188,7 +192,8 @@ public final class Main {
   private record StartupState(
       AuthService authService,
       RememberedSessionStore rememberedSessionStore,
-      boolean authenticated) {}
+      boolean authenticated,
+      String rememberedToken) {}
 
   private record GlobalExceptionHandler() implements UncaughtExceptionHandler {
     public void uncaughtException(Thread thread, Throwable throwable) {

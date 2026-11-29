@@ -6,6 +6,7 @@ import com.skilltrack.model.Jalon;
 import com.skilltrack.model.Objectif;
 import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.model.ObjectifType;
+import com.skilltrack.service.ProgressionCalculator;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
 import java.time.LocalDate;
@@ -17,13 +18,17 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
 public final class ObjectivesPanel extends JPanel {
+  private static final DateTimeFormatter DEADLINE_FORMAT =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final ObjectiveTableModel tableModel = new ObjectiveTableModel();
@@ -31,6 +36,7 @@ public final class ObjectivesPanel extends JPanel {
   private final TableRowSorter<ObjectiveTableModel> sorter = new TableRowSorter<>(tableModel);
   private final JTextField search = new JTextField(18);
   private final JComboBox<String> statusFilter = new JComboBox<>();
+  private SwingWorker<List<ObjectiveRow>, Void> activeRefresh;
 
   public ObjectivesPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = controller;
@@ -84,6 +90,7 @@ public final class ObjectivesPanel extends JPanel {
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);
+    configureTableRenderers();
     table.getAccessibleContext().setAccessibleName(Messages.get("objective.list"));
     table.addMouseListener(
         new java.awt.event.MouseAdapter() {
@@ -132,7 +139,44 @@ public final class ObjectivesPanel extends JPanel {
     refresh();
   }
 
+  private void configureTableRenderers() {
+    table
+        .getColumnModel()
+        .getColumn(2)
+        .setCellRenderer(
+            new DefaultTableCellRenderer() {
+              @Override
+              protected void setValue(Object value) {
+                setText(
+                    value instanceof LocalDateTime dateTime ? dateTime.format(DEADLINE_FORMAT) : "");
+              }
+            });
+    table
+        .getColumnModel()
+        .getColumn(4)
+        .setCellRenderer(
+            new DefaultTableCellRenderer() {
+              @Override
+              protected void setValue(Object value) {
+                setText(value instanceof Integer priority ? priority + "/5" : "");
+              }
+            });
+    table
+        .getColumnModel()
+        .getColumn(5)
+        .setCellRenderer(
+            new DefaultTableCellRenderer() {
+              @Override
+              protected void setValue(Object value) {
+                setText(value instanceof Double pct ? String.format("%.0f %%", pct) : "");
+              }
+            });
+  }
+
   private void refresh() {
+    if (activeRefresh != null && !activeRefresh.isDone()) {
+      activeRefresh.cancel(true);
+    }
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     SwingWorker<List<ObjectiveRow>, Void> worker =
         new SwingWorker<>() {
@@ -146,17 +190,20 @@ public final class ObjectivesPanel extends JPanel {
                     .id();
             List<ObjectiveRow> rows = new ArrayList<>();
             for (Objectif objectif : controller.objectifService().findAll(userId)) {
-              rows.add(
-                  new ObjectiveRow(
-                      objectif,
-                      controller.objectifService().progress(objectif),
-                      controller.objectifService().findMilestones(userId, objectif.id()).size()));
+              List<Jalon> milestones =
+                  controller.objectifService().findMilestones(userId, objectif.id());
+              double progress =
+                  objectif.statut() == ObjectifStatut.ATTEINT
+                      ? 100.0
+                      : ProgressionCalculator.milestoneProgress(milestones);
+              rows.add(new ObjectiveRow(objectif, progress, milestones.size()));
             }
             return rows;
           }
 
           @Override
           protected void done() {
+            if (isCancelled() || activeRefresh != this) return;
             setCursor(Cursor.getDefaultCursor());
             try {
               tableModel.setValues(get());
@@ -166,6 +213,7 @@ public final class ObjectivesPanel extends JPanel {
             }
           }
         };
+    activeRefresh = worker;
     worker.execute();
   }
 
@@ -402,7 +450,7 @@ public final class ObjectivesPanel extends JPanel {
       check.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
       return check;
     });
-    Runnable reload =
+    BooleanSupplier reload =
         () -> {
           model.clear();
           try {
@@ -410,22 +458,31 @@ public final class ObjectivesPanel extends JPanel {
                 .objectifService()
                 .findMilestones(selected.userId(), selected.id())
                 .forEach(model::addElement);
+            return true;
           } catch (RuntimeException exception) {
             dialog.dispose();
             showError(Messages.get("objective.error.load.milestones"), exception);
+            return false;
           }
         };
-    reload.run();
+    if (!reload.getAsBoolean()) return;
     JLabel progress = new JLabel();
     Runnable updateProgress =
-        () ->
-            progress.setText(
-                Messages.format(
-                    model.size() == 1
-                        ? "objective.milestones.progress.one"
-                        : "objective.milestones.progress.many",
-                    Math.round(controller.objectifService().progress(selected)),
-                    model.size()));
+        () -> {
+          List<Jalon> current = new ArrayList<>(model.size());
+          for (int i = 0; i < model.size(); i++) current.add(model.get(i));
+          double pct =
+              selected.statut() == ObjectifStatut.ATTEINT
+                  ? 100.0
+                  : ProgressionCalculator.milestoneProgress(current);
+          progress.setText(
+              Messages.format(
+                  model.size() == 1
+                      ? "objective.milestones.progress.one"
+                      : "objective.milestones.progress.many",
+                  Math.round(pct),
+                  model.size()));
+        };
     updateProgress.run();
     JPanel content = new JPanel(new BorderLayout(8, 12));
     content.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
@@ -449,8 +506,7 @@ public final class ObjectivesPanel extends JPanel {
         controller
             .objectifService()
             .setMilestoneDone(selected.userId(), milestone.id(), !milestone.fait());
-        reload.run();
-        updateProgress.run();
+        if (reload.getAsBoolean()) updateProgress.run();
       } catch (RuntimeException exception) {
         showError(Messages.get("objective.error.toggle.milestone"), exception);
       }
@@ -462,8 +518,7 @@ public final class ObjectivesPanel extends JPanel {
       if (label == null) return;
       try {
         controller.objectifService().addMilestone(selected.userId(), selected.id(), label);
-        reload.run();
-        updateProgress.run();
+        if (reload.getAsBoolean()) updateProgress.run();
       } catch (RuntimeException exception) {
         showError(Messages.get("objective.error.add.milestone"), exception);
       }
@@ -492,13 +547,26 @@ public final class ObjectivesPanel extends JPanel {
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE)
         != JOptionPane.YES_OPTION) return;
-    try {
-      if (!controller.objectifService().delete(selected.userId(), selected.id()))
-        throw new IllegalStateException(Messages.get("objective.error.missing"));
-      refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("objective.error.delete"), exception);
-    }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        if (!controller.objectifService().delete(selected.userId(), selected.id()))
+          throw new IllegalStateException(Messages.get("objective.error.missing"));
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          refresh();
+        } catch (Exception exception) {
+          showError(Messages.get("objective.error.delete"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private Objectif selectedObjective() {
@@ -582,19 +650,28 @@ public final class ObjectivesPanel extends JPanel {
     }
 
     @Override
+    public Class<?> getColumnClass(int columnIndex) {
+      return switch (columnIndex) {
+        case 2 -> LocalDateTime.class;
+        case 4 -> Integer.class;
+        case 5 -> Double.class;
+        default -> String.class;
+      };
+    }
+
+    @Override
     public Object getValueAt(int row, int column) {
       ObjectiveRow value = values.get(row);
       return switch (column) {
         case 0 -> value.objectif().titre();
         case 1 -> typeLabel(value.objectif().type());
-        case 2 ->
-            value.objectif().dateCible().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        case 2 -> value.objectif().dateCible();
         case 3 -> statusLabel(value.objectif().statut());
-        case 4 -> value.objectif().priorite() + "/5";
+        case 4 -> value.objectif().priorite();
         default ->
             value.milestoneCount() == 0
-                ? (value.objectif().statut() == ObjectifStatut.ATTEINT ? "100 %" : "0 %")
-                : String.format("%.0f %%", value.progress());
+                ? (value.objectif().statut() == ObjectifStatut.ATTEINT ? 100.0 : 0.0)
+                : value.progress();
       };
     }
   }

@@ -11,6 +11,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.function.Function;
@@ -28,6 +29,10 @@ public final class AuthService {
   private static final long MAX_LOCK_MINUTES = 60;
   private static final String INVALID_RECOVERY =
       "Code de récupération invalide, absent ou compte temporairement verrouillé";
+  private static final String DUMMY_SALT =
+      Base64.getEncoder().encodeToString(new byte[16]);
+  private static final String DUMMY_HASH =
+      Base64.getEncoder().encodeToString(new byte[32]);
 
   private final ConnectionProvider connectionProvider;
   private final java.sql.Connection borrowedConnection;
@@ -53,7 +58,16 @@ public final class AuthService {
   public boolean authenticate(String email, char[] password) {
     validateEmail(email);
     Optional<SecurityState> account = withDao(dao -> dao.findSecurityState(email));
-    if (account.isEmpty()) return false;
+    if (account.isEmpty()) {
+      // Constant-work mitigation against account enumeration timing oracles.
+      char[] candidate = password == null ? new char[0] : password.clone();
+      try {
+        hasher.matches(candidate, DUMMY_SALT, DUMMY_HASH, PasswordHasher.ITERATIONS);
+      } finally {
+        Arrays.fill(candidate, '\0');
+      }
+      return false;
+    }
     SecurityState state = account.get();
     if (isLocked(state.lockedUntil())) return false;
     int storedIterations = state.passwordIterations();
@@ -65,10 +79,11 @@ public final class AuthService {
       return false;
     }
 
-    withDao(dao -> {
-      dao.recordSuccessfulLogin(email, LocalDateTime.now());
-      return null;
-    });
+    withDao(
+        dao -> {
+          dao.recordSuccessfulLogin(email, LocalDateTime.now());
+          return null;
+        });
     if (storedIterations > 0 && storedIterations != PasswordHasher.ITERATIONS) {
       upgradePasswordHash(email, password);
     }
@@ -87,6 +102,11 @@ public final class AuthService {
     return token;
   }
 
+  public boolean hasValidRememberedSession(String token) {
+    if (token == null || !token.matches("[A-Za-z0-9_-]{43}")) return false;
+    return withDao(dao -> dao.hasValidRememberedSession(hashToken(token), LocalDateTime.now()));
+  }
+
   public Optional<String> rotateRememberedSession(String token) {
     if (token == null || !token.matches("[A-Za-z0-9_-]{43}")) return Optional.empty();
     String replacement = newToken();
@@ -101,10 +121,11 @@ public final class AuthService {
   }
 
   public void revokeRememberedSession() {
-    withDao(dao -> {
-      dao.revokeRememberedSession();
-      return null;
-    });
+    withDao(
+        dao -> {
+          dao.revokeRememberedSession();
+          return null;
+        });
   }
 
   /**
@@ -116,7 +137,13 @@ public final class AuthService {
   public String register(String name, String email, String career, char[] password) {
     validateRegistration(name, email, career, password);
     String passwordSalt = hasher.createSalt();
-    String passwordHash = hasher.hash(password.clone(), passwordSalt);
+    char[] copy = password.clone();
+    String passwordHash;
+    try {
+      passwordHash = hasher.hash(copy, passwordSalt);
+    } finally {
+      Arrays.fill(copy, '\0');
+    }
     RecoveryMaterial recovery = newRecoveryMaterial();
     if (!withDao(
         dao ->
@@ -140,7 +167,13 @@ public final class AuthService {
     }
     validatePassword(newPassword);
     String salt = hasher.createSalt();
-    String hash = hasher.hash(newPassword.clone(), salt);
+    char[] copy = newPassword.clone();
+    String hash;
+    try {
+      hash = hasher.hash(copy, salt);
+    } finally {
+      Arrays.fill(copy, '\0');
+    }
     if (!withDao(dao -> dao.updatePassword(email, hash, salt, PasswordHasher.ITERATIONS))) {
       throw new IllegalStateException("Cannot change local password");
     }
@@ -157,7 +190,13 @@ public final class AuthService {
     validatePassword(newPassword);
     SecurityState account = verifyRecoveryCode(email, recoveryCode);
     String salt = hasher.createSalt();
-    String hash = hasher.hash(newPassword.clone(), salt);
+    char[] copy = newPassword.clone();
+    String hash;
+    try {
+      hash = hasher.hash(copy, salt);
+    } finally {
+      Arrays.fill(copy, '\0');
+    }
     RecoveryMaterial next = newRecoveryMaterial();
     if (!withDao(
         dao ->
@@ -227,20 +266,21 @@ public final class AuthService {
 
   private void recordFailedAttempt(String email) {
     LocalDateTime now = LocalDateTime.now();
-    withDao(dao -> {
-      dao.recordFailedAttempt(
-          email,
-          lockUntil(now, 5),
-          lockUntil(now, 6),
-          lockUntil(now, 7),
-          lockUntil(now, 8),
-          lockUntil(now, 9));
-      return null;
-    });
+    withDao(
+        dao -> {
+          dao.recordFailedAttempt(
+              email,
+              lockUntil(now, 5),
+              lockUntil(now, 6),
+              lockUntil(now, 7),
+              lockUntil(now, 8),
+              lockUntil(now, 9));
+          return null;
+        });
   }
 
   private String lockUntil(LocalDateTime now, int attempts) {
-    return now.plusMinutes(lockMinutes(attempts)).toString();
+    return AuthDaoJdbc.formatTimestamp(now.plusMinutes(lockMinutes(attempts)));
   }
 
   static long lockMinutes(int failedAttempts) {
@@ -249,17 +289,24 @@ public final class AuthService {
   }
 
   private static boolean isLocked(String lockedUntil) {
-    return lockedUntil != null && LocalDateTime.parse(lockedUntil).isAfter(LocalDateTime.now());
+    return AuthDaoJdbc.isLockedAt(lockedUntil, LocalDateTime.now());
   }
 
   /** Ré-hache avec le coût actuel un mot de passe vérifié avec un ancien nombre d'itérations. */
   private void upgradePasswordHash(String email, char[] password) {
     String salt = hasher.createSalt();
-    String hash = hasher.hash(password.clone(), salt);
-    withDao(dao -> {
-      dao.upgradePasswordHash(email, hash, salt, PasswordHasher.ITERATIONS);
-      return null;
-    });
+    char[] copy = password.clone();
+    String hash;
+    try {
+      hash = hasher.hash(copy, salt);
+    } finally {
+      Arrays.fill(copy, '\0');
+    }
+    withDao(
+        dao -> {
+          dao.upgradePasswordHash(email, hash, salt, PasswordHasher.ITERATIONS);
+          return null;
+        });
   }
 
   private SecurityState verifyRecoveryCode(String email, String recoveryCode) {
@@ -276,7 +323,7 @@ public final class AuthService {
     try {
       matches = hasher.matches(normalized, account.recoverySalt(), account.recoveryHash());
     } finally {
-      java.util.Arrays.fill(normalized, '\0');
+      Arrays.fill(normalized, '\0');
     }
     if (!matches) {
       recordFailedAttempt(email);
@@ -288,7 +335,13 @@ public final class AuthService {
   private RecoveryMaterial newRecoveryMaterial() {
     String code = RecoveryCode.generate(secureRandom);
     String salt = hasher.createSalt();
-    String hash = hasher.hash(RecoveryCode.normalize(code), salt);
+    char[] normalized = RecoveryCode.normalize(code);
+    String hash;
+    try {
+      hash = hasher.hash(normalized, salt);
+    } finally {
+      Arrays.fill(normalized, '\0');
+    }
     return new RecoveryMaterial(code, hash, salt);
   }
 

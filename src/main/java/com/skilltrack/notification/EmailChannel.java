@@ -60,12 +60,15 @@ public final class EmailChannel implements NotificationChannel {
     properties.put("mail.smtp.ssl.enable", Boolean.toString(ssl));
     properties.put("mail.smtp.connectiontimeout", "5000");
     properties.put("mail.smtp.timeout", "10000");
+    properties.put("mail.smtp.writetimeout", "10000");
+    properties.put("mail.smtp.ssl.checkserveridentity", "true");
+    properties.put("mail.smtp.ssl.protocols", "TLSv1.2 TLSv1.3");
     Session session = Session.getInstance(properties, authenticator());
     Message email = new MimeMessage(session);
-    email.setFrom(new InternetAddress(sender));
-    email.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
-    email.setSubject("SkillTrack notification");
-    email.setText(message);
+    email.setFrom(new InternetAddress(sender.trim(), true));
+    email.setRecipient(Message.RecipientType.TO, new InternetAddress(recipient.trim(), true));
+    ((MimeMessage) email).setSubject("SkillTrack notification", "UTF-8");
+    ((MimeMessage) email).setText(message, "UTF-8");
     Transport.send(email);
     return true;
   }

@@ -2,45 +2,56 @@ package com.skilltrack.ui;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
-import com.formdev.flatlaf.FlatLightLaf;
 import com.skilltrack.config.DatabaseManager;
 import com.skilltrack.controller.AppController;
 import com.skilltrack.dao.UtilisateurDaoJdbc;
+import com.skilltrack.model.TemplateAsset;
+import com.skilltrack.model.TemplateImageSlot;
+import com.skilltrack.model.TemplateStyle;
+import com.skilltrack.model.Utilisateur;
 import com.skilltrack.service.AuthService;
 import com.skilltrack.service.RememberedSessionStore;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.awt.image.BufferedImage;
 import java.util.Locale;
-import java.util.prefs.Preferences;
+import java.util.Map;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 public final class MainFrame extends JFrame {
-  private static final Color ACCENT = new Color(91, 79, 190);
   private final CardLayout cards = new CardLayout();
   private final JPanel content = new JPanel(cards);
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final AuthService authService;
+  private TemplateStyle currentStyle = AppThemePalette.loadSavedStyle();
+  private BufferedImage accountAvatar;
   private JPanel navigation;
   private JPanel sidebar;
   private JPanel brand;
   private JPanel sidebarFooter;
   private JPanel workspace;
+  private JPanel pageArea;
   private JPanel topbar;
   private JPanel appFooter;
   private JButton themeButton;
   private JButton accountButton;
   private DashboardPanel dashboardPanel;
+  private ChallengesPanel challengesPanel;
   private CareerPanel careerPanel;
+  private StudioPanel studioPanel;
+  private ProgrammesPanel programmesPanel;
+  private SettingsPanel settingsPanel;
   private NotificationsPanel notificationsPanel;
   private String currentScreen = "Dashboard";
 
   public MainFrame() {
     super(Messages.get("app.name"));
     setIconImages(AppLogo.createWindowIcons());
-    configureFlatLaf();
+    AppThemePalette.applyToFlatLaf(currentStyle);
     setMinimumSize(new Dimension(1024, 700));
     setSize(1280, 800);
     setLocationByPlatform(true);
@@ -54,10 +65,12 @@ public final class MainFrame extends JFrame {
     } catch (Exception exception) {
       throw new IllegalStateException("Cannot initialize controller", exception);
     }
+    content.setOpaque(false);
     rebuildLocalizedUi(true);
+    refreshAccountAvatar();
     getRootPane()
         .registerKeyboardAction(
-            event -> setTheme(!(UIManager.getLookAndFeel() instanceof FlatDarkLaf)),
+            event -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)),
             javax.swing.KeyStroke.getKeyStroke(KeyEvent.VK_D, InputEvent.CTRL_DOWN_MASK),
             JComponent.WHEN_IN_FOCUSED_WINDOW);
     getRootPane()
@@ -67,13 +80,24 @@ public final class MainFrame extends JFrame {
             JComponent.WHEN_IN_FOCUSED_WINDOW);
   }
 
+  private Color currentAccent() {
+    return AppThemePalette.forStyle(currentStyle).accent();
+  }
+
+  private Color currentSidebarBackground() {
+    return AppThemePalette.forStyle(currentStyle).sidebar();
+  }
+
   private JPanel buildSidebar() {
     JPanel panel = new JPanel(new BorderLayout());
     panel.setPreferredSize(new Dimension(252, 700));
+    panel.setBackground(currentSidebarBackground());
     panel.setBorder(
-        BorderFactory.createMatteBorder(0, 0, 0, 1, UIManager.getColor("Component.borderColor")));
+        BorderFactory.createMatteBorder(
+            0, 0, 0, 1, AppThemePalette.forStyle(currentStyle).border()));
 
     brand = new JPanel(new BorderLayout(12, 0));
+    brand.setOpaque(false);
     brand.setBorder(BorderFactory.createEmptyBorder(24, 22, 24, 18));
     brand.add(new JLabel(AppLogo.createIcon(44)), BorderLayout.WEST);
     JPanel brandText = new JPanel();
@@ -90,6 +114,7 @@ public final class MainFrame extends JFrame {
     brand.add(brandText, BorderLayout.CENTER);
 
     navigation = new JPanel();
+    navigation.setOpaque(false);
     navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
     navigation.setBorder(BorderFactory.createEmptyBorder(8, 14, 12, 14));
     JLabel sectionTitle = new JLabel(Messages.get("sidebar.section"));
@@ -99,7 +124,7 @@ public final class MainFrame extends JFrame {
     sectionTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
     navigation.add(sectionTitle);
     String[] screens = {
-      "Dashboard", "Défis", "Objectifs", "Méthodes", "Carrière", "Notifications", "Paramètres"
+      "Dashboard", "Défis", "Objectifs", "Méthodes", "Carrière", "Programmes", "Studio", "Notifications", "Paramètres"
     };
     for (String screen : screens) {
       JButton button = navigationButton(screen);
@@ -110,10 +135,11 @@ public final class MainFrame extends JFrame {
     selectNavigation(navigation, "Dashboard");
 
     sidebarFooter = new JPanel(new BorderLayout());
+    sidebarFooter.setOpaque(false);
     sidebarFooter.setBorder(
         BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(
-                1, 0, 0, 0, UIManager.getColor("Component.borderColor")),
+                1, 0, 0, 0, AppThemePalette.forStyle(currentStyle).border()),
             BorderFactory.createEmptyBorder(14, 14, 18, 14)));
     themeButton = new JButton();
     JButton theme = themeButton;
@@ -132,16 +158,15 @@ public final class MainFrame extends JFrame {
         new java.awt.event.MouseAdapter() {
           @Override
           public void mouseEntered(java.awt.event.MouseEvent event) {
-            theme.setBackground(mix(UIManager.getColor("Panel.background"), ACCENT, 0.08));
+            theme.setBackground(mix(currentSidebarBackground(), currentAccent(), 0.10));
           }
 
           @Override
           public void mouseExited(java.awt.event.MouseEvent event) {
-            theme.setBackground(UIManager.getColor("Panel.background"));
+            theme.setBackground(currentSidebarBackground());
           }
         });
-    theme.addActionListener(
-        e -> setTheme(UIManager.getLookAndFeel() instanceof com.formdev.flatlaf.FlatLightLaf));
+    theme.addActionListener(e -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)));
     JPanel footerContent = new JPanel();
     footerContent.setOpaque(false);
     footerContent.setLayout(new BoxLayout(footerContent, BoxLayout.Y_AXIS));
@@ -176,21 +201,21 @@ public final class MainFrame extends JFrame {
     button.setContentAreaFilled(true);
     button.setOpaque(true);
     button.setFocusPainted(false);
-    button.setBackground(UIManager.getColor("Panel.background"));
+    button.setBackground(currentSidebarBackground());
     button.putClientProperty("JButton.buttonType", "borderless");
     button.addMouseListener(
         new java.awt.event.MouseAdapter() {
           @Override
           public void mouseEntered(java.awt.event.MouseEvent event) {
             if (!Boolean.TRUE.equals(button.getClientProperty("JButton.selected"))) {
-              button.setBackground(mix(UIManager.getColor("Panel.background"), ACCENT, 0.08));
+              button.setBackground(mix(currentSidebarBackground(), currentAccent(), 0.10));
             }
           }
 
           @Override
           public void mouseExited(java.awt.event.MouseEvent event) {
             if (!Boolean.TRUE.equals(button.getClientProperty("JButton.selected"))) {
-              button.setBackground(UIManager.getColor("Panel.background"));
+              button.setBackground(currentSidebarBackground());
             }
           }
         });
@@ -198,20 +223,19 @@ public final class MainFrame extends JFrame {
   }
 
   private void selectNavigation(JPanel navigation, String selectedLabel) {
+    Color accent = currentAccent();
+    Color sidebarBg = currentSidebarBackground();
     for (java.awt.Component component : navigation.getComponents()) {
       if (component instanceof JButton button) {
         boolean selected = selectedLabel.equals(button.getClientProperty("navigation.screen"));
         button.setIcon(
             new AppIcon(
                 (AppIcon.Name) button.getClientProperty("navigation.icon"),
-                selected ? ACCENT : UIManager.getColor("Label.disabledForeground"),
+                selected ? accent : UIManager.getColor("Label.disabledForeground"),
                 21));
         button.putClientProperty("JButton.selected", selected);
-        button.setForeground(selected ? ACCENT : UIManager.getColor("Button.foreground"));
-        button.setBackground(
-            selected
-                ? mix(UIManager.getColor("Panel.background"), ACCENT, 0.14)
-                : UIManager.getColor("Panel.background"));
+        button.setForeground(selected ? accent : UIManager.getColor("Button.foreground"));
+        button.setBackground(selected ? mix(sidebarBg, accent, 0.15) : sidebarBg);
         button.setFont(button.getFont().deriveFont(selected ? Font.BOLD : Font.PLAIN));
       }
     }
@@ -224,6 +248,8 @@ public final class MainFrame extends JFrame {
       case "Objectifs" -> AppIcon.Name.GOAL;
       case "Méthodes" -> AppIcon.Name.METHOD;
       case "Carrière" -> AppIcon.Name.CAREER;
+      case "Programmes" -> AppIcon.Name.PROGRAMME;
+      case "Studio" -> AppIcon.Name.STUDIO;
       case "Notifications" -> AppIcon.Name.NOTIFICATION;
       default -> AppIcon.Name.SETTINGS;
     };
@@ -238,10 +264,11 @@ public final class MainFrame extends JFrame {
 
   private JPanel buildTopbar() {
     topbar = new JPanel(new BorderLayout(16, 0));
+    topbar.setBackground(AppThemePalette.forStyle(currentStyle).surface());
     topbar.setBorder(
         BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(
-                0, 0, 1, 0, UIManager.getColor("Component.borderColor")),
+                0, 0, 1, 0, AppThemePalette.forStyle(currentStyle).border()),
             BorderFactory.createEmptyBorder(14, 28, 14, 28)));
     JPanel heading = new JPanel();
     heading.setOpaque(false);
@@ -269,29 +296,34 @@ public final class MainFrame extends JFrame {
   private JButton buildAccountButton() {
     String profileName = currentProfileName();
     JButton button =
-        new JButton(initials(profileName)) {
+        new JButton("") {
           @Override
           protected void paintComponent(Graphics graphics) {
             Graphics2D g = (Graphics2D) graphics.create();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(ACCENT);
-            g.fillOval(2, 2, getWidth() - 4, getHeight() - 4);
-            g.dispose();
-            super.paintComponent(graphics);
-            Graphics2D dot = (Graphics2D) graphics.create();
-            dot.setRenderingHint(
-                RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            dot.setColor(new Color(55, 197, 126));
-            dot.fillOval(getWidth() - 14, getHeight() - 14, 11, 11);
-            dot.setColor(Color.WHITE);
-            dot.setStroke(new BasicStroke(1.5f));
-            dot.drawOval(getWidth() - 14, getHeight() - 14, 11, 11);
-            dot.dispose();
+            try {
+              AvatarHelper.paintCircularAvatar(
+                  g,
+                  accountAvatar,
+                  initials(currentProfileName()),
+                  currentAccent(),
+                  2,
+                  2,
+                  Math.min(getWidth(), getHeight()) - 4);
+              g.setRenderingHint(
+                  RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+              g.setColor(new Color(55, 197, 126));
+              g.fillOval(getWidth() - 14, getHeight() - 14, 11, 11);
+              g.setColor(Color.WHITE);
+              g.setStroke(new BasicStroke(1.5f));
+              g.drawOval(getWidth() - 14, getHeight() - 14, 11, 11);
+            } finally {
+              g.dispose();
+            }
           }
         };
     button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
     button.setForeground(Color.WHITE);
-    button.setBackground(ACCENT);
+    button.setBackground(currentAccent());
     button.setPreferredSize(new Dimension(44, 44));
     button.setMinimumSize(new Dimension(44, 44));
     button.setMaximumSize(new Dimension(44, 44));
@@ -341,10 +373,11 @@ public final class MainFrame extends JFrame {
 
   private JPanel buildAppFooter() {
     JPanel footer = new JPanel(new BorderLayout());
+    footer.setBackground(AppThemePalette.forStyle(currentStyle).surface());
     footer.setBorder(
         BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(
-                1, 0, 0, 0, UIManager.getColor("Component.borderColor")),
+                1, 0, 0, 0, AppThemePalette.forStyle(currentStyle).border()),
             BorderFactory.createEmptyBorder(9, 28, 9, 28)));
     JLabel privacy = new JLabel(Messages.get("footer.privacy"));
     privacy.setForeground(UIManager.getColor("Label.disabledForeground"));
@@ -355,28 +388,56 @@ public final class MainFrame extends JFrame {
     return footer;
   }
 
-  private void configureFlatLaf() {
-    String fontFamily =
-        java.util.Arrays.asList(
-                    java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment()
-                        .getAvailableFontFamilyNames(Locale.ROOT))
-                .contains("Inter")
-            ? "Inter"
-            : "Dialog";
-    UIManager.put("defaultFont", new Font(fontFamily, Font.PLAIN, 13));
-    UIManager.put("Button.arc", 9);
-    UIManager.put("Component.arc", 9);
-    UIManager.put("TextComponent.arc", 9);
-    UIManager.put("ProgressBar.arc", 8);
-    UIManager.put("Component.focusWidth", 1);
-    UIManager.put("Component.innerFocusWidth", 0);
-    UIManager.put("Button.hoverBorderColor", ACCENT);
-    UIManager.put("Button.hoverBackground", UIManager.getColor("Panel.background"));
-    UIManager.put("Button.focusedBorderColor", ACCENT);
-    UIManager.put("Component.focusColor", ACCENT);
-    UIManager.put("Button.margin", new Insets(5, 9, 5, 9));
-    UIManager.put("Table.showHorizontalLines", false);
-    UIManager.put("Table.showVerticalLines", false);
+  private void applyAppStyle(TemplateStyle style) {
+    Color previousMuted = UIManager.getColor("Label.disabledForeground");
+    currentStyle = style == null ? TemplateStyle.PAPER_CUTOUT : style;
+    AppThemePalette.saveStylePreference(currentStyle);
+    AppThemePalette.applyToFlatLaf(currentStyle);
+    FlatLaf.updateUI();
+    applyChromeColors(previousMuted);
+  }
+
+  private void setTheme(boolean dark) {
+    TemplateStyle target =
+        dark
+            ? TemplateStyle.MOTION_3D
+            : (AppThemePalette.forStyle(currentStyle).dark()
+                ? AppThemePalette.toggleLightDark(currentStyle)
+                : currentStyle);
+    applyAppStyle(target);
+  }
+
+  private void refreshAccountAvatar() {
+    new SwingWorker<BufferedImage, Void>() {
+      @Override
+      protected BufferedImage doInBackground() {
+        return utilisateurService
+            .findActive()
+            .map(
+                user -> {
+                  Map<TemplateImageSlot, TemplateAsset> assets =
+                      controller.templateStudioService().loadAssets(user.id());
+                  TemplateAsset asset = assets.get(TemplateImageSlot.PROFILE_AVATAR);
+                  return asset == null ? null : AvatarHelper.decodeSquareAvatar(asset.imageData());
+                })
+            .orElse(null);
+      }
+
+      @Override
+      protected void done() {
+        try {
+          accountAvatar = get();
+        } catch (Exception ignored) {
+          accountAvatar = null;
+        }
+        if (accountButton != null) {
+          accountButton.repaint();
+        }
+        if (dashboardPanel != null) {
+          dashboardPanel.setAvatarImage(accountAvatar);
+        }
+      }
+    }.execute();
   }
 
   private void applyChromeColors() {
@@ -384,30 +445,59 @@ public final class MainFrame extends JFrame {
   }
 
   private void applyChromeColors(Color previousMuted) {
-    Color surface = UIManager.getColor("Panel.background");
+    AppThemePalette.Palette palette = AppThemePalette.forStyle(currentStyle);
+    Color surface = palette.surface();
+    Color border = palette.border();
     applyThemeColors(getContentPane(), surface, previousMuted);
+    if (sidebar != null) {
+      sidebar.setBackground(palette.sidebar());
+      sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, border));
+    }
+    if (sidebarFooter != null) {
+      sidebarFooter.setBorder(
+          BorderFactory.createCompoundBorder(
+              BorderFactory.createMatteBorder(1, 0, 0, 0, border),
+              BorderFactory.createEmptyBorder(14, 14, 18, 14)));
+    }
+    if (workspace != null) {
+      workspace.setBackground(palette.canvas());
+    }
+    if (pageArea != null) {
+      pageArea.setBackground(palette.canvas());
+    }
+    if (topbar != null) {
+      topbar.setBackground(surface);
+      topbar.setBorder(
+          BorderFactory.createCompoundBorder(
+              BorderFactory.createMatteBorder(0, 0, 1, 0, border),
+              BorderFactory.createEmptyBorder(14, 28, 14, 28)));
+    }
+    if (appFooter != null) {
+      appFooter.setBackground(surface);
+      appFooter.setBorder(
+          BorderFactory.createCompoundBorder(
+              BorderFactory.createMatteBorder(1, 0, 0, 0, border),
+              BorderFactory.createEmptyBorder(9, 28, 9, 28)));
+    }
     if (dashboardPanel != null) dashboardPanel.refreshThemeColors();
-    Color border = UIManager.getColor("Component.borderColor");
-    sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, border));
-    topbar.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(0, 0, 1, 0, border),
-            BorderFactory.createEmptyBorder(14, 28, 14, 28)));
-    appFooter.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(1, 0, 0, 0, border),
-            BorderFactory.createEmptyBorder(9, 28, 9, 28)));
+    if (challengesPanel != null) challengesPanel.refreshThemeColors();
+    if (careerPanel != null) careerPanel.refreshThemeColors();
+    if (studioPanel != null) studioPanel.refreshThemeColors();
+    if (settingsPanel != null) settingsPanel.refreshThemeColors();
     if (navigation != null) {
       selectNavigation(navigation, currentScreen);
     }
     if (accountButton != null) {
       accountButton.setForeground(Color.WHITE);
-      accountButton.setBackground(ACCENT);
+      accountButton.setBackground(palette.accent());
       accountButton.setBorder(BorderFactory.createEmptyBorder());
       accountButton.setOpaque(false);
       accountButton.setContentAreaFilled(false);
+      accountButton.repaint();
     }
     updateThemeButton();
+    revalidate();
+    repaint();
   }
 
   private void updateThemeButton() {
@@ -420,18 +510,23 @@ public final class MainFrame extends JFrame {
             20));
     themeButton.setText(
         Messages.format("theme.change", Messages.get(dark ? "theme.light" : "theme.dark")));
-    themeButton.setBackground(UIManager.getColor("Panel.background"));
+    themeButton.setBackground(currentSidebarBackground());
     themeButton.setToolTipText(themeButton.getText());
     themeButton.getAccessibleContext().setAccessibleName(themeButton.getToolTipText());
   }
 
   private void applyThemeColors(Component component, Color surface, Color previousMuted) {
     if (component instanceof JPanel panel && panel.isOpaque()) panel.setBackground(surface);
-    if (component instanceof JViewport viewport) viewport.setBackground(surface);
+    if (component instanceof JViewport viewport && viewport.isOpaque()) {
+      viewport.setBackground(surface);
+    }
     if (component instanceof JScrollPane scrollPane) {
-      scrollPane.setBackground(surface);
-      scrollPane.setBorder(
-          BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
+      if (scrollPane.isOpaque()) {
+        scrollPane.setBackground(surface);
+      }
+      if (!(scrollPane.getBorder() instanceof EmptyBorder)) {
+        scrollPane.setBorder(AppThemePalette.scrollPaneBorder(currentStyle));
+      }
     }
     if (component instanceof JComponent swingComponent
         && previousMuted != null
@@ -447,7 +542,7 @@ public final class MainFrame extends JFrame {
       var plot = chart.getPlot();
       plot.setBackgroundPaint(surface);
       if (plot instanceof org.jfree.chart.plot.CategoryPlot categoryPlot) {
-        categoryPlot.setRangeGridlinePaint(UIManager.getColor("Component.borderColor"));
+        categoryPlot.setRangeGridlinePaint(AppThemePalette.forStyle(currentStyle).border());
         categoryPlot.getDomainAxis().setLabelPaint(UIManager.getColor("Label.foreground"));
         categoryPlot.getDomainAxis().setTickLabelPaint(UIManager.getColor("Label.foreground"));
         categoryPlot.getRangeAxis().setLabelPaint(UIManager.getColor("Label.foreground"));
@@ -461,37 +556,34 @@ public final class MainFrame extends JFrame {
     }
   }
 
-  private void setTheme(boolean dark) {
-    Color previousMuted = UIManager.getColor("Label.disabledForeground");
-    if (dark) FlatDarkLaf.setup();
-    else FlatLightLaf.setup();
-    configureFlatLaf();
-    Preferences.userNodeForPackage(com.skilltrack.Main.class).putBoolean("darkTheme", dark);
-    FlatLaf.updateUI();
-    applyChromeColors(previousMuted);
-  }
-
   private void rebuildLocalizedUi(boolean loadNotifications) {
     setTitle(Messages.get("app.name"));
     content.removeAll();
     dashboardPanel = createDashboardPanel();
     content.add(dashboardPanel, "Dashboard");
-    content.add(new ChallengesPanel(controller, utilisateurService), "Défis");
+    challengesPanel = new ChallengesPanel(controller, utilisateurService);
+    content.add(challengesPanel, "Défis");
     content.add(new ObjectivesPanel(controller, utilisateurService), "Objectifs");
     content.add(new MethodsPanel(controller, utilisateurService), "Méthodes");
     careerPanel = createCareerPanel();
     content.add(careerPanel, "Carrière");
+    programmesPanel = new ProgrammesPanel(controller, utilisateurService);
+    content.add(programmesPanel, "Programmes");
+    studioPanel =
+        new StudioPanel(
+            controller, utilisateurService, this::applyAppStyle, this::refreshAccountAvatar);
+    content.add(studioPanel, "Studio");
     notificationsPanel = new NotificationsPanel(controller, utilisateurService, loadNotifications);
     content.add(notificationsPanel, "Notifications");
-    content.add(
+    settingsPanel =
         new SettingsPanel(
-            this::setTheme, DatabaseManager.getInstance(), ignored -> rebuildLocalizedUi(false)),
-        "Paramètres");
+            this::setTheme, DatabaseManager.getInstance(), ignored -> rebuildLocalizedUi(false));
+    content.add(settingsPanel, "Paramètres");
 
     sidebar = buildSidebar();
     workspace = new JPanel(new BorderLayout(0, 0));
     workspace.add(buildTopbar(), BorderLayout.NORTH);
-    JPanel pageArea = new JPanel(new BorderLayout());
+    pageArea = new JPanel(new BorderLayout());
     pageArea.setBorder(BorderFactory.createEmptyBorder(24, 28, 20, 28));
     pageArea.add(content, BorderLayout.CENTER);
     workspace.add(pageArea, BorderLayout.CENTER);
@@ -511,9 +603,9 @@ public final class MainFrame extends JFrame {
 
   private void navigateTo(String screen) {
     if ("Dashboard".equals(screen)) {
-      content.remove(dashboardPanel);
-      dashboardPanel = createDashboardPanel();
-      content.add(dashboardPanel, "Dashboard");
+      dashboardPanel.refreshData();
+    } else if ("Défis".equals(screen) && challengesPanel != null) {
+      challengesPanel.refresh();
     } else if ("Carrière".equals(screen)) {
       content.remove(careerPanel);
       careerPanel = createCareerPanel();
@@ -522,6 +614,8 @@ public final class MainFrame extends JFrame {
 
     cards.show(content, screen);
     currentScreen = screen;
+    if ("Studio".equals(screen) && studioPanel != null) studioPanel.refreshData();
+    if ("Programmes".equals(screen) && programmesPanel != null) programmesPanel.refresh();
     if ("Notifications".equals(screen)) notificationsPanel.loadIfNeeded();
     selectNavigation(navigation, screen);
     content.revalidate();
@@ -529,7 +623,11 @@ public final class MainFrame extends JFrame {
   }
 
   private DashboardPanel createDashboardPanel() {
-    return new DashboardPanel(controller, utilisateurService);
+    DashboardPanel panel = new DashboardPanel(controller, utilisateurService);
+    if (accountAvatar != null) {
+      panel.setAvatarImage(accountAvatar);
+    }
+    return panel;
   }
 
   private CareerPanel createCareerPanel() {
@@ -539,17 +637,17 @@ public final class MainFrame extends JFrame {
   private void openProfile() {
     new ProfileDialog(this, utilisateurService).setVisible(true);
     String name = currentProfileName();
-    accountButton.setText(initials(name));
     accountButton
         .getAccessibleContext()
         .setAccessibleName(Messages.format("account.menu.name", name));
+    accountButton.repaint();
     dashboardPanel.refreshProfileName();
   }
 
   private String currentProfileName() {
     return utilisateurService
         .findActive()
-        .map(com.skilltrack.model.Utilisateur::nom)
+        .map(Utilisateur::nom)
         .orElse(Messages.get("account.name"));
   }
 
@@ -642,6 +740,7 @@ public final class MainFrame extends JFrame {
           return;
         }
       }
+      refreshAccountAvatar();
       navigateTo("Dashboard");
       setVisible(true);
     } else {

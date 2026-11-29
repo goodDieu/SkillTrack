@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public final class DatabaseExportService {
@@ -29,9 +30,9 @@ public final class DatabaseExportService {
           "code_recuperation_hash",
           "code_recuperation_sel");
 
-  /** Tables d'infrastructure ou d'authentification : jamais exportées. */
+  /** Tables d'infrastructure, d'authentification ou de binaires : jamais exportées en JSON. */
   private static final java.util.Set<String> EXCLUDED_TABLES =
-      java.util.Set.of("flyway_schema_history", "remembered_session");
+      java.util.Set.of("flyway_schema_history", "remembered_session", "template_asset");
 
   private final ObjectMapper objectMapper =
       new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -57,7 +58,8 @@ public final class DatabaseExportService {
     try (ResultSet tableResults = metadata.getTables(null, null, "%", new String[] {"TABLE"})) {
       while (tableResults.next()) {
         String table = tableResults.getString("TABLE_NAME");
-        if (table.startsWith("sqlite_") || EXCLUDED_TABLES.contains(table)) continue;
+        String normalized = table.toLowerCase(Locale.ROOT);
+        if (normalized.startsWith("sqlite_") || EXCLUDED_TABLES.contains(normalized)) continue;
         tables.put(table, readTable(connection, table));
       }
     }
@@ -75,7 +77,7 @@ public final class DatabaseExportService {
         Map<String, Object> row = new LinkedHashMap<>();
         for (int column = 1; column <= columns; column++) {
           String name = result.getMetaData().getColumnLabel(column);
-          if (!SENSITIVE_COLUMNS.contains(name.toLowerCase(java.util.Locale.ROOT))) {
+          if (!SENSITIVE_COLUMNS.contains(name.toLowerCase(Locale.ROOT))) {
             row.put(name, result.getObject(column));
           }
         }

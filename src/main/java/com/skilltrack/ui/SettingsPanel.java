@@ -9,6 +9,7 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.io.File;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.swing.*;
@@ -18,6 +19,11 @@ public final class SettingsPanel extends JPanel {
   private final DatabaseManager databaseManager;
   private final DefaultListModel<BackupEntry> backups = new DefaultListModel<>();
   private final JList<BackupEntry> backupList = new JList<>(backups);
+  private final JPanel themeCard = new JPanel(new BorderLayout(0, 12));
+  private final JPanel languageCard = new JPanel(new BorderLayout(0, 12));
+  private final JPanel backupCard = new JPanel(new BorderLayout(0, 12));
+  private NotificationSettingsPanel notificationSettings;
+  private JScrollPane backupListScroll;
   private JScrollPane settingsScroll;
 
   public SettingsPanel(
@@ -39,8 +45,7 @@ public final class SettingsPanel extends JPanel {
     headings.add(subtitle);
     add(headings, BorderLayout.NORTH);
 
-    JPanel themeCard = new JPanel(new BorderLayout(0, 12));
-    themeCard.setBackground(UIManager.getColor("Panel.background"));
+    themeCard.setBackground(AppThemePalette.currentPalette().surface());
     themeCard.setBorder(cardBorder());
     JPanel themeCopy = new JPanel();
     themeCopy.setOpaque(false);
@@ -65,8 +70,7 @@ public final class SettingsPanel extends JPanel {
     themeCard.add(themeCopy, BorderLayout.NORTH);
     themeCard.add(themeActions, BorderLayout.SOUTH);
 
-    JPanel languageCard = new JPanel(new BorderLayout(0, 12));
-    languageCard.setBackground(UIManager.getColor("Panel.background"));
+    languageCard.setBackground(AppThemePalette.currentPalette().surface());
     languageCard.setBorder(cardBorder());
     JPanel languageCopy = new JPanel();
     languageCopy.setOpaque(false);
@@ -96,8 +100,7 @@ public final class SettingsPanel extends JPanel {
     languageCard.add(languageCopy, BorderLayout.NORTH);
     languageCard.add(languageAction, BorderLayout.SOUTH);
 
-    JPanel backupCard = new JPanel(new BorderLayout(0, 12));
-    backupCard.setBackground(UIManager.getColor("Panel.background"));
+    backupCard.setBackground(AppThemePalette.currentPalette().surface());
     backupCard.setBorder(cardBorder());
     JPanel backupHeader = new JPanel(new BorderLayout(0, 12));
     backupHeader.setOpaque(false);
@@ -129,10 +132,10 @@ public final class SettingsPanel extends JPanel {
     JButton restoreBackup = new JButton(Messages.get("settings.backup.restore"));
     UiComponents.withIcon(
         restoreBackup, AppIcon.Name.RESTORE, Messages.get("settings.backup.restore.tooltip"));
-    restoreBackup.addActionListener(event -> restoreSelected());
+    restoreBackup.addActionListener(event -> restoreSelected(restoreBackup));
     JButton exportJson = new JButton(Messages.get("settings.export"));
     UiComponents.withIcon(exportJson, AppIcon.Name.EXPORT, Messages.get("settings.export"));
-    exportJson.addActionListener(event -> exportJson());
+    exportJson.addActionListener(event -> exportJson(exportJson));
     JPanel backupActions = new JPanel(new GridLayout(1, 3, 8, 0));
     backupActions.setOpaque(false);
     backupActions.add(exportJson);
@@ -143,7 +146,9 @@ public final class SettingsPanel extends JPanel {
     backupList.setVisibleRowCount(4);
     backupList.getAccessibleContext().setAccessibleName(Messages.get("settings.backups.available"));
     backupCard.add(backupHeader, BorderLayout.NORTH);
-    backupCard.add(new JScrollPane(backupList), BorderLayout.CENTER);
+    backupListScroll = new JScrollPane(backupList);
+    backupListScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+    backupCard.add(backupListScroll, BorderLayout.CENTER);
 
     JPanel body = new SettingsContentPanel();
     body.setOpaque(false);
@@ -152,7 +157,7 @@ public final class SettingsPanel extends JPanel {
     setFullWidth(themeCard);
     languageCard.setAlignmentX(LEFT_ALIGNMENT);
     setFullWidth(languageCard);
-    NotificationSettingsPanel notificationSettings = new NotificationSettingsPanel();
+    notificationSettings = new NotificationSettingsPanel();
     notificationSettings.setAlignmentX(LEFT_ALIGNMENT);
     setFullWidth(notificationSettings);
     backupCard.setAlignmentX(LEFT_ALIGNMENT);
@@ -240,10 +245,26 @@ public final class SettingsPanel extends JPanel {
     worker.execute();
   }
 
+  void refreshThemeColors() {
+    Color surface = AppThemePalette.currentPalette().surface();
+    themeCard.setBackground(surface);
+    themeCard.setBorder(cardBorder());
+    languageCard.setBackground(surface);
+    languageCard.setBorder(cardBorder());
+    backupCard.setBackground(surface);
+    backupCard.setBorder(cardBorder());
+    if (backupListScroll != null) {
+      backupListScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+    }
+    if (notificationSettings != null) {
+      notificationSettings.refreshThemeColors();
+    }
+    revalidate();
+    repaint();
+  }
+
   private javax.swing.border.Border cardBorder() {
-    return BorderFactory.createCompoundBorder(
-        BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")),
-        BorderFactory.createEmptyBorder(18, 18, 18, 18));
+    return AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 18, 18);
   }
 
   private void setFullWidth(JComponent component) {
@@ -292,7 +313,7 @@ public final class SettingsPanel extends JPanel {
         JOptionPane.ERROR_MESSAGE);
   }
 
-  private void restoreSelected() {
+  private void restoreSelected(JButton button) {
     BackupEntry selected = backupList.getSelectedValue();
     if (selected == null) {
       JOptionPane.showMessageDialog(
@@ -309,34 +330,66 @@ public final class SettingsPanel extends JPanel {
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE)
         != JOptionPane.YES_OPTION) return;
-    try {
-      databaseManager.scheduleRestore(selected.path());
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("settings.backup.restore.scheduled"),
-          Messages.get("settings.restart.required"),
-          JOptionPane.INFORMATION_MESSAGE);
-    } catch (RuntimeException exception) {
-      showError(Messages.get("settings.backup.restore.error"), exception);
-    }
+    button.setEnabled(false);
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        databaseManager.scheduleRestore(selected.path());
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        button.setEnabled(true);
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          JOptionPane.showMessageDialog(
+              SettingsPanel.this,
+              Messages.get("settings.backup.restore.scheduled"),
+              Messages.get("settings.restart.required"),
+              JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception exception) {
+          showError(Messages.get("settings.backup.restore.error"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
-  private void exportJson() {
+  private void exportJson(JButton button) {
     JFileChooser chooser = new JFileChooser();
     chooser.setDialogTitle(Messages.get("settings.export.title"));
     chooser.setSelectedFile(new File("skilltrack-export.json"));
     if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
-    try {
-      new DatabaseExportService()
-          .export(databaseManager.getConnection(), chooser.getSelectedFile().toPath());
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("settings.export.success"),
-          Messages.get("settings.export.complete"),
-          JOptionPane.INFORMATION_MESSAGE);
-    } catch (Exception exception) {
-      showError(Messages.get("settings.export.error"), exception);
-    }
+    Path destination = chooser.getSelectedFile().toPath();
+    button.setEnabled(false);
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() throws Exception {
+        try (Connection connection = databaseManager.openConnection()) {
+          new DatabaseExportService().export(connection, destination);
+        }
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        button.setEnabled(true);
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          JOptionPane.showMessageDialog(
+              SettingsPanel.this,
+              Messages.get("settings.export.success"),
+              Messages.get("settings.export.complete"),
+              JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception exception) {
+          showError(Messages.get("settings.export.error"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private record BackupEntry(Path path, long sizeBytes) {
