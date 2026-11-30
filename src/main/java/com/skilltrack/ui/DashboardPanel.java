@@ -520,7 +520,7 @@ public final class DashboardPanel extends JPanel {
             new DonutChartPanel.Slice(
                 Messages.get("objective.status.inprogress"), inProgress, COLOR_IN_PROGRESS),
             new DonutChartPanel.Slice(
-                Messages.get("objective.status.achieved"), achieved, COLOR_DONE)),
+                Messages.get("objective.status.reached"), achieved, COLOR_DONE)),
         Math.round(avgProgress) + " %",
         Messages.get("dashboard.donut.objectives.caption"));
 

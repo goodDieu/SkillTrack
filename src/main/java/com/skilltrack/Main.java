@@ -51,11 +51,13 @@ public final class Main {
       StartupSplash splash = new StartupSplash();
       splash.setVisible(true);
       new SwingWorker<StartupState, Void>() {
+        private boolean databaseInitialized;
         @Override
         protected StartupState doInBackground() throws Exception {
           try {
             DatabaseManager databaseManager = DatabaseManager.getInstance(passphrase);
             databaseManager.initialize();
+            databaseInitialized = true;
           } finally {
             Arrays.fill(passphrase, '\0');
           }
@@ -142,7 +144,7 @@ public final class Main {
             } catch (Exception closeException) {
               exception.addSuppressed(closeException);
             }
-            if (encryptedDatabaseExists && DatabasePassphraseDialog.retryAfterFailure()) {
+            if (!databaseInitialized && encryptedDatabaseExists && DatabasePassphraseDialog.retryAfterFailure()) {
               EventQueue.invokeLater(Main::showStartupSplash);
               return;
             }
