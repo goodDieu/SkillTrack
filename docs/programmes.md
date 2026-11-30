@@ -1,4 +1,4 @@
-# Programmes (Sprint 3, delivery 3a): guided reading plans
+# Programmes : guided reading plans
 
 ## What it is
 

@@ -1,0 +1,1578 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "type": "file",
+      "name": "UtilisateurDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of UtilisateurDao reading and upserting the single active local user profile.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "class",
+      "name": "UtilisateurDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "lineRange": [
+        14,
+        151
+      ],
+      "summary": "UtilisateurDaoJdbc (8 methods, 138 lines): SQLite JDBC implementation of UtilisateurDao reading and upserting the single active local user profile.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "function",
+      "name": "UtilisateurDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "lineRange": [
+        18,
+        21
+      ],
+      "summary": "Method UtilisateurDaoJdbc(connection) in UtilisateurDaoJdbc (4 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:findActive",
+      "type": "function",
+      "name": "findActive",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "lineRange": [
+        28,
+        35
+      ],
+      "summary": "Method findActive() in UtilisateurDaoJdbc (8 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "lineRange": [
+        46,
+        119
+      ],
+      "summary": "Method save(connection, utilisateur) in UtilisateurDaoJdbc (74 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:map",
+      "type": "function",
+      "name": "map",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "lineRange": [
+        136,
+        145
+      ],
+      "summary": "Method map(result) in UtilisateurDaoJdbc (10 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "type": "file",
+      "name": "AuthService.java",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "summary": "Authentication service orchestrating local account registration, PBKDF2 login verification, exponential lockout, recovery-code password reset, and rotating session tokens.",
+      "tags": [
+        "service",
+        "auth",
+        "security",
+        "crypto"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "class",
+      "name": "AuthService",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        20,
+        322
+      ],
+      "summary": "AuthService (25 methods, 303 lines): Authentication service orchestrating local account registration, PBKDF2 login verification, exponential lockout, recovery-code password reset, and rotating session tokens.",
+      "tags": [
+        "service",
+        "auth",
+        "security",
+        "crypto"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "function",
+      "name": "AuthService",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        37,
+        41
+      ],
+      "summary": "Method AuthService(connection) in AuthService (5 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:hasRegisteredAccount",
+      "type": "function",
+      "name": "hasRegisteredAccount",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        49,
+        51
+      ],
+      "summary": "Method hasRegisteredAccount() in AuthService (3 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:authenticate",
+      "type": "function",
+      "name": "authenticate",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        53,
+        76
+      ],
+      "summary": "Method authenticate(email, password) in AuthService (24 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:createRememberedSession",
+      "type": "function",
+      "name": "createRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        78,
+        88
+      ],
+      "summary": "Method createRememberedSession(email) in AuthService (11 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:rotateRememberedSession",
+      "type": "function",
+      "name": "rotateRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        90,
+        101
+      ],
+      "summary": "Method rotateRememberedSession(token) in AuthService (12 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:revokeRememberedSession",
+      "type": "function",
+      "name": "revokeRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        103,
+        108
+      ],
+      "summary": "Method revokeRememberedSession() in AuthService (6 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:register",
+      "type": "function",
+      "name": "register",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        116,
+        135
+      ],
+      "summary": "Method register(name, email, career, password) in AuthService (20 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:changePassword",
+      "type": "function",
+      "name": "changePassword",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        137,
+        147
+      ],
+      "summary": "Method changePassword(email, currentPassword, newPassword) in AuthService (11 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:resetPassword",
+      "type": "function",
+      "name": "resetPassword",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        155,
+        175
+      ],
+      "summary": "Method resetPassword(email, recoveryCode, newPassword) in AuthService (21 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:regenerateRecoveryCode",
+      "type": "function",
+      "name": "regenerateRecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        181,
+        190
+      ],
+      "summary": "Method regenerateRecoveryCode(email, currentPassword) in AuthService (10 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:validateRegistration",
+      "type": "function",
+      "name": "validateRegistration",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        192,
+        201
+      ],
+      "summary": "Method validateRegistration(name, email, career, password) in AuthService (10 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:validatePassword",
+      "type": "function",
+      "name": "validatePassword",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        209,
+        221
+      ],
+      "summary": "Method validatePassword(password) in AuthService (13 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:recordFailedAttempt",
+      "type": "function",
+      "name": "recordFailedAttempt",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        228,
+        240
+      ],
+      "summary": "Method recordFailedAttempt(email) in AuthService (13 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:verifyRecoveryCode",
+      "type": "function",
+      "name": "verifyRecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        265,
+        286
+      ],
+      "summary": "Method verifyRecoveryCode(email, recoveryCode) in AuthService (22 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/AuthService.java:hashToken",
+      "type": "function",
+      "name": "hashToken",
+      "filePath": "src/main/java/com/skilltrack/service/AuthService.java",
+      "lineRange": [
+        301,
+        310
+      ],
+      "summary": "Method hashToken(token) in AuthService (10 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "type": "file",
+      "name": "MainFrame.java",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "summary": "Primary Swing application window managing icon-led sidebar navigation, card views, theme/language rebuilds, profile modal, and logout flow.",
+      "tags": [
+        "ui",
+        "swing",
+        "window",
+        "navigation",
+        "component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "class",
+      "name": "MainFrame",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        19,
+        651
+      ],
+      "summary": "MainFrame (26 methods, 633 lines): Primary Swing application window managing icon-led sidebar navigation, card views, theme/language rebuilds, profile modal, and logout flow.",
+      "tags": [
+        "ui",
+        "swing",
+        "window",
+        "navigation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "function",
+      "name": "MainFrame",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        40,
+        68
+      ],
+      "summary": "Method MainFrame() in MainFrame (29 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildSidebar",
+      "type": "function",
+      "name": "buildSidebar",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        70,
+        160
+      ],
+      "summary": "Method buildSidebar() in MainFrame (91 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigationButton",
+      "type": "function",
+      "name": "navigationButton",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        162,
+        198
+      ],
+      "summary": "Method navigationButton(label) in MainFrame (37 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:selectNavigation",
+      "type": "function",
+      "name": "selectNavigation",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        200,
+        218
+      ],
+      "summary": "Method selectNavigation(navigation, selectedLabel) in MainFrame (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigationIcon",
+      "type": "function",
+      "name": "navigationIcon",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        220,
+        230
+      ],
+      "summary": "Method navigationIcon(label) in MainFrame (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildTopbar",
+      "type": "function",
+      "name": "buildTopbar",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        239,
+        267
+      ],
+      "summary": "Method buildTopbar() in MainFrame (29 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildAccountButton",
+      "type": "function",
+      "name": "buildAccountButton",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        269,
+        340
+      ],
+      "summary": "Method buildAccountButton() in MainFrame (72 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildAppFooter",
+      "type": "function",
+      "name": "buildAppFooter",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        342,
+        356
+      ],
+      "summary": "Method buildAppFooter() in MainFrame (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:configureFlatLaf",
+      "type": "function",
+      "name": "configureFlatLaf",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        358,
+        380
+      ],
+      "summary": "Method configureFlatLaf() in MainFrame (23 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:applyChromeColors",
+      "type": "function",
+      "name": "applyChromeColors",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        386,
+        411
+      ],
+      "summary": "Method applyChromeColors(previousMuted) in MainFrame (26 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:updateThemeButton",
+      "type": "function",
+      "name": "updateThemeButton",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        413,
+        426
+      ],
+      "summary": "Method updateThemeButton() in MainFrame (14 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:applyThemeColors",
+      "type": "function",
+      "name": "applyThemeColors",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        428,
+        462
+      ],
+      "summary": "Method applyThemeColors(component, surface, previousMuted) in MainFrame (35 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:rebuildLocalizedUi",
+      "type": "function",
+      "name": "rebuildLocalizedUi",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        474,
+        510
+      ],
+      "summary": "Method rebuildLocalizedUi(loadNotifications) in MainFrame (37 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigateTo",
+      "type": "function",
+      "name": "navigateTo",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        512,
+        529
+      ],
+      "summary": "Method navigateTo(screen) in MainFrame (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:menuItem",
+      "type": "function",
+      "name": "menuItem",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        573,
+        588
+      ],
+      "summary": "Method menuItem(label, tooltip, action) in MainFrame (16 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MainFrame.java:logout",
+      "type": "function",
+      "name": "logout",
+      "filePath": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "lineRange": [
+        594,
+        650
+      ],
+      "summary": "Method logout() in MainFrame (57 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "type": "file",
+      "name": "PasswordHasher.java",
+      "filePath": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "summary": "Cryptographic password hashing utility implementing PBKDF2-HMAC-SHA256 (210,000 iterations, 16-byte salt) with constant-time digest comparison.",
+      "tags": [
+        "utility",
+        "crypto",
+        "auth",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/util/PasswordHasher.java:PasswordHasher",
+      "type": "class",
+      "name": "PasswordHasher",
+      "filePath": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "lineRange": [
+        10,
+        53
+      ],
+      "summary": "PasswordHasher (5 methods, 44 lines): Cryptographic password hashing utility implementing PBKDF2-HMAC-SHA256 (210,000 iterations, 16-byte salt) with constant-time digest comparison.",
+      "tags": [
+        "utility",
+        "crypto",
+        "auth",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:createSalt",
+      "type": "function",
+      "name": "createSalt",
+      "filePath": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "lineRange": [
+        16,
+        20
+      ],
+      "summary": "Method createSalt() in PasswordHasher (5 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:hash",
+      "type": "function",
+      "name": "hash",
+      "filePath": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "lineRange": [
+        27,
+        40
+      ],
+      "summary": "Method hash(password, encodedSalt, iterations) in PasswordHasher (14 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:matches",
+      "type": "function",
+      "name": "matches",
+      "filePath": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "lineRange": [
+        46,
+        52
+      ],
+      "summary": "Method matches(password, encodedSalt, encodedHash, iterations) in PasswordHasher (7 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "type": "file",
+      "name": "RecoveryCode.java",
+      "filePath": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "summary": "Security utility generating 100-bit 20-character unambiguous recovery codes and normalizing user-entered recovery strings.",
+      "tags": [
+        "utility",
+        "crypto",
+        "recovery",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "class",
+      "name": "RecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "lineRange": [
+        10,
+        38
+      ],
+      "summary": "RecoveryCode (3 methods, 29 lines): Security utility generating 100-bit 20-character unambiguous recovery codes and normalizing user-entered recovery strings.",
+      "tags": [
+        "utility",
+        "crypto",
+        "recovery",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "function",
+      "name": "RecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "lineRange": [
+        15,
+        15
+      ],
+      "summary": "Method RecoveryCode() in RecoveryCode (1 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:generate",
+      "type": "function",
+      "name": "generate",
+      "filePath": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "lineRange": [
+        18,
+        27
+      ],
+      "summary": "Method generate(random) in RecoveryCode (10 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:normalize",
+      "type": "function",
+      "name": "normalize",
+      "filePath": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "lineRange": [
+        30,
+        37
+      ],
+      "summary": "Method normalize(input) in RecoveryCode (8 lines).",
+      "tags": [
+        "utility",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/UtilisateurDao.java:UtilisateurDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:UtilisateurDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:findActive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:findActive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java:map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "class:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "class:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:AuthService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:hasRegisteredAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:hasRegisteredAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:authenticate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:authenticate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:createRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:createRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:rotateRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:rotateRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:revokeRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:revokeRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:register",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:register",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:changePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:changePassword",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:resetPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:resetPassword",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:regenerateRecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:regenerateRecoveryCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:validateRegistration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:validatePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:recordFailedAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:verifyRecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "target": "function:src/main/java/com/skilltrack/service/AuthService.java:hashToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/UiColors.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "class:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "class:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:MainFrame",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildSidebar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigationButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:selectNavigation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigationIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildTopbar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildAccountButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:buildAppFooter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:configureFlatLaf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:applyChromeColors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:updateThemeButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:applyThemeColors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:rebuildLocalizedUi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:navigateTo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:menuItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MainFrame.java:logout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "file:src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "class:src/main/java/com/skilltrack/util/PasswordHasher.java:PasswordHasher",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "class:src/main/java/com/skilltrack/util/PasswordHasher.java:PasswordHasher",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:createSalt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:createSalt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:hash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:hash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:matches",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "target": "function:src/main/java/com/skilltrack/util/PasswordHasher.java:matches",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "file:src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "class:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "class:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:RecoveryCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:generate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:generate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:normalize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "target": "function:src/main/java/com/skilltrack/util/RecoveryCode.java:normalize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

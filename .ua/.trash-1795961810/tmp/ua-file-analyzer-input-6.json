@@ -1,0 +1,101 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "language": "java",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 273,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Defi.java",
+      "language": "java",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "language": "java",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DefiService.java",
+      "language": "java",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "language": "java",
+      "sizeLines": 631,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "language": "java",
+      "sizeLines": 275,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "language": "java",
+      "sizeLines": 218,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "language": "java",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/dao/DefiDao.java": [
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/DefiStatut.java"
+    ],
+    "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/DefiStatut.java"
+    ],
+    "src/main/java/com/skilltrack/model/Defi.java": [],
+    "src/main/java/com/skilltrack/model/DefiStatut.java": [],
+    "src/main/java/com/skilltrack/service/DefiService.java": [
+      "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/ui/ChallengesPanel.java": [
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java": [
+      "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/service/BackupService.java"
+    ],
+    "src/test/java/com/skilltrack/config/DatabaseManagerTest.java": [
+      "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "src/main/java/com/skilltrack/model/Defi.java"
+    ],
+    "src/test/java/com/skilltrack/service/DefiServiceTest.java": [
+      "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ]
+  }
+}

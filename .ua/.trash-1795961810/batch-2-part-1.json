@@ -1,0 +1,1084 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "type": "file",
+      "name": "NotificationDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "summary": "DAO interface defining CRUD, unread/deduplication queries, and idempotent weekly recap creation for user notifications.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/NotificationDao.java:NotificationDao",
+      "type": "class",
+      "name": "NotificationDao",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "lineRange": [
+        7,
+        21
+      ],
+      "summary": "NotificationDao (7 methods, 15 lines): DAO interface defining CRUD, unread/deduplication queries, and idempotent weekly recap creation for user notifications.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "type": "file",
+      "name": "ObjectifDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "summary": "DAO interface defining persistence operations for objectives, ordered milestones (jalons), and objective-skill associations.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/ObjectifDao.java:ObjectifDao",
+      "type": "class",
+      "name": "ObjectifDao",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "lineRange": [
+        7,
+        25
+      ],
+      "summary": "ObjectifDao (9 methods, 19 lines): DAO interface defining persistence operations for objectives, ordered milestones (jalons), and objective-skill associations.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "type": "file",
+      "name": "ObjectifDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of ObjectifDao handling user-scoped objectives, transactional milestone updates, and skill-link replacements via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "objectives",
+        "transactions"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "class",
+      "name": "ObjectifDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        20,
+        334
+      ],
+      "summary": "ObjectifDaoJdbc (15 methods, 315 lines): SQLite JDBC implementation of ObjectifDao handling user-scoped objectives, transactional milestone updates, and skill-link replacements via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "objectives"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "function",
+      "name": "ObjectifDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        23,
+        25
+      ],
+      "summary": "Method ObjectifDaoJdbc(connection) in ObjectifDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        31,
+        61
+      ],
+      "summary": "Method create(objectif) in ObjectifDaoJdbc (31 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findAllForUser",
+      "type": "function",
+      "name": "findAllForUser",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        63,
+        79
+      ],
+      "summary": "Method findAllForUser(userId) in ObjectifDaoJdbc (17 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        81,
+        105
+      ],
+      "summary": "Method update(objectif) in ObjectifDaoJdbc (25 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        107,
+        137
+      ],
+      "summary": "Method delete(userId, id) in ObjectifDaoJdbc (31 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findMilestones",
+      "type": "function",
+      "name": "findMilestones",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        139,
+        157
+      ],
+      "summary": "Method findMilestones(userId, objectifId) in ObjectifDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:addMilestone",
+      "type": "function",
+      "name": "addMilestone",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        159,
+        194
+      ],
+      "summary": "Method addMilestone(userId, objectifId, label) in ObjectifDaoJdbc (36 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:setMilestoneDone",
+      "type": "function",
+      "name": "setMilestoneDone",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        196,
+        226
+      ],
+      "summary": "Method setMilestoneDone(userId, milestoneId, done) in ObjectifDaoJdbc (31 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findCompetenceIds",
+      "type": "function",
+      "name": "findCompetenceIds",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        228,
+        247
+      ],
+      "summary": "Method findCompetenceIds(userId, objectifId) in ObjectifDaoJdbc (20 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:replaceCompetences",
+      "type": "function",
+      "name": "replaceCompetences",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        249,
+        277
+      ],
+      "summary": "Method replaceCompetences(userId, objectifId, competenceIds) in ObjectifDaoJdbc (29 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:bind",
+      "type": "function",
+      "name": "bind",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        279,
+        300
+      ],
+      "summary": "Method bind(statement, objectif, update) in ObjectifDaoJdbc (22 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:mapObjectif",
+      "type": "function",
+      "name": "mapObjectif",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        302,
+        316
+      ],
+      "summary": "Method mapObjectif(result) in ObjectifDaoJdbc (15 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:mapMilestone",
+      "type": "function",
+      "name": "mapMilestone",
+      "filePath": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "lineRange": [
+        318,
+        327
+      ],
+      "summary": "Method mapMilestone(result) in ObjectifDaoJdbc (10 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "file",
+      "name": "Jalon.java",
+      "filePath": "src/main/java/com/skilltrack/model/Jalon.java",
+      "summary": "Immutable Java record representing an ordered milestone within an objective, tracking completion state and optional completion date.",
+      "tags": [
+        "data-model",
+        "record",
+        "milestone",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Jalon.java:Jalon",
+      "type": "class",
+      "name": "Jalon",
+      "filePath": "src/main/java/com/skilltrack/model/Jalon.java",
+      "lineRange": [
+        6,
+        12
+      ],
+      "summary": "Jalon (0 methods, 7 lines): Immutable Java record representing an ordered milestone within an objective, tracking completion state and optional completion date.",
+      "tags": [
+        "data-model",
+        "record",
+        "milestone",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "file",
+      "name": "Objectif.java",
+      "filePath": "src/main/java/com/skilltrack/model/Objectif.java",
+      "summary": "Immutable Java record modeling a learning objective with compact-constructor invariants on title, start/target dates, and abandonment reason.",
+      "tags": [
+        "data-model",
+        "record",
+        "objectives",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Objectif.java:Objectif",
+      "type": "class",
+      "name": "Objectif",
+      "filePath": "src/main/java/com/skilltrack/model/Objectif.java",
+      "lineRange": [
+        6,
+        27
+      ],
+      "summary": "Objectif (0 methods, 22 lines): Immutable Java record modeling a learning objective with compact-constructor invariants on title, start/target dates, and abandonment reason.",
+      "tags": [
+        "data-model",
+        "record",
+        "objectives",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "file",
+      "name": "ObjectifStatut.java",
+      "filePath": "src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "summary": "Domain enum representing objective lifecycle states: PLANIFIÉ, EN_COURS, ATTEINT, and ABANDONNÉ.",
+      "tags": [
+        "data-model",
+        "enum",
+        "objectives",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/ObjectifStatut.java:ObjectifStatut",
+      "type": "class",
+      "name": "ObjectifStatut",
+      "filePath": "src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "ObjectifStatut (0 methods, 6 lines): Domain enum representing objective lifecycle states: PLANIFIÉ, EN_COURS, ATTEINT, and ABANDONNÉ.",
+      "tags": [
+        "data-model",
+        "enum",
+        "objectives",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "file",
+      "name": "ObjectifType.java",
+      "filePath": "src/main/java/com/skilltrack/model/ObjectifType.java",
+      "summary": "Domain enum categorizing objective time horizons into COURT_TERME, MOYEN_TERME, and LONG_TERME.",
+      "tags": [
+        "data-model",
+        "enum",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/ObjectifType.java:ObjectifType",
+      "type": "class",
+      "name": "ObjectifType",
+      "filePath": "src/main/java/com/skilltrack/model/ObjectifType.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "ObjectifType (0 methods, 5 lines): Domain enum categorizing objective time horizons into COURT_TERME, MOYEN_TERME, and LONG_TERME.",
+      "tags": [
+        "data-model",
+        "enum",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "type": "file",
+      "name": "NotificationService.java",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "summary": "Service managing the persistent notification inbox and generating due-objective deadline reminders and weekly challenge recaps.",
+      "tags": [
+        "service",
+        "notifications",
+        "business-logic",
+        "reminders"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "class",
+      "name": "NotificationService",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        14,
+        120
+      ],
+      "summary": "NotificationService (7 methods, 107 lines): Service managing the persistent notification inbox and generating due-objective deadline reminders and weekly challenge recaps.",
+      "tags": [
+        "service",
+        "notifications",
+        "business-logic",
+        "reminders"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "function",
+      "name": "NotificationService",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        21,
+        26
+      ],
+      "summary": "Method NotificationService(dao, objectifService, defiService) in NotificationService (6 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        28,
+        30
+      ],
+      "summary": "Method findAll(userId) in NotificationService (3 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:markRead",
+      "type": "function",
+      "name": "markRead",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        32,
+        34
+      ],
+      "summary": "Method markRead(userId, id) in NotificationService (3 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:markAllRead",
+      "type": "function",
+      "name": "markAllRead",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        36,
+        38
+      ],
+      "summary": "Method markAllRead(userId) in NotificationService (3 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        40,
+        42
+      ],
+      "summary": "Method delete(userId, id) in NotificationService (3 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:createDueObjectiveNotifications",
+      "type": "function",
+      "name": "createDueObjectiveNotifications",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        44,
+        85
+      ],
+      "summary": "Method createDueObjectiveNotifications(userId) in NotificationService (42 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/NotificationService.java:createWeeklyRecap",
+      "type": "function",
+      "name": "createWeeklyRecap",
+      "filePath": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "lineRange": [
+        87,
+        119
+      ],
+      "summary": "Method createWeeklyRecap(userId) in NotificationService (33 lines).",
+      "tags": [
+        "service",
+        "notifications",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/NotificationDao.java:NotificationDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/NotificationDao.java:NotificationDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/ObjectifDao.java:ObjectifDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/ObjectifDao.java:ObjectifDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/ObjectifDao.java:ObjectifDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:ObjectifDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findAllForUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findAllForUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findMilestones",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findMilestones",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:addMilestone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:addMilestone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:setMilestoneDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:setMilestoneDone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findCompetenceIds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:findCompetenceIds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:replaceCompetences",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:replaceCompetences",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:bind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:mapObjectif",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java:mapMilestone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "target": "class:src/main/java/com/skilltrack/model/Jalon.java:Jalon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "target": "class:src/main/java/com/skilltrack/model/Jalon.java:Jalon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "target": "class:src/main/java/com/skilltrack/model/Objectif.java:Objectif",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "target": "class:src/main/java/com/skilltrack/model/Objectif.java:Objectif",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "target": "class:src/main/java/com/skilltrack/model/ObjectifStatut.java:ObjectifStatut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "target": "class:src/main/java/com/skilltrack/model/ObjectifStatut.java:ObjectifStatut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "target": "class:src/main/java/com/skilltrack/model/ObjectifType.java:ObjectifType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "target": "class:src/main/java/com/skilltrack/model/ObjectifType.java:ObjectifType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "class:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "class:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:NotificationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:markRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:markRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:markAllRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:markAllRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:createDueObjectiveNotifications",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:createDueObjectiveNotifications",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:createWeeklyRecap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "target": "function:src/main/java/com/skilltrack/service/NotificationService.java:createWeeklyRecap",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

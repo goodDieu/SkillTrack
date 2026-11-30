@@ -1,0 +1,893 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "language": "yaml",
+      "sizeLines": 21,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "language": "yaml",
+      "sizeLines": 40,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".mvn/jvm.config",
+      "language": "config",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "language": "markdown",
+      "sizeLines": 61,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "language": "markdown",
+      "sizeLines": 20,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "GUIDE_UTILISATEUR.md",
+      "language": "markdown",
+      "sizeLines": 98,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 128,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "SECURITY.md",
+      "language": "markdown",
+      "sizeLines": 37,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "sizeLines": 7,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "docs/architecture.puml",
+      "language": "puml",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/database.puml",
+      "language": "puml",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pom.xml",
+      "language": "xml",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "run-dev.bat",
+      "language": "batch",
+      "sizeLines": 2,
+      "fileCategory": "script"
+    },
+    {
+      "path": "run-dev.sh",
+      "language": "shell",
+      "sizeLines": 3,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/linux-package-resources/postinst",
+      "language": "unknown",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/linux-package-resources/postrm",
+      "language": "unknown",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/package-linux.sh",
+      "language": "shell",
+      "sizeLines": 22,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/package-windows.ps1",
+      "language": "powershell",
+      "sizeLines": 73,
+      "fileCategory": "script"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/Main.java",
+      "language": "java",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "language": "java",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "language": "java",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "language": "java",
+      "sizeLines": 203,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "language": "java",
+      "sizeLines": 427,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "language": "java",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/controller/AppController.java",
+      "language": "java",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 290,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "language": "java",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 273,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "language": "java",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "language": "java",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 175,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "language": "java",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 192,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "language": "java",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 334,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/Repository.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "language": "java",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Competence.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Defi.java",
+      "language": "java",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "language": "java",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Demarche.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Jalon.java",
+      "language": "java",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Methode.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Notification.java",
+      "language": "java",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Objectif.java",
+      "language": "java",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "language": "java",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/ObjectifType.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Progression.java",
+      "language": "java",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "language": "java",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "language": "java",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "language": "java",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "language": "java",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "language": "java",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "language": "java",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "language": "java",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "language": "java",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/AuthService.java",
+      "language": "java",
+      "sizeLines": 322,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/BackupService.java",
+      "language": "java",
+      "sizeLines": 152,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "language": "java",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "language": "java",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DefiService.java",
+      "language": "java",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "language": "java",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "language": "java",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "language": "java",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "language": "java",
+      "sizeLines": 120,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "language": "java",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "language": "java",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "language": "java",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "language": "java",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "language": "java",
+      "sizeLines": 334,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "language": "java",
+      "sizeLines": 848,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "language": "java",
+      "sizeLines": 295,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "language": "java",
+      "sizeLines": 631,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "language": "java",
+      "sizeLines": 303,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "language": "java",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "language": "java",
+      "sizeLines": 651,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/Messages.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "language": "java",
+      "sizeLines": 409,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "language": "java",
+      "sizeLines": 327,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "language": "java",
+      "sizeLines": 279,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "language": "java",
+      "sizeLines": 601,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "language": "java",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "language": "java",
+      "sizeLines": 117,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "language": "java",
+      "sizeLines": 357,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "language": "java",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/UiColors.java",
+      "language": "java",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "language": "java",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "language": "java",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "language": "java",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "language": "java",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/resources/db/migration/V1__init.sql",
+      "language": "sql",
+      "sizeLines": 144,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V2__local_auth.sql",
+      "language": "sql",
+      "sizeLines": 7,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "language": "sql",
+      "sizeLines": 1,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V6__auth_hardening.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "language": "sql",
+      "sizeLines": 3,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/logback.xml",
+      "language": "xml",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/messages_en.properties",
+      "language": "properties",
+      "sizeLines": 412,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/messages_fr.properties",
+      "language": "properties",
+      "sizeLines": 412,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "language": "java",
+      "sizeLines": 275,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "language": "java",
+      "sizeLines": 218,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "language": "java",
+      "sizeLines": 157,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "language": "java",
+      "sizeLines": 84,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "language": "java",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "language": "java",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "language": "java",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "language": "java",
+      "sizeLines": 304,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "language": "java",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "language": "java",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "language": "java",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "language": "java",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "language": "java",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "language": "java",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "language": "java",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "language": "java",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "language": "java",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "language": "java",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "language": "java",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "language": "java",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "language": "java",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "language": "java",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "language": "java",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "language": "java",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "language": "java",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "language": "java",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "language": "java",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": ".mvn/jvm.config",
+      "language": "config",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/architecture.puml",
+      "language": "puml",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/database.puml",
+      "language": "puml",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/linux-package-resources/postinst",
+      "language": "unknown",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/linux-package-resources/postrm",
+      "language": "unknown",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/package-linux.sh",
+      "language": "shell",
+      "sizeLines": 22,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/package-windows.ps1",
+      "language": "powershell",
+      "sizeLines": 73,
+      "fileCategory": "script"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/Repository.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Progression.java",
+      "language": "java",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "language": "java",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "language": "java",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "language": "java",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "language": "java",
+      "sizeLines": 334,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/Messages.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "language": "java",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/UiColors.java",
+      "language": "java",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "language": "java",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "language": "java",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "language": "java",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "language": "java",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".mvn/jvm.config": [],
+    "docs/architecture.puml": [],
+    "docs/database.puml": [],
+    "scripts/linux-package-resources/postinst": [],
+    "scripts/linux-package-resources/postrm": [],
+    "scripts/package-linux.sh": [],
+    "scripts/package-windows.ps1": [],
+    "src/main/java/com/skilltrack/dao/DaoException.java": [],
+    "src/main/java/com/skilltrack/dao/Repository.java": [],
+    "src/main/java/com/skilltrack/model/Progression.java": [],
+    "src/main/java/com/skilltrack/notification/EmailChannel.java": [],
+    "src/main/java/com/skilltrack/notification/NotificationChannel.java": [],
+    "src/main/java/com/skilltrack/notification/SystemTrayChannel.java": [
+      "src/main/java/com/skilltrack/ui/AppLogo.java"
+    ],
+    "src/main/java/com/skilltrack/notification/TelegramChannel.java": [],
+    "src/main/java/com/skilltrack/ui/AppIcon.java": [],
+    "src/main/java/com/skilltrack/ui/AppLogo.java": [],
+    "src/main/java/com/skilltrack/ui/DialogFocus.java": [],
+    "src/main/java/com/skilltrack/ui/Messages.java": [],
+    "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java": [],
+    "src/main/java/com/skilltrack/ui/UiColors.java": [],
+    "src/main/java/com/skilltrack/util/HtmlSanitizer.java": [],
+    "src/test/java/com/skilltrack/notification/FileJournalChannelTest.java": [],
+    "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java": [],
+    "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java": [],
+    "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java": []
+  }
+}

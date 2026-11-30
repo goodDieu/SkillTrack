@@ -1,0 +1,115 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "language": "java",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 192,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Demarche.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Notification.java",
+      "language": "java",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "language": "java",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "language": "java",
+      "sizeLines": 157,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "language": "java",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/dao/DemarcheDao.java": [
+      "src/main/java/com/skilltrack/model/Demarche.java"
+    ],
+    "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java"
+    ],
+    "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Notification.java"
+    ],
+    "src/main/java/com/skilltrack/model/Demarche.java": [],
+    "src/main/java/com/skilltrack/model/DemarcheResultat.java": [],
+    "src/main/java/com/skilltrack/model/Notification.java": [],
+    "src/main/java/com/skilltrack/service/DemarcheService.java": [
+      "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java": [
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java"
+    ],
+    "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java": [
+      "src/main/java/com/skilltrack/model/Notification.java"
+    ],
+    "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "src/main/java/com/skilltrack/model/Methode.java",
+      "src/main/java/com/skilltrack/model/Notification.java"
+    ],
+    "src/test/java/com/skilltrack/service/DemarcheServiceTest.java": [
+      "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "src/main/java/com/skilltrack/model/Demarche.java",
+      "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ]
+  }
+}

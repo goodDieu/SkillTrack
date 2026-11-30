@@ -1,0 +1,1002 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "type": "file",
+      "name": "ChallengesPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "summary": "Swing panel listing and filtering challenges with modals for CRUD, problem-solving step inspection, challenge resolution, and abandonment.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "challenges",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "class",
+      "name": "ChallengesPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        21,
+        631
+      ],
+      "summary": "ChallengesPanel (20 methods, 611 lines): Swing panel listing and filtering challenges with modals for CRUD, problem-solving step inspection, challenge resolution, and abandonment.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "challenges"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "function",
+      "name": "ChallengesPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        32,
+        157
+      ],
+      "summary": "Method ChallengesPanel(controller, utilisateurService) in ChallengesPanel (126 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:refresh",
+      "type": "function",
+      "name": "refresh",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        159,
+        180
+      ],
+      "summary": "Method refresh() in ChallengesPanel (22 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:applyFilters",
+      "type": "function",
+      "name": "applyFilters",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        182,
+        192
+      ],
+      "summary": "Method applyFilters() in ChallengesPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:statusLabel",
+      "type": "function",
+      "name": "statusLabel",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        194,
+        203
+      ],
+      "summary": "Method statusLabel(status) in ChallengesPanel (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showChallengeEditor",
+      "type": "function",
+      "name": "showChallengeEditor",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        224,
+        308
+      ],
+      "summary": "Method showChallengeEditor(existing) in ChallengesPanel (85 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showDetails",
+      "type": "function",
+      "name": "showDetails",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        310,
+        410
+      ],
+      "summary": "Method showDetails() in ChallengesPanel (101 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showStepEditor",
+      "type": "function",
+      "name": "showStepEditor",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        417,
+        474
+      ],
+      "summary": "Method showStepEditor(challenge) in ChallengesPanel (58 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:resolveChallenge",
+      "type": "function",
+      "name": "resolveChallenge",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        476,
+        485
+      ],
+      "summary": "Method resolveChallenge() in ChallengesPanel (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:abandonChallenge",
+      "type": "function",
+      "name": "abandonChallenge",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        487,
+        509
+      ],
+      "summary": "Method abandonChallenge() in ChallengesPanel (23 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:deleteChallenge",
+      "type": "function",
+      "name": "deleteChallenge",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        511,
+        529
+      ],
+      "summary": "Method deleteChallenge() in ChallengesPanel (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:selectedChallenge",
+      "type": "function",
+      "name": "selectedChallenge",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        538,
+        549
+      ],
+      "summary": "Method selectedChallenge() in ChallengesPanel (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:addFormRow",
+      "type": "function",
+      "name": "addFormRow",
+      "filePath": "src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "lineRange": [
+        551,
+        565
+      ],
+      "summary": "Method addFormRow(form, row, label, field) in ChallengesPanel (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "type": "file",
+      "name": "DatabaseEncryptionTest.java",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "summary": "Integration test suite exercising SQLCipher plaintext-to-encrypted migration, encrypted backups, and portable or immediate restores.",
+      "tags": [
+        "test",
+        "integration",
+        "encryption",
+        "sqlcipher"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:DatabaseEncryptionTest",
+      "type": "class",
+      "name": "DatabaseEncryptionTest",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        16,
+        275
+      ],
+      "summary": "DatabaseEncryptionTest (8 methods, 260 lines): Integration test suite exercising SQLCipher plaintext-to-encrypted migration, encrypted backups, and portable or immediate restores.",
+      "tags": [
+        "test",
+        "integration",
+        "encryption",
+        "sqlcipher"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:migratesExistingSqliteDatabaseToEncryptedStorageWithoutLosingData",
+      "type": "function",
+      "name": "migratesExistingSqliteDatabaseToEncryptedStorageWithoutLosingData",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        25,
+        55
+      ],
+      "summary": "Method migratesExistingSqliteDatabaseToEncryptedStorageWithoutLosingData() in DatabaseEncryptionTest (31 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:createsEncryptedBackupsThatRequireTheDatabasePassphrase",
+      "type": "function",
+      "name": "createsEncryptedBackupsThatRequireTheDatabasePassphrase",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        57,
+        88
+      ],
+      "summary": "Method createsEncryptedBackupsThatRequireTheDatabasePassphrase() in DatabaseEncryptionTest (32 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:migratesExistingPlaintextBackups",
+      "type": "function",
+      "name": "migratesExistingPlaintextBackups",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        90,
+        108
+      ],
+      "summary": "Method migratesExistingPlaintextBackups() in DatabaseEncryptionTest (19 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresEncryptedBackupWithoutCreatingPlaintextDatabaseFiles",
+      "type": "function",
+      "name": "restoresEncryptedBackupWithoutCreatingPlaintextDatabaseFiles",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        110,
+        141
+      ],
+      "summary": "Method restoresEncryptedBackupWithoutCreatingPlaintextDatabaseFiles() in DatabaseEncryptionTest (32 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:encryptsLegacyPendingRestoreBeforeApplyingIt",
+      "type": "function",
+      "name": "encryptsLegacyPendingRestoreBeforeApplyingIt",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        143,
+        171
+      ],
+      "summary": "Method encryptsLegacyPendingRestoreBeforeApplyingIt() in DatabaseEncryptionTest (29 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresEncryptedBackupImmediatelyUsingTheDatabaseKey",
+      "type": "function",
+      "name": "restoresEncryptedBackupImmediatelyUsingTheDatabaseKey",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        173,
+        201
+      ],
+      "summary": "Method restoresEncryptedBackupImmediatelyUsingTheDatabaseKey() in DatabaseEncryptionTest (29 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresPortableBackupEncryptedWithDifferentPassphrase",
+      "type": "function",
+      "name": "restoresPortableBackupEncryptedWithDifferentPassphrase",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "lineRange": [
+        203,
+        269
+      ],
+      "summary": "Method restoresPortableBackupEncryptedWithDifferentPassphrase() in DatabaseEncryptionTest (67 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "type": "file",
+      "name": "DatabaseManagerTest.java",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "summary": "Integration test suite verifying Flyway schema migrations, SQLite WAL/FK PRAGMAs, user scoping, persistence, and scheduled restore.",
+      "tags": [
+        "test",
+        "integration",
+        "database",
+        "flyway"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:DatabaseManagerTest",
+      "type": "class",
+      "name": "DatabaseManagerTest",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        14,
+        218
+      ],
+      "summary": "DatabaseManagerTest (7 methods, 205 lines): Integration test suite verifying Flyway schema migrations, SQLite WAL/FK PRAGMAs, user scoping, persistence, and scheduled restore.",
+      "tags": [
+        "test",
+        "integration",
+        "database",
+        "flyway"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:migratesAndCreatesInitialProfile",
+      "type": "function",
+      "name": "migratesAndCreatesInitialProfile",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        17,
+        31
+      ],
+      "summary": "Method migratesAndCreatesInitialProfile() in DatabaseManagerTest (15 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:configuresWalBusyTimeoutAndForeignKeysOnDatabaseConnections",
+      "type": "function",
+      "name": "configuresWalBusyTimeoutAndForeignKeysOnDatabaseConnections",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        33,
+        62
+      ],
+      "summary": "Method configuresWalBusyTimeoutAndForeignKeysOnDatabaseConnections() in DatabaseManagerTest (30 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:challengeQueriesAndDeletesAreScopedToTheRequestedUser",
+      "type": "function",
+      "name": "challengeQueriesAndDeletesAreScopedToTheRequestedUser",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        64,
+        87
+      ],
+      "summary": "Method challengeQueriesAndDeletesAreScopedToTheRequestedUser() in DatabaseManagerTest (24 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:challengeWritesSurviveClosingAndReopeningTheDatabase",
+      "type": "function",
+      "name": "challengeWritesSurviveClosingAndReopeningTheDatabase",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        89,
+        111
+      ],
+      "summary": "Method challengeWritesSurviveClosingAndReopeningTheDatabase() in DatabaseManagerTest (23 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:appliesScheduledBackupRestoreBeforeOpeningTheDatabase",
+      "type": "function",
+      "name": "appliesScheduledBackupRestoreBeforeOpeningTheDatabase",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        113,
+        149
+      ],
+      "summary": "Method appliesScheduledBackupRestoreBeforeOpeningTheDatabase() in DatabaseManagerTest (37 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:appliesPendingRestoreWhenTargetDatabaseDoesNotExistYet",
+      "type": "function",
+      "name": "appliesPendingRestoreWhenTargetDatabaseDoesNotExistYet",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        151,
+        175
+      ],
+      "summary": "Method appliesPendingRestoreWhenTargetDatabaseDoesNotExistYet() in DatabaseManagerTest (25 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:keepsTheExistingDatabaseAndPendingFileWhenRestoreMigrationFails",
+      "type": "function",
+      "name": "keepsTheExistingDatabaseAndPendingFileWhenRestoreMigrationFails",
+      "filePath": "src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "lineRange": [
+        177,
+        217
+      ],
+      "summary": "Method keepsTheExistingDatabaseAndPendingFileWhenRestoreMigrationFails() in DatabaseManagerTest (41 lines).",
+      "tags": [
+        "test",
+        "integration",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "type": "file",
+      "name": "DefiServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "summary": "Mockito unit test suite covering negative validation cases in DefiService (difficulty bounds, missing resolution step, blank abandon reason).",
+      "tags": [
+        "test",
+        "unit-test",
+        "mockito",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/DefiServiceTest.java:DefiServiceTest",
+      "type": "class",
+      "name": "DefiServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "lineRange": [
+        13,
+        83
+      ],
+      "summary": "DefiServiceTest (5 methods, 71 lines): Mockito unit test suite covering negative validation cases in DefiService (difficulty bounds, missing resolution step, blank abandon reason).",
+      "tags": [
+        "test",
+        "unit-test",
+        "mockito",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:cannotResolveChallengeWithoutSuccessfulDemarche",
+      "type": "function",
+      "name": "cannotResolveChallengeWithoutSuccessfulDemarche",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "lineRange": [
+        14,
+        24
+      ],
+      "summary": "Method cannotResolveChallengeWithoutSuccessfulDemarche() in DefiServiceTest (11 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsTitlesLongerThanTheServiceLimit",
+      "type": "function",
+      "name": "rejectsTitlesLongerThanTheServiceLimit",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "lineRange": [
+        33,
+        47
+      ],
+      "summary": "Method rejectsTitlesLongerThanTheServiceLimit() in DefiServiceTest (15 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsDifficultyOutsideTheSupportedRange",
+      "type": "function",
+      "name": "rejectsDifficultyOutsideTheSupportedRange",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "lineRange": [
+        49,
+        71
+      ],
+      "summary": "Method rejectsDifficultyOutsideTheSupportedRange() in DefiServiceTest (23 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsOverlongAbandonReason",
+      "type": "function",
+      "name": "rejectsOverlongAbandonReason",
+      "filePath": "src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "lineRange": [
+        73,
+        82
+      ],
+      "summary": "Method rejectsOverlongAbandonReason() in DefiServiceTest (10 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:ChallengesPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:refresh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:applyFilters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:statusLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showChallengeEditor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showDetails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:showStepEditor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:resolveChallenge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:abandonChallenge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:deleteChallenge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:selectedChallenge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ChallengesPanel.java:addFormRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "class:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:DatabaseEncryptionTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:migratesExistingSqliteDatabaseToEncryptedStorageWithoutLosingData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:createsEncryptedBackupsThatRequireTheDatabasePassphrase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:migratesExistingPlaintextBackups",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresEncryptedBackupWithoutCreatingPlaintextDatabaseFiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:encryptsLegacyPendingRestoreBeforeApplyingIt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresEncryptedBackupImmediatelyUsingTheDatabaseKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java:restoresPortableBackupEncryptedWithDifferentPassphrase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "class:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:DatabaseManagerTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:migratesAndCreatesInitialProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:configuresWalBusyTimeoutAndForeignKeysOnDatabaseConnections",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:challengeQueriesAndDeletesAreScopedToTheRequestedUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:challengeWritesSurviveClosingAndReopeningTheDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:appliesScheduledBackupRestoreBeforeOpeningTheDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:appliesPendingRestoreWhenTargetDatabaseDoesNotExistYet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "target": "function:src/test/java/com/skilltrack/config/DatabaseManagerTest.java:keepsTheExistingDatabaseAndPendingFileWhenRestoreMigrationFails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/DefiServiceTest.java:DefiServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:cannotResolveChallengeWithoutSuccessfulDemarche",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsTitlesLongerThanTheServiceLimit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsDifficultyOutsideTheSupportedRange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DefiServiceTest.java:rejectsOverlongAbandonReason",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

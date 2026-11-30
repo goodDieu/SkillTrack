@@ -1,0 +1,4484 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "CompetenceDao",
+          "startLine": 7,
+          "endLine": 17,
+          "methods": [
+            "create",
+            "findAll",
+            "findById",
+            "update",
+            "delete"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompetenceDao",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "UtilisateurDao",
+          "startLine": 7,
+          "endLine": 11,
+          "methods": [
+            "findActive",
+            "save"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "UtilisateurDao",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Competence.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "Competence",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Competence",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "Utilisateur",
+          "startLine": 5,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Utilisateur",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "CompetenceService",
+          "startLine": 12,
+          "endLine": 14,
+          "params": [
+            "dao"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 16,
+          "endLine": 19,
+          "params": [
+            "competence"
+          ]
+        },
+        {
+          "name": "findAll",
+          "startLine": 21,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "findById",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "update",
+          "startLine": 29,
+          "endLine": 32,
+          "params": [
+            "competence"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 34,
+          "endLine": 36,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "validate",
+          "startLine": 38,
+          "endLine": 48,
+          "params": [
+            "competence"
+          ]
+        },
+        {
+          "name": "normalize",
+          "startLine": 50,
+          "endLine": 57,
+          "params": [
+            "competence"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CompetenceService",
+          "startLine": 9,
+          "endLine": 58,
+          "methods": [
+            "CompetenceService",
+            "create",
+            "findAll",
+            "findById",
+            "update",
+            "delete",
+            "validate",
+            "normalize"
+          ],
+          "properties": [
+            "dao"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompetenceService",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "findAll",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "findById",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "update",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "CompetenceService",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "validate",
+          "lineNumber": 17
+        },
+        {
+          "caller": "create",
+          "callee": "dao.create",
+          "lineNumber": 18
+        },
+        {
+          "caller": "create",
+          "callee": "normalize",
+          "lineNumber": 18
+        },
+        {
+          "caller": "findAll",
+          "callee": "dao.findAll",
+          "lineNumber": 22
+        },
+        {
+          "caller": "findById",
+          "callee": "dao.findById",
+          "lineNumber": 26
+        },
+        {
+          "caller": "update",
+          "callee": "validate",
+          "lineNumber": 30
+        },
+        {
+          "caller": "update",
+          "callee": "dao.update",
+          "lineNumber": 31
+        },
+        {
+          "caller": "update",
+          "callee": "normalize",
+          "lineNumber": 31
+        },
+        {
+          "caller": "delete",
+          "callee": "dao.delete",
+          "lineNumber": 35
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 39
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom",
+          "lineNumber": 40
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom().isBlank",
+          "lineNumber": 40
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom",
+          "lineNumber": 40
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 41
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom().trim().length",
+          "lineNumber": 42
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom().trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.nom",
+          "lineNumber": 42
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 43
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.niveauActuel",
+          "lineNumber": 44
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.niveauActuel",
+          "lineNumber": 44
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 45
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.niveauCible",
+          "lineNumber": 46
+        },
+        {
+          "caller": "validate",
+          "callee": "competence.niveauCible",
+          "lineNumber": 46
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 47
+        },
+        {
+          "caller": "normalize",
+          "callee": "new Competence",
+          "lineNumber": 51
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.id",
+          "lineNumber": 52
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.nom().trim",
+          "lineNumber": 53
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.nom",
+          "lineNumber": 53
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.niveauActuel",
+          "lineNumber": 54
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.niveauCible",
+          "lineNumber": 55
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.categorie",
+          "lineNumber": 56
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.categorie().trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "normalize",
+          "callee": "competence.categorie",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 7,
+        "functionCount": 8,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "UtilisateurService",
+          "startLine": 15,
+          "endLine": 17,
+          "params": [
+            "dao"
+          ]
+        },
+        {
+          "name": "findActive",
+          "startLine": 19,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "requiresOnboarding",
+          "startLine": 23,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "save",
+          "startLine": 30,
+          "endLine": 54,
+          "params": [
+            "nom",
+            "email",
+            "objectifCarriere"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "UtilisateurService",
+          "startLine": 10,
+          "endLine": 55,
+          "methods": [
+            "UtilisateurService",
+            "findActive",
+            "requiresOnboarding",
+            "save"
+          ],
+          "properties": [
+            "EMAIL",
+            "dao"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UtilisateurService",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "findActive",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "requiresOnboarding",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "save",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "UtilisateurService",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "findActive",
+          "callee": "dao.findActive",
+          "lineNumber": 20
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "findActive",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.isEmpty",
+          "lineNumber": 25
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get().nom().isBlank",
+          "lineNumber": 26
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get().nom",
+          "lineNumber": 26
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "\"Utilisateur local\".equalsIgnoreCase",
+          "lineNumber": 27
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get().nom().trim",
+          "lineNumber": 27
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get().nom",
+          "lineNumber": 27
+        },
+        {
+          "caller": "requiresOnboarding",
+          "callee": "active.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "save",
+          "callee": "nom.isBlank",
+          "lineNumber": 31
+        },
+        {
+          "caller": "save",
+          "callee": "new ValidationException",
+          "lineNumber": 32
+        },
+        {
+          "caller": "save",
+          "callee": "nom.trim().length",
+          "lineNumber": 34
+        },
+        {
+          "caller": "save",
+          "callee": "nom.trim",
+          "lineNumber": 34
+        },
+        {
+          "caller": "save",
+          "callee": "new ValidationException",
+          "lineNumber": 35
+        },
+        {
+          "caller": "save",
+          "callee": "email.isBlank",
+          "lineNumber": 37
+        },
+        {
+          "caller": "save",
+          "callee": "EMAIL.matcher(email.trim()).matches",
+          "lineNumber": 37
+        },
+        {
+          "caller": "save",
+          "callee": "EMAIL.matcher",
+          "lineNumber": 37
+        },
+        {
+          "caller": "save",
+          "callee": "email.trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "save",
+          "callee": "new ValidationException",
+          "lineNumber": 38
+        },
+        {
+          "caller": "save",
+          "callee": "objectifCarriere.length",
+          "lineNumber": 40
+        },
+        {
+          "caller": "save",
+          "callee": "new ValidationException",
+          "lineNumber": 41
+        },
+        {
+          "caller": "save",
+          "callee": "findActive",
+          "lineNumber": 44
+        },
+        {
+          "caller": "save",
+          "callee": "new Utilisateur",
+          "lineNumber": 46
+        },
+        {
+          "caller": "save",
+          "callee": "active.map(Utilisateur::id).orElse",
+          "lineNumber": 47
+        },
+        {
+          "caller": "save",
+          "callee": "active.map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "save",
+          "callee": "nom.trim",
+          "lineNumber": 48
+        },
+        {
+          "caller": "save",
+          "callee": "email.trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "save",
+          "callee": "objectifCarriere.trim",
+          "lineNumber": 50
+        },
+        {
+          "caller": "save",
+          "callee": "active.map(Utilisateur::dateCreation).orElse",
+          "lineNumber": 51
+        },
+        {
+          "caller": "save",
+          "callee": "active.map",
+          "lineNumber": 51
+        },
+        {
+          "caller": "save",
+          "callee": "java.time.LocalDateTime.now",
+          "lineNumber": 51
+        },
+        {
+          "caller": "save",
+          "callee": "active.map(Utilisateur::preferencesJson).orElse",
+          "lineNumber": 52
+        },
+        {
+          "caller": "save",
+          "callee": "active.map",
+          "lineNumber": 52
+        },
+        {
+          "caller": "save",
+          "callee": "dao.save",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 295,
+      "nonEmptyLines": 269,
+      "functions": [
+        {
+          "name": "CareerPanel",
+          "startLine": 20,
+          "endLine": 113,
+          "params": [
+            "controller",
+            "utilisateurService",
+            "editProfile"
+          ]
+        },
+        {
+          "name": "loadCareerGoal",
+          "startLine": 115,
+          "endLine": 126,
+          "params": []
+        },
+        {
+          "name": "refreshSkills",
+          "startLine": 128,
+          "endLine": 146,
+          "params": []
+        },
+        {
+          "name": "editSelected",
+          "startLine": 148,
+          "endLine": 151,
+          "params": []
+        },
+        {
+          "name": "editCompetence",
+          "startLine": 153,
+          "endLine": 187,
+          "params": [
+            "existing"
+          ]
+        },
+        {
+          "name": "deleteSelected",
+          "startLine": 189,
+          "endLine": 206,
+          "params": []
+        },
+        {
+          "name": "selectedCompetence",
+          "startLine": 208,
+          "endLine": 219,
+          "params": []
+        },
+        {
+          "name": "addFormRow",
+          "startLine": 221,
+          "endLine": 235,
+          "params": [
+            "form",
+            "row",
+            "label",
+            "field"
+          ]
+        },
+        {
+          "name": "rootCause",
+          "startLine": 237,
+          "endLine": 241,
+          "params": [
+            "exception"
+          ]
+        },
+        {
+          "name": "showError",
+          "startLine": 243,
+          "endLine": 249,
+          "params": [
+            "title",
+            "exception"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CareerPanel",
+          "startLine": 12,
+          "endLine": 295,
+          "methods": [
+            "CareerPanel",
+            "loadCareerGoal",
+            "refreshSkills",
+            "editSelected",
+            "editCompetence",
+            "deleteSelected",
+            "selectedCompetence",
+            "addFormRow",
+            "rootCause",
+            "showError"
+          ],
+          "properties": [
+            "controller",
+            "utilisateurService",
+            "editProfile",
+            "tableModel",
+            "table",
+            "careerGoal"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CareerPanel",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "CareerPanel",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CareerPanel",
+          "callee": "setLayout",
+          "lineNumber": 25
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 25
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "setOpaque",
+          "lineNumber": 26
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 28
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 28
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "header.setOpaque",
+          "lineNumber": 29
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 30
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "headings.setOpaque",
+          "lineNumber": 31
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "headings.setLayout",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JLabel",
+          "lineNumber": 33
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 33
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "title.setFont",
+          "lineNumber": 34
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 34
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "title.getFont",
+          "lineNumber": 34
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JLabel",
+          "lineNumber": 35
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 36
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 36
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "headings.add",
+          "lineNumber": 37
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "headings.add",
+          "lineNumber": 38
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 38
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "headings.add",
+          "lineNumber": 39
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JButton",
+          "lineNumber": 40
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 41
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "editProfileButton.setMargin",
+          "lineNumber": 43
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new Insets",
+          "lineNumber": 43
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "editProfileButton.addActionListener",
+          "lineNumber": 44
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "editProfile.run",
+          "lineNumber": 45
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "loadCareerGoal",
+          "lineNumber": 46
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "header.add",
+          "lineNumber": 48
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 49
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 49
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "profileAction.setOpaque",
+          "lineNumber": 50
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "profileAction.add",
+          "lineNumber": 51
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "header.add",
+          "lineNumber": 52
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "add",
+          "lineNumber": 53
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 55
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 55
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalCard.setBackground",
+          "lineNumber": 56
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 56
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalCard.setBorder",
+          "lineNumber": 57
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 58
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 59
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 59
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 60
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JLabel",
+          "lineNumber": 61
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalHeading.setFont",
+          "lineNumber": 62
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalHeading.getFont().deriveFont",
+          "lineNumber": 62
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalHeading.getFont",
+          "lineNumber": 62
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setEditable",
+          "lineNumber": 63
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setLineWrap",
+          "lineNumber": 64
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setWrapStyleWord",
+          "lineNumber": 65
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setFocusable",
+          "lineNumber": 66
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setOpaque",
+          "lineNumber": 67
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setBorder",
+          "lineNumber": 68
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 68
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "careerGoal.setForeground",
+          "lineNumber": 69
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 69
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalCard.add",
+          "lineNumber": 70
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "goalCard.add",
+          "lineNumber": 71
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsHeading.setOpaque",
+          "lineNumber": 74
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JLabel",
+          "lineNumber": 75
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsTitle.setFont",
+          "lineNumber": 76
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsTitle.getFont().deriveFont",
+          "lineNumber": 76
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsTitle.getFont",
+          "lineNumber": 76
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JButton",
+          "lineNumber": 77
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 78
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "create.addActionListener",
+          "lineNumber": 79
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "editCompetence",
+          "lineNumber": 79
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsHeading.add",
+          "lineNumber": 80
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skillsHeading.add",
+          "lineNumber": 81
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "table.setRowHeight",
+          "lineNumber": 83
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "table.setSelectionMode",
+          "lineNumber": 84
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "table.getTableHeader().setReorderingAllowed",
+          "lineNumber": 85
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "table.getTableHeader",
+          "lineNumber": 85
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "table.setAutoCreateRowSorter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JScrollPane",
+          "lineNumber": 87
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "scroll.setBorder",
+          "lineNumber": 88
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 88
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 88
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 90
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 90
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "actions.setOpaque",
+          "lineNumber": 91
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JButton",
+          "lineNumber": 92
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 92
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 93
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "edit.addActionListener",
+          "lineNumber": 94
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "editSelected",
+          "lineNumber": 94
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JButton",
+          "lineNumber": 95
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 95
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 96
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "Messages.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "delete.addActionListener",
+          "lineNumber": 97
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "deleteSelected",
+          "lineNumber": 97
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "actions.add",
+          "lineNumber": 98
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "actions.add",
+          "lineNumber": 99
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 100
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 100
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skills.setOpaque",
+          "lineNumber": 101
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skills.add",
+          "lineNumber": 102
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skills.add",
+          "lineNumber": 103
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "skills.add",
+          "lineNumber": 104
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new JPanel",
+          "lineNumber": 106
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 106
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "body.setOpaque",
+          "lineNumber": 107
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "body.add",
+          "lineNumber": 108
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "body.add",
+          "lineNumber": 109
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "add",
+          "lineNumber": 110
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "loadCareerGoal",
+          "lineNumber": 111
+        },
+        {
+          "caller": "CareerPanel",
+          "callee": "refreshSkills",
+          "lineNumber": 112
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "utilisateurService\r\n              .findActive().orElseThrow",
+          "lineNumber": 118
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 118
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "new IllegalStateException",
+          "lineNumber": 120
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "Messages.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "profile.objectifCarriere",
+          "lineNumber": 121
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "careerGoal.setText",
+          "lineNumber": 122
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "text.isBlank",
+          "lineNumber": 122
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "Messages.get",
+          "lineNumber": 122
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "showError",
+          "lineNumber": 124
+        },
+        {
+          "caller": "loadCareerGoal",
+          "callee": "Messages.get",
+          "lineNumber": 124
+        },
+        {
+          "caller": "refreshSkills",
+          "callee": "new SwingWorker<>",
+          "lineNumber": 130
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.competenceService().findAll",
+          "lineNumber": 133
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.competenceService",
+          "lineNumber": 133
+        },
+        {
+          "caller": "done",
+          "callee": "tableModel.setValues",
+          "lineNumber": 139
+        },
+        {
+          "caller": "done",
+          "callee": "get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 141
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 141
+        },
+        {
+          "caller": "done",
+          "callee": "rootCause",
+          "lineNumber": 141
+        },
+        {
+          "caller": "refreshSkills",
+          "callee": "worker.execute",
+          "lineNumber": 145
+        },
+        {
+          "caller": "editSelected",
+          "callee": "selectedCompetence",
+          "lineNumber": 149
+        },
+        {
+          "caller": "editSelected",
+          "callee": "editCompetence",
+          "lineNumber": 150
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new JTextField",
+          "lineNumber": 154
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "existing.nom",
+          "lineNumber": 154
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new JTextField",
+          "lineNumber": 155
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "existing.categorie",
+          "lineNumber": 155
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new JComboBox<>",
+          "lineNumber": 156
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new JComboBox<>",
+          "lineNumber": 157
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "current.setSelectedItem",
+          "lineNumber": 158
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "existing.niveauActuel",
+          "lineNumber": 158
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "target.setSelectedItem",
+          "lineNumber": 159
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "existing.niveauCible",
+          "lineNumber": 159
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new JPanel",
+          "lineNumber": 160
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new GridBagLayout",
+          "lineNumber": 160
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "addFormRow",
+          "lineNumber": 161
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 161
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "addFormRow",
+          "lineNumber": 162
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 162
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "addFormRow",
+          "lineNumber": 163
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 163
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "addFormRow",
+          "lineNumber": 164
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 164
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 166
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 169
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "new Competence",
+          "lineNumber": 175
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "existing.id",
+          "lineNumber": 176
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "name.getText().trim",
+          "lineNumber": 177
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "name.getText",
+          "lineNumber": 177
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "current.getSelectedItem",
+          "lineNumber": 178
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "target.getSelectedItem",
+          "lineNumber": 179
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "category.getText().trim",
+          "lineNumber": 180
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "category.getText",
+          "lineNumber": 180
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "controller.competenceService().create",
+          "lineNumber": 181
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "controller.competenceService",
+          "lineNumber": 181
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "controller.competenceService().update",
+          "lineNumber": 182
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "controller.competenceService",
+          "lineNumber": 182
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "refreshSkills",
+          "lineNumber": 183
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "showError",
+          "lineNumber": 185
+        },
+        {
+          "caller": "editCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 185
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selectedCompetence",
+          "lineNumber": 190
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 192
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.format",
+          "lineNumber": 194
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.nom",
+          "lineNumber": 194
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 195
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.competenceService().delete",
+          "lineNumber": 200
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.competenceService",
+          "lineNumber": 200
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.id",
+          "lineNumber": 200
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "new IllegalStateException",
+          "lineNumber": 201
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 201
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "refreshSkills",
+          "lineNumber": 202
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "showError",
+          "lineNumber": 204
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 204
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 209
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 211
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 213
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "Messages.get",
+          "lineNumber": 214
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "tableModel.valueAt",
+          "lineNumber": 218
+        },
+        {
+          "caller": "selectedCompetence",
+          "callee": "table.convertRowIndexToModel",
+          "lineNumber": 218
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 222
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 226
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 227
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new JLabel",
+          "lineNumber": 227
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 228
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 233
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 234
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 239
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 239
+        },
+        {
+          "caller": "showError",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 244
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.format",
+          "lineNumber": 246
+        },
+        {
+          "caller": "showError",
+          "callee": "exception.getMessage",
+          "lineNumber": 246
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.get",
+          "lineNumber": 247
+        },
+        {
+          "caller": "setValues",
+          "callee": "List.copyOf",
+          "lineNumber": 261
+        },
+        {
+          "caller": "setValues",
+          "callee": "fireTableDataChanged",
+          "lineNumber": 262
+        },
+        {
+          "caller": "valueAt",
+          "callee": "values.get",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getRowCount",
+          "callee": "values.size",
+          "lineNumber": 271
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "values.get",
+          "lineNumber": 286
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.nom",
+          "lineNumber": 288
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.categorie",
+          "lineNumber": 289
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.format",
+          "lineNumber": 290
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.niveauActuel",
+          "lineNumber": 290
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.format",
+          "lineNumber": 291
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.niveauCible",
+          "lineNumber": 291
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 10,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 303,
+      "nonEmptyLines": 281,
+      "functions": [
+        {
+          "name": "DashboardPanel",
+          "startLine": 30,
+          "endLine": 113,
+          "params": [
+            "controller",
+            "utilisateurService"
+          ]
+        },
+        {
+          "name": "refreshProfileName",
+          "startLine": 115,
+          "endLine": 122,
+          "params": []
+        },
+        {
+          "name": "refreshThemeColors",
+          "startLine": 124,
+          "endLine": 150,
+          "params": []
+        },
+        {
+          "name": "buildLowerSection",
+          "startLine": 152,
+          "endLine": 198,
+          "params": [
+            "challenges"
+          ]
+        },
+        {
+          "name": "buildWeeklyChart",
+          "startLine": 200,
+          "endLine": 270,
+          "params": [
+            "challenges"
+          ]
+        },
+        {
+          "name": "sectionBorder",
+          "startLine": 272,
+          "endLine": 278,
+          "params": [
+            "title"
+          ]
+        },
+        {
+          "name": "metric",
+          "startLine": 280,
+          "endLine": 302,
+          "params": [
+            "title",
+            "value",
+            "caption"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DashboardPanel",
+          "startLine": 22,
+          "endLine": 303,
+          "methods": [
+            "DashboardPanel",
+            "refreshProfileName",
+            "refreshThemeColors",
+            "buildLowerSection",
+            "buildWeeklyChart",
+            "sectionBorder",
+            "metric"
+          ],
+          "properties": [
+            "utilisateurService",
+            "greetingTitle",
+            "metricCards",
+            "recent",
+            "list",
+            "focus"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DashboardPanel",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "DashboardPanel",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DashboardPanel",
+          "callee": "setOpaque",
+          "lineNumber": 32
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "setLayout",
+          "lineNumber": 33
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 33
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JPanel",
+          "lineNumber": 35
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 35
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JPanel",
+          "lineNumber": 36
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greeting.setLayout",
+          "lineNumber": 37
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 37
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService\r\n            .findActive()\r\n            .map(Utilisateur::nom).orElse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService\r\n            .findActive().map",
+          "lineNumber": 39
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 39
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JLabel",
+          "lineNumber": 43
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.format",
+          "lineNumber": 43
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greetingTitle.setFont",
+          "lineNumber": 44
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greetingTitle.getFont().deriveFont",
+          "lineNumber": 44
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greetingTitle.getFont",
+          "lineNumber": 44
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JLabel",
+          "lineNumber": 46
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.format",
+          "lineNumber": 47
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "LocalDate.now().format",
+          "lineNumber": 49
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "LocalDate.now",
+          "lineNumber": 49
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 50
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.locale",
+          "lineNumber": 50
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "subtitle.getAccessibleContext().setAccessibleName",
+          "lineNumber": 51
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "subtitle.getAccessibleContext",
+          "lineNumber": 51
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "subtitle.getText",
+          "lineNumber": 51
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 52
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 52
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greeting.add",
+          "lineNumber": 53
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greeting.add",
+          "lineNumber": 54
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 54
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "greeting.add",
+          "lineNumber": 55
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "header.add",
+          "lineNumber": 56
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "add",
+          "lineNumber": 57
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService\r\n            .findActive()\r\n            .orElseThrow(() -> new IllegalStateException(\"Aucun profil actif\")).id",
+          "lineNumber": 60
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService\r\n            .findActive().orElseThrow",
+          "lineNumber": 60
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 60
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new IllegalStateException",
+          "lineNumber": 62
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "controller.defiService().findAll",
+          "lineNumber": 64
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "controller.defiService",
+          "lineNumber": 64
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream()\r\n            .filter(defi ->\r\n                defi.statut().name().equals(\"OUVERT\") || defi.statut().name().equals(\"EN_COURS\")).count",
+          "lineNumber": 66
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream().filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream",
+          "lineNumber": 66
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name().equals",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name().equals",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut",
+          "lineNumber": 68
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream().filter(defi -> defi.statut().name().equals(\"RÉSOLU\")).count",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream().filter",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name().equals",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut().name",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.statut",
+          "lineNumber": 71
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.isEmpty",
+          "lineNumber": 72
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.size",
+          "lineNumber": 72
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay",
+          "lineNumber": 74
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "LocalDate.now().with",
+          "lineNumber": 74
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "LocalDate.now",
+          "lineNumber": 74
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "TemporalAdjusters.previousOrSame",
+          "lineNumber": 74
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "weekStart.plusWeeks",
+          "lineNumber": 75
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream()\r\n            .filter(defi ->\r\n                defi.dateResolution()\r\n                    .filter(date -> !date.isBefore(weekStart) && date.isBefore(weekEnd))\r\n                    .isPresent()).count",
+          "lineNumber": 77
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream().filter",
+          "lineNumber": 77
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "challenges.stream",
+          "lineNumber": 77
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.dateResolution()\r\n                    .filter(date -> !date.isBefore(weekStart) && date.isBefore(weekEnd)).isPresent",
+          "lineNumber": 79
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.dateResolution().filter",
+          "lineNumber": 79
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "defi.dateResolution",
+          "lineNumber": 79
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "date.isBefore",
+          "lineNumber": 80
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "date.isBefore",
+          "lineNumber": 80
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JPanel",
+          "lineNumber": 84
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new GridLayout",
+          "lineNumber": 84
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.setOpaque",
+          "lineNumber": 85
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.getAccessibleContext().setAccessibleName",
+          "lineNumber": 86
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.getAccessibleContext",
+          "lineNumber": 86
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 86
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.add",
+          "lineNumber": 87
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metric",
+          "lineNumber": 88
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 89
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "String.valueOf",
+          "lineNumber": 90
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.add",
+          "lineNumber": 92
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metric",
+          "lineNumber": 93
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 94
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "String.valueOf",
+          "lineNumber": 95
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.add",
+          "lineNumber": 97
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metric",
+          "lineNumber": 98
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "String.valueOf",
+          "lineNumber": 100
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metricCards.add",
+          "lineNumber": 102
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "metric",
+          "lineNumber": 103
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "Messages.get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new JPanel",
+          "lineNumber": 108
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 108
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "center.setOpaque",
+          "lineNumber": 109
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "center.add",
+          "lineNumber": 110
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "center.add",
+          "lineNumber": 111
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "buildLowerSection",
+          "lineNumber": 111
+        },
+        {
+          "caller": "DashboardPanel",
+          "callee": "add",
+          "lineNumber": 112
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "utilisateurService\r\n            .findActive()\r\n            .map(Utilisateur::nom).orElse",
+          "lineNumber": 117
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "utilisateurService\r\n            .findActive().map",
+          "lineNumber": 117
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 117
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "Messages.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "greetingTitle.setText",
+          "lineNumber": 121
+        },
+        {
+          "caller": "refreshProfileName",
+          "callee": "Messages.format",
+          "lineNumber": 121
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "UIManager.getColor",
+          "lineNumber": 125
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "UIManager.getColor",
+          "lineNumber": 126
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "recent.setBackground",
+          "lineNumber": 127
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "list.setBackground",
+          "lineNumber": 128
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "list.getComponents",
+          "lineNumber": 129
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "row.setBackground",
+          "lineNumber": 131
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "row.setBorder",
+          "lineNumber": 132
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 133
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createMatteBorder",
+          "lineNumber": 134
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 135
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "focus.setBackground",
+          "lineNumber": 138
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "recent.setBorder",
+          "lineNumber": 139
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "sectionBorder",
+          "lineNumber": 139
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "Messages.get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "focus.setBorder",
+          "lineNumber": 140
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "sectionBorder",
+          "lineNumber": 140
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "Messages.get",
+          "lineNumber": 140
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "metricCards.getComponents",
+          "lineNumber": 141
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "card.setBackground",
+          "lineNumber": 143
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "card.setBorder",
+          "lineNumber": 144
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 145
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 146
+        },
+        {
+          "caller": "refreshThemeColors",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 147
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JPanel",
+          "lineNumber": 153
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new GridLayout",
+          "lineNumber": 153
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "lower.setOpaque",
+          "lineNumber": 154
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "lower.setBorder",
+          "lineNumber": 155
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 155
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JPanel",
+          "lineNumber": 157
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new BorderLayout",
+          "lineNumber": 157
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "recent.setBackground",
+          "lineNumber": 158
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 158
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "recent.setBorder",
+          "lineNumber": 159
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "sectionBorder",
+          "lineNumber": 159
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "Messages.get",
+          "lineNumber": 159
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "recent.getAccessibleContext().setAccessibleName",
+          "lineNumber": 160
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "recent.getAccessibleContext",
+          "lineNumber": 160
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "Messages.get",
+          "lineNumber": 160
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JPanel",
+          "lineNumber": 161
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "list.setBackground",
+          "lineNumber": 162
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 162
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "list.setLayout",
+          "lineNumber": 163
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new BoxLayout",
+          "lineNumber": 163
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenges.isEmpty",
+          "lineNumber": 164
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JLabel",
+          "lineNumber": 165
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "Messages.get",
+          "lineNumber": 165
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "empty.setBorder",
+          "lineNumber": 166
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 166
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "list.add",
+          "lineNumber": 167
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenges.stream()\r\n          .limit(5).forEach",
+          "lineNumber": 169
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenges.stream().limit",
+          "lineNumber": 169
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenges.stream",
+          "lineNumber": 169
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JPanel",
+          "lineNumber": 172
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new BorderLayout",
+          "lineNumber": 172
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "row.setBackground",
+          "lineNumber": 173
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 173
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "row.setBorder",
+          "lineNumber": 174
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 175
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "BorderFactory.createMatteBorder",
+          "lineNumber": 176
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 177
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 178
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JLabel",
+          "lineNumber": 179
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenge.titre",
+          "lineNumber": 179
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JLabel",
+          "lineNumber": 180
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenge.statut().name().replace('_', ' ').toLowerCase",
+          "lineNumber": 180
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenge.statut().name().replace",
+          "lineNumber": 180
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenge.statut().name",
+          "lineNumber": 180
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "challenge.statut",
+          "lineNumber": 180
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "status.setForeground",
+          "lineNumber": 181
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 181
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "row.add",
+          "lineNumber": 182
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "row.add",
+          "lineNumber": 183
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "list.add",
+          "lineNumber": 184
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "recent.add",
+          "lineNumber": 187
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new JPanel",
+          "lineNumber": 189
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "new BorderLayout",
+          "lineNumber": 189
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "focus.setBackground",
+          "lineNumber": 190
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 190
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "focus.setBorder",
+          "lineNumber": 191
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "sectionBorder",
+          "lineNumber": 191
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "Messages.get",
+          "lineNumber": 191
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "focus.getAccessibleContext().setAccessibleName",
+          "lineNumber": 192
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "focus.getAccessibleContext",
+          "lineNumber": 192
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "Messages.get",
+          "lineNumber": 192
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "focus.add",
+          "lineNumber": 193
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "buildWeeklyChart",
+          "lineNumber": 193
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "lower.add",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildLowerSection",
+          "callee": "lower.add",
+          "lineNumber": 196
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new DefaultCategoryDataset",
+          "lineNumber": 201
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "LocalDate.now",
+          "lineNumber": 202
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "today.minusDays",
+          "lineNumber": 203
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "challenges.stream().filter(defi -> defi.dateResolution().isPresent()).toList",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "challenges.stream().filter",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "challenges.stream",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().isPresent",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "start.plusDays",
+          "lineNumber": 207
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolved.stream()\r\n              .filter(defi -> defi.dateResolution().orElseThrow().toLocalDate().equals(date)).count",
+          "lineNumber": 209
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolved.stream().filter",
+          "lineNumber": 209
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolved.stream",
+          "lineNumber": 209
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().orElseThrow().toLocalDate().equals",
+          "lineNumber": 210
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().orElseThrow().toLocalDate",
+          "lineNumber": 210
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().orElseThrow",
+          "lineNumber": 210
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution",
+          "lineNumber": 210
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "dataset.addValue",
+          "lineNumber": 212
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 214
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "date.format",
+          "lineNumber": 215
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 215
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.locale",
+          "lineNumber": 215
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolved.stream().noneMatch",
+          "lineNumber": 218
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolved.stream",
+          "lineNumber": 218
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().orElseThrow().toLocalDate",
+          "lineNumber": 220
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution().orElseThrow",
+          "lineNumber": 220
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "defi.dateResolution",
+          "lineNumber": 220
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolutionDate.isBefore",
+          "lineNumber": 221
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "resolutionDate.isAfter",
+          "lineNumber": 221
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new JPanel",
+          "lineNumber": 223
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.setOpaque",
+          "lineNumber": 224
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.setLayout",
+          "lineNumber": 225
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new BoxLayout",
+          "lineNumber": 225
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new JLabel",
+          "lineNumber": 226
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 226
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "message.setForeground",
+          "lineNumber": 227
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "UIManager.getColor",
+          "lineNumber": 227
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "message.setAlignmentX",
+          "lineNumber": 228
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.add",
+          "lineNumber": 229
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Box.createVerticalGlue",
+          "lineNumber": 229
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.add",
+          "lineNumber": 230
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.add",
+          "lineNumber": 231
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Box.createVerticalGlue",
+          "lineNumber": 231
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.getAccessibleContext().setAccessibleName",
+          "lineNumber": 232
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "empty.getAccessibleContext",
+          "lineNumber": 232
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 232
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "ChartFactory.createLineChart",
+          "lineNumber": 237
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 238
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 239
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.setBackgroundPaint",
+          "lineNumber": 246
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "UIManager.getColor",
+          "lineNumber": 246
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot",
+          "lineNumber": 247
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "plot.setBackgroundPaint",
+          "lineNumber": 248
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "UIManager.getColor",
+          "lineNumber": 248
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "plot.setOutlineVisible",
+          "lineNumber": 249
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "plot.setRangeGridlinePaint",
+          "lineNumber": 250
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "UIManager.getColor",
+          "lineNumber": 250
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "plot.setDomainGridlinesVisible",
+          "lineNumber": 251
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new LineAndShapeRenderer",
+          "lineNumber": 252
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "renderer.setSeriesPaint",
+          "lineNumber": 253
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new Color",
+          "lineNumber": 253
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "renderer.setSeriesStroke",
+          "lineNumber": 254
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new BasicStroke",
+          "lineNumber": 254
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "renderer.setSeriesShapesVisible",
+          "lineNumber": 255
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "plot.setRenderer",
+          "lineNumber": 256
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart\r\n        .getCategoryPlot()\r\n        .getDomainAxis().setTickLabelFont",
+          "lineNumber": 257
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart\r\n        .getCategoryPlot().getDomainAxis",
+          "lineNumber": 257
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot",
+          "lineNumber": 257
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot().getDomainAxis().getTickLabelFont().deriveFont",
+          "lineNumber": 261
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot().getDomainAxis().getTickLabelFont",
+          "lineNumber": 261
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot().getDomainAxis",
+          "lineNumber": 261
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chart.getCategoryPlot",
+          "lineNumber": 261
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "new ChartPanel",
+          "lineNumber": 263
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.setOpaque",
+          "lineNumber": 264
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.setBackground",
+          "lineNumber": 265
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "UIManager.getColor",
+          "lineNumber": 265
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.setBorder",
+          "lineNumber": 266
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 266
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.setMouseWheelEnabled",
+          "lineNumber": 267
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.getAccessibleContext().setAccessibleName",
+          "lineNumber": 268
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "chartPanel.getAccessibleContext",
+          "lineNumber": 268
+        },
+        {
+          "caller": "buildWeeklyChart",
+          "callee": "Messages.get",
+          "lineNumber": 268
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 273
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 274
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 275
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "UIManager.getColor",
+          "lineNumber": 275
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 276
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createTitledBorder",
+          "lineNumber": 277
+        },
+        {
+          "caller": "sectionBorder",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 277
+        },
+        {
+          "caller": "metric",
+          "callee": "new JPanel",
+          "lineNumber": 281
+        },
+        {
+          "caller": "metric",
+          "callee": "new BorderLayout",
+          "lineNumber": 281
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.setBackground",
+          "lineNumber": 282
+        },
+        {
+          "caller": "metric",
+          "callee": "UIManager.getColor",
+          "lineNumber": 282
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.setBorder",
+          "lineNumber": 283
+        },
+        {
+          "caller": "metric",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 284
+        },
+        {
+          "caller": "metric",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 285
+        },
+        {
+          "caller": "metric",
+          "callee": "UIManager.getColor",
+          "lineNumber": 285
+        },
+        {
+          "caller": "metric",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 286
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.getAccessibleContext().setAccessibleName",
+          "lineNumber": 287
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.getAccessibleContext",
+          "lineNumber": 287
+        },
+        {
+          "caller": "metric",
+          "callee": "new JLabel",
+          "lineNumber": 289
+        },
+        {
+          "caller": "metric",
+          "callee": "heading.setForeground",
+          "lineNumber": 290
+        },
+        {
+          "caller": "metric",
+          "callee": "UIManager.getColor",
+          "lineNumber": 290
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.add",
+          "lineNumber": 291
+        },
+        {
+          "caller": "metric",
+          "callee": "new JLabel",
+          "lineNumber": 293
+        },
+        {
+          "caller": "metric",
+          "callee": "number.setFont",
+          "lineNumber": 294
+        },
+        {
+          "caller": "metric",
+          "callee": "number.getFont().deriveFont",
+          "lineNumber": 294
+        },
+        {
+          "caller": "metric",
+          "callee": "number.getFont",
+          "lineNumber": 294
+        },
+        {
+          "caller": "metric",
+          "callee": "number.setBorder",
+          "lineNumber": 295
+        },
+        {
+          "caller": "metric",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 295
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.add",
+          "lineNumber": 296
+        },
+        {
+          "caller": "metric",
+          "callee": "new JLabel",
+          "lineNumber": 298
+        },
+        {
+          "caller": "metric",
+          "callee": "detail.setForeground",
+          "lineNumber": 299
+        },
+        {
+          "caller": "metric",
+          "callee": "UIManager.getColor",
+          "lineNumber": 299
+        },
+        {
+          "caller": "metric",
+          "callee": "panel.add",
+          "lineNumber": 300
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 117,
+      "nonEmptyLines": 105,
+      "functions": [
+        {
+          "name": "ProfileDialog",
+          "startLine": 26,
+          "endLine": 33,
+          "params": [
+            "owner",
+            "service"
+          ]
+        },
+        {
+          "name": "buildContent",
+          "startLine": 35,
+          "endLine": 97,
+          "params": []
+        },
+        {
+          "name": "addField",
+          "startLine": 99,
+          "endLine": 116,
+          "params": [
+            "form",
+            "row",
+            "label",
+            "field"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProfileDialog",
+          "startLine": 23,
+          "endLine": 117,
+          "methods": [
+            "ProfileDialog",
+            "buildContent",
+            "addField"
+          ],
+          "properties": [
+            "service"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfileDialog",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "ProfileDialog",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ProfileDialog",
+          "callee": "Messages.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "ProfileDialog",
+          "callee": "setSize",
+          "lineNumber": 29
+        },
+        {
+          "caller": "ProfileDialog",
+          "callee": "setResizable",
+          "lineNumber": 30
+        },
+        {
+          "caller": "ProfileDialog",
+          "callee": "setLocationRelativeTo",
+          "lineNumber": 31
+        },
+        {
+          "caller": "ProfileDialog",
+          "callee": "setContentPane",
+          "lineNumber": 32
+        },
+        {
+          "caller": "ProfileDialog",
+          "callee": "buildContent",
+          "lineNumber": 32
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JPanel",
+          "lineNumber": 36
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new BorderLayout",
+          "lineNumber": 36
+        },
+        {
+          "caller": "buildContent",
+          "callee": "content.setBorder",
+          "lineNumber": 37
+        },
+        {
+          "caller": "buildContent",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 37
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JPanel",
+          "lineNumber": 39
+        },
+        {
+          "caller": "buildContent",
+          "callee": "header.setLayout",
+          "lineNumber": 40
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new javax.swing.BoxLayout",
+          "lineNumber": 40
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JLabel",
+          "lineNumber": 41
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "buildContent",
+          "callee": "title.setFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "buildContent",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "buildContent",
+          "callee": "title.getFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JLabel",
+          "lineNumber": 43
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "buildContent",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 44
+        },
+        {
+          "caller": "buildContent",
+          "callee": "javax.swing.UIManager.getColor",
+          "lineNumber": 44
+        },
+        {
+          "caller": "buildContent",
+          "callee": "header.add",
+          "lineNumber": 45
+        },
+        {
+          "caller": "buildContent",
+          "callee": "header.add",
+          "lineNumber": 46
+        },
+        {
+          "caller": "buildContent",
+          "callee": "javax.swing.Box.createVerticalStrut",
+          "lineNumber": 46
+        },
+        {
+          "caller": "buildContent",
+          "callee": "header.add",
+          "lineNumber": 47
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JPanel",
+          "lineNumber": 49
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new GridBagLayout",
+          "lineNumber": 49
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JTextField",
+          "lineNumber": 50
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JTextField",
+          "lineNumber": 51
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JTextArea",
+          "lineNumber": 52
+        },
+        {
+          "caller": "buildContent",
+          "callee": "career.setLineWrap",
+          "lineNumber": 53
+        },
+        {
+          "caller": "buildContent",
+          "callee": "career.setWrapStyleWord",
+          "lineNumber": 54
+        },
+        {
+          "caller": "buildContent",
+          "callee": "career.setBorder",
+          "lineNumber": 55
+        },
+        {
+          "caller": "buildContent",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 55
+        },
+        {
+          "caller": "buildContent",
+          "callee": "service.findActive",
+          "lineNumber": 57
+        },
+        {
+          "caller": "buildContent",
+          "callee": "name.setText",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map(Utilisateur::nom).orElse",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildContent",
+          "callee": "email.setText",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map(Utilisateur::email).orElse",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildContent",
+          "callee": "career.setText",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map(Utilisateur::objectifCarriere).orElse",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildContent",
+          "callee": "active.map",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildContent",
+          "callee": "\"Utilisateur local\".equals",
+          "lineNumber": 61
+        },
+        {
+          "caller": "buildContent",
+          "callee": "name.getText",
+          "lineNumber": 61
+        },
+        {
+          "caller": "buildContent",
+          "callee": "\"Local user\".equals",
+          "lineNumber": 61
+        },
+        {
+          "caller": "buildContent",
+          "callee": "name.getText",
+          "lineNumber": 61
+        },
+        {
+          "caller": "buildContent",
+          "callee": "name.setText",
+          "lineNumber": 62
+        },
+        {
+          "caller": "buildContent",
+          "callee": "addField",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildContent",
+          "callee": "addField",
+          "lineNumber": 66
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "buildContent",
+          "callee": "UiComponents.wrappingScrollPane",
+          "lineNumber": 67
+        },
+        {
+          "caller": "buildContent",
+          "callee": "careerScroll.setPreferredSize",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new Dimension",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buildContent",
+          "callee": "addField",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JPanel",
+          "lineNumber": 71
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new java.awt.FlowLayout",
+          "lineNumber": 71
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JButton",
+          "lineNumber": 72
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "buildContent",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buildContent",
+          "callee": "cancel.addActionListener",
+          "lineNumber": 74
+        },
+        {
+          "caller": "buildContent",
+          "callee": "dispose",
+          "lineNumber": 74
+        },
+        {
+          "caller": "buildContent",
+          "callee": "new JButton",
+          "lineNumber": 75
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "buildContent",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 76
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 76
+        },
+        {
+          "caller": "buildContent",
+          "callee": "save.putClientProperty",
+          "lineNumber": 77
+        },
+        {
+          "caller": "buildContent",
+          "callee": "save.addActionListener",
+          "lineNumber": 78
+        },
+        {
+          "caller": "buildContent",
+          "callee": "service.save",
+          "lineNumber": 80
+        },
+        {
+          "caller": "buildContent",
+          "callee": "name.getText",
+          "lineNumber": 80
+        },
+        {
+          "caller": "buildContent",
+          "callee": "email.getText",
+          "lineNumber": 80
+        },
+        {
+          "caller": "buildContent",
+          "callee": "career.getText",
+          "lineNumber": 80
+        },
+        {
+          "caller": "buildContent",
+          "callee": "dispose",
+          "lineNumber": 81
+        },
+        {
+          "caller": "buildContent",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 83
+        },
+        {
+          "caller": "buildContent",
+          "callee": "exception.getMessage",
+          "lineNumber": 85
+        },
+        {
+          "caller": "buildContent",
+          "callee": "Messages.get",
+          "lineNumber": 86
+        },
+        {
+          "caller": "buildContent",
+          "callee": "actions.add",
+          "lineNumber": 90
+        },
+        {
+          "caller": "buildContent",
+          "callee": "actions.add",
+          "lineNumber": 91
+        },
+        {
+          "caller": "buildContent",
+          "callee": "content.add",
+          "lineNumber": 93
+        },
+        {
+          "caller": "buildContent",
+          "callee": "content.add",
+          "lineNumber": 94
+        },
+        {
+          "caller": "buildContent",
+          "callee": "content.add",
+          "lineNumber": 95
+        },
+        {
+          "caller": "addField",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 100
+        },
+        {
+          "caller": "addField",
+          "callee": "new Insets",
+          "lineNumber": 104
+        },
+        {
+          "caller": "addField",
+          "callee": "form.add",
+          "lineNumber": 105
+        },
+        {
+          "caller": "addField",
+          "callee": "new JLabel",
+          "lineNumber": 105
+        },
+        {
+          "caller": "addField",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 107
+        },
+        {
+          "caller": "addField",
+          "callee": "new Insets",
+          "lineNumber": 114
+        },
+        {
+          "caller": "addField",
+          "callee": "form.add",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "ValidationException",
+          "startLine": 4,
+          "endLine": 6,
+          "params": [
+            "message"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ValidationException",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [
+            "ValidationException"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ValidationException",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "ValidationException",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "rejectsLevelsOutsideTheSupportedRange",
+          "startLine": 12,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "CompetenceServiceTest",
+          "startLine": 11,
+          "endLine": 21,
+          "methods": [
+            "rejectsLevelsOutsideTheSupportedRange"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "new CompetenceService",
+          "lineNumber": 14
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "mock",
+          "lineNumber": 14
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "new Competence",
+          "lineNumber": 15
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy(() -> service.create(invalid))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 17
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy(() -> service.create(invalid)).isInstanceOf",
+          "lineNumber": 17
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 17
+        },
+        {
+          "caller": "rejectsLevelsOutsideTheSupportedRange",
+          "callee": "service.create",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "requiresOnboardingForDefaultProfile",
+          "startLine": 17,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "savesTrimmedValidProfile",
+          "startLine": 27,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "rejectsInvalidEmail",
+          "startLine": 42,
+          "endLine": 50,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "UtilisateurServiceTest",
+          "startLine": 16,
+          "endLine": 51,
+          "methods": [
+            "requiresOnboardingForDefaultProfile",
+            "savesTrimmedValidProfile",
+            "rejectsInvalidEmail"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "mock",
+          "lineNumber": 19
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "new Utilisateur",
+          "lineNumber": 21
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 21
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "when(dao.findActive()).thenReturn",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "when",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "dao.findActive",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "Optional.of",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "assertThat(new UtilisateurService(dao).requiresOnboarding()).isTrue",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "assertThat",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "new UtilisateurService(dao).requiresOnboarding",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requiresOnboardingForDefaultProfile",
+          "callee": "new UtilisateurService",
+          "lineNumber": 24
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "mock",
+          "lineNumber": 29
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "new Utilisateur",
+          "lineNumber": 31
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 31
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "when(dao.findActive()).thenReturn",
+          "lineNumber": 32
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "when",
+          "lineNumber": 32
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "dao.findActive",
+          "lineNumber": 32
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "Optional.empty",
+          "lineNumber": 32
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "when(dao.save(org.mockito.ArgumentMatchers.any(Utilisateur.class))).thenReturn",
+          "lineNumber": 33
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "when",
+          "lineNumber": 33
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "dao.save",
+          "lineNumber": 33
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "org.mockito.ArgumentMatchers.any",
+          "lineNumber": 33
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "new UtilisateurService(dao).save",
+          "lineNumber": 36
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "new UtilisateurService",
+          "lineNumber": 36
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "assertThat(result.nom()).isEqualTo",
+          "lineNumber": 38
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "assertThat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "result.nom",
+          "lineNumber": 38
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "verify(dao).save",
+          "lineNumber": 39
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "verify",
+          "lineNumber": 39
+        },
+        {
+          "caller": "savesTrimmedValidProfile",
+          "callee": "org.mockito.ArgumentMatchers.any",
+          "lineNumber": 39
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "mock",
+          "lineNumber": 44
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "new UtilisateurService",
+          "lineNumber": 45
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "assertThatThrownBy(() -> service.save(\"Ada\", \"not-an-email\", \"\"))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 47
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "assertThatThrownBy(() -> service.save(\"Ada\", \"not-an-email\", \"\")).isInstanceOf",
+          "lineNumber": 47
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 47
+        },
+        {
+          "caller": "rejectsInvalidEmail",
+          "callee": "service.save",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    }
+  ]
+}

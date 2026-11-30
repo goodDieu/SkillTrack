@@ -1,0 +1,1182 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "file",
+      "name": "AppController.java",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "summary": "Application composition root wiring JDBC DAOs into six domain services and exposing service accessors to Swing UI panels.",
+      "tags": [
+        "controller",
+        "wiring",
+        "service-locator",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "class",
+      "name": "AppController",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        13,
+        87
+      ],
+      "summary": "AppController (9 methods, 75 lines): Application composition root wiring JDBC DAOs into six domain services and exposing service accessors to Swing UI panels.",
+      "tags": [
+        "controller",
+        "wiring",
+        "service-locator",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "function",
+      "name": "AppController",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        29,
+        62
+      ],
+      "summary": "Method AppController(connection, connectionProvider) in AppController (34 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:defiService",
+      "type": "function",
+      "name": "defiService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        64,
+        66
+      ],
+      "summary": "Method defiService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:demarcheService",
+      "type": "function",
+      "name": "demarcheService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        68,
+        70
+      ],
+      "summary": "Method demarcheService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:objectifService",
+      "type": "function",
+      "name": "objectifService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        72,
+        74
+      ],
+      "summary": "Method objectifService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:methodeService",
+      "type": "function",
+      "name": "methodeService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        76,
+        78
+      ],
+      "summary": "Method methodeService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:competenceService",
+      "type": "function",
+      "name": "competenceService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        80,
+        82
+      ],
+      "summary": "Method competenceService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/controller/AppController.java:notificationService",
+      "type": "function",
+      "name": "notificationService",
+      "filePath": "src/main/java/com/skilltrack/controller/AppController.java",
+      "lineRange": [
+        84,
+        86
+      ],
+      "summary": "Method notificationService() in AppController (3 lines).",
+      "tags": [
+        "controller",
+        "wiring",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "type": "file",
+      "name": "MethodeDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "summary": "DAO interface defining user-scoped CRUD operations for reusable learning methods.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "methods"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/MethodeDao.java:MethodeDao",
+      "type": "class",
+      "name": "MethodeDao",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "lineRange": [
+        7,
+        17
+      ],
+      "summary": "MethodeDao (5 methods, 11 lines): DAO interface defining user-scoped CRUD operations for reusable learning methods.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "methods"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "file",
+      "name": "Methode.java",
+      "filePath": "src/main/java/com/skilltrack/model/Methode.java",
+      "summary": "Immutable domain record modeling a reusable learning method linked to a challenge and optional step with code snippet and sources.",
+      "tags": [
+        "data-model",
+        "record",
+        "methods",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Methode.java:Methode",
+      "type": "class",
+      "name": "Methode",
+      "filePath": "src/main/java/com/skilltrack/model/Methode.java",
+      "lineRange": [
+        6,
+        20
+      ],
+      "summary": "Methode (0 methods, 15 lines): Immutable domain record modeling a reusable learning method linked to a challenge and optional step with code snippet and sources.",
+      "tags": [
+        "data-model",
+        "record",
+        "methods",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "type": "file",
+      "name": "MarkdownExporter.java",
+      "filePath": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "summary": "Service rendering a Methode into UTF-8 Markdown with dynamically sized backtick code fences and writing it to disk.",
+      "tags": [
+        "service",
+        "export",
+        "markdown",
+        "methods"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/MarkdownExporter.java:MarkdownExporter",
+      "type": "class",
+      "name": "MarkdownExporter",
+      "filePath": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "lineRange": [
+        8,
+        49
+      ],
+      "summary": "MarkdownExporter (5 methods, 42 lines): Service rendering a Methode into UTF-8 Markdown with dynamically sized backtick code fences and writing it to disk.",
+      "tags": [
+        "service",
+        "export",
+        "markdown",
+        "methods"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MarkdownExporter.java:export",
+      "type": "function",
+      "name": "export",
+      "filePath": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "lineRange": [
+        9,
+        15
+      ],
+      "summary": "Method export(methode, destination) in MarkdownExporter (7 lines).",
+      "tags": [
+        "service",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MarkdownExporter.java:render",
+      "type": "function",
+      "name": "render",
+      "filePath": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "lineRange": [
+        17,
+        30
+      ],
+      "summary": "Method render(methode) in MarkdownExporter (14 lines).",
+      "tags": [
+        "service",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "type": "file",
+      "name": "MethodeService.java",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "summary": "Service validating user ownership, field length constraints, and whitespace normalization for reusable methods before delegating to MethodeDao.",
+      "tags": [
+        "service",
+        "validation",
+        "methods",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "class",
+      "name": "MethodeService",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        10,
+        93
+      ],
+      "summary": "MethodeService (10 methods, 84 lines): Service validating user ownership, field length constraints, and whitespace normalization for reusable methods before delegating to MethodeDao.",
+      "tags": [
+        "service",
+        "validation",
+        "methods",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "function",
+      "name": "MethodeService",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Method MethodeService(dao) in MethodeService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        17,
+        33
+      ],
+      "summary": "Method create(userId, methode) in MethodeService (17 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        35,
+        37
+      ],
+      "summary": "Method findAll(userId) in MethodeService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        39,
+        42
+      ],
+      "summary": "Method findById(userId, id) in MethodeService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        44,
+        60
+      ],
+      "summary": "Method update(userId, methode) in MethodeService (17 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        62,
+        65
+      ],
+      "summary": "Method delete(userId, id) in MethodeService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/MethodeService.java:validate",
+      "type": "function",
+      "name": "validate",
+      "filePath": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "lineRange": [
+        71,
+        84
+      ],
+      "summary": "Method validate(methode) in MethodeService (14 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "type": "file",
+      "name": "MethodsPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "summary": "Swing panel listing and searching reusable methods with dialogs for create/edit/delete and Markdown file export.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "methods",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "class",
+      "name": "MethodsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        21,
+        409
+      ],
+      "summary": "MethodsPanel (12 methods, 389 lines): Swing panel listing and searching reusable methods with dialogs for create/edit/delete and Markdown file export.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "methods"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "function",
+      "name": "MethodsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        30,
+        124
+      ],
+      "summary": "Method MethodsPanel(controller, utilisateurService) in MethodsPanel (95 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:refresh",
+      "type": "function",
+      "name": "refresh",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        126,
+        159
+      ],
+      "summary": "Method refresh() in MethodsPanel (34 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:editMethod",
+      "type": "function",
+      "name": "editMethod",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        174,
+        258
+      ],
+      "summary": "Method editMethod(existing) in MethodsPanel (85 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:exportSelected",
+      "type": "function",
+      "name": "exportSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        260,
+        278
+      ],
+      "summary": "Method exportSelected() in MethodsPanel (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:deleteSelected",
+      "type": "function",
+      "name": "deleteSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        280,
+        297
+      ],
+      "summary": "Method deleteSelected() in MethodsPanel (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:selectedMethod",
+      "type": "function",
+      "name": "selectedMethod",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        299,
+        311
+      ],
+      "summary": "Method selectedMethod() in MethodsPanel (13 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:addFormRow",
+      "type": "function",
+      "name": "addFormRow",
+      "filePath": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "lineRange": [
+        320,
+        334
+      ],
+      "summary": "Method addFormRow(form, row, label, field) in MethodsPanel (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "type": "file",
+      "name": "MethodeDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "summary": "In-memory SQLite test verifying user-scoped create, read, and delete behavior in MethodeDaoJdbc.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "methods"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java:MethodeDaoJdbcTest",
+      "type": "class",
+      "name": "MethodeDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "lineRange": [
+        13,
+        56
+      ],
+      "summary": "MethodeDaoJdbcTest (1 method, 44 lines): In-memory SQLite test verifying user-scoped create, read, and delete behavior in MethodeDaoJdbc.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "methods"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java:storesMethodsForTheChallengeOwner",
+      "type": "function",
+      "name": "storesMethodsForTheChallengeOwner",
+      "filePath": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "lineRange": [
+        14,
+        55
+      ],
+      "summary": "Method storesMethodsForTheChallengeOwner() in MethodeDaoJdbcTest (42 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "type": "file",
+      "name": "MarkdownExporterTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "summary": "Unit test verifying null-safe Markdown rendering and dynamic code-fence length calculation in MarkdownExporter.",
+      "tags": [
+        "test",
+        "unit-test",
+        "markdown",
+        "export"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/MarkdownExporterTest.java:MarkdownExporterTest",
+      "type": "class",
+      "name": "MarkdownExporterTest",
+      "filePath": "src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "lineRange": [
+        10,
+        30
+      ],
+      "summary": "MarkdownExporterTest (3 methods, 21 lines): Unit test verifying null-safe Markdown rendering and dynamic code-fence length calculation in MarkdownExporter.",
+      "tags": [
+        "test",
+        "unit-test",
+        "markdown",
+        "export"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "class:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "class:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:AppController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:defiService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:defiService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:demarcheService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:demarcheService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:objectifService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:objectifService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:methodeService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:methodeService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:competenceService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:competenceService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:notificationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "target": "function:src/main/java/com/skilltrack/controller/AppController.java:notificationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/MethodeDao.java:MethodeDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/MethodeDao.java:MethodeDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "target": "class:src/main/java/com/skilltrack/model/Methode.java:Methode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "target": "class:src/main/java/com/skilltrack/model/Methode.java:Methode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "file:src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "class:src/main/java/com/skilltrack/service/MarkdownExporter.java:MarkdownExporter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "class:src/main/java/com/skilltrack/service/MarkdownExporter.java:MarkdownExporter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "function:src/main/java/com/skilltrack/service/MarkdownExporter.java:export",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "function:src/main/java/com/skilltrack/service/MarkdownExporter.java:export",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "target": "function:src/main/java/com/skilltrack/service/MarkdownExporter.java:render",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "class:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "class:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:MethodeService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/MethodeService.java",
+      "target": "function:src/main/java/com/skilltrack/service/MethodeService.java:validate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:MethodsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:refresh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:editMethod",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:exportSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:deleteSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:selectedMethod",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/MethodsPanel.java:addFormRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java:MethodeDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java:storesMethodsForTheChallengeOwner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/MarkdownExporterTest.java:MarkdownExporterTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,2542 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 11,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 11,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 11,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "DemarcheDao",
+          "startLine": 6,
+          "endLine": 10,
+          "methods": [
+            "create",
+            "findByDefiId"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DemarcheDao",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 94,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "DemarcheDaoJdbc",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "DemarcheDaoJdbc",
+          "startLine": 23,
+          "endLine": 25,
+          "params": [
+            "connectionProvider"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 27,
+          "endLine": 60,
+          "params": [
+            "userId",
+            "demarche"
+          ]
+        },
+        {
+          "name": "findByDefiId",
+          "startLine": 62,
+          "endLine": 93,
+          "params": [
+            "userId",
+            "defiId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DemarcheDaoJdbc",
+          "startLine": 16,
+          "endLine": 94,
+          "methods": [
+            "DemarcheDaoJdbc",
+            "DemarcheDaoJdbc",
+            "create",
+            "findByDefiId"
+          ],
+          "properties": [
+            "connections"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DemarcheDaoJdbc",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "DemarcheDaoJdbc",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "findByDefiId",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "DemarcheDaoJdbc",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DemarcheDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 20
+        },
+        {
+          "caller": "DemarcheDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 24
+        },
+        {
+          "caller": "create",
+          "callee": "connections.write",
+          "lineNumber": 29
+        },
+        {
+          "caller": "create",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 36
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setString",
+          "lineNumber": 37
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description",
+          "lineNumber": 37
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setString",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.date().toString",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.date",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setString",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.resultat().name",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.resultat",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setString",
+          "lineNumber": 40
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.notes",
+          "lineNumber": 40
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.tempsPasseMin",
+          "lineNumber": 41
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setNull",
+          "lineNumber": 41
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setInt",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.tempsPasseMin",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setLong",
+          "lineNumber": 43
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.defiId",
+          "lineNumber": 43
+        },
+        {
+          "caller": "create",
+          "callee": "statement.setLong",
+          "lineNumber": 44
+        },
+        {
+          "caller": "create",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 45
+        },
+        {
+          "caller": "create",
+          "callee": "new SQLException",
+          "lineNumber": 46
+        },
+        {
+          "caller": "create",
+          "callee": "statement.getGeneratedKeys",
+          "lineNumber": 47
+        },
+        {
+          "caller": "create",
+          "callee": "keys.next",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "new SQLException",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "new Demarche",
+          "lineNumber": 49
+        },
+        {
+          "caller": "create",
+          "callee": "keys.getLong",
+          "lineNumber": 50
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.defiId",
+          "lineNumber": 51
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description",
+          "lineNumber": 52
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.date",
+          "lineNumber": 53
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.resultat",
+          "lineNumber": 54
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.notes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.tempsPasseMin",
+          "lineNumber": 56
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "connections.read",
+          "lineNumber": 64
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 71
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "statement.setLong",
+          "lineNumber": 72
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "statement.setLong",
+          "lineNumber": 73
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "statement.executeQuery",
+          "lineNumber": 74
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "new ArrayList<>",
+          "lineNumber": 75
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.next",
+          "lineNumber": 76
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getInt",
+          "lineNumber": 77
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.wasNull",
+          "lineNumber": 78
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "values.add",
+          "lineNumber": 79
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "new Demarche",
+          "lineNumber": 80
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getLong",
+          "lineNumber": 81
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getLong",
+          "lineNumber": 82
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getString",
+          "lineNumber": 83
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "LocalDateTime.parse",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getString(\"date\").replace",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getString",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "DemarcheResultat.valueOf",
+          "lineNumber": 85
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getString",
+          "lineNumber": 85
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "result.getString",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 192,
+      "nonEmptyLines": 178,
+      "functions": [
+        {
+          "name": "NotificationDaoJdbc",
+          "startLine": 18,
+          "endLine": 20,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "NotificationDaoJdbc",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "connectionProvider"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 26,
+          "endLine": 44,
+          "params": [
+            "notification"
+          ]
+        },
+        {
+          "name": "createWeeklyRecapIfAbsent",
+          "startLine": 46,
+          "endLine": 71,
+          "params": [
+            "notification"
+          ]
+        },
+        {
+          "name": "findAllForUser",
+          "startLine": 73,
+          "endLine": 89,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "exists",
+          "startLine": 91,
+          "endLine": 109,
+          "params": [
+            "userId",
+            "type",
+            "referenceType",
+            "referenceId"
+          ]
+        },
+        {
+          "name": "markRead",
+          "startLine": 111,
+          "endLine": 124,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "markAllRead",
+          "startLine": 126,
+          "endLine": 138,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 140,
+          "endLine": 152,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "bind",
+          "startLine": 154,
+          "endLine": 164,
+          "params": [
+            "statement",
+            "notification"
+          ]
+        },
+        {
+          "name": "withId",
+          "startLine": 166,
+          "endLine": 177,
+          "params": [
+            "notification",
+            "id"
+          ]
+        },
+        {
+          "name": "map",
+          "startLine": 179,
+          "endLine": 191,
+          "params": [
+            "result"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationDaoJdbc",
+          "startLine": 15,
+          "endLine": 192,
+          "methods": [
+            "NotificationDaoJdbc",
+            "NotificationDaoJdbc",
+            "create",
+            "createWeeklyRecapIfAbsent",
+            "findAllForUser",
+            "exists",
+            "markRead",
+            "markAllRead",
+            "delete",
+            "bind",
+            "withId",
+            "map"
+          ],
+          "properties": [
+            "connections"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationDaoJdbc",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationDaoJdbc",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "createWeeklyRecapIfAbsent",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "findAllForUser",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "exists",
+          "line": 91,
+          "isDefault": false
+        },
+        {
+          "name": "markRead",
+          "line": 111,
+          "isDefault": false
+        },
+        {
+          "name": "markAllRead",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationDaoJdbc",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "NotificationDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 19
+        },
+        {
+          "caller": "NotificationDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 23
+        },
+        {
+          "caller": "create",
+          "callee": "connections.write",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 35
+        },
+        {
+          "caller": "create",
+          "callee": "bind",
+          "lineNumber": 36
+        },
+        {
+          "caller": "create",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 37
+        },
+        {
+          "caller": "create",
+          "callee": "statement.getGeneratedKeys",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "keys.next",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "new SQLException",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "withId",
+          "lineNumber": 40
+        },
+        {
+          "caller": "create",
+          "callee": "keys.getLong",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "\"RECAP_HEBDO\".equals",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "notification.type",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "\"SEMAINE\".equals",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "notification.refType",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "notification.refId",
+          "lineNumber": 50
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "connections.write",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 62
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "bind",
+          "lineNumber": 63
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "Optional.empty",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "statement.getGeneratedKeys",
+          "lineNumber": 65
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "keys.next",
+          "lineNumber": 66
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "new SQLException",
+          "lineNumber": 66
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "Optional.of",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "withId",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createWeeklyRecapIfAbsent",
+          "callee": "keys.getLong",
+          "lineNumber": 67
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "connections.read",
+          "lineNumber": 75
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 80
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "statement.setLong",
+          "lineNumber": 81
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "statement.executeQuery",
+          "lineNumber": 82
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "new ArrayList<>",
+          "lineNumber": 83
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "result.next",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "values.add",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "exists",
+          "callee": "connections.read",
+          "lineNumber": 93
+        },
+        {
+          "caller": "exists",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 99
+        },
+        {
+          "caller": "exists",
+          "callee": "statement.setLong",
+          "lineNumber": 100
+        },
+        {
+          "caller": "exists",
+          "callee": "statement.setString",
+          "lineNumber": 101
+        },
+        {
+          "caller": "exists",
+          "callee": "statement.setString",
+          "lineNumber": 102
+        },
+        {
+          "caller": "exists",
+          "callee": "statement.setLong",
+          "lineNumber": 103
+        },
+        {
+          "caller": "exists",
+          "callee": "statement.executeQuery",
+          "lineNumber": 104
+        },
+        {
+          "caller": "exists",
+          "callee": "result.next",
+          "lineNumber": 105
+        },
+        {
+          "caller": "markRead",
+          "callee": "connections.write",
+          "lineNumber": 113
+        },
+        {
+          "caller": "markRead",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 117
+        },
+        {
+          "caller": "markRead",
+          "callee": "statement.setLong",
+          "lineNumber": 119
+        },
+        {
+          "caller": "markRead",
+          "callee": "statement.setLong",
+          "lineNumber": 120
+        },
+        {
+          "caller": "markRead",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 121
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "connections.write",
+          "lineNumber": 128
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 132
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "statement.setLong",
+          "lineNumber": 134
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 135
+        },
+        {
+          "caller": "delete",
+          "callee": "connections.write",
+          "lineNumber": 142
+        },
+        {
+          "caller": "delete",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 146
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 147
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 148
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 149
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setLong",
+          "lineNumber": 155
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.userId",
+          "lineNumber": 155
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 156
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.type",
+          "lineNumber": 156
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 157
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.message",
+          "lineNumber": 157
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 158
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.dateCreation().toString",
+          "lineNumber": 158
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.dateCreation",
+          "lineNumber": 158
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setInt",
+          "lineNumber": 159
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.lu",
+          "lineNumber": 159
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 160
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.refType",
+          "lineNumber": 160
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.refId",
+          "lineNumber": 161
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setNull",
+          "lineNumber": 161
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setLong",
+          "lineNumber": 162
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.refId",
+          "lineNumber": 162
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 163
+        },
+        {
+          "caller": "bind",
+          "callee": "notification.canal",
+          "lineNumber": 163
+        },
+        {
+          "caller": "withId",
+          "callee": "new Notification",
+          "lineNumber": 167
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.userId",
+          "lineNumber": 169
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.type",
+          "lineNumber": 170
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.message",
+          "lineNumber": 171
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.dateCreation",
+          "lineNumber": 172
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.lu",
+          "lineNumber": 173
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.refType",
+          "lineNumber": 174
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.refId",
+          "lineNumber": 175
+        },
+        {
+          "caller": "withId",
+          "callee": "notification.canal",
+          "lineNumber": 176
+        },
+        {
+          "caller": "map",
+          "callee": "result.getObject",
+          "lineNumber": 180
+        },
+        {
+          "caller": "map",
+          "callee": "new Notification",
+          "lineNumber": 181
+        },
+        {
+          "caller": "map",
+          "callee": "result.getLong",
+          "lineNumber": 182
+        },
+        {
+          "caller": "map",
+          "callee": "result.getLong",
+          "lineNumber": 183
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString",
+          "lineNumber": 184
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString",
+          "lineNumber": 185
+        },
+        {
+          "caller": "map",
+          "callee": "LocalDateTime.parse",
+          "lineNumber": 186
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString(\"date_creation\").replace",
+          "lineNumber": 186
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString",
+          "lineNumber": 186
+        },
+        {
+          "caller": "map",
+          "callee": "result.getInt",
+          "lineNumber": 187
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString",
+          "lineNumber": 188
+        },
+        {
+          "caller": "map",
+          "callee": "((Number) rawId).longValue",
+          "lineNumber": 189
+        },
+        {
+          "caller": "map",
+          "callee": "result.getString",
+          "lineNumber": 190
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 10,
+        "functionCount": 12,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Demarche.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "Demarche",
+          "startLine": 5,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Demarche",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "DemarcheResultat",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DemarcheResultat",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Notification.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "Notification",
+          "startLine": 5,
+          "endLine": 14,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Notification",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "DemarcheService",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "dao"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 17,
+          "endLine": 29,
+          "params": [
+            "userId",
+            "demarche"
+          ]
+        },
+        {
+          "name": "findByDefiId",
+          "startLine": 31,
+          "endLine": 34,
+          "params": [
+            "userId",
+            "defiId"
+          ]
+        },
+        {
+          "name": "hasSuccessfulStep",
+          "startLine": 36,
+          "endLine": 39,
+          "params": [
+            "userId",
+            "defiId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DemarcheService",
+          "startLine": 9,
+          "endLine": 40,
+          "methods": [
+            "DemarcheService",
+            "create",
+            "findByDefiId",
+            "hasSuccessfulStep"
+          ],
+          "properties": [
+            "MAX_DESCRIPTION_LENGTH",
+            "dao"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_DESCRIPTION_LENGTH",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "DemarcheService",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "findByDefiId",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "hasSuccessfulStep",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "DemarcheService",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 18
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.defiId",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description().isBlank",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 21
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description().length",
+          "lineNumber": 22
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.description",
+          "lineNumber": 22
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 23
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.resultat",
+          "lineNumber": 24
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 24
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.date",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.tempsPasseMin",
+          "lineNumber": 26
+        },
+        {
+          "caller": "create",
+          "callee": "demarche.tempsPasseMin",
+          "lineNumber": 26
+        },
+        {
+          "caller": "create",
+          "callee": "new ValidationException",
+          "lineNumber": 27
+        },
+        {
+          "caller": "create",
+          "callee": "dao.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "new ValidationException",
+          "lineNumber": 32
+        },
+        {
+          "caller": "findByDefiId",
+          "callee": "dao.findByDefiId",
+          "lineNumber": 33
+        },
+        {
+          "caller": "hasSuccessfulStep",
+          "callee": "findByDefiId(userId, defiId).stream().anyMatch",
+          "lineNumber": 37
+        },
+        {
+          "caller": "hasSuccessfulStep",
+          "callee": "findByDefiId(userId, defiId).stream",
+          "lineNumber": 37
+        },
+        {
+          "caller": "hasSuccessfulStep",
+          "callee": "findByDefiId",
+          "lineNumber": 37
+        },
+        {
+          "caller": "hasSuccessfulStep",
+          "callee": "step.resultat",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 6,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "startLine": 14,
+          "endLine": 44,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "DemarcheDaoJdbcTest",
+          "startLine": 13,
+          "endLine": 45,
+          "methods": [
+            "persistsAndLoadsStepsWithOptionalElapsedTime"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "DriverManager.getConnection",
+          "lineNumber": 16
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "connection.createStatement",
+          "lineNumber": 17
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "statement.execute",
+          "lineNumber": 18
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "statement.execute",
+          "lineNumber": 19
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "statement.execute",
+          "lineNumber": 20
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "new DemarcheDaoJdbc",
+          "lineNumber": 24
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "LocalDateTime.of",
+          "lineNumber": 25
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "new Demarche",
+          "lineNumber": 28
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.create",
+          "lineNumber": 29
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "new Demarche",
+          "lineNumber": 31
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "date.plusMinutes",
+          "lineNumber": 32
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.create",
+          "lineNumber": 33
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "new Demarche",
+          "lineNumber": 33
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(4, 7))\r\n          .extracting(Demarche::description).containsExactly",
+          "lineNumber": 35
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(4, 7)).extracting",
+          "lineNumber": 35
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat",
+          "lineNumber": 35
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.findByDefiId",
+          "lineNumber": 35
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(5, 7)).isEmpty",
+          "lineNumber": 38
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.findByDefiId",
+          "lineNumber": 38
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(4, 8)).isEmpty",
+          "lineNumber": 39
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat",
+          "lineNumber": 39
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.findByDefiId",
+          "lineNumber": 39
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(4, 7))\r\n          .extracting(Demarche::tempsPasseMin).containsExactly",
+          "lineNumber": 40
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat(dao.findByDefiId(4, 7)).extracting",
+          "lineNumber": 40
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "assertThat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "persistsAndLoadsStepsWithOptionalElapsedTime",
+          "callee": "dao.findByDefiId",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 77,
+      "functions": [
+        {
+          "name": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "startLine": 13,
+          "endLine": 50,
+          "params": []
+        },
+        {
+          "name": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "startLine": 52,
+          "endLine": 82,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationDaoJdbcTest",
+          "startLine": 12,
+          "endLine": 83,
+          "methods": [
+            "storesAndUpdatesInboxNotificationsForTheOwningUser",
+            "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "DriverManager.getConnection",
+          "lineNumber": 15
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "connection.createStatement",
+          "lineNumber": 16
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "statement.execute",
+          "lineNumber": 17
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "statement.execute",
+          "lineNumber": 21
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "connection.setAutoCommit",
+          "lineNumber": 25
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 26
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "new Notification",
+          "lineNumber": 29
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 34
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.exists(12, \"ECHEANCE_OBJECTIF\", \"OBJECTIF\", 6)).isTrue",
+          "lineNumber": 40
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.exists",
+          "lineNumber": 40
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.findAllForUser(12))\r\n          .singleElement().satisfies",
+          "lineNumber": 41
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.findAllForUser(12)).singleElement",
+          "lineNumber": 41
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 41
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 41
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(notification.message()).isEqualTo",
+          "lineNumber": 44
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 44
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "notification.message",
+          "lineNumber": 44
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.markRead(12, created.id())).isTrue",
+          "lineNumber": 45
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 45
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.markRead",
+          "lineNumber": 45
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "created.id",
+          "lineNumber": 45
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.markAllRead(12)).isZero",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.markAllRead",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.delete(12, created.id())).isTrue",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.delete",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "created.id",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat(dao.findAllForUser(12)).isEmpty",
+          "lineNumber": 48
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "assertThat",
+          "lineNumber": 48
+        },
+        {
+          "caller": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 48
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "DriverManager.getConnection",
+          "lineNumber": 54
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "connection.createStatement",
+          "lineNumber": 55
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "statement.execute",
+          "lineNumber": 56
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "statement.execute",
+          "lineNumber": 60
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "connection.setAutoCommit",
+          "lineNumber": 64
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 65
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "new Notification",
+          "lineNumber": 67
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 72
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat(dao.createWeeklyRecapIfAbsent(recap)).isPresent",
+          "lineNumber": 78
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat",
+          "lineNumber": 78
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "dao.createWeeklyRecapIfAbsent",
+          "lineNumber": 78
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat(dao.createWeeklyRecapIfAbsent(recap)).isEmpty",
+          "lineNumber": 79
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat",
+          "lineNumber": 79
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "dao.createWeeklyRecapIfAbsent",
+          "lineNumber": 79
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat(dao.findAllForUser(12)).hasSize",
+          "lineNumber": 80
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "assertThat",
+          "lineNumber": 80
+        },
+        {
+          "caller": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 157,
+      "nonEmptyLines": 144,
+      "functions": [
+        {
+          "name": "independentDaoConnectionsSerializeConcurrentWrites",
+          "startLine": 30,
+          "endLine": 80,
+          "params": []
+        },
+        {
+          "name": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "startLine": 82,
+          "endLine": 152,
+          "params": []
+        },
+        {
+          "name": "assertClosed",
+          "startLine": 154,
+          "endLine": 156,
+          "params": [
+            "lastConnection"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShortLivedDaoConnectionsTest",
+          "startLine": 27,
+          "endLine": 157,
+          "methods": [
+            "independentDaoConnectionsSerializeConcurrentWrites",
+            "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+            "assertClosed"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "DatabaseManager.forPath",
+          "lineNumber": 33
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 33
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "manager.initialize",
+          "lineNumber": 34
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new DefiDaoJdbc",
+          "lineNumber": 36
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 37
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new CountDownLatch",
+          "lineNumber": 38
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new ArrayList<>",
+          "lineNumber": 39
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Executors.newFixedThreadPool",
+          "lineNumber": 41
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "writes.add",
+          "lineNumber": 44
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "executor.submit",
+          "lineNumber": 45
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "start.await",
+          "lineNumber": 47
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Thread.currentThread().interrupt",
+          "lineNumber": 49
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Thread.currentThread",
+          "lineNumber": 49
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new IllegalStateException",
+          "lineNumber": 50
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "defiDao.create",
+          "lineNumber": 53
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Defi.builder()\r\n                          .userId(1)\r\n                          .titre(\"Challenge \" + workerId + \"-\" + item)\r\n                          .difficulte(1).build",
+          "lineNumber": 54
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Defi.builder()\r\n                          .userId(1)\r\n                          .titre(\"Challenge \" + workerId + \"-\" + item).difficulte",
+          "lineNumber": 54
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Defi.builder()\r\n                          .userId(1).titre",
+          "lineNumber": 54
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Defi.builder().userId",
+          "lineNumber": 54
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "Defi.builder",
+          "lineNumber": 54
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "notificationDao.create",
+          "lineNumber": 59
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "new Notification",
+          "lineNumber": 60
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 65
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "start.countDown",
+          "lineNumber": 73
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "write.get",
+          "lineNumber": 74
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "assertThat(defiDao.findAllForUser(1)).hasSize",
+          "lineNumber": 77
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "assertThat",
+          "lineNumber": 77
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "defiDao.findAllForUser",
+          "lineNumber": 77
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "assertThat(notificationDao.findAllForUser(1)).hasSize",
+          "lineNumber": 78
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "assertThat",
+          "lineNumber": 78
+        },
+        {
+          "caller": "independentDaoConnectionsSerializeConcurrentWrites",
+          "callee": "notificationDao.findAllForUser",
+          "lineNumber": 78
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "DatabaseManager.forPath",
+          "lineNumber": 85
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 85
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "manager.initialize",
+          "lineNumber": 86
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new AtomicInteger",
+          "lineNumber": 87
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new AtomicReference<>",
+          "lineNumber": 88
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "manager.openConnection",
+          "lineNumber": 92
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "openedCount.incrementAndGet",
+          "lineNumber": 93
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "lastConnection.set",
+          "lineNumber": 94
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new DefiDaoJdbc(provider).create",
+          "lineNumber": 99
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new DefiDaoJdbc",
+          "lineNumber": 99
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Defi.builder().userId(1).titre(\"Challenge\").difficulte(1).build",
+          "lineNumber": 100
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Defi.builder().userId(1).titre(\"Challenge\").difficulte",
+          "lineNumber": 100
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Defi.builder().userId(1).titre",
+          "lineNumber": 100
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Defi.builder().userId",
+          "lineNumber": 100
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Defi.builder",
+          "lineNumber": 100
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 101
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new DemarcheDaoJdbc",
+          "lineNumber": 103
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 104
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "demarcheDao.create",
+          "lineNumber": 106
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new Demarche",
+          "lineNumber": 108
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "challenge.id",
+          "lineNumber": 109
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 110
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(demarcheDao.findByDefiId(1, challenge.id())).containsExactly",
+          "lineNumber": 111
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 111
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "demarcheDao.findByDefiId",
+          "lineNumber": 111
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "challenge.id",
+          "lineNumber": 111
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 112
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new MethodeDaoJdbc",
+          "lineNumber": 114
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "methodeDao.create",
+          "lineNumber": 116
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new Methode",
+          "lineNumber": 118
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "challenge.id",
+          "lineNumber": 120
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "Optional.of",
+          "lineNumber": 121
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "step.id",
+          "lineNumber": 121
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 129
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(methodeDao.findById(1, method.id()))\r\n          .get().satisfies",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(methodeDao.findById(1, method.id())).get",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "methodeDao.findById",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "method.id",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(persisted.nom()).isEqualTo",
+          "lineNumber": 133
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 133
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "persisted.nom",
+          "lineNumber": 133
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "method.nom",
+          "lineNumber": 133
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(persisted.demarcheId()).contains",
+          "lineNumber": 134
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 134
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "persisted.demarcheId",
+          "lineNumber": 134
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "step.id",
+          "lineNumber": 134
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 136
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(methodeDao.delete(1, method.id())).isTrue",
+          "lineNumber": 137
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 137
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "methodeDao.delete",
+          "lineNumber": 137
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "method.id",
+          "lineNumber": 137
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 138
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 140
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "new Notification",
+          "lineNumber": 142
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(notificationDao.createWeeklyRecapIfAbsent(recap)).isPresent",
+          "lineNumber": 143
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 143
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "notificationDao.createWeeklyRecapIfAbsent",
+          "lineNumber": 143
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 144
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(notificationDao.createWeeklyRecapIfAbsent(recap)).isEmpty",
+          "lineNumber": 145
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 145
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "notificationDao.createWeeklyRecapIfAbsent",
+          "lineNumber": 145
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 146
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(notificationDao.findAllForUser(1)).hasSize",
+          "lineNumber": 147
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 147
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "notificationDao.findAllForUser",
+          "lineNumber": 147
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertClosed",
+          "lineNumber": 148
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat(openedCount).hasValue",
+          "lineNumber": 150
+        },
+        {
+          "caller": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+          "callee": "assertThat",
+          "lineNumber": 150
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "assertThat(lastConnection.get().isClosed()).isTrue",
+          "lineNumber": 155
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "assertThat",
+          "lineNumber": 155
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "lastConnection.get().isClosed",
+          "lineNumber": 155
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "lastConnection.get",
+          "lineNumber": 155
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "requiresDescriptionAndValidTime",
+          "startLine": 16,
+          "endLine": 28,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "DemarcheServiceTest",
+          "startLine": 13,
+          "endLine": 29,
+          "methods": [
+            "requiresDescriptionAndValidTime"
+          ],
+          "properties": [
+            "service"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "new Demarche",
+          "lineNumber": 19
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 19
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy(\r\n            () -> new Demarche(0, 1, \" \", LocalDateTime.now(), DemarcheResultat.PARTIEL, \"\", null))\r\n        .isInstanceOf(IllegalArgumentException.class).hasMessageContaining",
+          "lineNumber": 21
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy(\r\n            () -> new Demarche(0, 1, \" \", LocalDateTime.now(), DemarcheResultat.PARTIEL, \"\", null)).isInstanceOf",
+          "lineNumber": 21
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 21
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "new Demarche",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy(() -> service.create(1, negativeTime))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 25
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy(() -> service.create(1, negativeTime)).isInstanceOf",
+          "lineNumber": 25
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 25
+        },
+        {
+          "caller": "requiresDescriptionAndValidTime",
+          "callee": "service.create",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    }
+  ]
+}

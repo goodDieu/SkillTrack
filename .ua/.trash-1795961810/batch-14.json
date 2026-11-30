@@ -1,0 +1,720 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "type": "file",
+      "name": "AppIconTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "summary": "UI test rendering every AppIcon.Name enum variant to verify non-empty painted pixel bounds.",
+      "tags": [
+        "test",
+        "ui",
+        "icons",
+        "swing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/AppIconTest.java:AppIconTest",
+      "type": "class",
+      "name": "AppIconTest",
+      "filePath": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "lineRange": [
+        8,
+        29
+      ],
+      "summary": "AppIconTest (1 method, 22 lines): UI test rendering every AppIcon.Name enum variant to verify non-empty painted pixel bounds.",
+      "tags": [
+        "test",
+        "ui",
+        "icons",
+        "swing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/AppIconTest.java:iconsPaintIntoTheirDeclaredBounds",
+      "type": "function",
+      "name": "iconsPaintIntoTheirDeclaredBounds",
+      "filePath": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "lineRange": [
+        9,
+        28
+      ],
+      "summary": "Method iconsPaintIntoTheirDeclaredBounds() in AppIconTest (20 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "type": "file",
+      "name": "MessagesTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "summary": "Unit test verifying FR/EN lookup, navigationKey mapping, invalid language rejection, and live preference updates in Messages.",
+      "tags": [
+        "test",
+        "ui",
+        "i18n",
+        "localization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/MessagesTest.java:MessagesTest",
+      "type": "class",
+      "name": "MessagesTest",
+      "filePath": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "lineRange": [
+        14,
+        66
+      ],
+      "summary": "MessagesTest (5 methods, 53 lines): Unit test verifying FR/EN lookup, navigationKey mapping, invalid language rejection, and live preference updates in Messages.",
+      "tags": [
+        "test",
+        "ui",
+        "i18n",
+        "localization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:tearDown",
+      "type": "function",
+      "name": "tearDown",
+      "filePath": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "lineRange": [
+        23,
+        32
+      ],
+      "summary": "Method tearDown() in MessagesTest (10 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+      "type": "function",
+      "name": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+      "filePath": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "lineRange": [
+        34,
+        45
+      ],
+      "summary": "Method resolvesNavigationAndDashboardMessagesInFrenchAndEnglish() in MessagesTest (12 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:languagePreferenceIsVisibleToMessageLookupsImmediately",
+      "type": "function",
+      "name": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+      "filePath": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "lineRange": [
+        54,
+        65
+      ],
+      "summary": "Method languagePreferenceIsVisibleToMessageLookupsImmediately() in MessagesTest (12 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "type": "file",
+      "name": "NotificationSettingsPanelTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "summary": "EDT Swing UI test verifying all four notification channel toggles render without nested JScrollPane containers.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:NotificationSettingsPanelTest",
+      "type": "class",
+      "name": "NotificationSettingsPanelTest",
+      "filePath": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "lineRange": [
+        22,
+        78
+      ],
+      "summary": "NotificationSettingsPanelTest (5 methods, 57 lines): EDT Swing UI test verifying all four notification channel toggles render without nested JScrollPane containers.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:tearDown",
+      "type": "function",
+      "name": "tearDown",
+      "filePath": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "lineRange": [
+        32,
+        41
+      ],
+      "summary": "Method tearDown() in NotificationSettingsPanelTest (10 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:presentsEveryExternalNotificationChannel",
+      "type": "function",
+      "name": "presentsEveryExternalNotificationChannel",
+      "filePath": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "lineRange": [
+        43,
+        62
+      ],
+      "summary": "Method presentsEveryExternalNotificationChannel() in NotificationSettingsPanelTest (20 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "type": "file",
+      "name": "PasswordVisibilityControlTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "summary": "UI test verifying echo-char toggling and localized tooltip/accessible descriptions for password and passphrase toggles.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:PasswordVisibilityControlTest",
+      "type": "class",
+      "name": "PasswordVisibilityControlTest",
+      "filePath": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "lineRange": [
+        14,
+        69
+      ],
+      "summary": "PasswordVisibilityControlTest (4 methods, 56 lines): UI test verifying echo-char toggling and localized tooltip/accessible descriptions for password and passphrase toggles.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:tearDown",
+      "type": "function",
+      "name": "tearDown",
+      "filePath": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "lineRange": [
+        23,
+        32
+      ],
+      "summary": "Method tearDown() in PasswordVisibilityControlTest (10 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:togglesBetweenMaskedAndVisibleStates",
+      "type": "function",
+      "name": "togglesBetweenMaskedAndVisibleStates",
+      "filePath": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "lineRange": [
+        34,
+        52
+      ],
+      "summary": "Method togglesBetweenMaskedAndVisibleStates() in PasswordVisibilityControlTest (19 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+      "type": "function",
+      "name": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+      "filePath": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "lineRange": [
+        54,
+        68
+      ],
+      "summary": "Method togglesDatabasePassphraseVisibilityWithPassphraseLabels() in PasswordVisibilityControlTest (15 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "type": "file",
+      "name": "StartupSplashTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "summary": "UI branding test validating AppLogo image dimensions and multi-size icons (does not instantiate StartupSplash itself).",
+      "tags": [
+        "test",
+        "ui",
+        "branding",
+        "images"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/StartupSplashTest.java:StartupSplashTest",
+      "type": "class",
+      "name": "StartupSplashTest",
+      "filePath": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "lineRange": [
+        10,
+        40
+      ],
+      "summary": "StartupSplashTest (3 methods, 31 lines): UI branding test validating AppLogo image dimensions and multi-size icons (does not instantiate StartupSplash itself).",
+      "tags": [
+        "test",
+        "ui",
+        "branding",
+        "images"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/StartupSplashTest.java:logoIconFitsItsSquareBoundsWithoutDistortion",
+      "type": "function",
+      "name": "logoIconFitsItsSquareBoundsWithoutDistortion",
+      "filePath": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "lineRange": [
+        20,
+        31
+      ],
+      "summary": "Method logoIconFitsItsSquareBoundsWithoutDistortion() in StartupSplashTest (12 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "type": "file",
+      "name": "UiColorsTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "summary": "Accessibility unit test verifying UiColors light and dark theme accent pairings satisfy WCAG AA contrast (>= 4.5).",
+      "tags": [
+        "test",
+        "ui",
+        "accessibility",
+        "theming"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/UiColorsTest.java:authAccentTextMeetsWcagAaContrastInBothThemes",
+      "type": "function",
+      "name": "authAccentTextMeetsWcagAaContrastInBothThemes",
+      "filePath": "src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "lineRange": [
+        9,
+        19
+      ],
+      "summary": "Method authAccentTextMeetsWcagAaContrastInBothThemes() in UiColorsTest (11 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "type": "file",
+      "name": "UiComponentsTest.java",
+      "filePath": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "summary": "Swing test verifying global and container-scoped interactive hand-cursor installation in UiComponents.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "awt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/ui/UiComponentsTest.java:UiComponentsTest",
+      "type": "class",
+      "name": "UiComponentsTest",
+      "filePath": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "lineRange": [
+        13,
+        53
+      ],
+      "summary": "UiComponentsTest (3 methods, 41 lines): Swing test verifying global and container-scoped interactive hand-cursor installation in UiComponents.",
+      "tags": [
+        "test",
+        "ui",
+        "swing",
+        "awt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/UiComponentsTest.java:globalCursorInstallerCoversControlsAddedAfterStartup",
+      "type": "function",
+      "name": "globalCursorInstallerCoversControlsAddedAfterStartup",
+      "filePath": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "lineRange": [
+        14,
+        23
+      ],
+      "summary": "Method globalCursorInstallerCoversControlsAddedAfterStartup() in UiComponentsTest (10 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/ui/UiComponentsTest.java:assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+      "type": "function",
+      "name": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+      "filePath": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "lineRange": [
+        25,
+        48
+      ],
+      "summary": "Method assignsHandCursorToInteractiveComponentsIncludingLaterChildren() in UiComponentsTest (24 lines).",
+      "tags": [
+        "test",
+        "ui",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "type": "file",
+      "name": "HtmlSanitizerTest.java",
+      "filePath": "src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "summary": "Unit test validating HTML entity escaping for <, >, &, and double-quote characters in HtmlSanitizer.",
+      "tags": [
+        "test",
+        "unit-test",
+        "security",
+        "sanitization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "type": "file",
+      "name": "PasswordHasherTest.java",
+      "filePath": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "summary": "Cryptographic unit test covering PBKDF2 hashing, positive/negative verification, and legacy iteration-count support.",
+      "tags": [
+        "test",
+        "unit-test",
+        "crypto",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/util/PasswordHasherTest.java:PasswordHasherTest",
+      "type": "class",
+      "name": "PasswordHasherTest",
+      "filePath": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "lineRange": [
+        7,
+        31
+      ],
+      "summary": "PasswordHasherTest (2 methods, 25 lines): Cryptographic unit test covering PBKDF2 hashing, positive/negative verification, and legacy iteration-count support.",
+      "tags": [
+        "test",
+        "unit-test",
+        "crypto",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/util/PasswordHasherTest.java:hashesAndVerifiesPassword",
+      "type": "function",
+      "name": "hashesAndVerifiesPassword",
+      "filePath": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "lineRange": [
+        8,
+        19
+      ],
+      "summary": "Method hashesAndVerifiesPassword() in PasswordHasherTest (12 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/util/PasswordHasherTest.java:verifiesWithTheIterationCountStoredAlongsideTheHash",
+      "type": "function",
+      "name": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+      "filePath": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "lineRange": [
+        21,
+        30
+      ],
+      "summary": "Method verifiesWithTheIterationCountStoredAlongsideTheHash() in PasswordHasherTest (10 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "type": "file",
+      "name": "RecoveryCodeTest.java",
+      "filePath": "src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "summary": "Unit test verifying recovery code format regex (excluding ambiguous glyphs) and whitespace/case normalization.",
+      "tags": [
+        "test",
+        "unit-test",
+        "crypto",
+        "recovery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/util/RecoveryCodeTest.java:RecoveryCodeTest",
+      "type": "class",
+      "name": "RecoveryCodeTest",
+      "filePath": "src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "lineRange": [
+        8,
+        21
+      ],
+      "summary": "RecoveryCodeTest (2 methods, 14 lines): Unit test verifying recovery code format regex (excluding ambiguous glyphs) and whitespace/case normalization.",
+      "tags": [
+        "test",
+        "unit-test",
+        "crypto",
+        "recovery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "type": "file",
+      "name": "SecretCipherTest.java",
+      "filePath": "src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "summary": "Unit test verifying AES-256-GCM encryption and decryption round-trip fidelity in SecretCipher.",
+      "tags": [
+        "test",
+        "unit-test",
+        "crypto",
+        "aes-gcm"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/AppIconTest.java:AppIconTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/AppIconTest.java:iconsPaintIntoTheirDeclaredBounds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/MessagesTest.java:MessagesTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:tearDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/MessagesTest.java:languagePreferenceIsVisibleToMessageLookupsImmediately",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:NotificationSettingsPanelTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:tearDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java:presentsEveryExternalNotificationChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:PasswordVisibilityControlTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:tearDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:togglesBetweenMaskedAndVisibleStates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java:togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/StartupSplashTest.java:StartupSplashTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/StartupSplashTest.java:logoIconFitsItsSquareBoundsWithoutDistortion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/UiColorsTest.java:authAccentTextMeetsWcagAaContrastInBothThemes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "target": "class:src/test/java/com/skilltrack/ui/UiComponentsTest.java:UiComponentsTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/UiComponentsTest.java:globalCursorInstallerCoversControlsAddedAfterStartup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "target": "function:src/test/java/com/skilltrack/ui/UiComponentsTest.java:assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "target": "class:src/test/java/com/skilltrack/util/PasswordHasherTest.java:PasswordHasherTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "target": "function:src/test/java/com/skilltrack/util/PasswordHasherTest.java:hashesAndVerifiesPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "target": "function:src/test/java/com/skilltrack/util/PasswordHasherTest.java:verifiesWithTheIterationCountStoredAlongsideTheHash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "target": "class:src/test/java/com/skilltrack/util/RecoveryCodeTest.java:RecoveryCodeTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

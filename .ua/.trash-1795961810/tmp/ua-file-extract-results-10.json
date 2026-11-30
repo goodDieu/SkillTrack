@@ -1,0 +1,394 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 7
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/resources/db/migration/V1__init.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 144,
+      "nonEmptyLines": 128,
+      "definitions": [
+        {
+          "name": "utilisateur",
+          "kind": "table",
+          "fields": [
+            "id",
+            "nom",
+            "email",
+            "objectif_carriere",
+            "date_creation",
+            "preferences_json"
+          ],
+          "startLine": 1,
+          "endLine": 8
+        },
+        {
+          "name": "competence",
+          "kind": "table",
+          "fields": [
+            "id",
+            "nom",
+            "niveau_actuel",
+            "niveau_cible",
+            "categorie"
+          ],
+          "startLine": 10,
+          "endLine": 16
+        },
+        {
+          "name": "objectif",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "titre",
+            "description",
+            "type",
+            "date_debut",
+            "date_cible",
+            "statut",
+            "priorite",
+            "motif_abandon",
+            "date_creation",
+            "date_maj"
+          ],
+          "startLine": 18,
+          "endLine": 31
+        },
+        {
+          "name": "jalon",
+          "kind": "table",
+          "fields": [
+            "id",
+            "objectif_id",
+            "libelle",
+            "fait",
+            "date_fait",
+            "ordre"
+          ],
+          "startLine": 33,
+          "endLine": 40
+        },
+        {
+          "name": "objectif_competence",
+          "kind": "table",
+          "fields": [
+            "objectif_id",
+            "competence_id"
+          ],
+          "startLine": 42,
+          "endLine": 46
+        },
+        {
+          "name": "defi",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "objectif_id",
+            "titre",
+            "description",
+            "categorie",
+            "statut",
+            "difficulte",
+            "date_creation",
+            "date_resolution",
+            "date_maj"
+          ],
+          "startLine": 48,
+          "endLine": 60
+        },
+        {
+          "name": "demarche",
+          "kind": "table",
+          "fields": [
+            "id",
+            "defi_id",
+            "description",
+            "date",
+            "resultat",
+            "notes",
+            "temps_passe_min"
+          ],
+          "startLine": 62,
+          "endLine": 70
+        },
+        {
+          "name": "methode",
+          "kind": "table",
+          "fields": [
+            "id",
+            "defi_id",
+            "demarche_id",
+            "nom",
+            "description",
+            "snippet",
+            "sources",
+            "validee",
+            "date_creation",
+            "date_maj"
+          ],
+          "startLine": 72,
+          "endLine": 83
+        },
+        {
+          "name": "tag",
+          "kind": "table",
+          "fields": [
+            "id",
+            "libelle"
+          ],
+          "startLine": 85,
+          "endLine": 88
+        },
+        {
+          "name": "defi_tag",
+          "kind": "table",
+          "fields": [
+            "defi_id",
+            "tag_id"
+          ],
+          "startLine": 90,
+          "endLine": 94
+        },
+        {
+          "name": "methode_tag",
+          "kind": "table",
+          "fields": [
+            "methode_id",
+            "tag_id"
+          ],
+          "startLine": 96,
+          "endLine": 100
+        },
+        {
+          "name": "notification",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "type",
+            "message",
+            "date_creation",
+            "lu",
+            "ref_type",
+            "ref_id",
+            "canal"
+          ],
+          "startLine": 102,
+          "endLine": 112
+        },
+        {
+          "name": "parametre",
+          "kind": "table",
+          "fields": [
+            "cle",
+            "valeur"
+          ],
+          "startLine": 114,
+          "endLine": 117
+        },
+        {
+          "name": "activite",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "type_action",
+            "entite",
+            "entite_id",
+            "date",
+            "details_json"
+          ],
+          "startLine": 119,
+          "endLine": 127
+        },
+        {
+          "name": "corbeille",
+          "kind": "table",
+          "fields": [
+            "id",
+            "table_source",
+            "entite_id",
+            "data_json",
+            "date_suppression"
+          ],
+          "startLine": 129,
+          "endLine": 135
+        },
+        {
+          "name": "idx_defi_statut",
+          "kind": "index",
+          "fields": [],
+          "startLine": 137,
+          "endLine": 137
+        },
+        {
+          "name": "idx_defi_objectif",
+          "kind": "index",
+          "fields": [],
+          "startLine": 138,
+          "endLine": 138
+        },
+        {
+          "name": "idx_demarche_defi",
+          "kind": "index",
+          "fields": [],
+          "startLine": 139,
+          "endLine": 139
+        },
+        {
+          "name": "idx_notification_lu",
+          "kind": "index",
+          "fields": [],
+          "startLine": 140,
+          "endLine": 140
+        },
+        {
+          "name": "idx_objectif_statut",
+          "kind": "index",
+          "fields": [],
+          "startLine": 141,
+          "endLine": 141
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 20
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V2__local_auth.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 7,
+      "nonEmptyLines": 7,
+      "definitions": [
+        {
+          "name": "idx_utilisateur_email",
+          "kind": "index",
+          "fields": [],
+          "startLine": 6,
+          "endLine": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "definitions": [
+        {
+          "name": "remembered_session",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "token_hash",
+            "expires_at"
+          ],
+          "startLine": 1,
+          "endLine": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V6__auth_hardening.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "definitions": [
+        {
+          "name": "idx_notification_weekly_recap",
+          "kind": "index",
+          "fields": [],
+          "startLine": 1,
+          "endLine": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    }
+  ]
+}

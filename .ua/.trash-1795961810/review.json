@@ -1,0 +1,35 @@
+{
+  "issues": [],
+  "warnings": [],
+  "stats": {
+    "totalNodes": 721,
+    "totalEdges": 1211,
+    "totalLayers": 8,
+    "tourSteps": 10,
+    "nodeTypes": {
+      "file": 129,
+      "class": 113,
+      "function": 444,
+      "pipeline": 2,
+      "table": 23,
+      "document": 5,
+      "service": 1,
+      "config": 4
+    },
+    "edgeTypes": {
+      "imports": 197,
+      "contains": 573,
+      "exports": 308,
+      "tested_by": 40,
+      "depends_on": 40,
+      "implements": 11,
+      "triggers": 5,
+      "defines_schema": 9,
+      "migrates": 5,
+      "related": 3,
+      "documents": 9,
+      "deploys": 6,
+      "configures": 5
+    }
+  }
+}

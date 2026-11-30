@@ -1,0 +1,1215 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "file",
+      "name": "ConnectionProvider.java",
+      "filePath": "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "summary": "Functional interface supplying short-lived JDBC connections to DAOs and services without coupling them to DatabaseManager.",
+      "tags": [
+        "config",
+        "jdbc",
+        "interface",
+        "connection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/config/ConnectionProvider.java:ConnectionProvider",
+      "type": "class",
+      "name": "ConnectionProvider",
+      "filePath": "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "lineRange": [
+        6,
+        9
+      ],
+      "summary": "ConnectionProvider (1 method, 4 lines): Functional interface supplying short-lived JDBC connections to DAOs and services without coupling them to DatabaseManager.",
+      "tags": [
+        "config",
+        "jdbc",
+        "interface",
+        "connection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "type": "file",
+      "name": "AuthDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "summary": "JDBC DAO managing local account credential hashes, progressive lockout counters, one-time recovery codes, and rotating remembered-device sessions.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "auth",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "class",
+      "name": "AuthDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        10,
+        290
+      ],
+      "summary": "AuthDaoJdbc (16 methods, 281 lines): JDBC DAO managing local account credential hashes, progressive lockout counters, one-time recovery codes, and rotating remembered-device sessions.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "auth",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "function",
+      "name": "AuthDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Method AuthDaoJdbc(connection) in AuthDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:hasRegisteredAccount",
+      "type": "function",
+      "name": "hasRegisteredAccount",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        17,
+        27
+      ],
+      "summary": "Method hasRegisteredAccount() in AuthDaoJdbc (11 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:findSecurityState",
+      "type": "function",
+      "name": "findSecurityState",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        29,
+        50
+      ],
+      "summary": "Method findSecurityState(email) in AuthDaoJdbc (22 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordSuccessfulLogin",
+      "type": "function",
+      "name": "recordSuccessfulLogin",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        52,
+        59
+      ],
+      "summary": "Method recordSuccessfulLogin(email, now) in AuthDaoJdbc (8 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordFailedAttempt",
+      "type": "function",
+      "name": "recordFailedAttempt",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        61,
+        85
+      ],
+      "summary": "Method recordFailedAttempt(email, lockAfterFiveFailures, lockAfterSixFailures, lockAfterSevenFailures, lockAfterEightFailures, lockAfterNineOrMoreFailures) in AuthDaoJdbc (25 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:register",
+      "type": "function",
+      "name": "register",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        87,
+        124
+      ],
+      "summary": "Method register(name, email, career, passwordHash, passwordSalt, iterations, recoveryHash, recoverySalt) in AuthDaoJdbc (38 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updatePassword",
+      "type": "function",
+      "name": "updatePassword",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        126,
+        147
+      ],
+      "summary": "Method updatePassword(email, passwordHash, passwordSalt, iterations) in AuthDaoJdbc (22 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:upgradePasswordHash",
+      "type": "function",
+      "name": "upgradePasswordHash",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        149,
+        159
+      ],
+      "summary": "Method upgradePasswordHash(email, passwordHash, passwordSalt, iterations) in AuthDaoJdbc (11 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:resetPassword",
+      "type": "function",
+      "name": "resetPassword",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        161,
+        193
+      ],
+      "summary": "Method resetPassword(email, passwordHash, passwordSalt, iterations, recoveryHash, recoverySalt, expectedRecoveryHash) in AuthDaoJdbc (33 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updateRecoveryCode",
+      "type": "function",
+      "name": "updateRecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        195,
+        203
+      ],
+      "summary": "Method updateRecoveryCode(email, recoveryHash, recoverySalt) in AuthDaoJdbc (9 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:createRememberedSession",
+      "type": "function",
+      "name": "createRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        205,
+        212
+      ],
+      "summary": "Method createRememberedSession(email, tokenHash, expiresAt) in AuthDaoJdbc (8 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:rotateRememberedSession",
+      "type": "function",
+      "name": "rotateRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        214,
+        243
+      ],
+      "summary": "Method rotateRememberedSession(oldTokenHash, replacementHash, now, expiresAt) in AuthDaoJdbc (30 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:revokeRememberedSession",
+      "type": "function",
+      "name": "revokeRememberedSession",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        245,
+        248
+      ],
+      "summary": "Method revokeRememberedSession() in AuthDaoJdbc (4 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:executeUpdate",
+      "type": "function",
+      "name": "executeUpdate",
+      "filePath": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "lineRange": [
+        250,
+        266
+      ],
+      "summary": "Method executeUpdate(sql, message) in AuthDaoJdbc (17 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "type": "file",
+      "name": "CompetenceDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of CompetenceDao providing CRUD operations on the competence table via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "competence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "class",
+      "name": "CompetenceDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        14,
+        128
+      ],
+      "summary": "CompetenceDaoJdbc (9 methods, 115 lines): SQLite JDBC implementation of CompetenceDao providing CRUD operations on the competence table via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "competence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "function",
+      "name": "CompetenceDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        17,
+        19
+      ],
+      "summary": "Method CompetenceDaoJdbc(connection) in CompetenceDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        25,
+        48
+      ],
+      "summary": "Method create(competence) in CompetenceDaoJdbc (24 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        50,
+        63
+      ],
+      "summary": "Method findAll() in CompetenceDaoJdbc (14 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        65,
+        78
+      ],
+      "summary": "Method findById(id) in CompetenceDaoJdbc (14 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        80,
+        98
+      ],
+      "summary": "Method update(competence) in CompetenceDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "lineRange": [
+        100,
+        111
+      ],
+      "summary": "Method delete(id) in CompetenceDaoJdbc (12 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "type": "file",
+      "name": "JdbcConnectionAccess.java",
+      "filePath": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "summary": "Package-private helper unifying borrowed-connection and short-lived provider-connection execution with transaction commit/rollback support.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "transactions",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:JdbcConnectionAccess",
+      "type": "class",
+      "name": "JdbcConnectionAccess",
+      "filePath": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "lineRange": [
+        8,
+        103
+      ],
+      "summary": "JdbcConnectionAccess (8 methods, 96 lines): Package-private helper unifying borrowed-connection and short-lived provider-connection execution with transaction commit/rollback support.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "transactions",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:transaction",
+      "type": "function",
+      "name": "transaction",
+      "filePath": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "lineRange": [
+        30,
+        59
+      ],
+      "summary": "Method transaction(errorMessage, operation) in JdbcConnectionAccess (30 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:execute",
+      "type": "function",
+      "name": "execute",
+      "filePath": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "lineRange": [
+        70,
+        87
+      ],
+      "summary": "Method execute(connection, errorMessage, write, operation, rollbackOnFailure) in JdbcConnectionAccess (18 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "type": "file",
+      "name": "MethodeDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of MethodeDao performing user-scoped CRUD on reusable methods joined against challenge ownership.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "methods"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "class",
+      "name": "MethodeDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        16,
+        175
+      ],
+      "summary": "MethodeDaoJdbc (9 methods, 160 lines): SQLite JDBC implementation of MethodeDao performing user-scoped CRUD on reusable methods joined against challenge ownership.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "methods"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "function",
+      "name": "MethodeDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        19,
+        21
+      ],
+      "summary": "Method MethodeDaoJdbc(connection) in MethodeDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        27,
+        69
+      ],
+      "summary": "Method create(userId, methode) in MethodeDaoJdbc (43 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findAllForUser",
+      "type": "function",
+      "name": "findAllForUser",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        71,
+        88
+      ],
+      "summary": "Method findAllForUser(userId) in MethodeDaoJdbc (18 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        90,
+        106
+      ],
+      "summary": "Method findById(userId, id) in MethodeDaoJdbc (17 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        108,
+        127
+      ],
+      "summary": "Method update(userId, methode) in MethodeDaoJdbc (20 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        129,
+        144
+      ],
+      "summary": "Method delete(userId, id) in MethodeDaoJdbc (16 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:bind",
+      "type": "function",
+      "name": "bind",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        146,
+        158
+      ],
+      "summary": "Method bind(statement, methode) in MethodeDaoJdbc (13 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:map",
+      "type": "function",
+      "name": "map",
+      "filePath": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "lineRange": [
+        160,
+        174
+      ],
+      "summary": "Method map(result) in MethodeDaoJdbc (15 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "target": "class:src/main/java/com/skilltrack/config/ConnectionProvider.java:ConnectionProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "target": "class:src/main/java/com/skilltrack/config/ConnectionProvider.java:ConnectionProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:AuthDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:hasRegisteredAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:hasRegisteredAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:findSecurityState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:findSecurityState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordSuccessfulLogin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordSuccessfulLogin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordFailedAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:recordFailedAttempt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:register",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:register",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updatePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updatePassword",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:upgradePasswordHash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:upgradePasswordHash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:resetPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:resetPassword",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updateRecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:updateRecoveryCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:createRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:createRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:rotateRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:rotateRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:revokeRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:revokeRememberedSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java:executeUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/CompetenceDao.java:CompetenceDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:CompetenceDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "target": "class:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:JdbcConnectionAccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "target": "function:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:transaction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "target": "function:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java:execute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/MethodeDao.java:MethodeDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:MethodeDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findAllForUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findAllForUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:bind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java:map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

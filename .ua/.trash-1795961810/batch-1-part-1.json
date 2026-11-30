@@ -1,0 +1,2014 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "file",
+      "name": "Main.java",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "summary": "Application entry point booting FlatLaf theming, prompting for the SQLCipher database passphrase, running Flyway initialization in a SwingWorker, executing the auth/remembered-session loop, and launching MainFrame.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "swing",
+        "lifecycle",
+        "sqlcipher"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses SwingWorker for background DB initialization and Java records for internal StartupState and GlobalExceptionHandler."
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "class",
+      "name": "Main",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "lineRange": [
+        24,
+        204
+      ],
+      "summary": "Main (6 methods, 181 lines): Application entry point booting FlatLaf theming, prompting for the SQLCipher database passphrase, running Flyway initialization in a SwingWorker, executing the auth/remembered-session loop, and launching MainFrame.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "swing",
+        "lifecycle"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "function",
+      "name": "Main",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "lineRange": [
+        27,
+        27
+      ],
+      "summary": "Method Main() in Main (1 lines).",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/Main.java:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "lineRange": [
+        29,
+        38
+      ],
+      "summary": "Method main(args) in Main (10 lines).",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/Main.java:showStartupSplash",
+      "type": "function",
+      "name": "showStartupSplash",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "lineRange": [
+        40,
+        161
+      ],
+      "summary": "Method showStartupSplash() in Main (122 lines).",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/Main.java:hasEncryptedBackup",
+      "type": "function",
+      "name": "hasEncryptedBackup",
+      "filePath": "src/main/java/com/skilltrack/Main.java",
+      "lineRange": [
+        176,
+        186
+      ],
+      "summary": "Method hasEncryptedBackup() in Main (11 lines).",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "file",
+      "name": "AppPaths.java",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "summary": "Resolves OS-specific SkillTrack application data, database, backup, and log directories (%APPDATA% on Windows, XDG data home on Linux) and ensures directory creation.",
+      "tags": [
+        "config",
+        "filesystem",
+        "paths",
+        "cross-platform"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "class",
+      "name": "AppPaths",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "lineRange": [
+        6,
+        43
+      ],
+      "summary": "AppPaths (4 methods, 38 lines): Resolves OS-specific SkillTrack application data, database, backup, and log directories (%APPDATA% on Windows, XDG data home on Linux) and ensures directory creation.",
+      "tags": [
+        "config",
+        "filesystem",
+        "paths",
+        "cross-platform"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "function",
+      "name": "AppPaths",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "lineRange": [
+        7,
+        7
+      ],
+      "summary": "Method AppPaths() in AppPaths (1 lines).",
+      "tags": [
+        "config",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/AppPaths.java:dataDirectory",
+      "type": "function",
+      "name": "dataDirectory",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "lineRange": [
+        9,
+        20
+      ],
+      "summary": "Method dataDirectory() in AppPaths (12 lines).",
+      "tags": [
+        "config",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/AppPaths.java:databaseFile",
+      "type": "function",
+      "name": "databaseFile",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "lineRange": [
+        22,
+        24
+      ],
+      "summary": "Method databaseFile() in AppPaths (3 lines).",
+      "tags": [
+        "config",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/AppPaths.java:ensureDirectories",
+      "type": "function",
+      "name": "ensureDirectories",
+      "filePath": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "lineRange": [
+        26,
+        42
+      ],
+      "summary": "Method ensureDirectories() in AppPaths (17 lines).",
+      "tags": [
+        "config",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "file",
+      "name": "DatabaseEncryption.java",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "summary": "Configures SQLCipher v4 AES-256 connection properties, enforces 14-character passphrase validation, detects plaintext SQLite headers, and migrates legacy plaintext databases and backups to encrypted format.",
+      "tags": [
+        "security",
+        "crypto",
+        "sqlcipher",
+        "sqlite",
+        "migration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "class",
+      "name": "DatabaseEncryption",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        18,
+        203
+      ],
+      "summary": "DatabaseEncryption (16 methods, 186 lines): Configures SQLCipher v4 AES-256 connection properties, enforces 14-character passphrase validation, detects plaintext SQLite headers, and migrates legacy plaintext databases and backups to encrypted format.",
+      "tags": [
+        "security",
+        "crypto",
+        "sqlcipher",
+        "sqlite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "function",
+      "name": "DatabaseEncryption",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        23,
+        23
+      ],
+      "summary": "Method DatabaseEncryption() in DatabaseEncryption (1 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validatePassphrase",
+      "type": "function",
+      "name": "validatePassphrase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        25,
+        29
+      ],
+      "summary": "Method validatePassphrase(passphrase) in DatabaseEncryption (5 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:isPlaintextDatabase",
+      "type": "function",
+      "name": "isPlaintextDatabase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        31,
+        38
+      ],
+      "summary": "Method isPlaintextDatabase(path) in DatabaseEncryption (8 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptedConfig",
+      "type": "function",
+      "name": "encryptedConfig",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        40,
+        44
+      ],
+      "summary": "Method encryptedConfig(passphrase) in DatabaseEncryption (5 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:plaintextConfig",
+      "type": "function",
+      "name": "plaintextConfig",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        46,
+        50
+      ],
+      "summary": "Method plaintextConfig() in DatabaseEncryption (5 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openEncrypted",
+      "type": "function",
+      "name": "openEncrypted",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        58,
+        60
+      ],
+      "summary": "Method openEncrypted(database, passphrase) in DatabaseEncryption (3 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openPlaintext",
+      "type": "function",
+      "name": "openPlaintext",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        62,
+        64
+      ],
+      "summary": "Method openPlaintext(database) in DatabaseEncryption (3 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:dataSource",
+      "type": "function",
+      "name": "dataSource",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        66,
+        70
+      ],
+      "summary": "Method dataSource(database, config) in DatabaseEncryption (5 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyDatabase",
+      "type": "function",
+      "name": "encryptLegacyDatabase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        72,
+        104
+      ],
+      "summary": "Method encryptLegacyDatabase(database, passphrase) in DatabaseEncryption (33 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyBackup",
+      "type": "function",
+      "name": "encryptLegacyBackup",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        106,
+        125
+      ],
+      "summary": "Method encryptLegacyBackup(backup, passphrase) in DatabaseEncryption (20 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validateEncryptedDatabase",
+      "type": "function",
+      "name": "validateEncryptedDatabase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        127,
+        141
+      ],
+      "summary": "Method validateEncryptedDatabase(database, passphrase) in DatabaseEncryption (15 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:moveReplacing",
+      "type": "function",
+      "name": "moveReplacing",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        143,
+        153
+      ],
+      "summary": "Method moveReplacing(source, destination) in DatabaseEncryption (11 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:deleteSidecars",
+      "type": "function",
+      "name": "deleteSidecars",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        155,
+        166
+      ],
+      "summary": "Method deleteSidecars(database) in DatabaseEncryption (12 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:deleteTemporaryDatabases",
+      "type": "function",
+      "name": "deleteTemporaryDatabases",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        168,
+        187
+      ],
+      "summary": "Method deleteTemporaryDatabases() in DatabaseEncryption (20 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:restrictFilePermissions",
+      "type": "function",
+      "name": "restrictFilePermissions",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "lineRange": [
+        189,
+        202
+      ],
+      "summary": "Method restrictFilePermissions(path) in DatabaseEncryption (14 lines).",
+      "tags": [
+        "security",
+        "crypto",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "file",
+      "name": "DatabaseManager.java",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "summary": "Singleton database lifecycle coordinator managing SQLCipher connections, WAL/foreign-key PRAGMAs, Flyway schema migrations, managed backups, and scheduled or portable backup restores.",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "database",
+        "backup",
+        "flyway"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "class",
+      "name": "DatabaseManager",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        10,
+        427
+      ],
+      "summary": "DatabaseManager (22 methods, 418 lines): Singleton database lifecycle coordinator managing SQLCipher connections, WAL/foreign-key PRAGMAs, Flyway schema migrations, managed backups, and scheduled or portable backup restores.",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "database",
+        "backup"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "function",
+      "name": "DatabaseManager",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        17,
+        22
+      ],
+      "summary": "Method DatabaseManager(databasePath, backupDirectory, passphrase) in DatabaseManager (6 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getInstance",
+      "type": "function",
+      "name": "getInstance",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        30,
+        39
+      ],
+      "summary": "Method getInstance(passphrase) in DatabaseManager (10 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forPath",
+      "type": "function",
+      "name": "forPath",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        41,
+        43
+      ],
+      "summary": "Method forPath(path) in DatabaseManager (3 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forEncryptedPath",
+      "type": "function",
+      "name": "forEncryptedPath",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        45,
+        50
+      ],
+      "summary": "Method forEncryptedPath(path, passphrase) in DatabaseManager (6 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:initialize",
+      "type": "function",
+      "name": "initialize",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        52,
+        96
+      ],
+      "summary": "Method initialize() in DatabaseManager (45 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:scheduleRestore",
+      "type": "function",
+      "name": "scheduleRestore",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        98,
+        130
+      ],
+      "summary": "Method scheduleRestore(backup) in DatabaseManager (33 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getConnection",
+      "type": "function",
+      "name": "getConnection",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        132,
+        135
+      ],
+      "summary": "Method getConnection() in DatabaseManager (4 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFrom",
+      "type": "function",
+      "name": "restoreFrom",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        137,
+        186
+      ],
+      "summary": "Method restoreFrom(backup) in DatabaseManager (50 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFromEncryptedBackup",
+      "type": "function",
+      "name": "restoreFromEncryptedBackup",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        188,
+        237
+      ],
+      "summary": "Method restoreFromEncryptedBackup(backup, backupPassphrase) in DatabaseManager (50 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:openConnection",
+      "type": "function",
+      "name": "openConnection",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        239,
+        252
+      ],
+      "summary": "Method openConnection() in DatabaseManager (14 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:applyPendingRestore",
+      "type": "function",
+      "name": "applyPendingRestore",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        254,
+        284
+      ],
+      "summary": "Method applyPendingRestore() in DatabaseManager (31 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:rollbackPendingRestore",
+      "type": "function",
+      "name": "rollbackPendingRestore",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        286,
+        309
+      ],
+      "summary": "Method rollbackPendingRestore(pendingRestore, cause) in DatabaseManager (24 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:checkpointDatabase",
+      "type": "function",
+      "name": "checkpointDatabase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        321,
+        332
+      ],
+      "summary": "Method checkpointDatabase(path) in DatabaseManager (12 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:createBackup",
+      "type": "function",
+      "name": "createBackup",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        340,
+        344
+      ],
+      "summary": "Method createBackup() in DatabaseManager (5 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forgetPassphrase",
+      "type": "function",
+      "name": "forgetPassphrase",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        346,
+        358
+      ],
+      "summary": "Method forgetPassphrase() in DatabaseManager (13 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:migrateLegacyData",
+      "type": "function",
+      "name": "migrateLegacyData",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        372,
+        417
+      ],
+      "summary": "Method migrateLegacyData() in DatabaseManager (46 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:close",
+      "type": "function",
+      "name": "close",
+      "filePath": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "lineRange": [
+        419,
+        426
+      ],
+      "summary": "Method close() in DatabaseManager (8 lines).",
+      "tags": [
+        "singleton",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "type": "file",
+      "name": "PrivateFilePermissions.java",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "summary": "Applies owner-only POSIX permissions (600/700) to private application files and directories, acting as a no-op on non-POSIX filesystems such as Windows.",
+      "tags": [
+        "security",
+        "filesystem",
+        "posix",
+        "permissions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "class",
+      "name": "PrivateFilePermissions",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "lineRange": [
+        9,
+        49
+      ],
+      "summary": "PrivateFilePermissions (4 methods, 41 lines): Applies owner-only POSIX permissions (600/700) to private application files and directories, acting as a no-op on non-POSIX filesystems such as Windows.",
+      "tags": [
+        "security",
+        "filesystem",
+        "posix",
+        "permissions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "function",
+      "name": "PrivateFilePermissions",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "lineRange": [
+        18,
+        18
+      ],
+      "summary": "Method PrivateFilePermissions() in PrivateFilePermissions (1 lines).",
+      "tags": [
+        "security",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictFile",
+      "type": "function",
+      "name": "restrictFile",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Method restrictFile(path) in PrivateFilePermissions (3 lines).",
+      "tags": [
+        "security",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictDirectory",
+      "type": "function",
+      "name": "restrictDirectory",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "lineRange": [
+        24,
+        26
+      ],
+      "summary": "Method restrictDirectory(path) in PrivateFilePermissions (3 lines).",
+      "tags": [
+        "security",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrict",
+      "type": "function",
+      "name": "restrict",
+      "filePath": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "lineRange": [
+        28,
+        48
+      ],
+      "summary": "Method restrict(path, permissions, directory) in PrivateFilePermissions (21 lines).",
+      "tags": [
+        "security",
+        "filesystem",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "type": "file",
+      "name": "FileJournalChannel.java",
+      "filePath": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "summary": "Notification channel that appends newline-escaped, timestamped reminder entries to a local UTF-8 journal file.",
+      "tags": [
+        "notification",
+        "channel",
+        "logging",
+        "io"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "class",
+      "name": "FileJournalChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "lineRange": [
+        8,
+        35
+      ],
+      "summary": "FileJournalChannel (4 methods, 28 lines): Notification channel that appends newline-escaped, timestamped reminder entries to a local UTF-8 journal file.",
+      "tags": [
+        "notification",
+        "channel",
+        "logging",
+        "io"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "function",
+      "name": "FileJournalChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "lineRange": [
+        11,
+        13
+      ],
+      "summary": "Method FileJournalChannel() in FileJournalChannel (3 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:name",
+      "type": "function",
+      "name": "name",
+      "filePath": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "lineRange": [
+        19,
+        21
+      ],
+      "summary": "Method name() in FileJournalChannel (3 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "lineRange": [
+        23,
+        34
+      ],
+      "summary": "Method send(message) in FileJournalChannel (12 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "type": "file",
+      "name": "BackupService.java",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "summary": "Creates integrity-verified encrypted SQLite snapshots via VACUUM INTO, lists available backups, and enforces a 30-day retention rotation policy.",
+      "tags": [
+        "service",
+        "backup",
+        "sqlite",
+        "maintenance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "class",
+      "name": "BackupService",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        13,
+        152
+      ],
+      "summary": "BackupService (9 methods, 140 lines): Creates integrity-verified encrypted SQLite snapshots via VACUUM INTO, lists available backups, and enforces a 30-day retention rotation policy.",
+      "tags": [
+        "service",
+        "backup",
+        "sqlite",
+        "maintenance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "function",
+      "name": "BackupService",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        27,
+        31
+      ],
+      "summary": "Method BackupService(source, backupDirectory, passphrase) in BackupService (5 lines).",
+      "tags": [
+        "service",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/BackupService.java:createBackup",
+      "type": "function",
+      "name": "createBackup",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        33,
+        72
+      ],
+      "summary": "Method createBackup() in BackupService (40 lines).",
+      "tags": [
+        "service",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/BackupService.java:rotate",
+      "type": "function",
+      "name": "rotate",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        84,
+        101
+      ],
+      "summary": "Method rotate() in BackupService (18 lines).",
+      "tags": [
+        "service",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/BackupService.java:backups",
+      "type": "function",
+      "name": "backups",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        103,
+        110
+      ],
+      "summary": "Method backups() in BackupService (8 lines).",
+      "tags": [
+        "service",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/BackupService.java:validateBackup",
+      "type": "function",
+      "name": "validateBackup",
+      "filePath": "src/main/java/com/skilltrack/service/BackupService.java",
+      "lineRange": [
+        116,
+        151
+      ],
+      "summary": "Method validateBackup(backup, passphrase) in BackupService (36 lines).",
+      "tags": [
+        "service",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "class:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "class:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:Main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:showStartupSplash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/Main.java",
+      "target": "function:src/main/java/com/skilltrack/Main.java:hasEncryptedBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "class:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "class:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:AppPaths",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:dataDirectory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:dataDirectory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:databaseFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:databaseFile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:ensureDirectories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "target": "function:src/main/java/com/skilltrack/config/AppPaths.java:ensureDirectories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "class:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "class:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:DatabaseEncryption",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validatePassphrase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validatePassphrase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:isPlaintextDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:isPlaintextDatabase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptedConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptedConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:plaintextConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:plaintextConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openEncrypted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openEncrypted",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openPlaintext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:openPlaintext",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:dataSource",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:dataSource",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyDatabase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:encryptLegacyBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validateEncryptedDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:validateEncryptedDatabase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:moveReplacing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:deleteSidecars",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:deleteSidecars",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:deleteTemporaryDatabases",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:restrictFilePermissions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseEncryption.java:restrictFilePermissions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "table:src/main/resources/db/migration/V1__init.sql",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "file:src/test/java/com/skilltrack/config/DatabaseManagerTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "class:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "class:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:DatabaseManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getInstance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getInstance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forPath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forPath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forEncryptedPath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forEncryptedPath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:initialize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:initialize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:scheduleRestore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:scheduleRestore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getConnection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:getConnection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFrom",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFrom",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFromEncryptedBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:restoreFromEncryptedBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:openConnection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:openConnection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:applyPendingRestore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:rollbackPendingRestore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:checkpointDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:createBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:createBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forgetPassphrase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:forgetPassphrase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:migrateLegacyData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:close",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "target": "function:src/main/java/com/skilltrack/config/DatabaseManager.java:close",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "class:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "class:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:PrivateFilePermissions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictFile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictDirectory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrictDirectory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "target": "function:src/main/java/com/skilltrack/config/PrivateFilePermissions.java:restrict",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "file:src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:FileJournalChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:name",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/FileJournalChannel.java:send",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "class:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "class:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:BackupService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:createBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:createBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:rotate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:backups",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:backups",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:validateBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "target": "function:src/main/java/com/skilltrack/service/BackupService.java:validateBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,1216 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "type": "file",
+      "name": "TelegramChannel.java",
+      "filePath": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "summary": "Telegram Bot API notification channel sending HTTPS POST JSON payloads via Java HttpClient and Jackson.",
+      "tags": [
+        "notification",
+        "channel",
+        "telegram",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "class",
+      "name": "TelegramChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "lineRange": [
+        10,
+        45
+      ],
+      "summary": "TelegramChannel (3 methods, 36 lines): Telegram Bot API notification channel sending HTTPS POST JSON payloads via Java HttpClient and Jackson.",
+      "tags": [
+        "notification",
+        "channel",
+        "telegram",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "function",
+      "name": "TelegramChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "lineRange": [
+        15,
+        18
+      ],
+      "summary": "Method TelegramChannel(token, chatId) in TelegramChannel (4 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:name",
+      "type": "function",
+      "name": "name",
+      "filePath": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Method name() in TelegramChannel (3 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "lineRange": [
+        24,
+        44
+      ],
+      "summary": "Method send(message) in TelegramChannel (21 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "type": "file",
+      "name": "AppIcon.java",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "summary": "Vector javax.swing.Icon renderer programmatically painting 29 scalable UI glyphs via Java2D Graphics2D.",
+      "tags": [
+        "ui",
+        "swing",
+        "icons",
+        "graphics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "class",
+      "name": "AppIcon",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        15,
+        334
+      ],
+      "summary": "AppIcon (31 methods, 320 lines): Vector javax.swing.Icon renderer programmatically painting 29 scalable UI glyphs via Java2D Graphics2D.",
+      "tags": [
+        "ui",
+        "swing",
+        "icons",
+        "graphics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "function",
+      "name": "AppIcon",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        52,
+        56
+      ],
+      "summary": "Method AppIcon(name, color, size) in AppIcon (5 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconWidth",
+      "type": "function",
+      "name": "getIconWidth",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        62,
+        65
+      ],
+      "summary": "Method getIconWidth() in AppIcon (4 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconHeight",
+      "type": "function",
+      "name": "getIconHeight",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        67,
+        70
+      ],
+      "summary": "Method getIconHeight() in AppIcon (4 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:paintIcon",
+      "type": "function",
+      "name": "paintIcon",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        72,
+        117
+      ],
+      "summary": "Method paintIcon(component, graphics, x, y) in AppIcon (46 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:goal",
+      "type": "function",
+      "name": "goal",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        133,
+        143
+      ],
+      "summary": "Method goal(g) in AppIcon (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:notification",
+      "type": "function",
+      "name": "notification",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        160,
+        169
+      ],
+      "summary": "Method notification(g) in AppIcon (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:settings",
+      "type": "function",
+      "name": "settings",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        171,
+        185
+      ],
+      "summary": "Method settings(g) in AppIcon (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:edit",
+      "type": "function",
+      "name": "edit",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        246,
+        255
+      ],
+      "summary": "Method edit(g) in AppIcon (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppIcon.java:sun",
+      "type": "function",
+      "name": "sun",
+      "filePath": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "lineRange": [
+        312,
+        323
+      ],
+      "summary": "Method sun(g) in AppIcon (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "type": "file",
+      "name": "AppLogo.java",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "summary": "Branding utility loading classpath logo images into circular Swing icons and multi-resolution window icon lists.",
+      "tags": [
+        "ui",
+        "branding",
+        "images",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "class",
+      "name": "AppLogo",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        14,
+        69
+      ],
+      "summary": "AppLogo (6 methods, 56 lines): Branding utility loading classpath logo images into circular Swing icons and multi-resolution window icon lists.",
+      "tags": [
+        "ui",
+        "branding",
+        "images",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "function",
+      "name": "AppLogo",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        17,
+        17
+      ],
+      "summary": "Method AppLogo() in AppLogo (1 lines).",
+      "tags": [
+        "ui",
+        "branding",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppLogo.java:loadImage",
+      "type": "function",
+      "name": "loadImage",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        23,
+        29
+      ],
+      "summary": "Method loadImage(resource) in AppLogo (7 lines).",
+      "tags": [
+        "ui",
+        "branding",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createWindowIcons",
+      "type": "function",
+      "name": "createWindowIcons",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        31,
+        36
+      ],
+      "summary": "Method createWindowIcons() in AppLogo (6 lines).",
+      "tags": [
+        "ui",
+        "branding",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createIcon",
+      "type": "function",
+      "name": "createIcon",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        38,
+        57
+      ],
+      "summary": "Method createIcon(size) in AppLogo (20 lines).",
+      "tags": [
+        "ui",
+        "branding",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AppLogo.java:resize",
+      "type": "function",
+      "name": "resize",
+      "filePath": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "lineRange": [
+        59,
+        68
+      ],
+      "summary": "Method resize(source, width, height) in AppLogo (10 lines).",
+      "tags": [
+        "ui",
+        "branding",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "type": "file",
+      "name": "DialogFocus.java",
+      "filePath": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "summary": "Package-private Swing helper attaching a WindowListener to raise modal dialogs to the foreground when opened.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/DialogFocus.java:DialogFocus",
+      "type": "class",
+      "name": "DialogFocus",
+      "filePath": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "lineRange": [
+        7,
+        20
+      ],
+      "summary": "DialogFocus (2 methods, 14 lines): Package-private Swing helper attaching a WindowListener to raise modal dialogs to the foreground when opened.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DialogFocus.java:bringToFrontOnShow",
+      "type": "function",
+      "name": "bringToFrontOnShow",
+      "filePath": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "lineRange": [
+        10,
+        19
+      ],
+      "summary": "Method bringToFrontOnShow(window) in DialogFocus (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "file",
+      "name": "Messages.java",
+      "filePath": "src/main/java/com/skilltrack/ui/Messages.java",
+      "summary": "Package-private localization facade loading French/English ResourceBundles backed by Java Preferences with live switching.",
+      "tags": [
+        "ui",
+        "i18n",
+        "localization",
+        "preferences"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/Messages.java:Messages",
+      "type": "class",
+      "name": "Messages",
+      "filePath": "src/main/java/com/skilltrack/ui/Messages.java",
+      "lineRange": [
+        10,
+        69
+      ],
+      "summary": "Messages (9 methods, 60 lines): Package-private localization facade loading French/English ResourceBundles backed by Java Preferences with live switching.",
+      "tags": [
+        "ui",
+        "i18n",
+        "localization",
+        "preferences"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/Messages.java:navigationKey",
+      "type": "function",
+      "name": "navigationKey",
+      "filePath": "src/main/java/com/skilltrack/ui/Messages.java",
+      "lineRange": [
+        57,
+        68
+      ],
+      "summary": "Method navigationKey(screen) in Messages (12 lines).",
+      "tags": [
+        "ui",
+        "i18n",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "type": "file",
+      "name": "PasswordVisibilityControl.java",
+      "filePath": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "summary": "Swing factory creating accessible show/hide toggle buttons paired with JPasswordField echo characters.",
+      "tags": [
+        "ui",
+        "swing",
+        "security",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java:PasswordVisibilityControl",
+      "type": "class",
+      "name": "PasswordVisibilityControl",
+      "filePath": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "lineRange": [
+        6,
+        32
+      ],
+      "summary": "PasswordVisibilityControl (3 methods, 27 lines): Swing factory creating accessible show/hide toggle buttons paired with JPasswordField echo characters.",
+      "tags": [
+        "ui",
+        "swing",
+        "security",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java:attach",
+      "type": "function",
+      "name": "attach",
+      "filePath": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "lineRange": [
+        13,
+        31
+      ],
+      "summary": "Method attach(field, showKey, hideKey) in PasswordVisibilityControl (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/UiColors.java",
+      "type": "file",
+      "name": "UiColors.java",
+      "filePath": "src/main/java/com/skilltrack/ui/UiColors.java",
+      "summary": "Theme color palette constants paired with a WCAG relative-luminance contrast ratio calculator.",
+      "tags": [
+        "ui",
+        "theming",
+        "accessibility",
+        "colors"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/UiColors.java:UiColors",
+      "type": "class",
+      "name": "UiColors",
+      "filePath": "src/main/java/com/skilltrack/ui/UiColors.java",
+      "lineRange": [
+        5,
+        32
+      ],
+      "summary": "UiColors (5 methods, 28 lines): Theme color palette constants paired with a WCAG relative-luminance contrast ratio calculator.",
+      "tags": [
+        "ui",
+        "theming",
+        "accessibility",
+        "colors"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "type": "file",
+      "name": "HtmlSanitizer.java",
+      "filePath": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "summary": "Static HTML entity escaper for &, <, >, \", and single quotes; currently unused in production code.",
+      "tags": [
+        "utility",
+        "security",
+        "sanitization",
+        "dead-code"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "class",
+      "name": "HtmlSanitizer",
+      "filePath": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "lineRange": [
+        3,
+        15
+      ],
+      "summary": "HtmlSanitizer (2 methods, 13 lines): Static HTML entity escaper for &, <, >, \", and single quotes; currently unused in production code.",
+      "tags": [
+        "utility",
+        "security",
+        "sanitization",
+        "dead-code"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "function",
+      "name": "HtmlSanitizer",
+      "filePath": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "lineRange": [
+        4,
+        4
+      ],
+      "summary": "Method HtmlSanitizer() in HtmlSanitizer (1 lines).",
+      "tags": [
+        "utility",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:escape",
+      "type": "function",
+      "name": "escape",
+      "filePath": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "lineRange": [
+        6,
+        14
+      ],
+      "summary": "Method escape(value) in HtmlSanitizer (9 lines).",
+      "tags": [
+        "utility",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "type": "file",
+      "name": "FileJournalChannelTest.java",
+      "filePath": "src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "summary": "Unit test verifying FileJournalChannel creates parent directories and escapes embedded newlines when logging.",
+      "tags": [
+        "test",
+        "unit-test",
+        "notification",
+        "io"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "type": "file",
+      "name": "NotificationDeliveryServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "summary": "Unit test confirming NotificationDeliveryService delivers messages to an enabled FileJournalChannel without failures.",
+      "tags": [
+        "test",
+        "unit-test",
+        "notification",
+        "dispatch"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java:onlySendsThroughEnabledChannels",
+      "type": "function",
+      "name": "onlySendsThroughEnabledChannels",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "lineRange": [
+        13,
+        24
+      ],
+      "summary": "Method onlySendsThroughEnabledChannels() in NotificationDeliveryServiceTest (12 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "type": "file",
+      "name": "NotificationSettingsStoreTest.java",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "summary": "Security test suite verifying default notification settings, encrypted credential persistence, toString redaction, and POSIX permissions.",
+      "tags": [
+        "test",
+        "security",
+        "notification",
+        "crypto"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:NotificationSettingsStoreTest",
+      "type": "class",
+      "name": "NotificationSettingsStoreTest",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "lineRange": [
+        10,
+        75
+      ],
+      "summary": "NotificationSettingsStoreTest (2 methods, 66 lines): Security test suite verifying default notification settings, encrypted credential persistence, toString redaction, and POSIX permissions.",
+      "tags": [
+        "test",
+        "security",
+        "notification",
+        "crypto"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+      "type": "function",
+      "name": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "lineRange": [
+        13,
+        24
+      ],
+      "summary": "Method loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration() in NotificationSettingsStoreTest (12 lines).",
+      "tags": [
+        "test",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+      "type": "function",
+      "name": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+      "filePath": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "lineRange": [
+        26,
+        74
+      ],
+      "summary": "Method savesAndLoadsSettingsWithoutWritingCredentialsInPlainText() in NotificationSettingsStoreTest (49 lines).",
+      "tags": [
+        "test",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "type": "file",
+      "name": "RememberedSessionStoreTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "summary": "Security test suite verifying saving, loading, POSIX owner-only permissions, and clearing of remembered-session tokens.",
+      "tags": [
+        "test",
+        "security",
+        "auth",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java:RememberedSessionStoreTest",
+      "type": "class",
+      "name": "RememberedSessionStoreTest",
+      "filePath": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "lineRange": [
+        10,
+        34
+      ],
+      "summary": "RememberedSessionStoreTest (1 method, 25 lines): Security test suite verifying saving, loading, POSIX owner-only permissions, and clearing of remembered-session tokens.",
+      "tags": [
+        "test",
+        "security",
+        "auth",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java:persistsTokenInOwnerOnlyFileAndCanClearIt",
+      "type": "function",
+      "name": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+      "filePath": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "lineRange": [
+        13,
+        33
+      ],
+      "summary": "Method persistsTokenInOwnerOnlyFileAndCanClearIt() in RememberedSessionStoreTest (21 lines).",
+      "tags": [
+        "test",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "class:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:TelegramChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:name",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/TelegramChannel.java:send",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "file:src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:AppIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconHeight",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:getIconHeight",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:paintIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:paintIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:goal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:notification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:edit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppIcon.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppIcon.java:sun",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "file:src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:AppLogo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:loadImage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:loadImage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createWindowIcons",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createWindowIcons",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:createIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AppLogo.java:resize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "target": "class:src/main/java/com/skilltrack/ui/DialogFocus.java:DialogFocus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DialogFocus.java:bringToFrontOnShow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "target": "file:src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "target": "class:src/main/java/com/skilltrack/ui/Messages.java:Messages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "target": "function:src/main/java/com/skilltrack/ui/Messages.java:navigationKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "target": "file:src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "target": "class:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java:PasswordVisibilityControl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "target": "function:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java:attach",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiColors.java",
+      "target": "file:src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiColors.java",
+      "target": "class:src/main/java/com/skilltrack/ui/UiColors.java:UiColors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "file:src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "class:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "class:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:HtmlSanitizer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:escape",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "target": "function:src/main/java/com/skilltrack/util/HtmlSanitizer.java:escape",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java:onlySendsThroughEnabledChannels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "target": "class:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:NotificationSettingsStoreTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "target": "function:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "target": "function:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java:savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java:RememberedSessionStoreTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java:persistsTokenInOwnerOnlyFileAndCanClearIt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/Main.java",
+      "language": "java",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/AppPaths.java",
+      "language": "java",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "language": "java",
+      "sizeLines": 203,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "language": "java",
+      "sizeLines": 427,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "language": "java",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "language": "java",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/BackupService.java",
+      "language": "java",
+      "sizeLines": 152,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "language": "java",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "language": "java",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "language": "java",
+      "sizeLines": 848,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "language": "java",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "language": "java",
+      "sizeLines": 357,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "language": "java",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "language": "java",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "language": "java",
+      "sizeLines": 304,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "language": "java",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "language": "java",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/Main.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/service/AuthService.java",
+      "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "src/main/java/com/skilltrack/ui/UiComponents.java"
+    ],
+    "src/main/java/com/skilltrack/config/AppPaths.java": [],
+    "src/main/java/com/skilltrack/config/DatabaseEncryption.java": [],
+    "src/main/java/com/skilltrack/config/DatabaseManager.java": [],
+    "src/main/java/com/skilltrack/config/PrivateFilePermissions.java": [],
+    "src/main/java/com/skilltrack/notification/FileJournalChannel.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java"
+    ],
+    "src/main/java/com/skilltrack/service/BackupService.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/DatabaseEncryption.java"
+    ],
+    "src/main/java/com/skilltrack/service/DatabaseExportService.java": [],
+    "src/main/java/com/skilltrack/service/RememberedSessionStore.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/PrivateFilePermissions.java"
+    ],
+    "src/main/java/com/skilltrack/ui/AuthDialog.java": [
+      "src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/service/AuthService.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/DatabaseEncryption.java"
+    ],
+    "src/main/java/com/skilltrack/ui/SettingsPanel.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/service/BackupService.java",
+      "src/main/java/com/skilltrack/service/DatabaseExportService.java"
+    ],
+    "src/main/java/com/skilltrack/ui/StartupSplash.java": [],
+    "src/main/java/com/skilltrack/ui/UiComponents.java": [],
+    "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/model/Defi.java"
+    ],
+    "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java"
+    ],
+    "src/test/java/com/skilltrack/service/AuthServiceTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/test/java/com/skilltrack/service/BackupServiceTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseEncryption.java"
+    ],
+    "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java"
+    ]
+  }
+}
