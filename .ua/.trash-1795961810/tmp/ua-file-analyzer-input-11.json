@@ -1,0 +1,70 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "CHANGELOG.md",
+      "language": "markdown",
+      "sizeLines": 61,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "language": "markdown",
+      "sizeLines": 20,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "GUIDE_UTILISATEUR.md",
+      "language": "markdown",
+      "sizeLines": 98,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 128,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "SECURITY.md",
+      "language": "markdown",
+      "sizeLines": 37,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "sizeLines": 7,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "pom.xml",
+      "language": "xml",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "run-dev.bat",
+      "language": "batch",
+      "sizeLines": 2,
+      "fileCategory": "script"
+    },
+    {
+      "path": "run-dev.sh",
+      "language": "shell",
+      "sizeLines": 3,
+      "fileCategory": "script"
+    }
+  ],
+  "batchImportData": {
+    "CHANGELOG.md": [],
+    "CONTRIBUTING.md": [],
+    "GUIDE_UTILISATEUR.md": [],
+    "README.md": [],
+    "SECURITY.md": [],
+    "docker-compose.yml": [],
+    "pom.xml": [],
+    "run-dev.bat": [],
+    "run-dev.sh": []
+  }
+}

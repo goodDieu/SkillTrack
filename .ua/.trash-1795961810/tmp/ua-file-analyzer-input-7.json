@@ -1,0 +1,89 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/controller/AppController.java",
+      "language": "java",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Methode.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "language": "java",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "language": "java",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "language": "java",
+      "sizeLines": 409,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "language": "java",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "language": "java",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/controller/AppController.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "src/main/java/com/skilltrack/service/DefiService.java",
+      "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "src/main/java/com/skilltrack/service/MethodeService.java",
+      "src/main/java/com/skilltrack/service/NotificationService.java",
+      "src/main/java/com/skilltrack/service/ObjectifService.java"
+    ],
+    "src/main/java/com/skilltrack/dao/MethodeDao.java": [
+      "src/main/java/com/skilltrack/model/Methode.java"
+    ],
+    "src/main/java/com/skilltrack/model/Methode.java": [],
+    "src/main/java/com/skilltrack/service/MarkdownExporter.java": [
+      "src/main/java/com/skilltrack/model/Methode.java"
+    ],
+    "src/main/java/com/skilltrack/service/MethodeService.java": [
+      "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "src/main/java/com/skilltrack/model/Methode.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/ui/MethodsPanel.java": [
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/Methode.java",
+      "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java"
+    ],
+    "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java": [
+      "src/main/java/com/skilltrack/model/Methode.java"
+    ],
+    "src/test/java/com/skilltrack/service/MarkdownExporterTest.java": [
+      "src/main/java/com/skilltrack/model/Methode.java"
+    ]
+  }
+}

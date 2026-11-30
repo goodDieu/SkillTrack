@@ -1,0 +1,128 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview & Security Model",
+    "description": "Start with the README, security policy, and Maven manifest to understand SkillTrack’s offline-first Java 25/Swing architecture, SQLCipher encryption boundary, and third-party dependencies.",
+    "nodeIds": [
+      "document:README.md",
+      "document:SECURITY.md",
+      "config:pom.xml"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Application Bootstrap & SQLCipher Passphrase Flow",
+    "description": "Trace how Main configures FlatLaf, prompts for the 14+ character database passphrase via DatabasePassphraseDialog, and validates or migrates encrypted SQLite files through DatabaseEncryption.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/Main.java",
+      "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java"
+    ],
+    "languageLesson": "Swing applications must keep UI creation on the Event Dispatch Thread (EDT) while offloading blocking database/crypto initialization to a SwingWorker."
+  },
+  {
+    "order": 3,
+    "title": "Database Lifecycle & Flyway Schema Evolution",
+    "description": "Examine how DatabaseManager manages SQLite WAL mode, foreign-key enforcement, Flyway migrations (V1–V7), and portable or scheduled encrypted restores.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "table:src/main/resources/db/migration/V1__init.sql",
+      "table:src/main/resources/db/migration/V2__local_auth.sql",
+      "table:src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "table:src/main/resources/db/migration/V6__auth_hardening.sql",
+      "table:src/main/resources/db/migration/V7__unique_weekly_recap.sql"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Local Authentication, Progressive Lockout & Remembered Sessions",
+    "description": "Follow how AuthService combines PBKDF2-HMAC-SHA256 hashing, exponential lockout counters, one-time recovery codes, and rotating remembered-device tokens backed by AuthDaoJdbc and RememberedSessionStore.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "file:src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "file:src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Immutable Domain Models",
+    "description": "Explore the Java records and enums representing SkillTrack’s learning domain: challenges (Defi), approaches (Demarche), objectives (Objectif), milestones (Jalon), reusable methods (Methode), skills (Competence), and local profiles (Utilisateur).",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/model/Defi.java",
+      "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "file:src/main/java/com/skilltrack/model/Methode.java",
+      "file:src/main/java/com/skilltrack/model/Competence.java",
+      "file:src/main/java/com/skilltrack/model/Utilisateur.java"
+    ],
+    "languageLesson": "Java records with compact constructors enforce construction-time invariants cleanly, though mixing IllegalArgumentException in records with ValidationException in services requires careful error-handling coordination."
+  },
+  {
+    "order": 6,
+    "title": "JDBC Persistence & Short-Lived Connection Strategy",
+    "description": "Inspect ConnectionProvider and JdbcConnectionAccess to see how DAOs switch between short-lived production connections and borrowed test connections while managing SQLite transactions.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "file:src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Service Layer Wiring, Backups & Exports",
+    "description": "See how AppController wires DAOs into domain services and how BackupService (encrypted VACUUM INTO snapshots), DatabaseExportService (scrubbed JSON export), and MarkdownExporter handle data portability.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "file:src/main/java/com/skilltrack/service/MarkdownExporter.java"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Notification Inbox & Encrypted Outbound Channels",
+    "description": "Understand how NotificationService generates deadline reminders and weekly recaps while NotificationDeliveryService dispatches them to Email, Telegram, SystemTray, and FileJournal using AES-GCM encrypted settings.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/service/NotificationService.java",
+      "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "file:src/main/java/com/skilltrack/notification/TelegramChannel.java"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Swing Desktop UI, FlatLaf Theming & Bilingual i18n",
+    "description": "Walk through MainFrame, AuthDialog, the five main workspace panels, and the Messages/UiColors utilities powering light/dark themes and live French/English switching.",
+    "nodeIds": [
+      "file:src/main/java/com/skilltrack/ui/MainFrame.java",
+      "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "file:src/main/java/com/skilltrack/ui/ChallengesPanel.java",
+      "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "config:src/main/resources/messages_en.properties",
+      "config:src/main/resources/messages_fr.properties"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "CI/CD, Cross-Platform jpackage Installers & Test Suite",
+    "description": "Review how GitHub Actions builds and releases Debian and Windows installers alongside the JUnit 5/SQLite integration test suite.",
+    "nodeIds": [
+      "pipeline:.github/workflows/build.yml",
+      "pipeline:.github/workflows/release.yml",
+      "file:scripts/package-linux.sh",
+      "file:scripts/package-windows.ps1",
+      "service:docker-compose.yml",
+      "file:src/test/java/com/skilltrack/config/DatabaseEncryptionTest.java",
+      "file:src/test/java/com/skilltrack/service/AuthServiceTest.java"
+    ]
+  }
+]

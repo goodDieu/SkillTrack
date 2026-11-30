@@ -1,0 +1,3932 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [
+    ".mvn/jvm.config",
+    "docs/architecture.puml",
+    "docs/database.puml",
+    "scripts/linux-package-resources/postinst",
+    "scripts/linux-package-resources/postrm",
+    "scripts/package-windows.ps1"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 18,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/package-linux.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 22,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "cleanup",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "DaoException",
+          "startLine": 4,
+          "endLine": 6,
+          "params": [
+            "message",
+            "cause"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DaoException",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [
+            "DaoException"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DaoException",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "DaoException",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/Repository.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "Repository",
+          "startLine": 7,
+          "endLine": 17,
+          "methods": [
+            "create",
+            "findById",
+            "findAll",
+            "update",
+            "delete"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Repository",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Progression.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "Progression",
+          "startLine": 3,
+          "endLine": 8,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Progression",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "EmailChannel",
+          "startLine": 16,
+          "endLine": 18,
+          "params": [
+            "host",
+            "port",
+            "user",
+            "password",
+            "recipient"
+          ]
+        },
+        {
+          "name": "EmailChannel",
+          "startLine": 20,
+          "endLine": 23,
+          "params": [
+            "host",
+            "port",
+            "user",
+            "password",
+            "recipient",
+            "ssl"
+          ]
+        },
+        {
+          "name": "EmailChannel",
+          "startLine": 25,
+          "endLine": 40,
+          "params": [
+            "host",
+            "port",
+            "user",
+            "password",
+            "sender",
+            "recipient",
+            "ssl"
+          ]
+        },
+        {
+          "name": "name",
+          "startLine": 42,
+          "endLine": 44,
+          "params": []
+        },
+        {
+          "name": "send",
+          "startLine": 46,
+          "endLine": 71,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "authenticator",
+          "startLine": 73,
+          "endLine": 81,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "EmailChannel",
+          "startLine": 7,
+          "endLine": 82,
+          "methods": [
+            "EmailChannel",
+            "EmailChannel",
+            "EmailChannel",
+            "name",
+            "send",
+            "authenticator"
+          ],
+          "properties": [
+            "host",
+            "port",
+            "user",
+            "password",
+            "sender",
+            "recipient",
+            "ssl"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "EmailChannel",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "EmailChannel",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "EmailChannel",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "name",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "send",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "EmailChannel",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "send",
+          "callee": "host.isBlank",
+          "lineNumber": 48
+        },
+        {
+          "caller": "send",
+          "callee": "sender.isBlank",
+          "lineNumber": 50
+        },
+        {
+          "caller": "send",
+          "callee": "recipient.isBlank",
+          "lineNumber": 52
+        },
+        {
+          "caller": "send",
+          "callee": "user.isBlank",
+          "lineNumber": 53
+        },
+        {
+          "caller": "send",
+          "callee": "new Properties",
+          "lineNumber": 54
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 55
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 56
+        },
+        {
+          "caller": "send",
+          "callee": "String.valueOf",
+          "lineNumber": 56
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 57
+        },
+        {
+          "caller": "send",
+          "callee": "Boolean.toString",
+          "lineNumber": 57
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 58
+        },
+        {
+          "caller": "send",
+          "callee": "Boolean.toString",
+          "lineNumber": 58
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 59
+        },
+        {
+          "caller": "send",
+          "callee": "Boolean.toString",
+          "lineNumber": 59
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 60
+        },
+        {
+          "caller": "send",
+          "callee": "Boolean.toString",
+          "lineNumber": 60
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 61
+        },
+        {
+          "caller": "send",
+          "callee": "properties.put",
+          "lineNumber": 62
+        },
+        {
+          "caller": "send",
+          "callee": "Session.getInstance",
+          "lineNumber": 63
+        },
+        {
+          "caller": "send",
+          "callee": "authenticator",
+          "lineNumber": 63
+        },
+        {
+          "caller": "send",
+          "callee": "new MimeMessage",
+          "lineNumber": 64
+        },
+        {
+          "caller": "send",
+          "callee": "email.setFrom",
+          "lineNumber": 65
+        },
+        {
+          "caller": "send",
+          "callee": "new InternetAddress",
+          "lineNumber": 65
+        },
+        {
+          "caller": "send",
+          "callee": "email.setRecipients",
+          "lineNumber": 66
+        },
+        {
+          "caller": "send",
+          "callee": "InternetAddress.parse",
+          "lineNumber": 66
+        },
+        {
+          "caller": "send",
+          "callee": "email.setSubject",
+          "lineNumber": 67
+        },
+        {
+          "caller": "send",
+          "callee": "email.setText",
+          "lineNumber": 68
+        },
+        {
+          "caller": "send",
+          "callee": "Transport.send",
+          "lineNumber": 69
+        },
+        {
+          "caller": "authenticator",
+          "callee": "user.isBlank",
+          "lineNumber": 74
+        },
+        {
+          "caller": "authenticator",
+          "callee": "new Authenticator",
+          "lineNumber": 75
+        },
+        {
+          "caller": "getPasswordAuthentication",
+          "callee": "new PasswordAuthentication",
+          "lineNumber": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "NotificationChannel",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [
+            "name",
+            "send"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationChannel",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "name",
+          "startLine": 11,
+          "endLine": 13,
+          "params": []
+        },
+        {
+          "name": "send",
+          "startLine": 15,
+          "endLine": 26,
+          "params": [
+            "message"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SystemTrayChannel",
+          "startLine": 7,
+          "endLine": 27,
+          "methods": [
+            "name",
+            "send"
+          ],
+          "properties": [
+            "trayIcon"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "name",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "send",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "SystemTrayChannel",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "send",
+          "callee": "SystemTray.isSupported",
+          "lineNumber": 16
+        },
+        {
+          "caller": "send",
+          "callee": "trayIcon.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "send",
+          "callee": "new TrayIcon",
+          "lineNumber": 19
+        },
+        {
+          "caller": "send",
+          "callee": "AppLogo.createIcon(32).getImage",
+          "lineNumber": 19
+        },
+        {
+          "caller": "send",
+          "callee": "AppLogo.createIcon",
+          "lineNumber": 19
+        },
+        {
+          "caller": "send",
+          "callee": "icon.setImageAutoSize",
+          "lineNumber": 20
+        },
+        {
+          "caller": "send",
+          "callee": "SystemTray.getSystemTray().add",
+          "lineNumber": 21
+        },
+        {
+          "caller": "send",
+          "callee": "SystemTray.getSystemTray",
+          "lineNumber": 21
+        },
+        {
+          "caller": "send",
+          "callee": "trayIcon.set",
+          "lineNumber": 22
+        },
+        {
+          "caller": "send",
+          "callee": "icon.displayMessage",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "TelegramChannel",
+          "startLine": 15,
+          "endLine": 18,
+          "params": [
+            "token",
+            "chatId"
+          ]
+        },
+        {
+          "name": "name",
+          "startLine": 20,
+          "endLine": 22,
+          "params": []
+        },
+        {
+          "name": "send",
+          "startLine": 24,
+          "endLine": 44,
+          "params": [
+            "message"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TelegramChannel",
+          "startLine": 10,
+          "endLine": 45,
+          "methods": [
+            "TelegramChannel",
+            "name",
+            "send"
+          ],
+          "properties": [
+            "JSON",
+            "token",
+            "chatId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TelegramChannel",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "name",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "send",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "TelegramChannel",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "send",
+          "callee": "token.isBlank",
+          "lineNumber": 25
+        },
+        {
+          "caller": "send",
+          "callee": "chatId.isBlank",
+          "lineNumber": 25
+        },
+        {
+          "caller": "send",
+          "callee": "URLEncoder.encode",
+          "lineNumber": 28
+        },
+        {
+          "caller": "send",
+          "callee": "URLEncoder.encode",
+          "lineNumber": 30
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.newBuilder(URI.create(\"https://api.telegram.org/bot\" + token + \"/sendMessage\"))\r\n            .timeout(Duration.ofSeconds(10))\r\n            .header(\"Content-Type\", \"application/x-www-form-urlencoded\")\r\n            .POST(HttpRequest.BodyPublishers.ofString(body)).build",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.newBuilder(URI.create(\"https://api.telegram.org/bot\" + token + \"/sendMessage\"))\r\n            .timeout(Duration.ofSeconds(10))\r\n            .header(\"Content-Type\", \"application/x-www-form-urlencoded\").POST",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.newBuilder(URI.create(\"https://api.telegram.org/bot\" + token + \"/sendMessage\"))\r\n            .timeout(Duration.ofSeconds(10)).header",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.newBuilder(URI.create(\"https://api.telegram.org/bot\" + token + \"/sendMessage\")).timeout",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.newBuilder",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "URI.create",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "Duration.ofSeconds",
+          "lineNumber": 33
+        },
+        {
+          "caller": "send",
+          "callee": "HttpRequest.BodyPublishers.ofString",
+          "lineNumber": 35
+        },
+        {
+          "caller": "send",
+          "callee": "HttpClient.newBuilder()\r\n            .connectTimeout(Duration.ofSeconds(5))\r\n            .build().send",
+          "lineNumber": 38
+        },
+        {
+          "caller": "send",
+          "callee": "HttpClient.newBuilder()\r\n            .connectTimeout(Duration.ofSeconds(5)).build",
+          "lineNumber": 38
+        },
+        {
+          "caller": "send",
+          "callee": "HttpClient.newBuilder().connectTimeout",
+          "lineNumber": 38
+        },
+        {
+          "caller": "send",
+          "callee": "HttpClient.newBuilder",
+          "lineNumber": 38
+        },
+        {
+          "caller": "send",
+          "callee": "Duration.ofSeconds",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "HttpResponse.BodyHandlers.ofString",
+          "lineNumber": 41
+        },
+        {
+          "caller": "send",
+          "callee": "response.statusCode",
+          "lineNumber": 42
+        },
+        {
+          "caller": "send",
+          "callee": "JSON.readTree(response.body()).path(\"ok\").asBoolean",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "JSON.readTree(response.body()).path",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "JSON.readTree",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "response.body",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppIcon.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 334,
+      "nonEmptyLines": 300,
+      "functions": [
+        {
+          "name": "AppIcon",
+          "startLine": 52,
+          "endLine": 56,
+          "params": [
+            "name",
+            "color",
+            "size"
+          ]
+        },
+        {
+          "name": "AppIcon",
+          "startLine": 58,
+          "endLine": 60,
+          "params": [
+            "name",
+            "size"
+          ]
+        },
+        {
+          "name": "getIconWidth",
+          "startLine": 62,
+          "endLine": 65,
+          "params": []
+        },
+        {
+          "name": "getIconHeight",
+          "startLine": 67,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "paintIcon",
+          "startLine": 72,
+          "endLine": 117,
+          "params": [
+            "component",
+            "graphics",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "dashboard",
+          "startLine": 119,
+          "endLine": 124,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "challenge",
+          "startLine": 126,
+          "endLine": 131,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "goal",
+          "startLine": 133,
+          "endLine": 143,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "method",
+          "startLine": 145,
+          "endLine": 150,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "career",
+          "startLine": 152,
+          "endLine": 158,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "notification",
+          "startLine": 160,
+          "endLine": 169,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "settings",
+          "startLine": 171,
+          "endLine": 185,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "refresh",
+          "startLine": 187,
+          "endLine": 194,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "eye",
+          "startLine": 196,
+          "endLine": 204,
+          "params": [
+            "g",
+            "crossed"
+          ]
+        },
+        {
+          "name": "theme",
+          "startLine": 206,
+          "endLine": 211,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "login",
+          "startLine": 213,
+          "endLine": 218,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "register",
+          "startLine": 220,
+          "endLine": 225,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "key",
+          "startLine": 227,
+          "endLine": 232,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "profile",
+          "startLine": 234,
+          "endLine": 237,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "logout",
+          "startLine": 239,
+          "endLine": 244,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "edit",
+          "startLine": 246,
+          "endLine": 255,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 257,
+          "endLine": 263,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "details",
+          "startLine": 265,
+          "endLine": 270,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "check",
+          "startLine": 272,
+          "endLine": 275,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "close",
+          "startLine": 277,
+          "endLine": 280,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "export",
+          "startLine": 282,
+          "endLine": 290,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "save",
+          "startLine": 292,
+          "endLine": 296,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "restore",
+          "startLine": 298,
+          "endLine": 305,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "search",
+          "startLine": 307,
+          "endLine": 310,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "sun",
+          "startLine": 312,
+          "endLine": 323,
+          "params": [
+            "g"
+          ]
+        },
+        {
+          "name": "moon",
+          "startLine": 325,
+          "endLine": 333,
+          "params": [
+            "g"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppIcon",
+          "startLine": 15,
+          "endLine": 334,
+          "methods": [
+            "AppIcon",
+            "AppIcon",
+            "getIconWidth",
+            "getIconHeight",
+            "paintIcon",
+            "dashboard",
+            "challenge",
+            "goal",
+            "method",
+            "career",
+            "notification",
+            "settings",
+            "refresh",
+            "eye",
+            "theme",
+            "login",
+            "register",
+            "key",
+            "profile",
+            "logout",
+            "edit",
+            "delete",
+            "details",
+            "check",
+            "close",
+            "export",
+            "save",
+            "restore",
+            "search",
+            "sun",
+            "moon"
+          ],
+          "properties": [
+            "name",
+            "color",
+            "size"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppIcon",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "AppIcon",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "getIconWidth",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "getIconHeight",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "paintIcon",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "AppIcon",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "paintIcon",
+          "callee": "graphics.create",
+          "lineNumber": 74
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.translate",
+          "lineNumber": 75
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.scale",
+          "lineNumber": 76
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.setColor",
+          "lineNumber": 77
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "component.getForeground",
+          "lineNumber": 77
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.setStroke",
+          "lineNumber": 78
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "new BasicStroke",
+          "lineNumber": 78
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.setRenderingHint",
+          "lineNumber": 79
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "dashboard",
+          "lineNumber": 81
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "challenge",
+          "lineNumber": 82
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "goal",
+          "lineNumber": 83
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "method",
+          "lineNumber": 84
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "career",
+          "lineNumber": 85
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "notification",
+          "lineNumber": 86
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "settings",
+          "lineNumber": 87
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.draw",
+          "lineNumber": 89
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "new Line2D.Double",
+          "lineNumber": 89
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.draw",
+          "lineNumber": 90
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "new Line2D.Double",
+          "lineNumber": 90
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "refresh",
+          "lineNumber": 92
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "eye",
+          "lineNumber": 93
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "theme",
+          "lineNumber": 94
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "login",
+          "lineNumber": 95
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "register",
+          "lineNumber": 96
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "key",
+          "lineNumber": 97
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "profile",
+          "lineNumber": 98
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "logout",
+          "lineNumber": 99
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.draw",
+          "lineNumber": 101
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "new Line2D.Double",
+          "lineNumber": 101
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.draw",
+          "lineNumber": 102
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "new Line2D.Double",
+          "lineNumber": 102
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "edit",
+          "lineNumber": 104
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "delete",
+          "lineNumber": 105
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "details",
+          "lineNumber": 106
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "check",
+          "lineNumber": 107
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "close",
+          "lineNumber": 108
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "export",
+          "lineNumber": 109
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "save",
+          "lineNumber": 110
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "restore",
+          "lineNumber": 111
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "search",
+          "lineNumber": 112
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "sun",
+          "lineNumber": 113
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "moon",
+          "lineNumber": 114
+        },
+        {
+          "caller": "paintIcon",
+          "callee": "g.dispose",
+          "lineNumber": 116
+        },
+        {
+          "caller": "dashboard",
+          "callee": "g.draw",
+          "lineNumber": 120
+        },
+        {
+          "caller": "dashboard",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 120
+        },
+        {
+          "caller": "dashboard",
+          "callee": "g.draw",
+          "lineNumber": 121
+        },
+        {
+          "caller": "dashboard",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 121
+        },
+        {
+          "caller": "dashboard",
+          "callee": "g.draw",
+          "lineNumber": 122
+        },
+        {
+          "caller": "dashboard",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 122
+        },
+        {
+          "caller": "dashboard",
+          "callee": "g.draw",
+          "lineNumber": 123
+        },
+        {
+          "caller": "dashboard",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 123
+        },
+        {
+          "caller": "challenge",
+          "callee": "g.draw",
+          "lineNumber": 127
+        },
+        {
+          "caller": "challenge",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 127
+        },
+        {
+          "caller": "challenge",
+          "callee": "g.draw",
+          "lineNumber": 128
+        },
+        {
+          "caller": "challenge",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 128
+        },
+        {
+          "caller": "challenge",
+          "callee": "g.draw",
+          "lineNumber": 129
+        },
+        {
+          "caller": "challenge",
+          "callee": "new Line2D.Double",
+          "lineNumber": 129
+        },
+        {
+          "caller": "challenge",
+          "callee": "g.fill",
+          "lineNumber": 130
+        },
+        {
+          "caller": "challenge",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 130
+        },
+        {
+          "caller": "goal",
+          "callee": "g.draw",
+          "lineNumber": 134
+        },
+        {
+          "caller": "goal",
+          "callee": "new Line2D.Double",
+          "lineNumber": 134
+        },
+        {
+          "caller": "goal",
+          "callee": "new Path2D.Double",
+          "lineNumber": 135
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.moveTo",
+          "lineNumber": 136
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.lineTo",
+          "lineNumber": 137
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.lineTo",
+          "lineNumber": 138
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.lineTo",
+          "lineNumber": 139
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.lineTo",
+          "lineNumber": 140
+        },
+        {
+          "caller": "goal",
+          "callee": "flag.closePath",
+          "lineNumber": 141
+        },
+        {
+          "caller": "goal",
+          "callee": "g.draw",
+          "lineNumber": 142
+        },
+        {
+          "caller": "method",
+          "callee": "g.draw",
+          "lineNumber": 146
+        },
+        {
+          "caller": "method",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 146
+        },
+        {
+          "caller": "method",
+          "callee": "g.draw",
+          "lineNumber": 147
+        },
+        {
+          "caller": "method",
+          "callee": "new Line2D.Double",
+          "lineNumber": 147
+        },
+        {
+          "caller": "method",
+          "callee": "g.draw",
+          "lineNumber": 148
+        },
+        {
+          "caller": "method",
+          "callee": "new Line2D.Double",
+          "lineNumber": 148
+        },
+        {
+          "caller": "method",
+          "callee": "g.draw",
+          "lineNumber": 149
+        },
+        {
+          "caller": "method",
+          "callee": "new Line2D.Double",
+          "lineNumber": 149
+        },
+        {
+          "caller": "career",
+          "callee": "g.draw",
+          "lineNumber": 153
+        },
+        {
+          "caller": "career",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 153
+        },
+        {
+          "caller": "career",
+          "callee": "g.draw",
+          "lineNumber": 154
+        },
+        {
+          "caller": "career",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 154
+        },
+        {
+          "caller": "career",
+          "callee": "g.draw",
+          "lineNumber": 155
+        },
+        {
+          "caller": "career",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 155
+        },
+        {
+          "caller": "career",
+          "callee": "g.draw",
+          "lineNumber": 156
+        },
+        {
+          "caller": "career",
+          "callee": "new Line2D.Double",
+          "lineNumber": 156
+        },
+        {
+          "caller": "career",
+          "callee": "g.draw",
+          "lineNumber": 157
+        },
+        {
+          "caller": "career",
+          "callee": "new Line2D.Double",
+          "lineNumber": 157
+        },
+        {
+          "caller": "notification",
+          "callee": "new Path2D.Double",
+          "lineNumber": 161
+        },
+        {
+          "caller": "notification",
+          "callee": "bell.moveTo",
+          "lineNumber": 162
+        },
+        {
+          "caller": "notification",
+          "callee": "bell.curveTo",
+          "lineNumber": 163
+        },
+        {
+          "caller": "notification",
+          "callee": "bell.curveTo",
+          "lineNumber": 164
+        },
+        {
+          "caller": "notification",
+          "callee": "bell.closePath",
+          "lineNumber": 165
+        },
+        {
+          "caller": "notification",
+          "callee": "g.draw",
+          "lineNumber": 166
+        },
+        {
+          "caller": "notification",
+          "callee": "g.draw",
+          "lineNumber": 167
+        },
+        {
+          "caller": "notification",
+          "callee": "new Line2D.Double",
+          "lineNumber": 167
+        },
+        {
+          "caller": "notification",
+          "callee": "g.draw",
+          "lineNumber": 168
+        },
+        {
+          "caller": "notification",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 168
+        },
+        {
+          "caller": "settings",
+          "callee": "g.draw",
+          "lineNumber": 172
+        },
+        {
+          "caller": "settings",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 172
+        },
+        {
+          "caller": "settings",
+          "callee": "g.draw",
+          "lineNumber": 173
+        },
+        {
+          "caller": "settings",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 173
+        },
+        {
+          "caller": "settings",
+          "callee": "Math.toRadians",
+          "lineNumber": 175
+        },
+        {
+          "caller": "settings",
+          "callee": "g.draw",
+          "lineNumber": 178
+        },
+        {
+          "caller": "settings",
+          "callee": "new Line2D.Double",
+          "lineNumber": 179
+        },
+        {
+          "caller": "settings",
+          "callee": "Math.cos",
+          "lineNumber": 180
+        },
+        {
+          "caller": "settings",
+          "callee": "Math.sin",
+          "lineNumber": 181
+        },
+        {
+          "caller": "settings",
+          "callee": "Math.cos",
+          "lineNumber": 182
+        },
+        {
+          "caller": "settings",
+          "callee": "Math.sin",
+          "lineNumber": 183
+        },
+        {
+          "caller": "refresh",
+          "callee": "g.drawArc",
+          "lineNumber": 188
+        },
+        {
+          "caller": "refresh",
+          "callee": "new Path2D.Double",
+          "lineNumber": 189
+        },
+        {
+          "caller": "refresh",
+          "callee": "arrow.moveTo",
+          "lineNumber": 190
+        },
+        {
+          "caller": "refresh",
+          "callee": "arrow.lineTo",
+          "lineNumber": 191
+        },
+        {
+          "caller": "refresh",
+          "callee": "arrow.lineTo",
+          "lineNumber": 192
+        },
+        {
+          "caller": "refresh",
+          "callee": "g.draw",
+          "lineNumber": 193
+        },
+        {
+          "caller": "eye",
+          "callee": "new Path2D.Double",
+          "lineNumber": 197
+        },
+        {
+          "caller": "eye",
+          "callee": "outline.moveTo",
+          "lineNumber": 198
+        },
+        {
+          "caller": "eye",
+          "callee": "outline.quadTo",
+          "lineNumber": 199
+        },
+        {
+          "caller": "eye",
+          "callee": "outline.quadTo",
+          "lineNumber": 200
+        },
+        {
+          "caller": "eye",
+          "callee": "g.draw",
+          "lineNumber": 201
+        },
+        {
+          "caller": "eye",
+          "callee": "g.draw",
+          "lineNumber": 202
+        },
+        {
+          "caller": "eye",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 202
+        },
+        {
+          "caller": "eye",
+          "callee": "g.draw",
+          "lineNumber": 203
+        },
+        {
+          "caller": "eye",
+          "callee": "new Line2D.Double",
+          "lineNumber": 203
+        },
+        {
+          "caller": "theme",
+          "callee": "g.draw",
+          "lineNumber": 207
+        },
+        {
+          "caller": "theme",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 207
+        },
+        {
+          "caller": "theme",
+          "callee": "g.draw",
+          "lineNumber": 208
+        },
+        {
+          "caller": "theme",
+          "callee": "new Line2D.Double",
+          "lineNumber": 208
+        },
+        {
+          "caller": "theme",
+          "callee": "g.draw",
+          "lineNumber": 209
+        },
+        {
+          "caller": "theme",
+          "callee": "new Line2D.Double",
+          "lineNumber": 209
+        },
+        {
+          "caller": "theme",
+          "callee": "g.draw",
+          "lineNumber": 210
+        },
+        {
+          "caller": "theme",
+          "callee": "new Line2D.Double",
+          "lineNumber": 210
+        },
+        {
+          "caller": "login",
+          "callee": "g.drawRoundRect",
+          "lineNumber": 214
+        },
+        {
+          "caller": "login",
+          "callee": "g.draw",
+          "lineNumber": 215
+        },
+        {
+          "caller": "login",
+          "callee": "new Line2D.Double",
+          "lineNumber": 215
+        },
+        {
+          "caller": "login",
+          "callee": "g.draw",
+          "lineNumber": 216
+        },
+        {
+          "caller": "login",
+          "callee": "new Line2D.Double",
+          "lineNumber": 216
+        },
+        {
+          "caller": "login",
+          "callee": "g.draw",
+          "lineNumber": 217
+        },
+        {
+          "caller": "login",
+          "callee": "new Line2D.Double",
+          "lineNumber": 217
+        },
+        {
+          "caller": "register",
+          "callee": "g.draw",
+          "lineNumber": 221
+        },
+        {
+          "caller": "register",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 221
+        },
+        {
+          "caller": "register",
+          "callee": "g.drawArc",
+          "lineNumber": 222
+        },
+        {
+          "caller": "register",
+          "callee": "g.draw",
+          "lineNumber": 223
+        },
+        {
+          "caller": "register",
+          "callee": "new Line2D.Double",
+          "lineNumber": 223
+        },
+        {
+          "caller": "register",
+          "callee": "g.draw",
+          "lineNumber": 224
+        },
+        {
+          "caller": "register",
+          "callee": "new Line2D.Double",
+          "lineNumber": 224
+        },
+        {
+          "caller": "key",
+          "callee": "g.draw",
+          "lineNumber": 228
+        },
+        {
+          "caller": "key",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 228
+        },
+        {
+          "caller": "key",
+          "callee": "g.draw",
+          "lineNumber": 229
+        },
+        {
+          "caller": "key",
+          "callee": "new Line2D.Double",
+          "lineNumber": 229
+        },
+        {
+          "caller": "key",
+          "callee": "g.draw",
+          "lineNumber": 230
+        },
+        {
+          "caller": "key",
+          "callee": "new Line2D.Double",
+          "lineNumber": 230
+        },
+        {
+          "caller": "key",
+          "callee": "g.draw",
+          "lineNumber": 231
+        },
+        {
+          "caller": "key",
+          "callee": "new Line2D.Double",
+          "lineNumber": 231
+        },
+        {
+          "caller": "profile",
+          "callee": "g.draw",
+          "lineNumber": 235
+        },
+        {
+          "caller": "profile",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 235
+        },
+        {
+          "caller": "profile",
+          "callee": "g.drawArc",
+          "lineNumber": 236
+        },
+        {
+          "caller": "logout",
+          "callee": "g.drawRoundRect",
+          "lineNumber": 240
+        },
+        {
+          "caller": "logout",
+          "callee": "g.draw",
+          "lineNumber": 241
+        },
+        {
+          "caller": "logout",
+          "callee": "new Line2D.Double",
+          "lineNumber": 241
+        },
+        {
+          "caller": "logout",
+          "callee": "g.draw",
+          "lineNumber": 242
+        },
+        {
+          "caller": "logout",
+          "callee": "new Line2D.Double",
+          "lineNumber": 242
+        },
+        {
+          "caller": "logout",
+          "callee": "g.draw",
+          "lineNumber": 243
+        },
+        {
+          "caller": "logout",
+          "callee": "new Line2D.Double",
+          "lineNumber": 243
+        },
+        {
+          "caller": "edit",
+          "callee": "g.draw",
+          "lineNumber": 247
+        },
+        {
+          "caller": "edit",
+          "callee": "new Line2D.Double",
+          "lineNumber": 247
+        },
+        {
+          "caller": "edit",
+          "callee": "g.draw",
+          "lineNumber": 248
+        },
+        {
+          "caller": "edit",
+          "callee": "new Line2D.Double",
+          "lineNumber": 248
+        },
+        {
+          "caller": "edit",
+          "callee": "new Path2D.Double",
+          "lineNumber": 249
+        },
+        {
+          "caller": "edit",
+          "callee": "tip.moveTo",
+          "lineNumber": 250
+        },
+        {
+          "caller": "edit",
+          "callee": "tip.lineTo",
+          "lineNumber": 251
+        },
+        {
+          "caller": "edit",
+          "callee": "tip.lineTo",
+          "lineNumber": 252
+        },
+        {
+          "caller": "edit",
+          "callee": "tip.closePath",
+          "lineNumber": 253
+        },
+        {
+          "caller": "edit",
+          "callee": "g.draw",
+          "lineNumber": 254
+        },
+        {
+          "caller": "delete",
+          "callee": "g.draw",
+          "lineNumber": 258
+        },
+        {
+          "caller": "delete",
+          "callee": "new Line2D.Double",
+          "lineNumber": 258
+        },
+        {
+          "caller": "delete",
+          "callee": "g.draw",
+          "lineNumber": 259
+        },
+        {
+          "caller": "delete",
+          "callee": "new Line2D.Double",
+          "lineNumber": 259
+        },
+        {
+          "caller": "delete",
+          "callee": "g.draw",
+          "lineNumber": 260
+        },
+        {
+          "caller": "delete",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 260
+        },
+        {
+          "caller": "delete",
+          "callee": "g.draw",
+          "lineNumber": 261
+        },
+        {
+          "caller": "delete",
+          "callee": "new Line2D.Double",
+          "lineNumber": 261
+        },
+        {
+          "caller": "delete",
+          "callee": "g.draw",
+          "lineNumber": 262
+        },
+        {
+          "caller": "delete",
+          "callee": "new Line2D.Double",
+          "lineNumber": 262
+        },
+        {
+          "caller": "details",
+          "callee": "g.draw",
+          "lineNumber": 266
+        },
+        {
+          "caller": "details",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 266
+        },
+        {
+          "caller": "details",
+          "callee": "g.draw",
+          "lineNumber": 267
+        },
+        {
+          "caller": "details",
+          "callee": "new Line2D.Double",
+          "lineNumber": 267
+        },
+        {
+          "caller": "details",
+          "callee": "g.draw",
+          "lineNumber": 268
+        },
+        {
+          "caller": "details",
+          "callee": "new Line2D.Double",
+          "lineNumber": 268
+        },
+        {
+          "caller": "details",
+          "callee": "g.draw",
+          "lineNumber": 269
+        },
+        {
+          "caller": "details",
+          "callee": "new Line2D.Double",
+          "lineNumber": 269
+        },
+        {
+          "caller": "check",
+          "callee": "g.draw",
+          "lineNumber": 273
+        },
+        {
+          "caller": "check",
+          "callee": "new Line2D.Double",
+          "lineNumber": 273
+        },
+        {
+          "caller": "check",
+          "callee": "g.draw",
+          "lineNumber": 274
+        },
+        {
+          "caller": "check",
+          "callee": "new Line2D.Double",
+          "lineNumber": 274
+        },
+        {
+          "caller": "close",
+          "callee": "g.draw",
+          "lineNumber": 278
+        },
+        {
+          "caller": "close",
+          "callee": "new Line2D.Double",
+          "lineNumber": 278
+        },
+        {
+          "caller": "close",
+          "callee": "g.draw",
+          "lineNumber": 279
+        },
+        {
+          "caller": "close",
+          "callee": "new Line2D.Double",
+          "lineNumber": 279
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 283
+        },
+        {
+          "caller": "export",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 283
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 284
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 284
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 285
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 285
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 286
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 286
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 287
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 287
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 288
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 288
+        },
+        {
+          "caller": "export",
+          "callee": "g.draw",
+          "lineNumber": 289
+        },
+        {
+          "caller": "export",
+          "callee": "new Line2D.Double",
+          "lineNumber": 289
+        },
+        {
+          "caller": "save",
+          "callee": "g.draw",
+          "lineNumber": 293
+        },
+        {
+          "caller": "save",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 293
+        },
+        {
+          "caller": "save",
+          "callee": "g.draw",
+          "lineNumber": 294
+        },
+        {
+          "caller": "save",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 294
+        },
+        {
+          "caller": "save",
+          "callee": "g.draw",
+          "lineNumber": 295
+        },
+        {
+          "caller": "save",
+          "callee": "new java.awt.geom.RoundRectangle2D.Double",
+          "lineNumber": 295
+        },
+        {
+          "caller": "restore",
+          "callee": "g.drawArc",
+          "lineNumber": 299
+        },
+        {
+          "caller": "restore",
+          "callee": "g.draw",
+          "lineNumber": 300
+        },
+        {
+          "caller": "restore",
+          "callee": "new Line2D.Double",
+          "lineNumber": 300
+        },
+        {
+          "caller": "restore",
+          "callee": "g.draw",
+          "lineNumber": 301
+        },
+        {
+          "caller": "restore",
+          "callee": "new Line2D.Double",
+          "lineNumber": 301
+        },
+        {
+          "caller": "restore",
+          "callee": "g.draw",
+          "lineNumber": 302
+        },
+        {
+          "caller": "restore",
+          "callee": "new Line2D.Double",
+          "lineNumber": 302
+        },
+        {
+          "caller": "restore",
+          "callee": "g.draw",
+          "lineNumber": 303
+        },
+        {
+          "caller": "restore",
+          "callee": "new Line2D.Double",
+          "lineNumber": 303
+        },
+        {
+          "caller": "restore",
+          "callee": "g.draw",
+          "lineNumber": 304
+        },
+        {
+          "caller": "restore",
+          "callee": "new Line2D.Double",
+          "lineNumber": 304
+        },
+        {
+          "caller": "search",
+          "callee": "g.draw",
+          "lineNumber": 308
+        },
+        {
+          "caller": "search",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 308
+        },
+        {
+          "caller": "search",
+          "callee": "g.draw",
+          "lineNumber": 309
+        },
+        {
+          "caller": "search",
+          "callee": "new Line2D.Double",
+          "lineNumber": 309
+        },
+        {
+          "caller": "sun",
+          "callee": "g.draw",
+          "lineNumber": 313
+        },
+        {
+          "caller": "sun",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 313
+        },
+        {
+          "caller": "sun",
+          "callee": "Math.toRadians",
+          "lineNumber": 315
+        },
+        {
+          "caller": "sun",
+          "callee": "g.draw",
+          "lineNumber": 316
+        },
+        {
+          "caller": "sun",
+          "callee": "new Line2D.Double",
+          "lineNumber": 317
+        },
+        {
+          "caller": "sun",
+          "callee": "Math.cos",
+          "lineNumber": 318
+        },
+        {
+          "caller": "sun",
+          "callee": "Math.sin",
+          "lineNumber": 319
+        },
+        {
+          "caller": "sun",
+          "callee": "Math.cos",
+          "lineNumber": 320
+        },
+        {
+          "caller": "sun",
+          "callee": "Math.sin",
+          "lineNumber": 321
+        },
+        {
+          "caller": "moon",
+          "callee": "new Path2D.Double",
+          "lineNumber": 326
+        },
+        {
+          "caller": "moon",
+          "callee": "crescent.moveTo",
+          "lineNumber": 327
+        },
+        {
+          "caller": "moon",
+          "callee": "crescent.curveTo",
+          "lineNumber": 328
+        },
+        {
+          "caller": "moon",
+          "callee": "crescent.curveTo",
+          "lineNumber": 329
+        },
+        {
+          "caller": "moon",
+          "callee": "crescent.curveTo",
+          "lineNumber": 330
+        },
+        {
+          "caller": "moon",
+          "callee": "crescent.curveTo",
+          "lineNumber": 331
+        },
+        {
+          "caller": "moon",
+          "callee": "g.draw",
+          "lineNumber": 332
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 31,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/AppLogo.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "AppLogo",
+          "startLine": 17,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "loadImage",
+          "startLine": 19,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "loadImage",
+          "startLine": 23,
+          "endLine": 29,
+          "params": [
+            "resource"
+          ]
+        },
+        {
+          "name": "createWindowIcons",
+          "startLine": 31,
+          "endLine": 36,
+          "params": []
+        },
+        {
+          "name": "createIcon",
+          "startLine": 38,
+          "endLine": 57,
+          "params": [
+            "size"
+          ]
+        },
+        {
+          "name": "resize",
+          "startLine": 59,
+          "endLine": 68,
+          "params": [
+            "source",
+            "width",
+            "height"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppLogo",
+          "startLine": 14,
+          "endLine": 69,
+          "methods": [
+            "AppLogo",
+            "loadImage",
+            "loadImage",
+            "createWindowIcons",
+            "createIcon",
+            "resize"
+          ],
+          "properties": [
+            "WINDOW_ICON_SIZES"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "loadImage",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "createWindowIcons",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "createIcon",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "AppLogo",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadImage",
+          "callee": "loadImage",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadImage",
+          "callee": "ImageIO.read",
+          "lineNumber": 25
+        },
+        {
+          "caller": "loadImage",
+          "callee": "Objects.requireNonNull",
+          "lineNumber": 25
+        },
+        {
+          "caller": "loadImage",
+          "callee": "AppLogo.class.getResource",
+          "lineNumber": 25
+        },
+        {
+          "caller": "loadImage",
+          "callee": "new IllegalStateException",
+          "lineNumber": 27
+        },
+        {
+          "caller": "createWindowIcons",
+          "callee": "loadImage",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createWindowIcons",
+          "callee": "java.util.Arrays.stream(WINDOW_ICON_SIZES)\r\n        .mapToObj(size -> (Image) resize(source, size, size)).toList",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createWindowIcons",
+          "callee": "java.util.Arrays.stream(WINDOW_ICON_SIZES).mapToObj",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createWindowIcons",
+          "callee": "java.util.Arrays.stream",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createWindowIcons",
+          "callee": "resize",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createIcon",
+          "callee": "loadImage",
+          "lineNumber": 39
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new BufferedImage",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createIcon",
+          "callee": "image.createGraphics",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setRenderingHint",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setRenderingHint",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setClip",
+          "lineNumber": 45
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 45
+        },
+        {
+          "caller": "createIcon",
+          "callee": "Math.max",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createIcon",
+          "callee": "source.getWidth",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createIcon",
+          "callee": "source.getHeight",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createIcon",
+          "callee": "Math.ceil",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createIcon",
+          "callee": "source.getWidth",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createIcon",
+          "callee": "Math.ceil",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createIcon",
+          "callee": "source.getHeight",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.drawImage",
+          "lineNumber": 50
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setClip",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setColor",
+          "lineNumber": 52
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new java.awt.Color",
+          "lineNumber": 52
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.setStroke",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new java.awt.BasicStroke",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createIcon",
+          "callee": "Math.max",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.draw",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new Ellipse2D.Double",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createIcon",
+          "callee": "graphics.dispose",
+          "lineNumber": 55
+        },
+        {
+          "caller": "createIcon",
+          "callee": "new ImageIcon",
+          "lineNumber": 56
+        },
+        {
+          "caller": "resize",
+          "callee": "new BufferedImage",
+          "lineNumber": 60
+        },
+        {
+          "caller": "resize",
+          "callee": "image.createGraphics",
+          "lineNumber": 61
+        },
+        {
+          "caller": "resize",
+          "callee": "graphics.setRenderingHint",
+          "lineNumber": 62
+        },
+        {
+          "caller": "resize",
+          "callee": "graphics.setRenderingHint",
+          "lineNumber": 63
+        },
+        {
+          "caller": "resize",
+          "callee": "graphics.drawImage",
+          "lineNumber": 65
+        },
+        {
+          "caller": "resize",
+          "callee": "graphics.dispose",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "DialogFocus",
+          "startLine": 8,
+          "endLine": 8,
+          "params": []
+        },
+        {
+          "name": "bringToFrontOnShow",
+          "startLine": 10,
+          "endLine": 19,
+          "params": [
+            "window"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DialogFocus",
+          "startLine": 7,
+          "endLine": 20,
+          "methods": [
+            "DialogFocus",
+            "bringToFrontOnShow"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "bringToFrontOnShow",
+          "callee": "window.addWindowListener",
+          "lineNumber": 11
+        },
+        {
+          "caller": "bringToFrontOnShow",
+          "callee": "new WindowAdapter",
+          "lineNumber": 12
+        },
+        {
+          "caller": "windowOpened",
+          "callee": "window.toFront",
+          "lineNumber": 15
+        },
+        {
+          "caller": "windowOpened",
+          "callee": "window.requestFocus",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/Messages.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "Messages",
+          "startLine": 15,
+          "endLine": 15,
+          "params": []
+        },
+        {
+          "name": "usePreferencesForTesting",
+          "startLine": 17,
+          "endLine": 19,
+          "params": [
+            "testPreferences"
+          ]
+        },
+        {
+          "name": "resetPreferences",
+          "startLine": 21,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "get",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "get",
+          "startLine": 29,
+          "endLine": 35,
+          "params": [
+            "key",
+            "locale"
+          ]
+        },
+        {
+          "name": "format",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "locale",
+          "startLine": 41,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "setLanguage",
+          "startLine": 50,
+          "endLine": 55,
+          "params": [
+            "language"
+          ]
+        },
+        {
+          "name": "navigationKey",
+          "startLine": 57,
+          "endLine": 68,
+          "params": [
+            "screen"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Messages",
+          "startLine": 10,
+          "endLine": 69,
+          "methods": [
+            "Messages",
+            "usePreferencesForTesting",
+            "resetPreferences",
+            "get",
+            "get",
+            "format",
+            "locale",
+            "setLanguage",
+            "navigationKey"
+          ],
+          "properties": [
+            "LANGUAGE_KEY",
+            "preferences"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "usePreferencesForTesting",
+          "callee": "Objects.requireNonNull",
+          "lineNumber": 18
+        },
+        {
+          "caller": "resetPreferences",
+          "callee": "Preferences.userNodeForPackage",
+          "lineNumber": 22
+        },
+        {
+          "caller": "get",
+          "callee": "get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "get",
+          "callee": "locale",
+          "lineNumber": 26
+        },
+        {
+          "caller": "get",
+          "callee": "ResourceBundle.getBundle(\"messages\", locale).getString",
+          "lineNumber": 31
+        },
+        {
+          "caller": "get",
+          "callee": "ResourceBundle.getBundle",
+          "lineNumber": 31
+        },
+        {
+          "caller": "get",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 33
+        },
+        {
+          "caller": "format",
+          "callee": "new MessageFormat(get(key), locale()).format",
+          "lineNumber": 38
+        },
+        {
+          "caller": "format",
+          "callee": "new MessageFormat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "format",
+          "callee": "get",
+          "lineNumber": 38
+        },
+        {
+          "caller": "format",
+          "callee": "locale",
+          "lineNumber": 38
+        },
+        {
+          "caller": "locale",
+          "callee": "preferences.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "locale",
+          "callee": "Locale.FRENCH.getLanguage",
+          "lineNumber": 42
+        },
+        {
+          "caller": "locale",
+          "callee": "new IllegalStateException",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setLanguage",
+          "callee": "\"en\".equals",
+          "lineNumber": 51
+        },
+        {
+          "caller": "setLanguage",
+          "callee": "\"fr\".equals",
+          "lineNumber": 51
+        },
+        {
+          "caller": "setLanguage",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 52
+        },
+        {
+          "caller": "setLanguage",
+          "callee": "preferences.put",
+          "lineNumber": 54
+        },
+        {
+          "caller": "navigationKey",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 9,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "PasswordVisibilityControl",
+          "startLine": 7,
+          "endLine": 7,
+          "params": []
+        },
+        {
+          "name": "attach",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "field"
+          ]
+        },
+        {
+          "name": "attach",
+          "startLine": 13,
+          "endLine": 31,
+          "params": [
+            "field",
+            "showKey",
+            "hideKey"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PasswordVisibilityControl",
+          "startLine": 6,
+          "endLine": 32,
+          "methods": [
+            "PasswordVisibilityControl",
+            "attach",
+            "attach"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "attach",
+          "callee": "attach",
+          "lineNumber": 10
+        },
+        {
+          "caller": "attach",
+          "callee": "field.getEchoChar",
+          "lineNumber": 14
+        },
+        {
+          "caller": "attach",
+          "callee": "new JButton",
+          "lineNumber": 15
+        },
+        {
+          "caller": "attach",
+          "callee": "new AppIcon",
+          "lineNumber": 15
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setToolTipText",
+          "lineNumber": 16
+        },
+        {
+          "caller": "attach",
+          "callee": "Messages.get",
+          "lineNumber": 16
+        },
+        {
+          "caller": "attach",
+          "callee": "button.getAccessibleContext().setAccessibleName",
+          "lineNumber": 17
+        },
+        {
+          "caller": "attach",
+          "callee": "button.getAccessibleContext",
+          "lineNumber": 17
+        },
+        {
+          "caller": "attach",
+          "callee": "Messages.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setFocusable",
+          "lineNumber": 18
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setBorder",
+          "lineNumber": 19
+        },
+        {
+          "caller": "attach",
+          "callee": "javax.swing.BorderFactory.createEmptyBorder",
+          "lineNumber": 19
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setContentAreaFilled",
+          "lineNumber": 20
+        },
+        {
+          "caller": "attach",
+          "callee": "button.addActionListener",
+          "lineNumber": 21
+        },
+        {
+          "caller": "attach",
+          "callee": "field.getEchoChar",
+          "lineNumber": 22
+        },
+        {
+          "caller": "attach",
+          "callee": "field.setEchoChar",
+          "lineNumber": 23
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setIcon",
+          "lineNumber": 24
+        },
+        {
+          "caller": "attach",
+          "callee": "new AppIcon",
+          "lineNumber": 24
+        },
+        {
+          "caller": "attach",
+          "callee": "Messages.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "attach",
+          "callee": "button.setToolTipText",
+          "lineNumber": 26
+        },
+        {
+          "caller": "attach",
+          "callee": "button.getAccessibleContext().setAccessibleName",
+          "lineNumber": 27
+        },
+        {
+          "caller": "attach",
+          "callee": "button.getAccessibleContext",
+          "lineNumber": 27
+        },
+        {
+          "caller": "attach",
+          "callee": "field.requestFocusInWindow",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/UiColors.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "UiColors",
+          "startLine": 9,
+          "endLine": 9,
+          "params": []
+        },
+        {
+          "name": "accentText",
+          "startLine": 11,
+          "endLine": 13,
+          "params": [
+            "darkTheme"
+          ]
+        },
+        {
+          "name": "contrastRatio",
+          "startLine": 15,
+          "endLine": 20,
+          "params": [
+            "foreground",
+            "background"
+          ]
+        },
+        {
+          "name": "relativeLuminance",
+          "startLine": 22,
+          "endLine": 27,
+          "params": [
+            "color"
+          ]
+        },
+        {
+          "name": "linearize",
+          "startLine": 29,
+          "endLine": 31,
+          "params": [
+            "channel"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "UiColors",
+          "startLine": 5,
+          "endLine": 32,
+          "methods": [
+            "UiColors",
+            "accentText",
+            "contrastRatio",
+            "relativeLuminance",
+            "linearize"
+          ],
+          "properties": [
+            "ACCENT",
+            "BRAND"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "accentText",
+          "callee": "new Color",
+          "lineNumber": 12
+        },
+        {
+          "caller": "accentText",
+          "callee": "new Color",
+          "lineNumber": 12
+        },
+        {
+          "caller": "contrastRatio",
+          "callee": "relativeLuminance",
+          "lineNumber": 16
+        },
+        {
+          "caller": "contrastRatio",
+          "callee": "relativeLuminance",
+          "lineNumber": 17
+        },
+        {
+          "caller": "contrastRatio",
+          "callee": "Math.max",
+          "lineNumber": 18
+        },
+        {
+          "caller": "contrastRatio",
+          "callee": "Math.min",
+          "lineNumber": 19
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "linearize",
+          "lineNumber": 23
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "color.getRed",
+          "lineNumber": 23
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "linearize",
+          "lineNumber": 24
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "color.getGreen",
+          "lineNumber": 24
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "linearize",
+          "lineNumber": 25
+        },
+        {
+          "caller": "relativeLuminance",
+          "callee": "color.getBlue",
+          "lineNumber": 25
+        },
+        {
+          "caller": "linearize",
+          "callee": "Math.pow",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/HtmlSanitizer.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "functions": [
+        {
+          "name": "HtmlSanitizer",
+          "startLine": 4,
+          "endLine": 4,
+          "params": []
+        },
+        {
+          "name": "escape",
+          "startLine": 6,
+          "endLine": 14,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "HtmlSanitizer",
+          "startLine": 3,
+          "endLine": 15,
+          "methods": [
+            "HtmlSanitizer",
+            "escape"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "escape",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "HtmlSanitizer",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "escape",
+          "callee": "value\r\n        .replace(\"&\", \"&amp;\")\r\n        .replace(\"<\", \"&lt;\")\r\n        .replace(\">\", \"&gt;\")\r\n        .replace(\"\\\"\", \"&quot;\").replace",
+          "lineNumber": 8
+        },
+        {
+          "caller": "escape",
+          "callee": "value\r\n        .replace(\"&\", \"&amp;\")\r\n        .replace(\"<\", \"&lt;\")\r\n        .replace(\">\", \"&gt;\").replace",
+          "lineNumber": 8
+        },
+        {
+          "caller": "escape",
+          "callee": "value\r\n        .replace(\"&\", \"&amp;\")\r\n        .replace(\"<\", \"&lt;\").replace",
+          "lineNumber": 8
+        },
+        {
+          "caller": "escape",
+          "callee": "value\r\n        .replace(\"&\", \"&amp;\").replace",
+          "lineNumber": 8
+        },
+        {
+          "caller": "escape",
+          "callee": "value.replace",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/FileJournalChannelTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "createsParentDirectoriesAndEscapesLineBreaks",
+          "startLine": 13,
+          "endLine": 21,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "FileJournalChannelTest",
+          "startLine": 10,
+          "endLine": 22,
+          "methods": [
+            "createsParentDirectoriesAndEscapesLineBreaks"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 15
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "new FileJournalChannel",
+          "lineNumber": 16
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat(channel.send(\"Rappel\\nseconde ligne\")).isTrue",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "channel.send",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat(Files.readString(journal)).contains",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "Files.readString",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat(Files.readAllLines(journal)).hasSize",
+          "lineNumber": 20
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "assertThat",
+          "lineNumber": 20
+        },
+        {
+          "caller": "createsParentDirectoriesAndEscapesLineBreaks",
+          "callee": "Files.readAllLines",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "onlySendsThroughEnabledChannels",
+          "startLine": 13,
+          "endLine": 24,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationDeliveryServiceTest",
+          "startLine": 10,
+          "endLine": 25,
+          "methods": [
+            "onlySendsThroughEnabledChannels"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 15
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "new NotificationSettings",
+          "lineNumber": 17
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "new NotificationDeliveryService().deliver",
+          "lineNumber": 20
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "new NotificationDeliveryService",
+          "lineNumber": 20
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "assertThat(failures).isEmpty",
+          "lineNumber": 22
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "assertThat",
+          "lineNumber": 22
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "assertThat(Files.readString(journal)).contains",
+          "lineNumber": 23
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "assertThat",
+          "lineNumber": 23
+        },
+        {
+          "caller": "onlySendsThroughEnabledChannels",
+          "callee": "Files.readString",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "startLine": 13,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "startLine": 26,
+          "endLine": 74,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationSettingsStoreTest",
+          "startLine": 10,
+          "endLine": 75,
+          "methods": [
+            "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+            "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "new NotificationSettingsStore(tempDirectory.resolve(\"new-settings\")).load",
+          "lineNumber": 16
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "new NotificationSettingsStore",
+          "lineNumber": 16
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 16
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.emailEnabled()).isFalse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.emailEnabled",
+          "lineNumber": 18
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.telegramEnabled()).isFalse",
+          "lineNumber": 19
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 19
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.telegramEnabled",
+          "lineNumber": 19
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.trayEnabled()).isFalse",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.trayEnabled",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.journalEnabled()).isFalse",
+          "lineNumber": 21
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 21
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.journalEnabled",
+          "lineNumber": 21
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.smtpHost()).isEmpty",
+          "lineNumber": 22
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 22
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.smtpHost",
+          "lineNumber": 22
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat(settings.smtpPassword()).isEmpty",
+          "lineNumber": 23
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "assertThat",
+          "lineNumber": 23
+        },
+        {
+          "caller": "loadsDefaultsOnFirstUseWithoutRequiringNotificationConfiguration",
+          "callee": "settings.smtpPassword",
+          "lineNumber": 23
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 28
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "new NotificationSettingsStore",
+          "lineNumber": 29
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "new NotificationSettings",
+          "lineNumber": 31
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 45
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "store.save",
+          "lineNumber": 47
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "store.load",
+          "lineNumber": 48
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "directory.resolve",
+          "lineNumber": 49
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "settingsFile.resolveSibling",
+          "lineNumber": 50
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(loaded).isEqualTo",
+          "lineNumber": 52
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 52
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.readString",
+          "lineNumber": 53
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(storedProperties)\r\n        .doesNotContain(\"smtp-login\")\r\n        .doesNotContain(\"mail-secret\").doesNotContain",
+          "lineNumber": 54
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(storedProperties)\r\n        .doesNotContain(\"smtp-login\").doesNotContain",
+          "lineNumber": 54
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(storedProperties).doesNotContain",
+          "lineNumber": 54
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 54
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(settings.toString()).doesNotContain(\"mail-secret\").doesNotContain",
+          "lineNumber": 58
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(settings.toString()).doesNotContain",
+          "lineNumber": 58
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 58
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "settings.toString",
+          "lineNumber": 58
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.getFileStore(settingsFile).supportsFileAttributeView",
+          "lineNumber": 59
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.getFileStore",
+          "lineNumber": 59
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(Files.getPosixFilePermissions(settingsFile)).containsExactlyInAnyOrder",
+          "lineNumber": 60
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 60
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.getPosixFilePermissions",
+          "lineNumber": 60
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(Files.getPosixFilePermissions(settingsFile.getParent())).containsExactlyInAnyOrder",
+          "lineNumber": 64
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 64
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.getPosixFilePermissions",
+          "lineNumber": 64
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "settingsFile.getParent",
+          "lineNumber": 64
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat(Files.getPosixFilePermissions(keyFile)).containsExactlyInAnyOrder",
+          "lineNumber": 69
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "assertThat",
+          "lineNumber": 69
+        },
+        {
+          "caller": "savesAndLoadsSettingsWithoutWritingCredentialsInPlainText",
+          "callee": "Files.getPosixFilePermissions",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "startLine": 13,
+          "endLine": 33,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "RememberedSessionStoreTest",
+          "startLine": 10,
+          "endLine": 34,
+          "methods": [
+            "persistsTokenInOwnerOnlyFileAndCanClearIt"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 15
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "new RememberedSessionStore",
+          "lineNumber": 16
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "\"a\".repeat",
+          "lineNumber": 17
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "store.save",
+          "lineNumber": 19
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "directory.resolve",
+          "lineNumber": 21
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat(store.load()).isEqualTo",
+          "lineNumber": 22
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat",
+          "lineNumber": 22
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "store.load",
+          "lineNumber": 22
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "Files.getFileStore(tokenFile).supportsFileAttributeView",
+          "lineNumber": 23
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "Files.getFileStore",
+          "lineNumber": 23
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat(Files.getPosixFilePermissions(tokenFile)).containsExactlyInAnyOrder",
+          "lineNumber": 24
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat",
+          "lineNumber": 24
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "Files.getPosixFilePermissions",
+          "lineNumber": 24
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "store.clear",
+          "lineNumber": 30
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat(store.load()).isNull",
+          "lineNumber": 32
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "assertThat",
+          "lineNumber": 32
+        },
+        {
+          "caller": "persistsTokenInOwnerOnlyFileAndCanClearIt",
+          "callee": "store.load",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    }
+  ]
+}

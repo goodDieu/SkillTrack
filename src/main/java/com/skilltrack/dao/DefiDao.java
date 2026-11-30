@@ -4,6 +4,7 @@ import com.skilltrack.model.Defi;
 import com.skilltrack.model.DefiStatut;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 /** DAO contract for learning challenges. */
 public interface DefiDao {
@@ -27,4 +28,10 @@ public interface DefiDao {
       Integer difficulty);
 
   boolean hasSuccessfulDemarche(long userId, long defiId);
+
+  Set<Long> findFocusedIds(long userId);
+
+  int countActiveFocused(long userId);
+
+  void setFocused(long userId, long defiId, boolean focused);
 }

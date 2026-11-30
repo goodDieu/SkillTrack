@@ -8,6 +8,8 @@ import com.skilltrack.service.DemarcheService;
 import com.skilltrack.service.MethodeService;
 import com.skilltrack.service.NotificationService;
 import com.skilltrack.service.ObjectifService;
+import com.skilltrack.service.ProgrammeService;
+import com.skilltrack.service.TemplateStudioService;
 import java.sql.Connection;
 
 public final class AppController {
@@ -17,6 +19,8 @@ public final class AppController {
   private final MethodeService methodeService;
   private final CompetenceService competenceService;
   private final NotificationService notificationService;
+  private final TemplateStudioService templateStudioService;
+  private final ProgrammeService programmeService;
 
   public AppController(Connection connection) {
     this(connection, null);
@@ -59,6 +63,25 @@ public final class AppController {
                 : new NotificationDaoJdbc(connectionProvider),
             objectifService,
             defiService);
+    this.templateStudioService =
+        new TemplateStudioService(
+            connectionProvider == null
+                ? new TemplateDaoJdbc(connection)
+                : new TemplateDaoJdbc(connectionProvider),
+            defiService,
+            objectifService,
+            competenceService,
+            methodeService);
+    this.programmeService =
+        new ProgrammeService(
+            connectionProvider == null
+                ? new ProgrammeDaoJdbc(connection)
+                : new ProgrammeDaoJdbc(connectionProvider),
+            objectifService);
+  }
+
+  public ProgrammeService programmeService() {
+    return programmeService;
   }
 
   public DefiService defiService() {
@@ -83,5 +106,9 @@ public final class AppController {
 
   public NotificationService notificationService() {
     return notificationService;
+  }
+
+  public TemplateStudioService templateStudioService() {
+    return templateStudioService;
   }
 }

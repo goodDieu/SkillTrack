@@ -33,12 +33,13 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
     return connections.write(
         "Unable to create objective",
         connection -> {
+          LocalDateTime updatedAt = LocalDateTime.now();
           String sql =
               "INSERT INTO objectif(user_id,titre,description,type,date_debut,date_cible,statut,"
                   + "priorite,motif_abandon,date_creation,date_maj) VALUES(?,?,?,?,?,?,?,?,?,?,?)";
           try (PreparedStatement statement =
               connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            bind(statement, objectif, false);
+            bind(statement, objectif, false, updatedAt);
             statement.executeUpdate();
             try (ResultSet keys = statement.getGeneratedKeys()) {
               if (!keys.next()) throw new SQLException("Generated key missing");
@@ -54,7 +55,7 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
                   objectif.priorite(),
                   objectif.motifAbandon(),
                   objectif.dateCreation(),
-                  objectif.dateMaj());
+                  updatedAt);
             }
           }
         });
@@ -83,24 +84,37 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
     return connections.transaction(
         "Unable to update objective",
         connection -> {
+          LocalDateTime updatedAt = LocalDateTime.now();
           String sql =
               "UPDATE objectif SET titre=?,description=?,type=?,date_debut=?,date_cible=?,statut=?,"
                   + "priorite=?,motif_abandon=?,date_maj=? WHERE id=? AND user_id=?";
           try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            bind(statement, objectif, true);
+            bind(statement, objectif, true, updatedAt);
             statement.setLong(11, objectif.userId());
             if (statement.executeUpdate() != 1) throw new SQLException("Objective does not exist");
           }
           if (objectif.statut() == ObjectifStatut.ATTEINT) {
             try (PreparedStatement statement =
                 connection.prepareStatement(
-                    "UPDATE jalon SET fait=1,date_fait=? WHERE objectif_id=?")) {
+                    "UPDATE jalon SET fait=1,date_fait=? WHERE objectif_id=? AND fait=0")) {
               statement.setString(1, LocalDate.now().toString());
               statement.setLong(2, objectif.id());
               statement.executeUpdate();
             }
           }
-          return objectif;
+          return new Objectif(
+              objectif.id(),
+              objectif.userId(),
+              objectif.titre(),
+              objectif.description(),
+              objectif.type(),
+              objectif.dateDebut(),
+              objectif.dateCible(),
+              objectif.statut(),
+              objectif.priorite(),
+              objectif.motifAbandon(),
+              objectif.dateCreation(),
+              updatedAt);
         });
   }
 
@@ -151,6 +165,30 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
               List<Jalon> values = new ArrayList<>();
               while (result.next()) values.add(mapMilestone(result));
               return values;
+            }
+          }
+        });
+  }
+
+  @Override
+  public java.util.Map<Long, List<Jalon>> findMilestonesForUser(long userId) {
+    return connections.read(
+        "Unable to read user objective milestones",
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT j.* FROM jalon j JOIN objectif o ON o.id=j.objectif_id "
+                      + "WHERE o.user_id=? ORDER BY j.objectif_id,j.ordre,j.id")) {
+            statement.setLong(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              java.util.Map<Long, List<Jalon>> grouped = new java.util.LinkedHashMap<>();
+              while (result.next()) {
+                Jalon milestone = mapMilestone(result);
+                grouped
+                    .computeIfAbsent(milestone.objectifId(), ignored -> new ArrayList<>())
+                    .add(milestone);
+              }
+              return grouped;
             }
           }
         });
@@ -251,6 +289,15 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
     connections.transaction(
         "Unable to update objective skills",
         connection -> {
+          try (PreparedStatement verify =
+              connection.prepareStatement(
+                  "SELECT 1 FROM objectif WHERE id=? AND user_id=?")) {
+            verify.setLong(1, objectifId);
+            verify.setLong(2, userId);
+            try (ResultSet result = verify.executeQuery()) {
+              if (!result.next()) throw new SQLException("Objective does not exist for profile");
+            }
+          }
           try (PreparedStatement delete =
               connection.prepareStatement(
                   "DELETE FROM objectif_competence WHERE objectif_id=? "
@@ -276,7 +323,8 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
         });
   }
 
-  private void bind(PreparedStatement statement, Objectif objectif, boolean update)
+  private void bind(
+      PreparedStatement statement, Objectif objectif, boolean update, LocalDateTime updatedAt)
       throws SQLException {
     int index = 1;
     if (!update) statement.setLong(index++, objectif.userId());
@@ -291,11 +339,11 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
       statement.setNull(index++, Types.VARCHAR);
     else statement.setString(index++, objectif.motifAbandon());
     if (update) {
-      statement.setString(index++, LocalDateTime.now().toString());
+      statement.setString(index++, updatedAt.toString());
       statement.setLong(index, objectif.id());
     } else {
       statement.setString(index++, objectif.dateCreation().toString());
-      statement.setString(index, LocalDateTime.now().toString());
+      statement.setString(index, updatedAt.toString());
     }
   }
 

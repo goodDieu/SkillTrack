@@ -1,0 +1,1506 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "type": "file",
+      "name": "ObjectifService.java",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "summary": "Service validating and orchestrating objective CRUD, milestone management, skill links, and milestone progress calculation.",
+      "tags": [
+        "service",
+        "objectives",
+        "validation",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "class",
+      "name": "ObjectifService",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        11,
+        128
+      ],
+      "summary": "ObjectifService (14 methods, 118 lines): Service validating and orchestrating objective CRUD, milestone management, skill links, and milestone progress calculation.",
+      "tags": [
+        "service",
+        "objectives",
+        "validation",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "function",
+      "name": "ObjectifService",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Method ObjectifService(dao) in ObjectifService (3 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        24,
+        27
+      ],
+      "summary": "Method create(objectif) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        29,
+        31
+      ],
+      "summary": "Method findAll(userId) in ObjectifService (3 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        33,
+        50
+      ],
+      "summary": "Method update(objectif) in ObjectifService (18 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        52,
+        55
+      ],
+      "summary": "Method delete(userId, id) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findMilestones",
+      "type": "function",
+      "name": "findMilestones",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        57,
+        60
+      ],
+      "summary": "Method findMilestones(userId, id) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:addMilestone",
+      "type": "function",
+      "name": "addMilestone",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        62,
+        68
+      ],
+      "summary": "Method addMilestone(userId, id, label) in ObjectifService (7 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setMilestoneDone",
+      "type": "function",
+      "name": "setMilestoneDone",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        70,
+        73
+      ],
+      "summary": "Method setMilestoneDone(userId, id, done) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findCompetenceIds",
+      "type": "function",
+      "name": "findCompetenceIds",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        75,
+        78
+      ],
+      "summary": "Method findCompetenceIds(userId, objectifId) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setCompetences",
+      "type": "function",
+      "name": "setCompetences",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        80,
+        90
+      ],
+      "summary": "Method setCompetences(userId, objectifId, competenceIds) in ObjectifService (11 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:progress",
+      "type": "function",
+      "name": "progress",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        92,
+        95
+      ],
+      "summary": "Method progress(userId, id) in ObjectifService (4 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ObjectifService.java:validate",
+      "type": "function",
+      "name": "validate",
+      "filePath": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "lineRange": [
+        102,
+        123
+      ],
+      "summary": "Method validate(objectif) in ObjectifService (22 lines).",
+      "tags": [
+        "service",
+        "objectives",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "type": "file",
+      "name": "ProgressionCalculator.java",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "summary": "Pure static math utility computing milestone completion percentage, priority-weighted global progress, challenge resolution rate, and weekly velocity.",
+      "tags": [
+        "service",
+        "utility",
+        "metrics",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "class",
+      "name": "ProgressionCalculator",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        6,
+        31
+      ],
+      "summary": "ProgressionCalculator (5 methods, 26 lines): Pure static math utility computing milestone completion percentage, priority-weighted global progress, challenge resolution rate, and weekly velocity.",
+      "tags": [
+        "service",
+        "utility",
+        "metrics",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "function",
+      "name": "ProgressionCalculator",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        7,
+        7
+      ],
+      "summary": "Method ProgressionCalculator() in ProgressionCalculator (1 lines).",
+      "tags": [
+        "service",
+        "utility",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:milestoneProgress",
+      "type": "function",
+      "name": "milestoneProgress",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        9,
+        13
+      ],
+      "summary": "Method milestoneProgress(jalons) in ProgressionCalculator (5 lines).",
+      "tags": [
+        "service",
+        "utility",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weightedGlobalProgress",
+      "type": "function",
+      "name": "weightedGlobalProgress",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        15,
+        20
+      ],
+      "summary": "Method weightedGlobalProgress(values) in ProgressionCalculator (6 lines).",
+      "tags": [
+        "service",
+        "utility",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:resolutionRate",
+      "type": "function",
+      "name": "resolutionRate",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        22,
+        24
+      ],
+      "summary": "Method resolutionRate(resolved, total) in ProgressionCalculator (3 lines).",
+      "tags": [
+        "service",
+        "utility",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weeklyVelocity",
+      "type": "function",
+      "name": "weeklyVelocity",
+      "filePath": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "lineRange": [
+        26,
+        28
+      ],
+      "summary": "Method weeklyVelocity(resolvedInWeek, elapsedWeeks) in ProgressionCalculator (3 lines).",
+      "tags": [
+        "service",
+        "utility",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "type": "file",
+      "name": "ObjectivesPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "summary": "Swing panel listing and filtering objectives with modal dialogs to create, edit, delete, link skills, and toggle milestones.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "objectives",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "class",
+      "name": "ObjectivesPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        26,
+        601
+      ],
+      "summary": "ObjectivesPanel (17 methods, 576 lines): Swing panel listing and filtering objectives with modal dialogs to create, edit, delete, link skills, and toggle milestones.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "objectives"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "function",
+      "name": "ObjectivesPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        35,
+        133
+      ],
+      "summary": "Method ObjectivesPanel(controller, utilisateurService) in ObjectivesPanel (99 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:refresh",
+      "type": "function",
+      "name": "refresh",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        135,
+        170
+      ],
+      "summary": "Method refresh() in ObjectivesPanel (36 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:applyFilters",
+      "type": "function",
+      "name": "applyFilters",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        172,
+        182
+      ],
+      "summary": "Method applyFilters() in ObjectivesPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:statusLabel",
+      "type": "function",
+      "name": "statusLabel",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        184,
+        193
+      ],
+      "summary": "Method statusLabel(status) in ObjectivesPanel (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:editObjective",
+      "type": "function",
+      "name": "editObjective",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        210,
+        342
+      ],
+      "summary": "Method editObjective(existing) in ObjectivesPanel (133 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:dateSpinner",
+      "type": "function",
+      "name": "dateSpinner",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        344,
+        356
+      ],
+      "summary": "Method dateSpinner(value) in ObjectivesPanel (13 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:timeSpinner",
+      "type": "function",
+      "name": "timeSpinner",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        358,
+        374
+      ],
+      "summary": "Method timeSpinner(value) in ObjectivesPanel (17 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:showMilestones",
+      "type": "function",
+      "name": "showMilestones",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        386,
+        483
+      ],
+      "summary": "Method showMilestones() in ObjectivesPanel (98 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:deleteSelected",
+      "type": "function",
+      "name": "deleteSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        485,
+        502
+      ],
+      "summary": "Method deleteSelected() in ObjectivesPanel (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:selectedObjective",
+      "type": "function",
+      "name": "selectedObjective",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        504,
+        515
+      ],
+      "summary": "Method selectedObjective() in ObjectivesPanel (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:addFormRow",
+      "type": "function",
+      "name": "addFormRow",
+      "filePath": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "lineRange": [
+        517,
+        531
+      ],
+      "summary": "Method addFormRow(form, row, label, field) in ObjectivesPanel (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "type": "file",
+      "name": "ObjectifDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "summary": "JUnit 5 in-memory SQLite test verifying ObjectifDaoJdbc CRUD, milestone toggles, skill links, and user-scoped isolation.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "objectives"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java:ObjectifDaoJdbcTest",
+      "type": "class",
+      "name": "ObjectifDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "lineRange": [
+        16,
+        82
+      ],
+      "summary": "ObjectifDaoJdbcTest (1 method, 67 lines): JUnit 5 in-memory SQLite test verifying ObjectifDaoJdbc CRUD, milestone toggles, skill links, and user-scoped isolation.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "objectives"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java:persistsObjectivesAndCompletesTheirMilestonesAtomically",
+      "type": "function",
+      "name": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+      "filePath": "src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "lineRange": [
+        17,
+        81
+      ],
+      "summary": "Method persistsObjectivesAndCompletesTheirMilestonesAtomically() in ObjectifDaoJdbcTest (65 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "type": "file",
+      "name": "ShortLivedObjectiveDaoTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "summary": "JUnit 5 integration test verifying short-lived provider connections and foreign-key rollback atomicity in ObjectifDaoJdbc.",
+      "tags": [
+        "test",
+        "dao",
+        "transactions",
+        "objectives"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java:ShortLivedObjectiveDaoTest",
+      "type": "class",
+      "name": "ShortLivedObjectiveDaoTest",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "lineRange": [
+        21,
+        84
+      ],
+      "summary": "ShortLivedObjectiveDaoTest (2 methods, 64 lines): JUnit 5 integration test verifying short-lived provider connections and foreign-key rollback atomicity in ObjectifDaoJdbc.",
+      "tags": [
+        "test",
+        "dao",
+        "transactions",
+        "objectives"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java:objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+      "type": "function",
+      "name": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "lineRange": [
+        24,
+        79
+      ],
+      "summary": "Method objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit() in ShortLivedObjectiveDaoTest (56 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "type": "file",
+      "name": "NotificationServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "summary": "Mockito unit test suite verifying due-objective reminder generation, duplicate suppression, and weekly recap creation.",
+      "tags": [
+        "test",
+        "unit-test",
+        "mockito",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/NotificationServiceTest.java:NotificationServiceTest",
+      "type": "class",
+      "name": "NotificationServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "lineRange": [
+        15,
+        110
+      ],
+      "summary": "NotificationServiceTest (3 methods, 96 lines): Mockito unit test suite verifying due-objective reminder generation, duplicate suppression, and weekly recap creation.",
+      "tags": [
+        "test",
+        "unit-test",
+        "mockito",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:createsOneInAppReminderForAnUpcomingActiveObjective",
+      "type": "function",
+      "name": "createsOneInAppReminderForAnUpcomingActiveObjective",
+      "filePath": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "lineRange": [
+        16,
+        54
+      ],
+      "summary": "Method createsOneInAppReminderForAnUpcomingActiveObjective() in NotificationServiceTest (39 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:skipsAlreadyNotifiedObjectives",
+      "type": "function",
+      "name": "skipsAlreadyNotifiedObjectives",
+      "filePath": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "lineRange": [
+        56,
+        82
+      ],
+      "summary": "Method skipsAlreadyNotifiedObjectives() in NotificationServiceTest (27 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+      "type": "function",
+      "name": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+      "filePath": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "lineRange": [
+        84,
+        109
+      ],
+      "summary": "Method createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey() in NotificationServiceTest (26 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "type": "file",
+      "name": "ObjectifServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "summary": "Mockito unit test validating ObjectifService rejection of overlong titles, descriptions, and out-of-range priorities.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/ObjectifServiceTest.java:ObjectifServiceTest",
+      "type": "class",
+      "name": "ObjectifServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "lineRange": [
+        15,
+        51
+      ],
+      "summary": "ObjectifServiceTest (3 methods, 37 lines): Mockito unit test validating ObjectifService rejection of overlong titles, descriptions, and out-of-range priorities.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/ObjectifServiceTest.java:objectif",
+      "type": "function",
+      "name": "objectif",
+      "filePath": "src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "lineRange": [
+        35,
+        50
+      ],
+      "summary": "Method objectif(title, description, priority) in ObjectifServiceTest (16 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "type": "file",
+      "name": "ProgressionCalculatorTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "summary": "Unit test exercising milestoneProgress, resolutionRate, and weeklyVelocity calculations on standard inputs.",
+      "tags": [
+        "test",
+        "unit-test",
+        "metrics",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java:ProgressionCalculatorTest",
+      "type": "class",
+      "name": "ProgressionCalculatorTest",
+      "filePath": "src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "lineRange": [
+        10,
+        23
+      ],
+      "summary": "ProgressionCalculatorTest (2 methods, 14 lines): Unit test exercising milestoneProgress, resolutionRate, and weeklyVelocity calculations on standard inputs.",
+      "tags": [
+        "test",
+        "unit-test",
+        "metrics",
+        "math"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "class:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "class:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:ObjectifService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findMilestones",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findMilestones",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:addMilestone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:addMilestone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setMilestoneDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setMilestoneDone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findCompetenceIds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:findCompetenceIds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setCompetences",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:setCompetences",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:progress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ObjectifService.java",
+      "target": "function:src/main/java/com/skilltrack/service/ObjectifService.java:validate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "file:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "class:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "class:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:ProgressionCalculator",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:milestoneProgress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:milestoneProgress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weightedGlobalProgress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weightedGlobalProgress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:resolutionRate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:resolutionRate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weeklyVelocity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "target": "function:src/main/java/com/skilltrack/service/ProgressionCalculator.java:weeklyVelocity",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:ObjectivesPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:refresh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:applyFilters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:statusLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:editObjective",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:dateSpinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:timeSpinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:showMilestones",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:deleteSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:selectedObjective",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ObjectivesPanel.java:addFormRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java:ObjectifDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java:persistsObjectivesAndCompletesTheirMilestonesAtomically",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java:ShortLivedObjectiveDaoTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java:objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/NotificationServiceTest.java:NotificationServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:createsOneInAppReminderForAnUpcomingActiveObjective",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:skipsAlreadyNotifiedObjectives",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/NotificationServiceTest.java:createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Objectif.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/ObjectifType.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/ObjectifServiceTest.java:ObjectifServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/ObjectifServiceTest.java:objectif",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Jalon.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java:ProgressionCalculatorTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

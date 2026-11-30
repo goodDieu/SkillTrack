@@ -1,0 +1,3137 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/java/com/skilltrack/controller/AppController.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 76,
+      "functions": [
+        {
+          "name": "AppController",
+          "startLine": 21,
+          "endLine": 23,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "AppController",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "connectionProvider"
+          ]
+        },
+        {
+          "name": "AppController",
+          "startLine": 29,
+          "endLine": 62,
+          "params": [
+            "connection",
+            "connectionProvider"
+          ]
+        },
+        {
+          "name": "defiService",
+          "startLine": 64,
+          "endLine": 66,
+          "params": []
+        },
+        {
+          "name": "demarcheService",
+          "startLine": 68,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "objectifService",
+          "startLine": 72,
+          "endLine": 74,
+          "params": []
+        },
+        {
+          "name": "methodeService",
+          "startLine": 76,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "competenceService",
+          "startLine": 80,
+          "endLine": 82,
+          "params": []
+        },
+        {
+          "name": "notificationService",
+          "startLine": 84,
+          "endLine": 86,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppController",
+          "startLine": 13,
+          "endLine": 87,
+          "methods": [
+            "AppController",
+            "AppController",
+            "AppController",
+            "defiService",
+            "demarcheService",
+            "objectifService",
+            "methodeService",
+            "competenceService",
+            "notificationService"
+          ],
+          "properties": [
+            "defiService",
+            "demarcheService",
+            "objectifService",
+            "methodeService",
+            "competenceService",
+            "notificationService"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppController",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "AppController",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "AppController",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "defiService",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "demarcheService",
+          "line": 68,
+          "isDefault": false
+        },
+        {
+          "name": "objectifService",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "methodeService",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "competenceService",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "notificationService",
+          "line": 84,
+          "isDefault": false
+        },
+        {
+          "name": "AppController",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AppController",
+          "callee": "new DefiDaoJdbc",
+          "lineNumber": 32
+        },
+        {
+          "caller": "AppController",
+          "callee": "new DefiDaoJdbc",
+          "lineNumber": 33
+        },
+        {
+          "caller": "AppController",
+          "callee": "new DefiService",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AppController",
+          "callee": "new DemarcheService",
+          "lineNumber": 36
+        },
+        {
+          "caller": "AppController",
+          "callee": "new DemarcheDaoJdbc",
+          "lineNumber": 38
+        },
+        {
+          "caller": "AppController",
+          "callee": "new DemarcheDaoJdbc",
+          "lineNumber": 39
+        },
+        {
+          "caller": "AppController",
+          "callee": "new ObjectifService",
+          "lineNumber": 41
+        },
+        {
+          "caller": "AppController",
+          "callee": "new ObjectifDaoJdbc",
+          "lineNumber": 43
+        },
+        {
+          "caller": "AppController",
+          "callee": "new ObjectifDaoJdbc",
+          "lineNumber": 44
+        },
+        {
+          "caller": "AppController",
+          "callee": "new MethodeService",
+          "lineNumber": 46
+        },
+        {
+          "caller": "AppController",
+          "callee": "new MethodeDaoJdbc",
+          "lineNumber": 48
+        },
+        {
+          "caller": "AppController",
+          "callee": "new MethodeDaoJdbc",
+          "lineNumber": 49
+        },
+        {
+          "caller": "AppController",
+          "callee": "new CompetenceService",
+          "lineNumber": 51
+        },
+        {
+          "caller": "AppController",
+          "callee": "new CompetenceDaoJdbc",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AppController",
+          "callee": "new CompetenceDaoJdbc",
+          "lineNumber": 54
+        },
+        {
+          "caller": "AppController",
+          "callee": "new NotificationService",
+          "lineNumber": 56
+        },
+        {
+          "caller": "AppController",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 58
+        },
+        {
+          "caller": "AppController",
+          "callee": "new NotificationDaoJdbc",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 10,
+        "functionCount": 9,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/MethodeDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "MethodeDao",
+          "startLine": 7,
+          "endLine": 17,
+          "methods": [
+            "create",
+            "findAllForUser",
+            "findById",
+            "update",
+            "delete"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MethodeDao",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Methode.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "Methode",
+          "startLine": 6,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Methode",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MarkdownExporter.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "export",
+          "startLine": 9,
+          "endLine": 15,
+          "params": [
+            "methode",
+            "destination"
+          ]
+        },
+        {
+          "name": "render",
+          "startLine": 17,
+          "endLine": 30,
+          "params": [
+            "methode"
+          ]
+        },
+        {
+          "name": "longestBacktickRun",
+          "startLine": 32,
+          "endLine": 40,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "isBlank",
+          "startLine": 42,
+          "endLine": 44,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "orEmpty",
+          "startLine": 46,
+          "endLine": 48,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MarkdownExporter",
+          "startLine": 8,
+          "endLine": 49,
+          "methods": [
+            "export",
+            "render",
+            "longestBacktickRun",
+            "isBlank",
+            "orEmpty"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "export",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "MarkdownExporter",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "export",
+          "callee": "Files.writeString",
+          "lineNumber": 11
+        },
+        {
+          "caller": "export",
+          "callee": "render",
+          "lineNumber": 11
+        },
+        {
+          "caller": "export",
+          "callee": "new IllegalStateException",
+          "lineNumber": 13
+        },
+        {
+          "caller": "render",
+          "callee": "new StringBuilder",
+          "lineNumber": 18
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(\"# \").append(orEmpty(methode.nom())).append",
+          "lineNumber": 19
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(\"# \").append",
+          "lineNumber": 19
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append",
+          "lineNumber": 19
+        },
+        {
+          "caller": "render",
+          "callee": "orEmpty",
+          "lineNumber": 19
+        },
+        {
+          "caller": "render",
+          "callee": "methode.nom",
+          "lineNumber": 19
+        },
+        {
+          "caller": "render",
+          "callee": "isBlank",
+          "lineNumber": 20
+        },
+        {
+          "caller": "render",
+          "callee": "methode.description",
+          "lineNumber": 20
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(methode.description()).append",
+          "lineNumber": 20
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append",
+          "lineNumber": 20
+        },
+        {
+          "caller": "render",
+          "callee": "methode.description",
+          "lineNumber": 20
+        },
+        {
+          "caller": "render",
+          "callee": "isBlank",
+          "lineNumber": 21
+        },
+        {
+          "caller": "render",
+          "callee": "methode.sources",
+          "lineNumber": 21
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(\"## Sources\\n\\n\").append(methode.sources()).append",
+          "lineNumber": 22
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(\"## Sources\\n\\n\").append",
+          "lineNumber": 22
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append",
+          "lineNumber": 22
+        },
+        {
+          "caller": "render",
+          "callee": "methode.sources",
+          "lineNumber": 22
+        },
+        {
+          "caller": "render",
+          "callee": "isBlank",
+          "lineNumber": 23
+        },
+        {
+          "caller": "render",
+          "callee": "methode.snippet",
+          "lineNumber": 23
+        },
+        {
+          "caller": "render",
+          "callee": "\"`\".repeat",
+          "lineNumber": 25
+        },
+        {
+          "caller": "render",
+          "callee": "Math.max",
+          "lineNumber": 25
+        },
+        {
+          "caller": "render",
+          "callee": "longestBacktickRun",
+          "lineNumber": 25
+        },
+        {
+          "caller": "render",
+          "callee": "methode.snippet",
+          "lineNumber": 25
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(fence).append(\"text\\n\").append(methode.snippet()).append",
+          "lineNumber": 26
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(fence).append(\"text\\n\").append",
+          "lineNumber": 26
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(fence).append",
+          "lineNumber": 26
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append",
+          "lineNumber": 26
+        },
+        {
+          "caller": "render",
+          "callee": "methode.snippet",
+          "lineNumber": 26
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append(fence).append",
+          "lineNumber": 27
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.append",
+          "lineNumber": 27
+        },
+        {
+          "caller": "render",
+          "callee": "markdown.toString",
+          "lineNumber": 29
+        },
+        {
+          "caller": "longestBacktickRun",
+          "callee": "text.length",
+          "lineNumber": 35
+        },
+        {
+          "caller": "longestBacktickRun",
+          "callee": "text.charAt",
+          "lineNumber": 36
+        },
+        {
+          "caller": "longestBacktickRun",
+          "callee": "Math.max",
+          "lineNumber": 37
+        },
+        {
+          "caller": "isBlank",
+          "callee": "value.isBlank",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/MethodeService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 81,
+      "functions": [
+        {
+          "name": "MethodeService",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "dao"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 17,
+          "endLine": 33,
+          "params": [
+            "userId",
+            "methode"
+          ]
+        },
+        {
+          "name": "findAll",
+          "startLine": 35,
+          "endLine": 37,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "findById",
+          "startLine": 39,
+          "endLine": 42,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "update",
+          "startLine": 44,
+          "endLine": 60,
+          "params": [
+            "userId",
+            "methode"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 62,
+          "endLine": 65,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "validateUserId",
+          "startLine": 67,
+          "endLine": 69,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "validate",
+          "startLine": 71,
+          "endLine": 84,
+          "params": [
+            "methode"
+          ]
+        },
+        {
+          "name": "length",
+          "startLine": 86,
+          "endLine": 88,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "normalize",
+          "startLine": 90,
+          "endLine": 92,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MethodeService",
+          "startLine": 10,
+          "endLine": 93,
+          "methods": [
+            "MethodeService",
+            "create",
+            "findAll",
+            "findById",
+            "update",
+            "delete",
+            "validateUserId",
+            "validate",
+            "length",
+            "normalize"
+          ],
+          "properties": [
+            "dao"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MethodeService",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "findAll",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "findById",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "update",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "MethodeService",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "validateUserId",
+          "lineNumber": 18
+        },
+        {
+          "caller": "create",
+          "callee": "validate",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "dao.create",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "new Methode",
+          "lineNumber": 22
+        },
+        {
+          "caller": "create",
+          "callee": "methode.id",
+          "lineNumber": 23
+        },
+        {
+          "caller": "create",
+          "callee": "methode.defiId",
+          "lineNumber": 24
+        },
+        {
+          "caller": "create",
+          "callee": "methode.demarcheId",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create",
+          "callee": "methode.nom().trim",
+          "lineNumber": 26
+        },
+        {
+          "caller": "create",
+          "callee": "methode.nom",
+          "lineNumber": 26
+        },
+        {
+          "caller": "create",
+          "callee": "normalize",
+          "lineNumber": 27
+        },
+        {
+          "caller": "create",
+          "callee": "methode.description",
+          "lineNumber": 27
+        },
+        {
+          "caller": "create",
+          "callee": "normalize",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create",
+          "callee": "methode.snippet",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create",
+          "callee": "normalize",
+          "lineNumber": 29
+        },
+        {
+          "caller": "create",
+          "callee": "methode.sources",
+          "lineNumber": 29
+        },
+        {
+          "caller": "create",
+          "callee": "methode.validee",
+          "lineNumber": 30
+        },
+        {
+          "caller": "create",
+          "callee": "methode.dateCreation",
+          "lineNumber": 31
+        },
+        {
+          "caller": "create",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 32
+        },
+        {
+          "caller": "findAll",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 36
+        },
+        {
+          "caller": "findById",
+          "callee": "validateUserId",
+          "lineNumber": 40
+        },
+        {
+          "caller": "findById",
+          "callee": "dao.findById",
+          "lineNumber": 41
+        },
+        {
+          "caller": "update",
+          "callee": "validateUserId",
+          "lineNumber": 45
+        },
+        {
+          "caller": "update",
+          "callee": "validate",
+          "lineNumber": 46
+        },
+        {
+          "caller": "update",
+          "callee": "dao.update",
+          "lineNumber": 47
+        },
+        {
+          "caller": "update",
+          "callee": "new Methode",
+          "lineNumber": 49
+        },
+        {
+          "caller": "update",
+          "callee": "methode.id",
+          "lineNumber": 50
+        },
+        {
+          "caller": "update",
+          "callee": "methode.defiId",
+          "lineNumber": 51
+        },
+        {
+          "caller": "update",
+          "callee": "methode.demarcheId",
+          "lineNumber": 52
+        },
+        {
+          "caller": "update",
+          "callee": "methode.nom().trim",
+          "lineNumber": 53
+        },
+        {
+          "caller": "update",
+          "callee": "methode.nom",
+          "lineNumber": 53
+        },
+        {
+          "caller": "update",
+          "callee": "normalize",
+          "lineNumber": 54
+        },
+        {
+          "caller": "update",
+          "callee": "methode.description",
+          "lineNumber": 54
+        },
+        {
+          "caller": "update",
+          "callee": "normalize",
+          "lineNumber": 55
+        },
+        {
+          "caller": "update",
+          "callee": "methode.snippet",
+          "lineNumber": 55
+        },
+        {
+          "caller": "update",
+          "callee": "normalize",
+          "lineNumber": 56
+        },
+        {
+          "caller": "update",
+          "callee": "methode.sources",
+          "lineNumber": 56
+        },
+        {
+          "caller": "update",
+          "callee": "methode.validee",
+          "lineNumber": 57
+        },
+        {
+          "caller": "update",
+          "callee": "methode.dateCreation",
+          "lineNumber": 58
+        },
+        {
+          "caller": "update",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 59
+        },
+        {
+          "caller": "delete",
+          "callee": "validateUserId",
+          "lineNumber": 63
+        },
+        {
+          "caller": "delete",
+          "callee": "dao.delete",
+          "lineNumber": 64
+        },
+        {
+          "caller": "validateUserId",
+          "callee": "new ValidationException",
+          "lineNumber": 68
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 72
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.defiId",
+          "lineNumber": 73
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 73
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom",
+          "lineNumber": 74
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom().isBlank",
+          "lineNumber": 74
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom",
+          "lineNumber": 74
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 75
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom().trim().length",
+          "lineNumber": 76
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom().trim",
+          "lineNumber": 76
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.nom",
+          "lineNumber": 76
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 77
+        },
+        {
+          "caller": "validate",
+          "callee": "length",
+          "lineNumber": 78
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.description",
+          "lineNumber": 78
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 79
+        },
+        {
+          "caller": "validate",
+          "callee": "length",
+          "lineNumber": 80
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.snippet",
+          "lineNumber": 80
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 81
+        },
+        {
+          "caller": "validate",
+          "callee": "length",
+          "lineNumber": 82
+        },
+        {
+          "caller": "validate",
+          "callee": "methode.sources",
+          "lineNumber": 82
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 83
+        },
+        {
+          "caller": "length",
+          "callee": "value.length",
+          "lineNumber": 87
+        },
+        {
+          "caller": "normalize",
+          "callee": "value.trim",
+          "lineNumber": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 7,
+        "functionCount": 10,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/MethodsPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 409,
+      "nonEmptyLines": 376,
+      "functions": [
+        {
+          "name": "MethodsPanel",
+          "startLine": 30,
+          "endLine": 124,
+          "params": [
+            "controller",
+            "utilisateurService"
+          ]
+        },
+        {
+          "name": "refresh",
+          "startLine": 126,
+          "endLine": 159,
+          "params": []
+        },
+        {
+          "name": "applyFilter",
+          "startLine": 161,
+          "endLine": 167,
+          "params": []
+        },
+        {
+          "name": "editSelected",
+          "startLine": 169,
+          "endLine": 172,
+          "params": []
+        },
+        {
+          "name": "editMethod",
+          "startLine": 174,
+          "endLine": 258,
+          "params": [
+            "existing"
+          ]
+        },
+        {
+          "name": "exportSelected",
+          "startLine": 260,
+          "endLine": 278,
+          "params": []
+        },
+        {
+          "name": "deleteSelected",
+          "startLine": 280,
+          "endLine": 297,
+          "params": []
+        },
+        {
+          "name": "selectedMethod",
+          "startLine": 299,
+          "endLine": 311,
+          "params": []
+        },
+        {
+          "name": "activeUserId",
+          "startLine": 313,
+          "endLine": 318,
+          "params": []
+        },
+        {
+          "name": "addFormRow",
+          "startLine": 320,
+          "endLine": 334,
+          "params": [
+            "form",
+            "row",
+            "label",
+            "field"
+          ]
+        },
+        {
+          "name": "rootCause",
+          "startLine": 336,
+          "endLine": 340,
+          "params": [
+            "exception"
+          ]
+        },
+        {
+          "name": "showError",
+          "startLine": 342,
+          "endLine": 348,
+          "params": [
+            "title",
+            "exception"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MethodsPanel",
+          "startLine": 21,
+          "endLine": 409,
+          "methods": [
+            "MethodsPanel",
+            "refresh",
+            "applyFilter",
+            "editSelected",
+            "editMethod",
+            "exportSelected",
+            "deleteSelected",
+            "selectedMethod",
+            "activeUserId",
+            "addFormRow",
+            "rootCause",
+            "showError"
+          ],
+          "properties": [
+            "controller",
+            "utilisateurService",
+            "tableModel",
+            "table",
+            "sorter",
+            "search",
+            "challenges"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MethodsPanel",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "MethodsPanel",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "MethodsPanel",
+          "callee": "setLayout",
+          "lineNumber": 33
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 33
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "setOpaque",
+          "lineNumber": 34
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 36
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 36
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "header.setOpaque",
+          "lineNumber": 37
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 38
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "headings.setOpaque",
+          "lineNumber": 39
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "headings.setLayout",
+          "lineNumber": 40
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 40
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 41
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "title.setFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "title.getFont",
+          "lineNumber": 42
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 43
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 44
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 44
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "headings.add",
+          "lineNumber": 45
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "headings.add",
+          "lineNumber": 46
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 46
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "headings.add",
+          "lineNumber": 47
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 49
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 49
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "actions.setOpaque",
+          "lineNumber": 50
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JButton",
+          "lineNumber": 51
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 51
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 52
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "refresh.addActionListener",
+          "lineNumber": 53
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "refresh",
+          "lineNumber": 53
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JButton",
+          "lineNumber": 54
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 54
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 55
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "create.putClientProperty",
+          "lineNumber": 56
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "create.addActionListener",
+          "lineNumber": 57
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "editMethod",
+          "lineNumber": 57
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "actions.add",
+          "lineNumber": 58
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "actions.add",
+          "lineNumber": 59
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "header.add",
+          "lineNumber": 60
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "header.add",
+          "lineNumber": 61
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 63
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 63
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "controls.setOpaque",
+          "lineNumber": 64
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "search.putClientProperty",
+          "lineNumber": 65
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "search.getAccessibleContext().setAccessibleName",
+          "lineNumber": 66
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "search.getAccessibleContext",
+          "lineNumber": 66
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "controls.add",
+          "lineNumber": 67
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 68
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 68
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "top.setOpaque",
+          "lineNumber": 69
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "top.add",
+          "lineNumber": 70
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "top.add",
+          "lineNumber": 71
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "add",
+          "lineNumber": 72
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.setRowHeight",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.setSelectionMode",
+          "lineNumber": 75
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.getTableHeader().setReorderingAllowed",
+          "lineNumber": 76
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.getTableHeader",
+          "lineNumber": 76
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.setAutoCreateRowSorter",
+          "lineNumber": 77
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.setRowSorter",
+          "lineNumber": 78
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.getAccessibleContext().setAccessibleName",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.getAccessibleContext",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "table.addMouseListener",
+          "lineNumber": 80
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new java.awt.event.MouseAdapter",
+          "lineNumber": 81
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "event.getClickCount",
+          "lineNumber": 84
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 84
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "editSelected",
+          "lineNumber": 84
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JScrollPane",
+          "lineNumber": 87
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "scroll.setBorder",
+          "lineNumber": 88
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 88
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 88
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "add",
+          "lineNumber": 89
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 91
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 91
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "rowActions.setOpaque",
+          "lineNumber": 92
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JButton",
+          "lineNumber": 93
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 94
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 94
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "edit.addActionListener",
+          "lineNumber": 95
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "editSelected",
+          "lineNumber": 95
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JButton",
+          "lineNumber": 96
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 97
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 97
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "export.addActionListener",
+          "lineNumber": 98
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "exportSelected",
+          "lineNumber": 98
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new JButton",
+          "lineNumber": 99
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 100
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 100
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "delete.addActionListener",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "deleteSelected",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 102
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 103
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 104
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "add",
+          "lineNumber": 105
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "search\r\n        .getDocument().addDocumentListener",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "search.getDocument",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "new DocumentListener",
+          "lineNumber": 110
+        },
+        {
+          "caller": "insertUpdate",
+          "callee": "applyFilter",
+          "lineNumber": 112
+        },
+        {
+          "caller": "removeUpdate",
+          "callee": "applyFilter",
+          "lineNumber": 116
+        },
+        {
+          "caller": "changedUpdate",
+          "callee": "applyFilter",
+          "lineNumber": 120
+        },
+        {
+          "caller": "MethodsPanel",
+          "callee": "refresh",
+          "lineNumber": 123
+        },
+        {
+          "caller": "refresh",
+          "callee": "setCursor",
+          "lineNumber": 127
+        },
+        {
+          "caller": "refresh",
+          "callee": "Cursor.getPredefinedCursor",
+          "lineNumber": 127
+        },
+        {
+          "caller": "refresh",
+          "callee": "new SwingWorker<>",
+          "lineNumber": 129
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService\r\n                    .findActive()\r\n                    .orElseThrow(\r\n                        () -> new IllegalStateException(Messages.get(\"common.profile.missing\"))).id",
+          "lineNumber": 133
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService\r\n                    .findActive().orElseThrow",
+          "lineNumber": 133
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 133
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new IllegalStateException",
+          "lineNumber": 136
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "Messages.get",
+          "lineNumber": 136
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.defiService().findAll",
+          "lineNumber": 138
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.defiService",
+          "lineNumber": 138
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.methodeService().findAll",
+          "lineNumber": 139
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.methodeService",
+          "lineNumber": 139
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "userChallenges.stream().collect",
+          "lineNumber": 141
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "userChallenges.stream",
+          "lineNumber": 141
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "Collectors.toMap",
+          "lineNumber": 141
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new LoadedMethods",
+          "lineNumber": 142
+        },
+        {
+          "caller": "done",
+          "callee": "setCursor",
+          "lineNumber": 147
+        },
+        {
+          "caller": "done",
+          "callee": "Cursor.getDefaultCursor",
+          "lineNumber": 147
+        },
+        {
+          "caller": "done",
+          "callee": "get",
+          "lineNumber": 149
+        },
+        {
+          "caller": "done",
+          "callee": "loaded.challenges",
+          "lineNumber": 150
+        },
+        {
+          "caller": "done",
+          "callee": "tableModel.setValues",
+          "lineNumber": 151
+        },
+        {
+          "caller": "done",
+          "callee": "loaded.methods",
+          "lineNumber": 151
+        },
+        {
+          "caller": "done",
+          "callee": "loaded.challengeTitles",
+          "lineNumber": 151
+        },
+        {
+          "caller": "done",
+          "callee": "applyFilter",
+          "lineNumber": 152
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 154
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 154
+        },
+        {
+          "caller": "done",
+          "callee": "rootCause",
+          "lineNumber": 154
+        },
+        {
+          "caller": "refresh",
+          "callee": "worker.execute",
+          "lineNumber": 158
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "search.getText().trim",
+          "lineNumber": 162
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "search.getText",
+          "lineNumber": 162
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "sorter.setRowFilter",
+          "lineNumber": 163
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "query.isEmpty",
+          "lineNumber": 164
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "RowFilter.regexFilter",
+          "lineNumber": 166
+        },
+        {
+          "caller": "applyFilter",
+          "callee": "java.util.regex.Pattern.quote",
+          "lineNumber": 166
+        },
+        {
+          "caller": "editSelected",
+          "callee": "selectedMethod",
+          "lineNumber": 170
+        },
+        {
+          "caller": "editSelected",
+          "callee": "editMethod",
+          "lineNumber": 171
+        },
+        {
+          "caller": "editSelected",
+          "callee": "selected.methode",
+          "lineNumber": 171
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.isEmpty",
+          "lineNumber": 175
+        },
+        {
+          "caller": "editMethod",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 176
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 179
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JComboBox<>",
+          "lineNumber": 183
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.toArray",
+          "lineNumber": 183
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenge.setRenderer",
+          "lineNumber": 184
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JLabel",
+          "lineNumber": 185
+        },
+        {
+          "caller": "editMethod",
+          "callee": "value.titre",
+          "lineNumber": 185
+        },
+        {
+          "caller": "editMethod",
+          "callee": "label.setOpaque",
+          "lineNumber": 187
+        },
+        {
+          "caller": "editMethod",
+          "callee": "label.setBackground",
+          "lineNumber": 188
+        },
+        {
+          "caller": "editMethod",
+          "callee": "list.getSelectionBackground",
+          "lineNumber": 188
+        },
+        {
+          "caller": "editMethod",
+          "callee": "label.setForeground",
+          "lineNumber": 189
+        },
+        {
+          "caller": "editMethod",
+          "callee": "list.getSelectionForeground",
+          "lineNumber": 189
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.stream()\r\n          .filter(value -> value.id() == existing.defiId())\r\n          .findFirst().ifPresent",
+          "lineNumber": 194
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.stream()\r\n          .filter(value -> value.id() == existing.defiId()).findFirst",
+          "lineNumber": 194
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.stream().filter",
+          "lineNumber": 194
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenges.stream",
+          "lineNumber": 194
+        },
+        {
+          "caller": "editMethod",
+          "callee": "value.id",
+          "lineNumber": 195
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.defiId",
+          "lineNumber": 195
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JTextField",
+          "lineNumber": 198
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.nom",
+          "lineNumber": 198
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JTextArea",
+          "lineNumber": 199
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.description",
+          "lineNumber": 199
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JTextArea",
+          "lineNumber": 200
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.snippet",
+          "lineNumber": 200
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JTextArea",
+          "lineNumber": 201
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.sources",
+          "lineNumber": 201
+        },
+        {
+          "caller": "editMethod",
+          "callee": "description.setLineWrap",
+          "lineNumber": 202
+        },
+        {
+          "caller": "editMethod",
+          "callee": "description.setWrapStyleWord",
+          "lineNumber": 203
+        },
+        {
+          "caller": "editMethod",
+          "callee": "sources.setLineWrap",
+          "lineNumber": 204
+        },
+        {
+          "caller": "editMethod",
+          "callee": "sources.setWrapStyleWord",
+          "lineNumber": 205
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JCheckBox",
+          "lineNumber": 207
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 208
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.validee",
+          "lineNumber": 208
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new JPanel",
+          "lineNumber": 209
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new GridBagLayout",
+          "lineNumber": 209
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 210
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 210
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 211
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 211
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 212
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 215
+        },
+        {
+          "caller": "editMethod",
+          "callee": "UiComponents.wrappingScrollPane",
+          "lineNumber": 216
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 217
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 218
+        },
+        {
+          "caller": "editMethod",
+          "callee": "UiComponents.wrappingScrollPane",
+          "lineNumber": 218
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 219
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 220
+        },
+        {
+          "caller": "editMethod",
+          "callee": "UiComponents.wrappingScrollPane",
+          "lineNumber": 220
+        },
+        {
+          "caller": "editMethod",
+          "callee": "addFormRow",
+          "lineNumber": 221
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 221
+        },
+        {
+          "caller": "editMethod",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 223
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 226
+        },
+        {
+          "caller": "editMethod",
+          "callee": "challenge.getSelectedItem",
+          "lineNumber": 231
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new IllegalStateException",
+          "lineNumber": 233
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 233
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.defiId",
+          "lineNumber": 235
+        },
+        {
+          "caller": "editMethod",
+          "callee": "selectedChallenge.id",
+          "lineNumber": 235
+        },
+        {
+          "caller": "editMethod",
+          "callee": "java.util.Optional.empty",
+          "lineNumber": 236
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.demarcheId",
+          "lineNumber": 237
+        },
+        {
+          "caller": "editMethod",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 238
+        },
+        {
+          "caller": "editMethod",
+          "callee": "new Methode",
+          "lineNumber": 240
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.id",
+          "lineNumber": 241
+        },
+        {
+          "caller": "editMethod",
+          "callee": "selectedChallenge.id",
+          "lineNumber": 242
+        },
+        {
+          "caller": "editMethod",
+          "callee": "name.getText().trim",
+          "lineNumber": 244
+        },
+        {
+          "caller": "editMethod",
+          "callee": "name.getText",
+          "lineNumber": 244
+        },
+        {
+          "caller": "editMethod",
+          "callee": "description.getText().trim",
+          "lineNumber": 245
+        },
+        {
+          "caller": "editMethod",
+          "callee": "description.getText",
+          "lineNumber": 245
+        },
+        {
+          "caller": "editMethod",
+          "callee": "snippet.getText().trim",
+          "lineNumber": 246
+        },
+        {
+          "caller": "editMethod",
+          "callee": "snippet.getText",
+          "lineNumber": 246
+        },
+        {
+          "caller": "editMethod",
+          "callee": "sources.getText().trim",
+          "lineNumber": 247
+        },
+        {
+          "caller": "editMethod",
+          "callee": "sources.getText",
+          "lineNumber": 247
+        },
+        {
+          "caller": "editMethod",
+          "callee": "validated.isSelected",
+          "lineNumber": 248
+        },
+        {
+          "caller": "editMethod",
+          "callee": "existing.dateCreation",
+          "lineNumber": 249
+        },
+        {
+          "caller": "editMethod",
+          "callee": "activeUserId",
+          "lineNumber": 251
+        },
+        {
+          "caller": "editMethod",
+          "callee": "controller.methodeService().create",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editMethod",
+          "callee": "controller.methodeService",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editMethod",
+          "callee": "controller.methodeService().update",
+          "lineNumber": 253
+        },
+        {
+          "caller": "editMethod",
+          "callee": "controller.methodeService",
+          "lineNumber": 253
+        },
+        {
+          "caller": "editMethod",
+          "callee": "refresh",
+          "lineNumber": 254
+        },
+        {
+          "caller": "editMethod",
+          "callee": "showError",
+          "lineNumber": 256
+        },
+        {
+          "caller": "editMethod",
+          "callee": "Messages.get",
+          "lineNumber": 256
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selectedMethod",
+          "lineNumber": 261
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "new JFileChooser",
+          "lineNumber": 263
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "chooser.setDialogTitle",
+          "lineNumber": 264
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "Messages.get",
+          "lineNumber": 264
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selected.methode().nom().replaceAll(\"[\\\\\\\\/:*?\\\"<>|]\", \"_\").trim",
+          "lineNumber": 265
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selected.methode().nom().replaceAll",
+          "lineNumber": 265
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selected.methode().nom",
+          "lineNumber": 265
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selected.methode",
+          "lineNumber": 265
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "chooser.setSelectedFile",
+          "lineNumber": 266
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "new java.io.File",
+          "lineNumber": 266
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "chooser.showSaveDialog",
+          "lineNumber": 267
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "new MarkdownExporter().export",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "new MarkdownExporter",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "selected.methode",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "Path.of",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "chooser.getSelectedFile().toURI",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "chooser.getSelectedFile",
+          "lineNumber": 269
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 270
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "Messages.get",
+          "lineNumber": 272
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "Messages.get",
+          "lineNumber": 273
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "showError",
+          "lineNumber": 276
+        },
+        {
+          "caller": "exportSelected",
+          "callee": "Messages.get",
+          "lineNumber": 276
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selectedMethod",
+          "lineNumber": 281
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 283
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.format",
+          "lineNumber": 285
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.methode().nom",
+          "lineNumber": 285
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.methode",
+          "lineNumber": 285
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 286
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.methodeService().delete",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.methodeService",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "activeUserId",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.methode().id",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.methode",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "new IllegalStateException",
+          "lineNumber": 292
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 292
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "refresh",
+          "lineNumber": 293
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "showError",
+          "lineNumber": 295
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 295
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 300
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 302
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "Messages.get",
+          "lineNumber": 304
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "Messages.get",
+          "lineNumber": 305
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "tableModel.valueAt",
+          "lineNumber": 310
+        },
+        {
+          "caller": "selectedMethod",
+          "callee": "table.convertRowIndexToModel",
+          "lineNumber": 310
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService\r\n        .findActive()\r\n        .orElseThrow(() -> new IllegalStateException(Messages.get(\"common.profile.missing\"))).id",
+          "lineNumber": 314
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService\r\n        .findActive().orElseThrow",
+          "lineNumber": 314
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 314
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "new IllegalStateException",
+          "lineNumber": 316
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "Messages.get",
+          "lineNumber": 316
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 321
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 325
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 326
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new JLabel",
+          "lineNumber": 326
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 327
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 332
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 333
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 338
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 338
+        },
+        {
+          "caller": "showError",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 343
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.format",
+          "lineNumber": 345
+        },
+        {
+          "caller": "showError",
+          "callee": "exception.getMessage",
+          "lineNumber": 345
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.get",
+          "lineNumber": 346
+        },
+        {
+          "caller": "setValues",
+          "callee": "methods.stream()\r\n              .map(method ->\r\n                  new MethodRow(\r\n                      method,\r\n                      challengeTitles.getOrDefault(\r\n                          method.defiId(), Messages.get(\"challenge.missing\")))).toList",
+          "lineNumber": 366
+        },
+        {
+          "caller": "setValues",
+          "callee": "methods.stream().map",
+          "lineNumber": 366
+        },
+        {
+          "caller": "setValues",
+          "callee": "methods.stream",
+          "lineNumber": 366
+        },
+        {
+          "caller": "setValues",
+          "callee": "new MethodRow",
+          "lineNumber": 368
+        },
+        {
+          "caller": "setValues",
+          "callee": "challengeTitles.getOrDefault",
+          "lineNumber": 370
+        },
+        {
+          "caller": "setValues",
+          "callee": "method.defiId",
+          "lineNumber": 371
+        },
+        {
+          "caller": "setValues",
+          "callee": "Messages.get",
+          "lineNumber": 371
+        },
+        {
+          "caller": "setValues",
+          "callee": "fireTableDataChanged",
+          "lineNumber": 373
+        },
+        {
+          "caller": "valueAt",
+          "callee": "values.get",
+          "lineNumber": 377
+        },
+        {
+          "caller": "getRowCount",
+          "callee": "values.size",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "values.get",
+          "lineNumber": 397
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode().nom",
+          "lineNumber": 399
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode",
+          "lineNumber": 399
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.challengeTitle",
+          "lineNumber": 400
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode().validee",
+          "lineNumber": 402
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode",
+          "lineNumber": 402
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.get",
+          "lineNumber": 403
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.get",
+          "lineNumber": 404
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode().dateMaj().format",
+          "lineNumber": 405
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode().dateMaj",
+          "lineNumber": 405
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.methode",
+          "lineNumber": 405
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 405
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 12,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/MethodeDaoJdbcTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 52,
+      "functions": [
+        {
+          "name": "storesMethodsForTheChallengeOwner",
+          "startLine": 14,
+          "endLine": 55,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "MethodeDaoJdbcTest",
+          "startLine": 13,
+          "endLine": 56,
+          "methods": [
+            "storesMethodsForTheChallengeOwner"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "DriverManager.getConnection",
+          "lineNumber": 16
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "connection.createStatement",
+          "lineNumber": 17
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "statement.execute",
+          "lineNumber": 18
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "statement.execute",
+          "lineNumber": 20
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "statement.execute",
+          "lineNumber": 24
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "connection.setAutoCommit",
+          "lineNumber": 25
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "new MethodeDaoJdbc",
+          "lineNumber": 26
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 27
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.create",
+          "lineNumber": 29
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "new Methode",
+          "lineNumber": 31
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "Optional.empty",
+          "lineNumber": 34
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.findAllForUser(8))\r\n          .singleElement().satisfies",
+          "lineNumber": 43
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.findAllForUser(8)).singleElement",
+          "lineNumber": 43
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 43
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 43
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(method.nom()).isEqualTo",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "method.nom",
+          "lineNumber": 46
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(method.demarcheId()).isEmpty",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "method.demarcheId",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.findById(8, created.id())).isPresent",
+          "lineNumber": 49
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 49
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.findById",
+          "lineNumber": 49
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "created.id",
+          "lineNumber": 49
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.findById(7, created.id())).isEmpty",
+          "lineNumber": 50
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 50
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.findById",
+          "lineNumber": 50
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "created.id",
+          "lineNumber": 50
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.delete(7, created.id())).isFalse",
+          "lineNumber": 51
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 51
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.delete",
+          "lineNumber": 51
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "created.id",
+          "lineNumber": 51
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.delete(8, created.id())).isTrue",
+          "lineNumber": 52
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 52
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.delete",
+          "lineNumber": 52
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "created.id",
+          "lineNumber": 52
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat(dao.findAllForUser(8)).isEmpty",
+          "lineNumber": 53
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "assertThat",
+          "lineNumber": 53
+        },
+        {
+          "caller": "storesMethodsForTheChallengeOwner",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/MarkdownExporterTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "rendersMissingDescriptionWithoutTheWordNull",
+          "startLine": 11,
+          "endLine": 15,
+          "params": []
+        },
+        {
+          "name": "usesALongerFenceWhenTheSnippetContainsBackticks",
+          "startLine": 17,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "method",
+          "startLine": 25,
+          "endLine": 29,
+          "params": [
+            "name",
+            "description",
+            "sources",
+            "snippet"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MarkdownExporterTest",
+          "startLine": 10,
+          "endLine": 30,
+          "methods": [
+            "rendersMissingDescriptionWithoutTheWordNull",
+            "usesALongerFenceWhenTheSnippetContainsBackticks",
+            "method"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rendersMissingDescriptionWithoutTheWordNull",
+          "callee": "assertThat(MarkdownExporter.render(method(\"Binary search\", null, null, null))).isEqualTo",
+          "lineNumber": 13
+        },
+        {
+          "caller": "rendersMissingDescriptionWithoutTheWordNull",
+          "callee": "assertThat",
+          "lineNumber": 13
+        },
+        {
+          "caller": "rendersMissingDescriptionWithoutTheWordNull",
+          "callee": "MarkdownExporter.render",
+          "lineNumber": 13
+        },
+        {
+          "caller": "rendersMissingDescriptionWithoutTheWordNull",
+          "callee": "method",
+          "lineNumber": 13
+        },
+        {
+          "caller": "usesALongerFenceWhenTheSnippetContainsBackticks",
+          "callee": "MarkdownExporter.render",
+          "lineNumber": 20
+        },
+        {
+          "caller": "usesALongerFenceWhenTheSnippetContainsBackticks",
+          "callee": "method",
+          "lineNumber": 20
+        },
+        {
+          "caller": "usesALongerFenceWhenTheSnippetContainsBackticks",
+          "callee": "assertThat(markdown).contains",
+          "lineNumber": 22
+        },
+        {
+          "caller": "usesALongerFenceWhenTheSnippetContainsBackticks",
+          "callee": "assertThat",
+          "lineNumber": 22
+        },
+        {
+          "caller": "method",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 26
+        },
+        {
+          "caller": "method",
+          "callee": "new Methode",
+          "lineNumber": 27
+        },
+        {
+          "caller": "method",
+          "callee": "Optional.empty",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    }
+  ]
+}

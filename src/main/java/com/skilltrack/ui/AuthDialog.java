@@ -303,20 +303,24 @@ public final class AuthDialog extends JDialog {
 
     JButton create = primaryButton("auth.button.create", AppIcon.Name.REGISTER, "auth.tip.create");
     create.addActionListener(event -> {
-      if (!Arrays.equals(password.field().getPassword(), confirmation.field().getPassword())) {
-        showWarning(Messages.get("auth.password.mismatch"));
-        return;
-      }
+      char[] pwd = password.field().getPassword();
+      char[] confirm = confirmation.field().getPassword();
       try {
+        if (!Arrays.equals(pwd, confirm)) {
+          showWarning(Messages.get("auth.password.mismatch"));
+          return;
+        }
         String recoveryCode =
-            authService.register(
-                name.getText(), email.getText(), career.getText(), password.field().getPassword());
+            authService.register(name.getText(), email.getText(), career.getText(), pwd);
         authenticatedEmail = email.getText().trim();
         authenticated = true;
         showRecoveryCode(recoveryCode);
         dispose();
       } catch (ValidationException | IllegalStateException exception) {
         showWarning(exception.getMessage());
+      } finally {
+        Arrays.fill(pwd, '\0');
+        Arrays.fill(confirm, '\0');
       }
     });
     panel.add(create, grid(6, 1, 1));
@@ -352,13 +356,20 @@ public final class AuthDialog extends JDialog {
     JButton login = primaryButton("auth.button.login", AppIcon.Name.LOGIN, "auth.tip.login");
     getRootPane().setDefaultButton(login);
     login.addActionListener(event -> {
-      if (authService.authenticate(email.getText(), password.field().getPassword())) {
-        authenticatedEmail = email.getText().trim();
-        rememberMeSelected = stay.isSelected();
-        authenticated = true;
-        dispose();
-      } else {
-        showWarning(Messages.get("auth.login.failed"));
+      char[] pwd = password.field().getPassword();
+      try {
+        if (authService.authenticate(email.getText(), pwd)) {
+          authenticatedEmail = email.getText().trim();
+          rememberMeSelected = stay.isSelected();
+          authenticated = true;
+          dispose();
+        } else {
+          showWarning(Messages.get("auth.login.failed"));
+        }
+      } catch (ValidationException | IllegalStateException exception) {
+        showWarning(exception.getMessage());
+      } finally {
+        Arrays.fill(pwd, '\0');
       }
     });
     panel.add(login, grid(4, 1, 1));
@@ -378,7 +389,7 @@ public final class AuthDialog extends JDialog {
       back.addActionListener(event -> cards.show(cardsPanel, "register"));
       panel.add(back, grid(nextRow++, 1, 1));
     }
-    if (databaseManager != null) {
+    if (databaseManager != null && !authService.hasRegisteredAccount()) {
       JButton restore = linkButton(Messages.get("auth.link.restore"), AppIcon.Name.RESTORE);
       restore.addActionListener(event -> restoreBackup(restore));
       panel.add(restore, grid(nextRow, 1, 1));
@@ -387,6 +398,9 @@ public final class AuthDialog extends JDialog {
   }
 
   private void restoreBackup(JButton button) {
+    if (authService.hasRegisteredAccount()) {
+      return;
+    }
     JFileChooser chooser = new JFileChooser();
     chooser.setDialogTitle(Messages.get("auth.restore.choose.title"));
     chooser.setFileFilter(
@@ -489,13 +503,15 @@ public final class AuthDialog extends JDialog {
 
     JButton change = primaryButton("auth.button.update", AppIcon.Name.KEY, "auth.tip.update");
     change.addActionListener(event -> {
-      if (!Arrays.equals(newPassword.field().getPassword(), confirmation.field().getPassword())) {
-        showWarning(Messages.get("auth.password.mismatch"));
-        return;
-      }
+      char[] cur = current.field().getPassword();
+      char[] next = newPassword.field().getPassword();
+      char[] confirm = confirmation.field().getPassword();
       try {
-        authService.changePassword(
-            email.getText(), current.field().getPassword(), newPassword.field().getPassword());
+        if (!Arrays.equals(next, confirm)) {
+          showWarning(Messages.get("auth.password.mismatch"));
+          return;
+        }
+        authService.changePassword(email.getText(), cur, next);
         JOptionPane.showMessageDialog(
             this,
             Messages.get("auth.password.changed"),
@@ -504,17 +520,23 @@ public final class AuthDialog extends JDialog {
         dispose();
       } catch (ValidationException | IllegalStateException exception) {
         showWarning(exception.getMessage());
+      } finally {
+        Arrays.fill(cur, '\0');
+        Arrays.fill(next, '\0');
+        Arrays.fill(confirm, '\0');
       }
     });
     panel.add(change, grid(4, 1, 1));
 
     JButton newRecoveryCode = linkButton(Messages.get("auth.link.new.recovery"), AppIcon.Name.KEY);
     newRecoveryCode.addActionListener(event -> {
+      char[] cur = current.field().getPassword();
       try {
-        showRecoveryCode(
-            authService.regenerateRecoveryCode(email.getText(), current.field().getPassword()));
+        showRecoveryCode(authService.regenerateRecoveryCode(email.getText(), cur));
       } catch (ValidationException | IllegalStateException exception) {
         showWarning(exception.getMessage());
+      } finally {
+        Arrays.fill(cur, '\0');
       }
     });
     panel.add(newRecoveryCode, grid(5, 1, 1));
@@ -538,22 +560,22 @@ public final class AuthDialog extends JDialog {
 
     JButton reset = primaryButton("auth.button.reset", AppIcon.Name.KEY, "auth.tip.reset");
     reset.addActionListener(event -> {
-      if (!Arrays.equals(newPassword.field().getPassword(), confirmation.field().getPassword())) {
-        showWarning(Messages.get("auth.password.mismatch"));
-        return;
-      }
-      int confirmationChoice =
-          JOptionPane.showConfirmDialog(
-              this,
-              Messages.get("auth.reset.confirm"),
-              Messages.get("auth.button.reset"),
-              JOptionPane.YES_NO_OPTION,
-              JOptionPane.WARNING_MESSAGE);
-      if (confirmationChoice != JOptionPane.YES_OPTION) return;
+      char[] next = newPassword.field().getPassword();
+      char[] confirm = confirmation.field().getPassword();
       try {
-        String nextCode =
-            authService.resetPassword(
-                email.getText(), recoveryCode.getText(), newPassword.field().getPassword());
+        if (!Arrays.equals(next, confirm)) {
+          showWarning(Messages.get("auth.password.mismatch"));
+          return;
+        }
+        int confirmationChoice =
+            JOptionPane.showConfirmDialog(
+                this,
+                Messages.get("auth.reset.confirm"),
+                Messages.get("auth.button.reset"),
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (confirmationChoice != JOptionPane.YES_OPTION) return;
+        String nextCode = authService.resetPassword(email.getText(), recoveryCode.getText(), next);
         JOptionPane.showMessageDialog(
             this,
             Messages.get("auth.password.reset"),
@@ -563,6 +585,9 @@ public final class AuthDialog extends JDialog {
         cards.show(cardsPanel, "login");
       } catch (ValidationException | IllegalStateException exception) {
         showWarning(exception.getMessage());
+      } finally {
+        Arrays.fill(next, '\0');
+        Arrays.fill(confirm, '\0');
       }
     });
     panel.add(reset, grid(5, 1, 1));
@@ -834,9 +859,43 @@ public final class AuthDialog extends JDialog {
     field.setEditable(false);
     field.setFont(new Font(Font.MONOSPACED, Font.BOLD, 16));
     field.setHorizontalAlignment(SwingConstants.CENTER);
+    field.addFocusListener(
+        new java.awt.event.FocusAdapter() {
+          @Override
+          public void focusGained(java.awt.event.FocusEvent event) {
+            field.selectAll();
+          }
+        });
+
+    JButton copyButton = new JButton(Messages.get("auth.recovery.copy"));
+    copyButton.setIcon(new AppIcon(AppIcon.Name.COPY, 16));
+    copyButton.setToolTipText(Messages.get("auth.recovery.copy"));
+    copyButton.addActionListener(
+        event -> {
+          java.awt.Toolkit.getDefaultToolkit()
+              .getSystemClipboard()
+              .setContents(new java.awt.datatransfer.StringSelection(code), null);
+          copyButton.setText(Messages.get("auth.recovery.copied"));
+          copyButton.setIcon(new AppIcon(AppIcon.Name.CHECK, 16));
+          javax.swing.Timer resetTimer =
+              new javax.swing.Timer(
+                  2000,
+                  ignored -> {
+                    copyButton.setText(Messages.get("auth.recovery.copy"));
+                    copyButton.setIcon(new AppIcon(AppIcon.Name.COPY, 16));
+                  });
+          resetTimer.setRepeats(false);
+          resetTimer.start();
+        });
+
+    JPanel codeRow = new JPanel(new BorderLayout(8, 0));
+    codeRow.setOpaque(false);
+    codeRow.add(field, BorderLayout.CENTER);
+    codeRow.add(copyButton, BorderLayout.EAST);
+
     JPanel content = new JPanel(new BorderLayout(0, 10));
     content.add(new JLabel(Messages.get("auth.recovery.notice")), BorderLayout.NORTH);
-    content.add(field, BorderLayout.CENTER);
+    content.add(codeRow, BorderLayout.CENTER);
     JOptionPane.showMessageDialog(
         this, content, Messages.get("auth.field.recovery"), JOptionPane.INFORMATION_MESSAGE);
   }

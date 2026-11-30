@@ -1,0 +1,612 @@
+{
+  "nodes": [
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql",
+      "type": "table",
+      "name": "V1__init.sql",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "summary": "Initial Flyway SQLite schema defining 15 core and planned tables (utilisateur, competence, objectif, jalon, defi, demarche, methode, notification, tags, etc.), 5 indexes, and a default local profile seed.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:utilisateur",
+      "type": "table",
+      "name": "utilisateur",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        1,
+        8
+      ],
+      "summary": "SQLite table 'utilisateur' defined in V1__init.sql with columns: id, nom, email, objectif_carriere, date_creation, preferences_json.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:competence",
+      "type": "table",
+      "name": "competence",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        10,
+        16
+      ],
+      "summary": "SQLite table 'competence' defined in V1__init.sql with columns: id, nom, niveau_actuel, niveau_cible, categorie.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:objectif",
+      "type": "table",
+      "name": "objectif",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        18,
+        31
+      ],
+      "summary": "SQLite table 'objectif' defined in V1__init.sql with columns: id, user_id, titre, description, type, date_debut, date_cible, statut, priorite, motif_abandon, date_creation, date_maj.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:jalon",
+      "type": "table",
+      "name": "jalon",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        33,
+        40
+      ],
+      "summary": "SQLite table 'jalon' defined in V1__init.sql with columns: id, objectif_id, libelle, fait, date_fait, ordre.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:objectif_competence",
+      "type": "table",
+      "name": "objectif_competence",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        42,
+        46
+      ],
+      "summary": "SQLite table 'objectif_competence' defined in V1__init.sql with columns: objectif_id, competence_id.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:defi",
+      "type": "table",
+      "name": "defi",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        48,
+        60
+      ],
+      "summary": "SQLite table 'defi' defined in V1__init.sql with columns: id, user_id, objectif_id, titre, description, categorie, statut, difficulte, date_creation, date_resolution, date_maj.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:demarche",
+      "type": "table",
+      "name": "demarche",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        62,
+        70
+      ],
+      "summary": "SQLite table 'demarche' defined in V1__init.sql with columns: id, defi_id, description, date, resultat, notes, temps_passe_min.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:methode",
+      "type": "table",
+      "name": "methode",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        72,
+        83
+      ],
+      "summary": "SQLite table 'methode' defined in V1__init.sql with columns: id, defi_id, demarche_id, nom, description, snippet, sources, validee, date_creation, date_maj.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:tag",
+      "type": "table",
+      "name": "tag",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        85,
+        88
+      ],
+      "summary": "SQLite table 'tag' defined in V1__init.sql with columns: id, libelle.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:defi_tag",
+      "type": "table",
+      "name": "defi_tag",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        90,
+        94
+      ],
+      "summary": "SQLite table 'defi_tag' defined in V1__init.sql with columns: defi_id, tag_id.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:methode_tag",
+      "type": "table",
+      "name": "methode_tag",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        96,
+        100
+      ],
+      "summary": "SQLite table 'methode_tag' defined in V1__init.sql with columns: methode_id, tag_id.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:notification",
+      "type": "table",
+      "name": "notification",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        102,
+        112
+      ],
+      "summary": "SQLite table 'notification' defined in V1__init.sql with columns: id, user_id, type, message, date_creation, lu, ref_type, ref_id, canal.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:parametre",
+      "type": "table",
+      "name": "parametre",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        114,
+        117
+      ],
+      "summary": "SQLite table 'parametre' defined in V1__init.sql with columns: cle, valeur.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:activite",
+      "type": "table",
+      "name": "activite",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        119,
+        127
+      ],
+      "summary": "SQLite table 'activite' defined in V1__init.sql with columns: id, user_id, type_action, entite, entite_id, date, details_json.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V1__init.sql:corbeille",
+      "type": "table",
+      "name": "corbeille",
+      "filePath": "src/main/resources/db/migration/V1__init.sql",
+      "lineRange": [
+        129,
+        135
+      ],
+      "summary": "SQLite table 'corbeille' defined in V1__init.sql with columns: id, table_source, entite_id, data_json, date_suppression.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V2__local_auth.sql",
+      "type": "table",
+      "name": "V2__local_auth.sql",
+      "filePath": "src/main/resources/db/migration/V2__local_auth.sql",
+      "summary": "Flyway migration adding local password hash, salt, iteration count, lockout timestamp, last-login columns, and a partial unique email index to utilisateur.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "type": "table",
+      "name": "V3__challenge_abandon_reason.sql",
+      "filePath": "src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "summary": "Flyway migration adding a nullable motif_abandon column to the defi table to record challenge abandonment reasons.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "type": "table",
+      "name": "V4__objectif_deadline_datetime.sql",
+      "filePath": "src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "summary": "Flyway data migration normalizing date-only objectif.date_cible values to ISO-8601 datetime format with a default 09:00:00 time.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "objectives"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "type": "table",
+      "name": "V5__remembered_device_session.sql",
+      "filePath": "src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "summary": "Flyway migration creating the singleton remembered_session table (CHECK id=1) for storing hashed rotating device session tokens.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "auth",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V5__remembered_device_session.sql:remembered_session",
+      "type": "table",
+      "name": "remembered_session",
+      "filePath": "src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "lineRange": [
+        1,
+        6
+      ],
+      "summary": "SQLite table 'remembered_session' defined in V5__remembered_device_session.sql with columns: id, user_id, token_hash, expires_at.",
+      "tags": [
+        "database",
+        "table",
+        "sqlite",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V6__auth_hardening.sql",
+      "type": "table",
+      "name": "V6__auth_hardening.sql",
+      "filePath": "src/main/resources/db/migration/V6__auth_hardening.sql",
+      "summary": "Flyway migration adding failed-login attempt tracking and hashed one-time recovery code/salt columns to utilisateur.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "auth",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "type": "table",
+      "name": "V7__unique_weekly_recap.sql",
+      "filePath": "src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "summary": "Flyway migration adding a partial unique index on notification to guarantee idempotent RECAP_HEBDO weekly recap insertion.",
+      "tags": [
+        "database",
+        "migration",
+        "flyway",
+        "notifications"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:utilisateur",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:competence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:objectif",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:jalon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:objectif_competence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:defi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:demarche",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:methode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:defi_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:methode_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:notification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:parametre",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:activite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V1__init.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:corbeille",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V2__local_auth.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:utilisateur",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V2__local_auth.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:defi",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:objectif",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:utilisateur",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "target": "file:src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "target": "table:src/main/resources/db/migration/V5__remembered_device_session.sql:remembered_session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V6__auth_hardening.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:utilisateur",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "target": "table:src/main/resources/db/migration/V1__init.sql:notification",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

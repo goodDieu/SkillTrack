@@ -12,9 +12,11 @@ import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 public final class DefiDaoJdbc implements DefiDao {
   private final Connection connection;
@@ -92,6 +94,7 @@ public final class DefiDaoJdbc implements DefiDao {
         "Unable to update challenge",
         true,
         connection -> {
+          LocalDateTime updatedAt = LocalDateTime.now();
           String sql =
               "UPDATE defi SET objectif_id=?,titre=?,description=?,categorie=?,motif_abandon=?,"
                   + "statut=?,difficulte=?,date_resolution=?,date_maj=? WHERE id=? AND user_id=?";
@@ -107,11 +110,23 @@ public final class DefiDaoJdbc implements DefiDao {
             if (entity.dateResolution().isPresent())
               statement.setString(8, entity.dateResolution().get().toString());
             else statement.setNull(8, Types.VARCHAR);
-            statement.setString(9, LocalDateTime.now().toString());
+            statement.setString(9, updatedAt.toString());
             statement.setLong(10, entity.id());
             statement.setLong(11, entity.userId());
             if (statement.executeUpdate() != 1) throw new SQLException("Challenge does not exist");
-            return entity;
+            return new Defi(
+                entity.id(),
+                entity.userId(),
+                entity.objectifId(),
+                entity.titre(),
+                entity.description(),
+                entity.categorie(),
+                entity.motifAbandon(),
+                entity.statut(),
+                entity.difficulte(),
+                entity.dateCreation(),
+                entity.dateResolution(),
+                updatedAt);
           }
         });
   }
@@ -208,8 +223,65 @@ public final class DefiDaoJdbc implements DefiDao {
         });
   }
 
+  @Override
+  public Set<Long> findFocusedIds(long userId) {
+    return withConnection(
+        "Unable to read focused challenges",
+        false,
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT id FROM defi WHERE user_id=? AND prioritaire=1 ORDER BY date_maj DESC")) {
+            statement.setLong(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              Set<Long> ids = new LinkedHashSet<>();
+              while (result.next()) ids.add(result.getLong(1));
+              return ids;
+            }
+          }
+        });
+  }
+
+  @Override
+  public int countActiveFocused(long userId) {
+    return withConnection(
+        "Unable to count active focused challenges",
+        false,
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT COUNT(*) FROM defi WHERE user_id=? AND prioritaire=1 "
+                      + "AND statut IN ('OUVERT','EN_COURS')")) {
+            statement.setLong(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              return result.next() ? result.getInt(1) : 0;
+            }
+          }
+        });
+  }
+
+  @Override
+  public void setFocused(long userId, long defiId, boolean focused) {
+    withConnection(
+        "Unable to update challenge focus",
+        true,
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "UPDATE defi SET prioritaire=?, date_maj=? WHERE id=? AND user_id=?")) {
+            statement.setInt(1, focused ? 1 : 0);
+            statement.setString(2, LocalDateTime.now().toString());
+            statement.setLong(3, defiId);
+            statement.setLong(4, userId);
+            statement.executeUpdate();
+            return null;
+          }
+        });
+  }
+
   private Defi map(ResultSet result) throws SQLException {
-    Long objectifId = (Long) result.getObject("objectif_id");
+    Object rawObjectifId = result.getObject("objectif_id");
+    Long objectifId = rawObjectifId == null ? null : ((Number) rawObjectifId).longValue();
     String resolution = result.getString("date_resolution");
     return Defi.builder()
         .id(result.getLong("id"))
@@ -260,7 +332,7 @@ public final class DefiDaoJdbc implements DefiDao {
       Connection connection, boolean write, boolean rollbackOnFailure, Exception exception) {
     if (!rollbackOnFailure || !write) return;
     try {
-      connection.rollback();
+      if (!connection.getAutoCommit()) connection.rollback();
     } catch (SQLException rollbackException) {
       exception.addSuppressed(rollbackException);
     }

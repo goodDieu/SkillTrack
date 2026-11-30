@@ -1,0 +1,1348 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "type": "file",
+      "name": "DemarcheDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "summary": "DAO interface defining persistence operations for creating and listing challenge problem-solving steps (démarches) scoped by user.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/DemarcheDao.java:DemarcheDao",
+      "type": "class",
+      "name": "DemarcheDao",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "lineRange": [
+        6,
+        10
+      ],
+      "summary": "DemarcheDao (2 methods, 5 lines): DAO interface defining persistence operations for creating and listing challenge problem-solving steps (démarches) scoped by user.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "type": "file",
+      "name": "DemarcheDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "summary": "SQLite JDBC DAO inserting and querying challenge steps joined against defi ownership via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "class",
+      "name": "DemarcheDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "lineRange": [
+        16,
+        94
+      ],
+      "summary": "DemarcheDaoJdbc (4 methods, 79 lines): SQLite JDBC DAO inserting and querying challenge steps joined against defi ownership via JdbcConnectionAccess.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "function",
+      "name": "DemarcheDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "lineRange": [
+        19,
+        21
+      ],
+      "summary": "Method DemarcheDaoJdbc(connection) in DemarcheDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "lineRange": [
+        27,
+        60
+      ],
+      "summary": "Method create(userId, demarche) in DemarcheDaoJdbc (34 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:findByDefiId",
+      "type": "function",
+      "name": "findByDefiId",
+      "filePath": "src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "lineRange": [
+        62,
+        93
+      ],
+      "summary": "Method findByDefiId(userId, defiId) in DemarcheDaoJdbc (32 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "type": "file",
+      "name": "NotificationDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of NotificationDao using partial-index ON CONFLICT DO NOTHING for idempotent weekly recap insertion.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "class",
+      "name": "NotificationDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        15,
+        192
+      ],
+      "summary": "NotificationDaoJdbc (12 methods, 178 lines): SQLite JDBC implementation of NotificationDao using partial-index ON CONFLICT DO NOTHING for idempotent weekly recap insertion.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "function",
+      "name": "NotificationDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        18,
+        20
+      ],
+      "summary": "Method NotificationDaoJdbc(connection) in NotificationDaoJdbc (3 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        26,
+        44
+      ],
+      "summary": "Method create(notification) in NotificationDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:createWeeklyRecapIfAbsent",
+      "type": "function",
+      "name": "createWeeklyRecapIfAbsent",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        46,
+        71
+      ],
+      "summary": "Method createWeeklyRecapIfAbsent(notification) in NotificationDaoJdbc (26 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:findAllForUser",
+      "type": "function",
+      "name": "findAllForUser",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        73,
+        89
+      ],
+      "summary": "Method findAllForUser(userId) in NotificationDaoJdbc (17 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:exists",
+      "type": "function",
+      "name": "exists",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        91,
+        109
+      ],
+      "summary": "Method exists(userId, type, referenceType, referenceId) in NotificationDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markRead",
+      "type": "function",
+      "name": "markRead",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        111,
+        124
+      ],
+      "summary": "Method markRead(userId, id) in NotificationDaoJdbc (14 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markAllRead",
+      "type": "function",
+      "name": "markAllRead",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        126,
+        138
+      ],
+      "summary": "Method markAllRead(userId) in NotificationDaoJdbc (13 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        140,
+        152
+      ],
+      "summary": "Method delete(userId, id) in NotificationDaoJdbc (13 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:bind",
+      "type": "function",
+      "name": "bind",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        154,
+        164
+      ],
+      "summary": "Method bind(statement, notification) in NotificationDaoJdbc (11 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:withId",
+      "type": "function",
+      "name": "withId",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        166,
+        177
+      ],
+      "summary": "Method withId(notification, id) in NotificationDaoJdbc (12 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:map",
+      "type": "function",
+      "name": "map",
+      "filePath": "src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "lineRange": [
+        179,
+        191
+      ],
+      "summary": "Method map(result) in NotificationDaoJdbc (13 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "file",
+      "name": "Demarche.java",
+      "filePath": "src/main/java/com/skilltrack/model/Demarche.java",
+      "summary": "Immutable domain record modeling a problem-solving step on a challenge with outcome, notes, optional elapsed time, and non-blank description guard.",
+      "tags": [
+        "data-model",
+        "record",
+        "challenges",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Demarche.java:Demarche",
+      "type": "class",
+      "name": "Demarche",
+      "filePath": "src/main/java/com/skilltrack/model/Demarche.java",
+      "lineRange": [
+        5,
+        17
+      ],
+      "summary": "Demarche (0 methods, 13 lines): Immutable domain record modeling a problem-solving step on a challenge with outcome, notes, optional elapsed time, and non-blank description guard.",
+      "tags": [
+        "data-model",
+        "record",
+        "challenges",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "file",
+      "name": "DemarcheResultat.java",
+      "filePath": "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "summary": "Domain enum representing challenge step outcomes: ÉCHEC, PARTIEL, and SUCCÈS.",
+      "tags": [
+        "data-model",
+        "enum",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/DemarcheResultat.java:DemarcheResultat",
+      "type": "class",
+      "name": "DemarcheResultat",
+      "filePath": "src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "DemarcheResultat (0 methods, 5 lines): Domain enum representing challenge step outcomes: ÉCHEC, PARTIEL, and SUCCÈS.",
+      "tags": [
+        "data-model",
+        "enum",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "file",
+      "name": "Notification.java",
+      "filePath": "src/main/java/com/skilltrack/model/Notification.java",
+      "summary": "Immutable domain record representing a persisted user notification with type, message, read flag, reference metadata, and delivery channel.",
+      "tags": [
+        "data-model",
+        "record",
+        "notifications",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Notification.java:Notification",
+      "type": "class",
+      "name": "Notification",
+      "filePath": "src/main/java/com/skilltrack/model/Notification.java",
+      "lineRange": [
+        5,
+        14
+      ],
+      "summary": "Notification (0 methods, 10 lines): Immutable domain record representing a persisted user notification with type, message, read flag, reference metadata, and delivery channel.",
+      "tags": [
+        "data-model",
+        "record",
+        "notifications",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "type": "file",
+      "name": "DemarcheService.java",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "summary": "Service validating and persisting challenge steps and checking whether a challenge has at least one successful resolution step.",
+      "tags": [
+        "service",
+        "challenges",
+        "validation",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "class",
+      "name": "DemarcheService",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "lineRange": [
+        9,
+        40
+      ],
+      "summary": "DemarcheService (4 methods, 32 lines): Service validating and persisting challenge steps and checking whether a challenge has at least one successful resolution step.",
+      "tags": [
+        "service",
+        "challenges",
+        "validation",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "function",
+      "name": "DemarcheService",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Method DemarcheService(dao) in DemarcheService (3 lines).",
+      "tags": [
+        "service",
+        "challenges",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DemarcheService.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "lineRange": [
+        17,
+        29
+      ],
+      "summary": "Method create(userId, demarche) in DemarcheService (13 lines).",
+      "tags": [
+        "service",
+        "challenges",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DemarcheService.java:findByDefiId",
+      "type": "function",
+      "name": "findByDefiId",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "lineRange": [
+        31,
+        34
+      ],
+      "summary": "Method findByDefiId(userId, defiId) in DemarcheService (4 lines).",
+      "tags": [
+        "service",
+        "challenges",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DemarcheService.java:hasSuccessfulStep",
+      "type": "function",
+      "name": "hasSuccessfulStep",
+      "filePath": "src/main/java/com/skilltrack/service/DemarcheService.java",
+      "lineRange": [
+        36,
+        39
+      ],
+      "summary": "Method hasSuccessfulStep(userId, defiId) in DemarcheService (4 lines).",
+      "tags": [
+        "service",
+        "challenges",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "type": "file",
+      "name": "DemarcheDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "summary": "In-memory SQLite test verifying DemarcheDaoJdbc step persistence, optional elapsed minutes, ordering, and user isolation.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java:DemarcheDaoJdbcTest",
+      "type": "class",
+      "name": "DemarcheDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "lineRange": [
+        13,
+        45
+      ],
+      "summary": "DemarcheDaoJdbcTest (1 method, 33 lines): In-memory SQLite test verifying DemarcheDaoJdbc step persistence, optional elapsed minutes, ordering, and user isolation.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java:persistsAndLoadsStepsWithOptionalElapsedTime",
+      "type": "function",
+      "name": "persistsAndLoadsStepsWithOptionalElapsedTime",
+      "filePath": "src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "lineRange": [
+        14,
+        44
+      ],
+      "summary": "Method persistsAndLoadsStepsWithOptionalElapsedTime() in DemarcheDaoJdbcTest (31 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "type": "file",
+      "name": "NotificationDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "summary": "In-memory SQLite test verifying NotificationDaoJdbc CRUD and database-level weekly recap idempotency.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:NotificationDaoJdbcTest",
+      "type": "class",
+      "name": "NotificationDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "lineRange": [
+        12,
+        83
+      ],
+      "summary": "NotificationDaoJdbcTest (2 methods, 72 lines): In-memory SQLite test verifying NotificationDaoJdbc CRUD and database-level weekly recap idempotency.",
+      "tags": [
+        "test",
+        "dao",
+        "sqlite",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:storesAndUpdatesInboxNotificationsForTheOwningUser",
+      "type": "function",
+      "name": "storesAndUpdatesInboxNotificationsForTheOwningUser",
+      "filePath": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "lineRange": [
+        13,
+        50
+      ],
+      "summary": "Method storesAndUpdatesInboxNotificationsForTheOwningUser() in NotificationDaoJdbcTest (38 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+      "type": "function",
+      "name": "weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+      "filePath": "src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "lineRange": [
+        52,
+        82
+      ],
+      "summary": "Method weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary() in NotificationDaoJdbcTest (31 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "type": "file",
+      "name": "ShortLivedDaoConnectionsTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "summary": "Integration and concurrency test verifying serialized writes and short-lived connection closing across core JDBC DAOs.",
+      "tags": [
+        "test",
+        "dao",
+        "concurrency",
+        "sqlite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:ShortLivedDaoConnectionsTest",
+      "type": "class",
+      "name": "ShortLivedDaoConnectionsTest",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "lineRange": [
+        27,
+        157
+      ],
+      "summary": "ShortLivedDaoConnectionsTest (3 methods, 131 lines): Integration and concurrency test verifying serialized writes and short-lived connection closing across core JDBC DAOs.",
+      "tags": [
+        "test",
+        "dao",
+        "concurrency",
+        "sqlite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:independentDaoConnectionsSerializeConcurrentWrites",
+      "type": "function",
+      "name": "independentDaoConnectionsSerializeConcurrentWrites",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "lineRange": [
+        30,
+        80
+      ],
+      "summary": "Method independentDaoConnectionsSerializeConcurrentWrites() in ShortLivedDaoConnectionsTest (51 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+      "type": "function",
+      "name": "challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+      "filePath": "src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "lineRange": [
+        82,
+        152
+      ],
+      "summary": "Method challengeStepsMethodsAndNotificationsCloseEachProviderConnection() in ShortLivedDaoConnectionsTest (71 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "type": "file",
+      "name": "DemarcheServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "summary": "Unit test checking DemarcheService rejection of blank step descriptions and negative elapsed durations.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DemarcheServiceTest.java:requiresDescriptionAndValidTime",
+      "type": "function",
+      "name": "requiresDescriptionAndValidTime",
+      "filePath": "src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "lineRange": [
+        16,
+        28
+      ],
+      "summary": "Method requiresDescriptionAndValidTime() in DemarcheServiceTest (13 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DemarcheDao.java:DemarcheDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DemarcheDao.java:DemarcheDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/DemarcheDao.java:DemarcheDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:DemarcheDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:findByDefiId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DemarcheDaoJdbc.java:findByDefiId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/NotificationDao.java:NotificationDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:NotificationDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:createWeeklyRecapIfAbsent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:createWeeklyRecapIfAbsent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:findAllForUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:findAllForUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:exists",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:exists",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markAllRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:markAllRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:bind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:withId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/NotificationDaoJdbc.java:map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "target": "class:src/main/java/com/skilltrack/model/Demarche.java:Demarche",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "target": "class:src/main/java/com/skilltrack/model/Demarche.java:Demarche",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "target": "class:src/main/java/com/skilltrack/model/DemarcheResultat.java:DemarcheResultat",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "target": "class:src/main/java/com/skilltrack/model/DemarcheResultat.java:DemarcheResultat",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "target": "class:src/main/java/com/skilltrack/model/Notification.java:Notification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "target": "class:src/main/java/com/skilltrack/model/Notification.java:Notification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:DemarcheService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:findByDefiId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:findByDefiId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:hasSuccessfulStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DemarcheService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DemarcheService.java:hasSuccessfulStep",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java:DemarcheDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/DemarcheDaoJdbcTest.java:persistsAndLoadsStepsWithOptionalElapsedTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:NotificationDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:storesAndUpdatesInboxNotificationsForTheOwningUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/NotificationDaoJdbcTest.java:weeklyRecapCreationIsIdempotentAtTheDatabaseBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Methode.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:ShortLivedDaoConnectionsTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:independentDaoConnectionsSerializeConcurrentWrites",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java:challengeStepsMethodsAndNotificationsCloseEachProviderConnection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DemarcheDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Demarche.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/DemarcheResultat.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DemarcheServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DemarcheServiceTest.java:requiresDescriptionAndValidTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

@@ -13,6 +13,7 @@ public final class DatabaseManager implements AutoCloseable {
   private final java.nio.file.Path backupDirectory;
   private final char[] passphrase;
   private Connection connection;
+  private volatile boolean closed;
 
   private DatabaseManager(
       java.nio.file.Path databasePath, java.nio.file.Path backupDirectory, char[] passphrase) {
@@ -22,13 +23,13 @@ public final class DatabaseManager implements AutoCloseable {
   }
 
   public static synchronized DatabaseManager getInstance() {
-    if (instance == null)
+    if (instance == null || instance.closed)
       throw new IllegalStateException("The SkillTrack database has not been unlocked.");
     return instance;
   }
 
   public static synchronized DatabaseManager getInstance(char[] passphrase) {
-    if (instance == null) {
+    if (instance == null || instance.closed) {
       AppPaths.ensureDirectories();
       DatabaseEncryption.validatePassphrase(passphrase);
       instance =
@@ -50,9 +51,11 @@ public final class DatabaseManager implements AutoCloseable {
   }
 
   public synchronized void initialize() throws SQLException {
+    ensureOpen();
     migrateLegacyData();
     PendingRestore pendingRestore = applyPendingRestore();
     try {
+      deduplicateWeeklyRecapBeforeV7();
       var dataSource =
           DatabaseEncryption.dataSource(
               databasePath,
@@ -95,7 +98,53 @@ public final class DatabaseManager implements AutoCloseable {
     }
   }
 
+  /**
+   * Deduplicates pre-V7 RECAP_HEBDO rows before Flyway executes V7's UNIQUE index creation,
+   * avoiding startup upgrade crashes without altering V7's Flyway checksum for already-migrated DBs.
+   */
+  private void deduplicateWeeklyRecapBeforeV7() throws SQLException {
+    if (!java.nio.file.Files.isRegularFile(databasePath)) return;
+    try (Connection conn = openConnection()) {
+      boolean hasNotificationTable;
+      try (var tables =
+          conn.getMetaData().getTables(null, null, "notification", new String[] {"TABLE"})) {
+        hasNotificationTable = tables.next();
+      }
+      if (!hasNotificationTable) return;
+
+      boolean v7Applied = false;
+      boolean hasFlywayHistory;
+      try (var tables =
+          conn.getMetaData()
+              .getTables(null, null, "flyway_schema_history", new String[] {"TABLE"})) {
+        hasFlywayHistory = tables.next();
+      }
+      if (hasFlywayHistory) {
+        try (var ps =
+                conn.prepareStatement(
+                    "SELECT 1 FROM flyway_schema_history WHERE version='7' AND success=1 LIMIT 1");
+            var rs = ps.executeQuery()) {
+          v7Applied = rs.next();
+        }
+      }
+      if (v7Applied) return;
+
+      try (var stmt = conn.createStatement()) {
+        stmt.executeUpdate(
+            "DELETE FROM notification "
+                + "WHERE type = 'RECAP_HEBDO' AND ref_type = 'SEMAINE' "
+                + "AND id NOT IN ("
+                + "  SELECT MIN(id) FROM notification "
+                + "  WHERE type = 'RECAP_HEBDO' AND ref_type = 'SEMAINE' "
+                + "  GROUP BY user_id, ref_id"
+                + ")");
+      }
+      conn.commit();
+    }
+  }
+
   public synchronized void scheduleRestore(java.nio.file.Path backup) {
+    ensureOpen();
     com.skilltrack.service.BackupService.validateBackup(backup, passphraseString());
     java.nio.file.Path pending = pendingRestorePath();
     java.nio.file.Path staged = null;
@@ -103,6 +152,7 @@ public final class DatabaseManager implements AutoCloseable {
       java.nio.file.Files.createDirectories(pending.getParent());
       staged =
           java.nio.file.Files.createTempFile(pending.getParent(), "skilltrack-restore-", ".tmp");
+      DatabaseEncryption.restrictFilePermissions(staged);
       java.nio.file.Files.copy(
           backup.toAbsolutePath(), staged, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
       com.skilltrack.service.BackupService.validateBackup(staged, passphraseString());
@@ -116,6 +166,7 @@ public final class DatabaseManager implements AutoCloseable {
         java.nio.file.Files.move(
             staged, pending, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
       }
+      DatabaseEncryption.restrictFilePermissions(pending);
     } catch (java.io.IOException exception) {
       throw new IllegalStateException("Cannot stage database restore", exception);
     } finally {
@@ -130,11 +181,13 @@ public final class DatabaseManager implements AutoCloseable {
   }
 
   public synchronized Connection getConnection() throws SQLException {
+    ensureOpen();
     if (connection == null || connection.isClosed()) connection = openConnection();
     return connection;
   }
 
   public synchronized void restoreFrom(java.nio.file.Path backup) throws SQLException {
+    ensureOpen();
     java.nio.file.Path normalizedBackup = backup.toAbsolutePath().normalize();
     java.nio.file.Path normalizedDatabase = databasePath.toAbsolutePath().normalize();
     if (normalizedBackup.equals(normalizedDatabase))
@@ -159,6 +212,8 @@ public final class DatabaseManager implements AutoCloseable {
     try {
       if (connection != null && !connection.isClosed()) connection.close();
       connection = null;
+      // Clear any stale scheduled restore so initialize() cannot clobber this explicit restore.
+      java.nio.file.Files.deleteIfExists(pendingRestorePath());
       deleteDatabaseSidecars(normalizedDatabase);
       java.nio.file.Files.copy(
           normalizedBackup, normalizedDatabase, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -187,10 +242,12 @@ public final class DatabaseManager implements AutoCloseable {
 
   public synchronized void restoreFromEncryptedBackup(
       java.nio.file.Path backup, char[] backupPassphrase) {
+    ensureOpen();
     DatabaseEncryption.validatePassphrase(backupPassphrase);
     if (passphrase == null) {
       throw new IllegalStateException("Encrypted backup restore requires an encrypted database.");
     }
+    DatabaseEncryption.validatePassphrase(passphrase);
 
     java.nio.file.Path normalizedBackup = backup.toAbsolutePath().normalize();
     java.nio.file.Path normalizedDatabase = databasePath.toAbsolutePath().normalize();
@@ -199,15 +256,17 @@ public final class DatabaseManager implements AutoCloseable {
           "La base actuellement ouverte ne peut pas être restaurée sur elle-même.");
     }
 
+    java.nio.file.Path stageDir = null;
     java.nio.file.Path staged = null;
     Exception failure = null;
     try {
       String sourcePassphrase = new String(backupPassphrase);
       com.skilltrack.service.BackupService.validateBackup(normalizedBackup, sourcePassphrase);
-      staged =
-          java.nio.file.Files.createTempFile(
-              normalizedDatabase.getParent(), "skilltrack-portable-restore-", ".db");
-      DatabaseEncryption.restrictFilePermissions(staged);
+      stageDir =
+          java.nio.file.Files.createTempDirectory(
+              normalizedDatabase.getParent(), ".skilltrack-portable-");
+      PrivateFilePermissions.restrictDirectory(stageDir);
+      staged = stageDir.resolve("portable-restore.db");
       java.nio.file.Files.copy(
           normalizedBackup, staged, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
       DatabaseEncryption.restrictFilePermissions(staged);
@@ -233,10 +292,18 @@ public final class DatabaseManager implements AutoCloseable {
                 "Cannot remove temporary portable restore database", cleanupException);
         }
       }
+      if (stageDir != null) {
+        try {
+          java.nio.file.Files.deleteIfExists(stageDir);
+        } catch (java.io.IOException ignored) {
+          // Best-effort staging dir cleanup.
+        }
+      }
     }
   }
 
   public synchronized Connection openConnection() throws SQLException {
+    ensureOpen();
     Connection result;
     if (passphrase == null) {
       SQLiteConfig config = new SQLiteConfig();
@@ -249,6 +316,12 @@ public final class DatabaseManager implements AutoCloseable {
     }
     result.setAutoCommit(false);
     return result;
+  }
+
+  private void ensureOpen() {
+    if (closed) {
+      throw new IllegalStateException("The SkillTrack database manager has been closed.");
+    }
   }
 
   private PendingRestore applyPendingRestore() throws SQLException {
@@ -338,23 +411,14 @@ public final class DatabaseManager implements AutoCloseable {
   }
 
   public synchronized java.nio.file.Path createBackup() {
+    ensureOpen();
     return new com.skilltrack.service.BackupService(
             databasePath, backupDirectory, passphraseString())
         .createBackup();
   }
 
   public synchronized void forgetPassphrase() throws SQLException {
-    SQLException failure = null;
-    try {
-      close();
-    } catch (SQLException exception) {
-      failure = exception;
-    } finally {
-      synchronized (DatabaseManager.class) {
-        if (instance == this) instance = null;
-      }
-    }
-    if (failure != null) throw failure;
+    close();
   }
 
   private String passphraseString() {
@@ -419,9 +483,14 @@ public final class DatabaseManager implements AutoCloseable {
   @Override
   public synchronized void close() throws SQLException {
     try {
+      closed = true;
       if (connection != null && !connection.isClosed()) connection.close();
+      connection = null;
     } finally {
       if (passphrase != null) Arrays.fill(passphrase, '\0');
+      synchronized (DatabaseManager.class) {
+        if (instance == this) instance = null;
+      }
     }
   }
 }

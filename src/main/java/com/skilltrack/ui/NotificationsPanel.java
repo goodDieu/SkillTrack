@@ -6,13 +6,17 @@ import com.skilltrack.notification.NotificationDeliveryService;
 import com.skilltrack.notification.NotificationSettingsStore;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
 public final class NotificationsPanel extends JPanel {
+  private static final DateTimeFormatter CREATED_DATE_FORMAT =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final NotificationTableModel tableModel = new NotificationTableModel();
@@ -26,6 +30,7 @@ public final class NotificationsPanel extends JPanel {
   private final NotificationDeliveryService notificationDeliveryService =
       new NotificationDeliveryService();
   private boolean initialLoadPending;
+  private SwingWorker<RefreshResult, Void> activeRefresh;
 
   public NotificationsPanel(AppController controller, UtilisateurService utilisateurService) {
     this(controller, utilisateurService, true);
@@ -67,6 +72,19 @@ public final class NotificationsPanel extends JPanel {
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);
+    table
+        .getColumnModel()
+        .getColumn(2)
+        .setCellRenderer(
+            new DefaultTableCellRenderer() {
+              @Override
+              protected void setValue(Object value) {
+                setText(
+                    value instanceof LocalDateTime dateTime
+                        ? dateTime.format(CREATED_DATE_FORMAT)
+                        : "");
+              }
+            });
     table.getAccessibleContext().setAccessibleName(Messages.get("notification.list"));
     JScrollPane scroll = new JScrollPane(table);
     scroll.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
@@ -100,11 +118,14 @@ public final class NotificationsPanel extends JPanel {
   }
 
   private void refresh() {
+    if (activeRefresh != null && !activeRefresh.isDone()) {
+      activeRefresh.cancel(true);
+    }
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     SwingWorker<RefreshResult, Void> worker =
         new SwingWorker<>() {
           @Override
-          protected RefreshResult doInBackground() throws Exception {
+          protected RefreshResult doInBackground() {
             long userId = activeUserId();
             List<Notification> created =
                 new java.util.ArrayList<>(
@@ -113,10 +134,18 @@ public final class NotificationsPanel extends JPanel {
             List<NotificationDeliveryService.DeliveryFailure> failures =
                 new java.util.ArrayList<>();
             if (!created.isEmpty()) {
-              var settings = notificationSettingsStore.load();
-              for (Notification notification : created) {
-                failures.addAll(
-                    notificationDeliveryService.deliver(notification.message(), settings));
+              try {
+                var settings = notificationSettingsStore.load();
+                for (Notification notification : created) {
+                  failures.addAll(
+                      notificationDeliveryService.deliver(notification.message(), settings));
+                }
+              } catch (Exception exception) {
+                String message =
+                    exception.getMessage() == null || exception.getMessage().isBlank()
+                        ? exception.getClass().getSimpleName()
+                        : exception.getMessage();
+                failures.add(new NotificationDeliveryService.DeliveryFailure("SETTINGS", message));
               }
             }
             return new RefreshResult(controller.notificationService().findAll(userId), failures);
@@ -124,6 +153,7 @@ public final class NotificationsPanel extends JPanel {
 
           @Override
           protected void done() {
+            if (isCancelled() || activeRefresh != this) return;
             setCursor(Cursor.getDefaultCursor());
             try {
               RefreshResult result = get();
@@ -137,6 +167,7 @@ public final class NotificationsPanel extends JPanel {
             }
           }
         };
+    activeRefresh = worker;
     worker.execute();
   }
 
@@ -155,21 +186,47 @@ public final class NotificationsPanel extends JPanel {
   private void markSelectedRead() {
     Notification selected = selectedNotification();
     if (selected == null) return;
-    try {
-      controller.notificationService().markRead(activeUserId(), selected.id());
-      refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("notification.error.mark.read"), exception);
-    }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        controller.notificationService().markRead(activeUserId(), selected.id());
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          refresh();
+        } catch (Exception exception) {
+          showError(Messages.get("notification.error.mark.read"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private void markAllRead() {
-    try {
-      controller.notificationService().markAllRead(activeUserId());
-      refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("notification.error.mark.all.read"), exception);
-    }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        controller.notificationService().markAllRead(activeUserId());
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          refresh();
+        } catch (Exception exception) {
+          showError(Messages.get("notification.error.mark.all.read"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private void deleteSelected() {
@@ -182,13 +239,26 @@ public final class NotificationsPanel extends JPanel {
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE)
         != JOptionPane.YES_OPTION) return;
-    try {
-      if (!controller.notificationService().delete(activeUserId(), selected.id()))
-        throw new IllegalStateException(Messages.get("notification.error.missing"));
-      refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("notification.error.delete"), exception);
-    }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        if (!controller.notificationService().delete(activeUserId(), selected.id()))
+          throw new IllegalStateException(Messages.get("notification.error.missing"));
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          refresh();
+        } catch (Exception exception) {
+          showError(Messages.get("notification.error.delete"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private Notification selectedNotification() {
@@ -259,6 +329,11 @@ public final class NotificationsPanel extends JPanel {
     }
 
     @Override
+    public Class<?> getColumnClass(int columnIndex) {
+      return columnIndex == 2 ? LocalDateTime.class : String.class;
+    }
+
+    @Override
     public Object getValueAt(int row, int column) {
       Notification value = values.get(row);
       return switch (column) {
@@ -267,7 +342,7 @@ public final class NotificationsPanel extends JPanel {
                 ? Messages.get("notification.state.read")
                 : Messages.get("notification.state.new");
         case 1 -> value.message();
-        case 2 -> value.dateCreation().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        case 2 -> value.dateCreation();
         default -> value.canal();
       };
     }

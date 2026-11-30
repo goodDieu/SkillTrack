@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "totalNodes": 721,
+  "totalEdges": 1211,
+  "recoveredImports": 0,
+  "danglingEdgesDropped": 0,
+  "orphanNodes": [],
+  "notes": [
+    "All 148 scanned files are represented with valid typed node IDs and zero orphans.",
+    "All 197 internal import edges were emitted 1:1 with 0 recovery edges needed.",
+    "Same-package Java dependencies (UI panels, DAOs, notification channels) and 40 tested_by edges were explicitly linked."
+  ]
+}

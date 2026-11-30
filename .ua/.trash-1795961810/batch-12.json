@@ -1,0 +1,68 @@
+{
+  "nodes": [
+    {
+      "id": "config:src/main/resources/logback.xml",
+      "type": "config",
+      "name": "logback.xml",
+      "filePath": "src/main/resources/logback.xml",
+      "summary": "Logback logging configuration directing INFO-level logs to stdout and a size-based rolling file appender.",
+      "tags": [
+        "configuration",
+        "logging",
+        "logback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src/main/resources/messages_en.properties",
+      "type": "config",
+      "name": "messages_en.properties",
+      "filePath": "src/main/resources/messages_en.properties",
+      "summary": "English localization resource bundle containing 411 unique message keys powering the Swing desktop interface.",
+      "tags": [
+        "configuration",
+        "i18n",
+        "localization",
+        "english"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:src/main/resources/messages_fr.properties",
+      "type": "config",
+      "name": "messages_fr.properties",
+      "filePath": "src/main/resources/messages_fr.properties",
+      "summary": "French localization resource bundle containing 411 unique message keys powering the Swing desktop interface.",
+      "tags": [
+        "configuration",
+        "i18n",
+        "localization",
+        "french"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:src/main/resources/logback.xml",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/messages_en.properties",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/messages_fr.properties",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

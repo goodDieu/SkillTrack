@@ -1,0 +1,1753 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "type": "file",
+      "name": "DatabaseExportService.java",
+      "filePath": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "summary": "Exports non-sensitive business tables from SQLite into pretty-printed JSON while excluding authentication tables and credential columns.",
+      "tags": [
+        "service",
+        "export",
+        "json",
+        "privacy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/DatabaseExportService.java:DatabaseExportService",
+      "type": "class",
+      "name": "DatabaseExportService",
+      "filePath": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "lineRange": [
+        19,
+        87
+      ],
+      "summary": "DatabaseExportService (3 methods, 69 lines): Exports non-sensitive business tables from SQLite into pretty-printed JSON while excluding authentication tables and credential columns.",
+      "tags": [
+        "service",
+        "export",
+        "json",
+        "privacy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:export",
+      "type": "function",
+      "name": "export",
+      "filePath": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "lineRange": [
+        39,
+        51
+      ],
+      "summary": "Method export(connection, destination) in DatabaseExportService (13 lines).",
+      "tags": [
+        "service",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:readTables",
+      "type": "function",
+      "name": "readTables",
+      "filePath": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "lineRange": [
+        53,
+        65
+      ],
+      "summary": "Method readTables(connection) in DatabaseExportService (13 lines).",
+      "tags": [
+        "service",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:readTable",
+      "type": "function",
+      "name": "readTable",
+      "filePath": "src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "lineRange": [
+        67,
+        86
+      ],
+      "summary": "Method readTable(connection, table) in DatabaseExportService (20 lines).",
+      "tags": [
+        "service",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "type": "file",
+      "name": "RememberedSessionStore.java",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "summary": "Reads, atomically writes with POSIX permission restriction, and deletes the local remembered-device bearer session token file.",
+      "tags": [
+        "service",
+        "auth",
+        "session",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "class",
+      "name": "RememberedSessionStore",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "lineRange": [
+        9,
+        67
+      ],
+      "summary": "RememberedSessionStore (7 methods, 59 lines): Reads, atomically writes with POSIX permission restriction, and deletes the local remembered-device bearer session token file.",
+      "tags": [
+        "service",
+        "auth",
+        "session",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "function",
+      "name": "RememberedSessionStore",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "lineRange": [
+        17,
+        20
+      ],
+      "summary": "Method RememberedSessionStore(directory) in RememberedSessionStore (4 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:load",
+      "type": "function",
+      "name": "load",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "lineRange": [
+        22,
+        32
+      ],
+      "summary": "Method load() in RememberedSessionStore (11 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "lineRange": [
+        34,
+        54
+      ],
+      "summary": "Method save(token) in RememberedSessionStore (21 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:clear",
+      "type": "function",
+      "name": "clear",
+      "filePath": "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "lineRange": [
+        56,
+        58
+      ],
+      "summary": "Method clear() in RememberedSessionStore (3 lines).",
+      "tags": [
+        "service",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "type": "file",
+      "name": "AuthDialog.java",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "summary": "Modal Swing authentication dialog handling local account registration, login, password change, recovery-code reset, portable backup restore, and live theme/language switching.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "auth",
+        "component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "class",
+      "name": "AuthDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        50,
+        848
+      ],
+      "summary": "AuthDialog (36 methods, 799 lines): Modal Swing authentication dialog handling local account registration, login, password change, recovery-code reset, portable backup restore, and live theme/language switching.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "auth"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "function",
+      "name": "AuthDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        82,
+        113
+      ],
+      "summary": "Method AuthDialog(owner, authService, openPasswordTab, databaseManager, continueRememberedSessionAvailable) in AuthDialog (32 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isAuthenticated",
+      "type": "function",
+      "name": "isAuthenticated",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        115,
+        117
+      ],
+      "summary": "Method isAuthenticated() in AuthDialog (3 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRememberMeSelected",
+      "type": "function",
+      "name": "isRememberMeSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        119,
+        121
+      ],
+      "summary": "Method isRememberMeSelected() in AuthDialog (3 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:authenticatedEmail",
+      "type": "function",
+      "name": "authenticatedEmail",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        123,
+        125
+      ],
+      "summary": "Method authenticatedEmail() in AuthDialog (3 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRestoreRequested",
+      "type": "function",
+      "name": "isRestoreRequested",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        127,
+        129
+      ],
+      "summary": "Method isRestoreRequested() in AuthDialog (3 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isContinueRememberedSessionRequested",
+      "type": "function",
+      "name": "isContinueRememberedSessionRequested",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        131,
+        133
+      ],
+      "summary": "Method isContinueRememberedSessionRequested() in AuthDialog (3 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:findFirstEditableComponent",
+      "type": "function",
+      "name": "findFirstEditableComponent",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        135,
+        144
+      ],
+      "summary": "Method findFirstEditableComponent(container) in AuthDialog (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildBrandPanel",
+      "type": "function",
+      "name": "buildBrandPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        154,
+        188
+      ],
+      "summary": "Method buildBrandPanel() in AuthDialog (35 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildAccountPanel",
+      "type": "function",
+      "name": "buildAccountPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        190,
+        266
+      ],
+      "summary": "Method buildAccountPanel() in AuthDialog (77 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildRegistrationPanel",
+      "type": "function",
+      "name": "buildRegistrationPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        268,
+        327
+      ],
+      "summary": "Method buildRegistrationPanel(cards, cardsPanel) in AuthDialog (60 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildLoginPanel",
+      "type": "function",
+      "name": "buildLoginPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        329,
+        387
+      ],
+      "summary": "Method buildLoginPanel(cards, cardsPanel) in AuthDialog (59 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:restoreBackup",
+      "type": "function",
+      "name": "restoreBackup",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        389,
+        470
+      ],
+      "summary": "Method restoreBackup(button) in AuthDialog (82 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildPasswordPanel",
+      "type": "function",
+      "name": "buildPasswordPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        478,
+        522
+      ],
+      "summary": "Method buildPasswordPanel() in AuthDialog (45 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildForgotPasswordPanel",
+      "type": "function",
+      "name": "buildForgotPasswordPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        524,
+        574
+      ],
+      "summary": "Method buildForgotPasswordPanel(cards, cardsPanel) in AuthDialog (51 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:modeButton",
+      "type": "function",
+      "name": "modeButton",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        583,
+        596
+      ],
+      "summary": "Method modeButton(key, icon, active) in AuthDialog (14 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildThemeButton",
+      "type": "function",
+      "name": "buildThemeButton",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        598,
+        627
+      ],
+      "summary": "Method buildThemeButton() in AuthDialog (30 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildLanguageSelector",
+      "type": "function",
+      "name": "buildLanguageSelector",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        629,
+        649
+      ],
+      "summary": "Method buildLanguageSelector() in AuthDialog (21 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:updateModeButtons",
+      "type": "function",
+      "name": "updateModeButtons",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        665,
+        677
+      ],
+      "summary": "Method updateModeButtons(actions, selected) in AuthDialog (13 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:linkButton",
+      "type": "function",
+      "name": "linkButton",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        679,
+        691
+      ],
+      "summary": "Method linkButton(label, icon) in AuthDialog (13 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:textField",
+      "type": "function",
+      "name": "textField",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        693,
+        711
+      ],
+      "summary": "Method textField(placeholder) in AuthDialog (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:passwordField",
+      "type": "function",
+      "name": "passwordField",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        713,
+        745
+      ],
+      "summary": "Method passwordField() in AuthDialog (33 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:styleFocusField",
+      "type": "function",
+      "name": "styleFocusField",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        767,
+        790
+      ],
+      "summary": "Method styleFocusField(field) in AuthDialog (24 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:primaryButton",
+      "type": "function",
+      "name": "primaryButton",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        792,
+        808
+      ],
+      "summary": "Method primaryButton(labelKey, icon, tooltipKey) in AuthDialog (17 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:grid",
+      "type": "function",
+      "name": "grid",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        819,
+        829
+      ],
+      "summary": "Method grid(row, column, width) in AuthDialog (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:showRecoveryCode",
+      "type": "function",
+      "name": "showRecoveryCode",
+      "filePath": "src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "lineRange": [
+        832,
+        842
+      ],
+      "summary": "Method showRecoveryCode(code) in AuthDialog (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "type": "file",
+      "name": "DatabasePassphraseDialog.java",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "summary": "Startup modal dialog prompting for or confirming the SQLCipher database passphrase (with show/hide toggle) and offering retry prompts on unlock failure.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "crypto",
+        "startup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "class",
+      "name": "DatabasePassphraseDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        21,
+        160
+      ],
+      "summary": "DatabasePassphraseDialog (8 methods, 140 lines): Startup modal dialog prompting for or confirming the SQLCipher database passphrase (with show/hide toggle) and offering retry prompts on unlock failure.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "crypto"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "function",
+      "name": "DatabasePassphraseDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        22,
+        22
+      ],
+      "summary": "Method DatabasePassphraseDialog() in DatabasePassphraseDialog (1 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:request",
+      "type": "function",
+      "name": "request",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        24,
+        102
+      ],
+      "summary": "Method request() in DatabasePassphraseDialog (79 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:passphraseInput",
+      "type": "function",
+      "name": "passphraseInput",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        104,
+        113
+      ],
+      "summary": "Method passphraseInput(field) in DatabasePassphraseDialog (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:retryAfterFailure",
+      "type": "function",
+      "name": "retryAfterFailure",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        115,
+        121
+      ],
+      "summary": "Method retryAfterFailure() in DatabasePassphraseDialog (7 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:showDialog",
+      "type": "function",
+      "name": "showDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        123,
+        134
+      ],
+      "summary": "Method showDialog(message, optionType, messageType) in DatabasePassphraseDialog (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:hasEncryptedBackup",
+      "type": "function",
+      "name": "hasEncryptedBackup",
+      "filePath": "src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "lineRange": [
+        148,
+        159
+      ],
+      "summary": "Method hasEncryptedBackup() in DatabasePassphraseDialog (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "type": "file",
+      "name": "SettingsPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "summary": "Swing settings view managing light/dark FlatLaf themes, FR/EN language switching, external notification settings, manual backups, scheduled restores, and JSON exports.",
+      "tags": [
+        "ui",
+        "swing",
+        "settings",
+        "component",
+        "backup"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "class",
+      "name": "SettingsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        16,
+        357
+      ],
+      "summary": "SettingsPanel (9 methods, 342 lines): Swing settings view managing light/dark FlatLaf themes, FR/EN language switching, external notification settings, manual backups, scheduled restores, and JSON exports.",
+      "tags": [
+        "ui",
+        "swing",
+        "settings",
+        "component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "function",
+      "name": "SettingsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        23,
+        186
+      ],
+      "summary": "Method SettingsPanel(setDarkTheme, databaseManager, onLanguageChanged) in SettingsPanel (164 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:createBackup",
+      "type": "function",
+      "name": "createBackup",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        188,
+        214
+      ],
+      "summary": "Method createBackup(button) in SettingsPanel (27 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:refreshBackups",
+      "type": "function",
+      "name": "refreshBackups",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        216,
+        241
+      ],
+      "summary": "Method refreshBackups() in SettingsPanel (26 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:restoreSelected",
+      "type": "function",
+      "name": "restoreSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        295,
+        322
+      ],
+      "summary": "Method restoreSelected() in SettingsPanel (28 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:exportJson",
+      "type": "function",
+      "name": "exportJson",
+      "filePath": "src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "lineRange": [
+        324,
+        340
+      ],
+      "summary": "Method exportJson() in SettingsPanel (17 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "type": "file",
+      "name": "StartupSplash.java",
+      "filePath": "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "summary": "Undecorated Swing splash window displaying a screen-scaled SkillTrack logo while the database initializes in the background.",
+      "tags": [
+        "ui",
+        "swing",
+        "splash",
+        "startup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "class",
+      "name": "StartupSplash",
+      "filePath": "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "lineRange": [
+        10,
+        33
+      ],
+      "summary": "StartupSplash (1 method, 24 lines): Undecorated Swing splash window displaying a screen-scaled SkillTrack logo while the database initializes in the background.",
+      "tags": [
+        "ui",
+        "swing",
+        "splash",
+        "startup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "function",
+      "name": "StartupSplash",
+      "filePath": "src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "lineRange": [
+        11,
+        32
+      ],
+      "summary": "Method StartupSplash() in StartupSplash (22 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "type": "file",
+      "name": "UiComponents.java",
+      "filePath": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "summary": "Swing utility class installing interactive hand cursors globally via AWTEventListener and per-container listeners, plus button and scroll-pane styling helpers.",
+      "tags": [
+        "ui",
+        "swing",
+        "utility",
+        "awt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "class",
+      "name": "UiComponents",
+      "filePath": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "lineRange": [
+        31,
+        110
+      ],
+      "summary": "UiComponents (6 methods, 80 lines): Swing utility class installing interactive hand cursors globally via AWTEventListener and per-container listeners, plus button and scroll-pane styling helpers.",
+      "tags": [
+        "ui",
+        "swing",
+        "utility",
+        "awt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "function",
+      "name": "UiComponents",
+      "filePath": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "lineRange": [
+        36,
+        36
+      ],
+      "summary": "Method UiComponents() in UiComponents (1 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/UiComponents.java:installInteractiveCursors",
+      "type": "function",
+      "name": "installInteractiveCursors",
+      "filePath": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "lineRange": [
+        38,
+        63
+      ],
+      "summary": "Method installInteractiveCursors() in UiComponents (26 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/UiComponents.java:isInteractive",
+      "type": "function",
+      "name": "isInteractive",
+      "filePath": "src/main/java/com/skilltrack/ui/UiComponents.java",
+      "lineRange": [
+        86,
+        96
+      ],
+      "summary": "Method isInteractive(component) in UiComponents (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DatabaseExportService.java:DatabaseExportService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DatabaseExportService.java:DatabaseExportService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:export",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:export",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:readTables",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DatabaseExportService.java:readTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "file:src/test/java/com/skilltrack/service/RememberedSessionStoreTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "class:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "class:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:RememberedSessionStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:load",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:clear",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "target": "function:src/main/java/com/skilltrack/service/RememberedSessionStore.java:clear",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:AuthDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isAuthenticated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isAuthenticated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRememberMeSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRememberMeSelected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:authenticatedEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:authenticatedEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRestoreRequested",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isRestoreRequested",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isContinueRememberedSessionRequested",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:isContinueRememberedSessionRequested",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:findFirstEditableComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildBrandPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildAccountPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildRegistrationPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildLoginPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:restoreBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildPasswordPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildForgotPasswordPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:modeButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildThemeButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:buildLanguageSelector",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:updateModeButtons",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:linkButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:textField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:passwordField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:styleFocusField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:primaryButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:grid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/AuthDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/AuthDialog.java:showRecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/DialogFocus.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/PasswordVisibilityControl.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:DatabasePassphraseDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:request",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:passphraseInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:retryAfterFailure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:retryAfterFailure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:showDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DatabasePassphraseDialog.java:hasEncryptedBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/BackupService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/DatabaseExportService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/ui/Messages.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:SettingsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:createBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:refreshBackups",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:restoreSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/SettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/SettingsPanel.java:exportJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "target": "class:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "target": "class:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "target": "function:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/StartupSplash.java",
+      "target": "function:src/main/java/com/skilltrack/ui/StartupSplash.java:StartupSplash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "file:src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "class:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "class:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "function:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "function:src/main/java/com/skilltrack/ui/UiComponents.java:UiComponents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "function:src/main/java/com/skilltrack/ui/UiComponents.java:installInteractiveCursors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "function:src/main/java/com/skilltrack/ui/UiComponents.java:installInteractiveCursors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/UiComponents.java",
+      "target": "function:src/main/java/com/skilltrack/ui/UiComponents.java:isInteractive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

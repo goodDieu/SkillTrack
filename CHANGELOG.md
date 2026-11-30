@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- **Programmes** screen (Sprint 3a): guided 30-day reading plans (New Testament, whole Bible,
+  Quran by Juz') that create an objective with one milestone per day, a stopwatch for accumulated
+  time, a streak, and carry-over of missed days. Tracks references only; no scripture text is
+  bundled. See `docs/programmes.md`. Migration `V10__programmes.sql`.
+
 ### Security
 
 - SQLite databases and managed backups now use the SQLCipher v4-compatible cipher provided by

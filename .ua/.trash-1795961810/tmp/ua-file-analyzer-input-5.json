@@ -1,0 +1,101 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "language": "java",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 290,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 128,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java",
+      "language": "java",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 175,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "language": "java",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/AuthService.java",
+      "language": "java",
+      "sizeLines": 322,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/MainFrame.java",
+      "language": "java",
+      "sizeLines": 651,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "language": "java",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "language": "java",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/config/ConnectionProvider.java": [],
+    "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java": [],
+    "src/main/java/com/skilltrack/dao/CompetenceDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Competence.java"
+    ],
+    "src/main/java/com/skilltrack/dao/JdbcConnectionAccess.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java"
+    ],
+    "src/main/java/com/skilltrack/dao/MethodeDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Methode.java"
+    ],
+    "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java"
+    ],
+    "src/main/java/com/skilltrack/service/AuthService.java": [
+      "src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "src/main/java/com/skilltrack/dao/AuthDaoJdbc.java",
+      "src/main/java/com/skilltrack/util/PasswordHasher.java",
+      "src/main/java/com/skilltrack/util/RecoveryCode.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/ui/MainFrame.java": [
+      "src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/dao/UtilisateurDaoJdbc.java",
+      "src/main/java/com/skilltrack/service/AuthService.java",
+      "src/main/java/com/skilltrack/service/RememberedSessionStore.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java"
+    ],
+    "src/main/java/com/skilltrack/util/PasswordHasher.java": [],
+    "src/main/java/com/skilltrack/util/RecoveryCode.java": []
+  }
+}

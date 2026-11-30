@@ -3,6 +3,7 @@ package com.skilltrack.dao;
 import com.skilltrack.model.Jalon;
 import com.skilltrack.model.Objectif;
 import java.util.List;
+import java.util.Map;
 
 public interface ObjectifDao {
   Objectif create(Objectif objectif);
@@ -14,6 +15,8 @@ public interface ObjectifDao {
   boolean delete(long userId, long id);
 
   List<Jalon> findMilestones(long userId, long objectifId);
+
+  Map<Long, List<Jalon>> findMilestonesForUser(long userId);
 
   Jalon addMilestone(long userId, long objectifId, String label);
 

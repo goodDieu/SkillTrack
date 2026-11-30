@@ -1,0 +1,737 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "type": "file",
+      "name": "DefiDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "summary": "JUnit 5 integration test verifying DefiDaoJdbc create, find, delete, and short-lived connection rollback/close behavior.",
+      "tags": [
+        "test",
+        "dao",
+        "jdbc",
+        "sqlite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java:DefiDaoJdbcTest",
+      "type": "class",
+      "name": "DefiDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "lineRange": [
+        15,
+        56
+      ],
+      "summary": "DefiDaoJdbcTest (1 method, 42 lines): JUnit 5 integration test verifying DefiDaoJdbc create, find, delete, and short-lived connection rollback/close behavior.",
+      "tags": [
+        "test",
+        "dao",
+        "jdbc",
+        "sqlite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java:providerBackedChallengeOperationsUseShortLivedConnectionsAndRollbackFailures",
+      "type": "function",
+      "name": "providerBackedChallengeOperationsUseShortLivedConnectionsAndRollbackFailures",
+      "filePath": "src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "lineRange": [
+        18,
+        55
+      ],
+      "summary": "Method providerBackedChallengeOperationsUseShortLivedConnectionsAndRollbackFailures() in DefiDaoJdbcTest (38 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "type": "file",
+      "name": "UtilisateurDaoJdbcTest.java",
+      "filePath": "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "summary": "JUnit 5 integration test verifying UtilisateurDaoJdbc findActive, save upsert, and short-lived connection cleanup.",
+      "tags": [
+        "test",
+        "dao",
+        "jdbc",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java:UtilisateurDaoJdbcTest",
+      "type": "class",
+      "name": "UtilisateurDaoJdbcTest",
+      "filePath": "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "lineRange": [
+        16,
+        70
+      ],
+      "summary": "UtilisateurDaoJdbcTest (1 method, 55 lines): JUnit 5 integration test verifying UtilisateurDaoJdbc findActive, save upsert, and short-lived connection cleanup.",
+      "tags": [
+        "test",
+        "dao",
+        "jdbc",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java:providerBackedProfileOperationsUseAndCloseShortLivedConnections",
+      "type": "function",
+      "name": "providerBackedProfileOperationsUseAndCloseShortLivedConnections",
+      "filePath": "src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "lineRange": [
+        19,
+        69
+      ],
+      "summary": "Method providerBackedProfileOperationsUseAndCloseShortLivedConnections() in UtilisateurDaoJdbcTest (51 lines).",
+      "tags": [
+        "test",
+        "dao",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "type": "file",
+      "name": "AuthServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "summary": "JUnit 5 security test suite exercising registration, PBKDF2 login, progressive lockout, one-time recovery code rotation, and remembered-device session rotation.",
+      "tags": [
+        "test",
+        "auth",
+        "security",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/AuthServiceTest.java:AuthServiceTest",
+      "type": "class",
+      "name": "AuthServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        16,
+        304
+      ],
+      "summary": "AuthServiceTest (15 methods, 289 lines): JUnit 5 security test suite exercising registration, PBKDF2 login, progressive lockout, one-time recovery code rotation, and remembered-device session rotation.",
+      "tags": [
+        "test",
+        "auth",
+        "security",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:providerBackedAuthenticationClosesItsShortLivedConnections",
+      "type": "function",
+      "name": "providerBackedAuthenticationClosesItsShortLivedConnections",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        17,
+        35
+      ],
+      "summary": "Method providerBackedAuthenticationClosesItsShortLivedConnections() in AuthServiceTest (19 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:simultaneousFailedLoginsCannotLoseLockoutAttempts",
+      "type": "function",
+      "name": "simultaneousFailedLoginsCannotLoseLockoutAttempts",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        37,
+        67
+      ],
+      "summary": "Method simultaneousFailedLoginsCannotLoseLockoutAttempts() in AuthServiceTest (31 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:registersAndAuthenticatesLocalAccount",
+      "type": "function",
+      "name": "registersAndAuthenticatesLocalAccount",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        69,
+        83
+      ],
+      "summary": "Method registersAndAuthenticatesLocalAccount() in AuthServiceTest (15 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:rejectsWeakPassword",
+      "type": "function",
+      "name": "rejectsWeakPassword",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        85,
+        95
+      ],
+      "summary": "Method rejectsWeakPassword() in AuthServiceTest (11 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetsPasswordWithRecoveryCodeAndRotatesIt",
+      "type": "function",
+      "name": "resetsPasswordWithRecoveryCodeAndRotatesIt",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        97,
+        120
+      ],
+      "summary": "Method resetsPasswordWithRecoveryCodeAndRotatesIt() in AuthServiceTest (24 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetAcceptsRecoveryCodeTypedLoosely",
+      "type": "function",
+      "name": "resetAcceptsRecoveryCodeTypedLoosely",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        122,
+        140
+      ],
+      "summary": "Method resetAcceptsRecoveryCodeTypedLoosely() in AuthServiceTest (19 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetRequiresTheRecoveryCode",
+      "type": "function",
+      "name": "resetRequiresTheRecoveryCode",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        142,
+        162
+      ],
+      "summary": "Method resetRequiresTheRecoveryCode() in AuthServiceTest (21 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:registrationCannotOverwriteAnExistingAccount",
+      "type": "function",
+      "name": "registrationCannotOverwriteAnExistingAccount",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        164,
+        182
+      ],
+      "summary": "Method registrationCannotOverwriteAnExistingAccount() in AuthServiceTest (19 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:singleWrongPasswordDoesNotLockTheAccount",
+      "type": "function",
+      "name": "singleWrongPasswordDoesNotLockTheAccount",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        184,
+        197
+      ],
+      "summary": "Method singleWrongPasswordDoesNotLockTheAccount() in AuthServiceTest (14 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:repeatedFailuresLockTheAccountEvenForTheRightPassword",
+      "type": "function",
+      "name": "repeatedFailuresLockTheAccountEvenForTheRightPassword",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        199,
+        215
+      ],
+      "summary": "Method repeatedFailuresLockTheAccountEvenForTheRightPassword() in AuthServiceTest (17 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:regeneratingTheRecoveryCodeRequiresThePasswordAndInvalidatesTheOldCode",
+      "type": "function",
+      "name": "regeneratingTheRecoveryCodeRequiresThePasswordAndInvalidatesTheOldCode",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        225,
+        249
+      ],
+      "summary": "Method regeneratingTheRecoveryCodeRequiresThePasswordAndInvalidatesTheOldCode() in AuthServiceTest (25 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:rememberedSessionRotatesOnUseAndCanBeRevoked",
+      "type": "function",
+      "name": "rememberedSessionRotatesOnUseAndCanBeRevoked",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        251,
+        268
+      ],
+      "summary": "Method rememberedSessionRotatesOnUseAndCanBeRevoked() in AuthServiceTest (18 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:passwordResetRevokesRememberedSession",
+      "type": "function",
+      "name": "passwordResetRevokesRememberedSession",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        270,
+        285
+      ],
+      "summary": "Method passwordResetRevokesRememberedSession() in AuthServiceTest (16 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:expiredRememberedSessionCannotBeRenewed",
+      "type": "function",
+      "name": "expiredRememberedSessionCannotBeRenewed",
+      "filePath": "src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "lineRange": [
+        287,
+        303
+      ],
+      "summary": "Method expiredRememberedSessionCannotBeRenewed() in AuthServiceTest (17 lines).",
+      "tags": [
+        "test",
+        "auth",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "type": "file",
+      "name": "BackupServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "summary": "JUnit 5 test suite verifying encrypted SQLite backup creation, 30-day rotation, WAL snapshot consistency, and failure cleanup.",
+      "tags": [
+        "test",
+        "backup",
+        "crypto",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/BackupServiceTest.java:BackupServiceTest",
+      "type": "class",
+      "name": "BackupServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "lineRange": [
+        15,
+        89
+      ],
+      "summary": "BackupServiceTest (4 methods, 75 lines): JUnit 5 test suite verifying encrypted SQLite backup creation, 30-day rotation, WAL snapshot consistency, and failure cleanup.",
+      "tags": [
+        "test",
+        "backup",
+        "crypto",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/BackupServiceTest.java:createsBackupsAndRotatesFilesOlderThanRetentionPeriod",
+      "type": "function",
+      "name": "createsBackupsAndRotatesFilesOlderThanRetentionPeriod",
+      "filePath": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "lineRange": [
+        20,
+        42
+      ],
+      "summary": "Method createsBackupsAndRotatesFilesOlderThanRetentionPeriod() in BackupServiceTest (23 lines).",
+      "tags": [
+        "test",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/BackupServiceTest.java:createsConsistentSnapshotWhileAnotherConnectionHasUncommittedChanges",
+      "type": "function",
+      "name": "createsConsistentSnapshotWhileAnotherConnectionHasUncommittedChanges",
+      "filePath": "src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "lineRange": [
+        44,
+        69
+      ],
+      "summary": "Method createsConsistentSnapshotWhileAnotherConnectionHasUncommittedChanges() in BackupServiceTest (26 lines).",
+      "tags": [
+        "test",
+        "backup",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "type": "file",
+      "name": "DatabaseExportServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "summary": "JUnit 5 test suite confirming JSON export includes learning data while stripping password hashes, salts, and session tables.",
+      "tags": [
+        "test",
+        "export",
+        "privacy",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:DatabaseExportServiceTest",
+      "type": "class",
+      "name": "DatabaseExportServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "lineRange": [
+        13,
+        62
+      ],
+      "summary": "DatabaseExportServiceTest (2 methods, 50 lines): JUnit 5 test suite confirming JSON export includes learning data while stripping password hashes, salts, and session tables.",
+      "tags": [
+        "test",
+        "export",
+        "privacy",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:exportsBusinessTablesWithoutPasswordMaterial",
+      "type": "function",
+      "name": "exportsBusinessTablesWithoutPasswordMaterial",
+      "filePath": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "lineRange": [
+        16,
+        38
+      ],
+      "summary": "Method exportsBusinessTablesWithoutPasswordMaterial() in DatabaseExportServiceTest (23 lines).",
+      "tags": [
+        "test",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:neverExportsAuthenticationMaterial",
+      "type": "function",
+      "name": "neverExportsAuthenticationMaterial",
+      "filePath": "src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "lineRange": [
+        40,
+        61
+      ],
+      "summary": "Method neverExportsAuthenticationMaterial() in DatabaseExportServiceTest (22 lines).",
+      "tags": [
+        "test",
+        "export",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java:DefiDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java:providerBackedChallengeOperationsUseShortLivedConnectionsAndRollbackFailures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "target": "class:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java:UtilisateurDaoJdbcTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java",
+      "target": "function:src/test/java/com/skilltrack/dao/UtilisateurDaoJdbcTest.java:providerBackedProfileOperationsUseAndCloseShortLivedConnections",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/AuthServiceTest.java:AuthServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:providerBackedAuthenticationClosesItsShortLivedConnections",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:simultaneousFailedLoginsCannotLoseLockoutAttempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:registersAndAuthenticatesLocalAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:rejectsWeakPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetsPasswordWithRecoveryCodeAndRotatesIt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetAcceptsRecoveryCodeTypedLoosely",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:resetRequiresTheRecoveryCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:registrationCannotOverwriteAnExistingAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:singleWrongPasswordDoesNotLockTheAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:repeatedFailuresLockTheAccountEvenForTheRightPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:regeneratingTheRecoveryCodeRequiresThePasswordAndInvalidatesTheOldCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:rememberedSessionRotatesOnUseAndCanBeRevoked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:passwordResetRevokesRememberedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/AuthServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/AuthServiceTest.java:expiredRememberedSessionCannotBeRenewed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/BackupServiceTest.java:BackupServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/BackupServiceTest.java:createsBackupsAndRotatesFilesOlderThanRetentionPeriod",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/BackupServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/BackupServiceTest.java:createsConsistentSnapshotWhileAnotherConnectionHasUncommittedChanges",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseManager.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:DatabaseExportServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:exportsBusinessTablesWithoutPasswordMaterial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/DatabaseExportServiceTest.java:neverExportsAuthenticationMaterial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

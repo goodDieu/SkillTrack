@@ -1,0 +1,6916 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 16,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 16,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 16,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/NotificationDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "NotificationDao",
+          "startLine": 7,
+          "endLine": 21,
+          "methods": [
+            "create",
+            "createWeeklyRecapIfAbsent",
+            "findAllForUser",
+            "exists",
+            "markRead",
+            "markAllRead",
+            "delete"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationDao",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/ObjectifDao.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "ObjectifDao",
+          "startLine": 7,
+          "endLine": 25,
+          "methods": [
+            "create",
+            "findAllForUser",
+            "update",
+            "delete",
+            "findMilestones",
+            "addMilestone",
+            "setMilestoneDone",
+            "findCompetenceIds",
+            "replaceCompetences"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObjectifDao",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/ObjectifDaoJdbc.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 334,
+      "nonEmptyLines": 317,
+      "functions": [
+        {
+          "name": "ObjectifDaoJdbc",
+          "startLine": 23,
+          "endLine": 25,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "ObjectifDaoJdbc",
+          "startLine": 27,
+          "endLine": 29,
+          "params": [
+            "connectionProvider"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 31,
+          "endLine": 61,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "findAllForUser",
+          "startLine": 63,
+          "endLine": 79,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "update",
+          "startLine": 81,
+          "endLine": 105,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 107,
+          "endLine": 137,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "findMilestones",
+          "startLine": 139,
+          "endLine": 157,
+          "params": [
+            "userId",
+            "objectifId"
+          ]
+        },
+        {
+          "name": "addMilestone",
+          "startLine": 159,
+          "endLine": 194,
+          "params": [
+            "userId",
+            "objectifId",
+            "label"
+          ]
+        },
+        {
+          "name": "setMilestoneDone",
+          "startLine": 196,
+          "endLine": 226,
+          "params": [
+            "userId",
+            "milestoneId",
+            "done"
+          ]
+        },
+        {
+          "name": "findCompetenceIds",
+          "startLine": 228,
+          "endLine": 247,
+          "params": [
+            "userId",
+            "objectifId"
+          ]
+        },
+        {
+          "name": "replaceCompetences",
+          "startLine": 249,
+          "endLine": 277,
+          "params": [
+            "userId",
+            "objectifId",
+            "competenceIds"
+          ]
+        },
+        {
+          "name": "bind",
+          "startLine": 279,
+          "endLine": 300,
+          "params": [
+            "statement",
+            "objectif",
+            "update"
+          ]
+        },
+        {
+          "name": "mapObjectif",
+          "startLine": 302,
+          "endLine": 316,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "mapMilestone",
+          "startLine": 318,
+          "endLine": 327,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "parseDateTime",
+          "startLine": 329,
+          "endLine": 333,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObjectifDaoJdbc",
+          "startLine": 20,
+          "endLine": 334,
+          "methods": [
+            "ObjectifDaoJdbc",
+            "ObjectifDaoJdbc",
+            "create",
+            "findAllForUser",
+            "update",
+            "delete",
+            "findMilestones",
+            "addMilestone",
+            "setMilestoneDone",
+            "findCompetenceIds",
+            "replaceCompetences",
+            "bind",
+            "mapObjectif",
+            "mapMilestone",
+            "parseDateTime"
+          ],
+          "properties": [
+            "connections"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObjectifDaoJdbc",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectifDaoJdbc",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "findAllForUser",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "update",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 107,
+          "isDefault": false
+        },
+        {
+          "name": "findMilestones",
+          "line": 139,
+          "isDefault": false
+        },
+        {
+          "name": "addMilestone",
+          "line": 159,
+          "isDefault": false
+        },
+        {
+          "name": "setMilestoneDone",
+          "line": 196,
+          "isDefault": false
+        },
+        {
+          "name": "findCompetenceIds",
+          "line": 228,
+          "isDefault": false
+        },
+        {
+          "name": "replaceCompetences",
+          "line": 249,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectifDaoJdbc",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ObjectifDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 24
+        },
+        {
+          "caller": "ObjectifDaoJdbc",
+          "callee": "new JdbcConnectionAccess",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create",
+          "callee": "connections.write",
+          "lineNumber": 33
+        },
+        {
+          "caller": "create",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 40
+        },
+        {
+          "caller": "create",
+          "callee": "bind",
+          "lineNumber": 41
+        },
+        {
+          "caller": "create",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "statement.getGeneratedKeys",
+          "lineNumber": 43
+        },
+        {
+          "caller": "create",
+          "callee": "keys.next",
+          "lineNumber": 44
+        },
+        {
+          "caller": "create",
+          "callee": "new SQLException",
+          "lineNumber": 44
+        },
+        {
+          "caller": "create",
+          "callee": "new Objectif",
+          "lineNumber": 45
+        },
+        {
+          "caller": "create",
+          "callee": "keys.getLong",
+          "lineNumber": 46
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.userId",
+          "lineNumber": 47
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.titre",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.description",
+          "lineNumber": 49
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.type",
+          "lineNumber": 50
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.dateDebut",
+          "lineNumber": 51
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.dateCible",
+          "lineNumber": 52
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.statut",
+          "lineNumber": 53
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.priorite",
+          "lineNumber": 54
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 55
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.dateCreation",
+          "lineNumber": 56
+        },
+        {
+          "caller": "create",
+          "callee": "objectif.dateMaj",
+          "lineNumber": 57
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "connections.read",
+          "lineNumber": 65
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 69
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "statement.setLong",
+          "lineNumber": 71
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "statement.executeQuery",
+          "lineNumber": 72
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "new ArrayList<>",
+          "lineNumber": 73
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "result.next",
+          "lineNumber": 74
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "values.add",
+          "lineNumber": 74
+        },
+        {
+          "caller": "findAllForUser",
+          "callee": "mapObjectif",
+          "lineNumber": 74
+        },
+        {
+          "caller": "update",
+          "callee": "connections.transaction",
+          "lineNumber": 83
+        },
+        {
+          "caller": "update",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 89
+        },
+        {
+          "caller": "update",
+          "callee": "bind",
+          "lineNumber": 90
+        },
+        {
+          "caller": "update",
+          "callee": "statement.setLong",
+          "lineNumber": 91
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.userId",
+          "lineNumber": 91
+        },
+        {
+          "caller": "update",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 92
+        },
+        {
+          "caller": "update",
+          "callee": "new SQLException",
+          "lineNumber": 92
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.statut",
+          "lineNumber": 94
+        },
+        {
+          "caller": "update",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 96
+        },
+        {
+          "caller": "update",
+          "callee": "statement.setString",
+          "lineNumber": 98
+        },
+        {
+          "caller": "update",
+          "callee": "LocalDate.now().toString",
+          "lineNumber": 98
+        },
+        {
+          "caller": "update",
+          "callee": "LocalDate.now",
+          "lineNumber": 98
+        },
+        {
+          "caller": "update",
+          "callee": "statement.setLong",
+          "lineNumber": 99
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.id",
+          "lineNumber": 99
+        },
+        {
+          "caller": "update",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "delete",
+          "callee": "connections.transaction",
+          "lineNumber": 109
+        },
+        {
+          "caller": "delete",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 113
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 116
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 117
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 118
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 119
+        },
+        {
+          "caller": "delete",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 122
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 125
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 126
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 127
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 128
+        },
+        {
+          "caller": "delete",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 131
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 132
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.setLong",
+          "lineNumber": 133
+        },
+        {
+          "caller": "delete",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 134
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "connections.read",
+          "lineNumber": 141
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 145
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "statement.setLong",
+          "lineNumber": 148
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "statement.setLong",
+          "lineNumber": 149
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "statement.executeQuery",
+          "lineNumber": 150
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "new ArrayList<>",
+          "lineNumber": 151
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "result.next",
+          "lineNumber": 152
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "values.add",
+          "lineNumber": 152
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "mapMilestone",
+          "lineNumber": 152
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "connections.transaction",
+          "lineNumber": 161
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 166
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setLong",
+          "lineNumber": 169
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setLong",
+          "lineNumber": 170
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.executeQuery",
+          "lineNumber": 171
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "result.next",
+          "lineNumber": 172
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new SQLException",
+          "lineNumber": 172
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "result.getInt",
+          "lineNumber": 173
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 180
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setString",
+          "lineNumber": 181
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setInt",
+          "lineNumber": 182
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setLong",
+          "lineNumber": 183
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.setLong",
+          "lineNumber": 184
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 185
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new SQLException",
+          "lineNumber": 186
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "statement.getGeneratedKeys",
+          "lineNumber": 187
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "keys.next",
+          "lineNumber": 188
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new SQLException",
+          "lineNumber": 188
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new Jalon",
+          "lineNumber": 189
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "keys.getLong",
+          "lineNumber": 190
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "Optional.empty",
+          "lineNumber": 190
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "connections.transaction",
+          "lineNumber": 198
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "LocalDate.now",
+          "lineNumber": 201
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 203
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setInt",
+          "lineNumber": 207
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setNull",
+          "lineNumber": 208
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setString",
+          "lineNumber": 209
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "today.toString",
+          "lineNumber": 209
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setLong",
+          "lineNumber": 210
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setLong",
+          "lineNumber": 211
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.executeUpdate",
+          "lineNumber": 212
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "new SQLException",
+          "lineNumber": 212
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 215
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setLong",
+          "lineNumber": 218
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.setLong",
+          "lineNumber": 219
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "statement.executeQuery",
+          "lineNumber": 220
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "result.next",
+          "lineNumber": 221
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "new SQLException",
+          "lineNumber": 221
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "mapMilestone",
+          "lineNumber": 222
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "connections.read",
+          "lineNumber": 230
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 234
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "statement.setLong",
+          "lineNumber": 238
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "statement.setLong",
+          "lineNumber": 239
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "statement.executeQuery",
+          "lineNumber": 240
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "new ArrayList<>",
+          "lineNumber": 241
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "result.next",
+          "lineNumber": 242
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "ids.add",
+          "lineNumber": 242
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "result.getLong",
+          "lineNumber": 242
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "connections.transaction",
+          "lineNumber": 251
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 255
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "delete.setLong",
+          "lineNumber": 258
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "delete.setLong",
+          "lineNumber": 259
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "delete.setLong",
+          "lineNumber": 260
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "delete.executeUpdate",
+          "lineNumber": 261
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "connection.prepareStatement",
+          "lineNumber": 264
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "competenceIds.stream().distinct().toList",
+          "lineNumber": 267
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "competenceIds.stream().distinct",
+          "lineNumber": 267
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "competenceIds.stream",
+          "lineNumber": 267
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "insert.setLong",
+          "lineNumber": 268
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "insert.setLong",
+          "lineNumber": 269
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "insert.setLong",
+          "lineNumber": 270
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "insert.addBatch",
+          "lineNumber": 271
+        },
+        {
+          "caller": "replaceCompetences",
+          "callee": "insert.executeBatch",
+          "lineNumber": 273
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setLong",
+          "lineNumber": 282
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.userId",
+          "lineNumber": 282
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 283
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.titre",
+          "lineNumber": 283
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 284
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.description",
+          "lineNumber": 284
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 285
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.type().name",
+          "lineNumber": 285
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.type",
+          "lineNumber": 285
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 286
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateDebut().toString",
+          "lineNumber": 286
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateDebut",
+          "lineNumber": 286
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 287
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateCible().toString",
+          "lineNumber": 287
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateCible",
+          "lineNumber": 287
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 288
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.statut().name",
+          "lineNumber": 288
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.statut",
+          "lineNumber": 288
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setInt",
+          "lineNumber": 289
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.priorite",
+          "lineNumber": 289
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 290
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.motifAbandon().isBlank",
+          "lineNumber": 290
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 290
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setNull",
+          "lineNumber": 291
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 292
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 292
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 294
+        },
+        {
+          "caller": "bind",
+          "callee": "LocalDateTime.now().toString",
+          "lineNumber": 294
+        },
+        {
+          "caller": "bind",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 294
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setLong",
+          "lineNumber": 295
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.id",
+          "lineNumber": 295
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 297
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateCreation().toString",
+          "lineNumber": 297
+        },
+        {
+          "caller": "bind",
+          "callee": "objectif.dateCreation",
+          "lineNumber": 297
+        },
+        {
+          "caller": "bind",
+          "callee": "statement.setString",
+          "lineNumber": 298
+        },
+        {
+          "caller": "bind",
+          "callee": "LocalDateTime.now().toString",
+          "lineNumber": 298
+        },
+        {
+          "caller": "bind",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 298
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "new Objectif",
+          "lineNumber": 303
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getLong",
+          "lineNumber": 304
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getLong",
+          "lineNumber": 305
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 306
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 307
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "ObjectifType.valueOf",
+          "lineNumber": 308
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 308
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "LocalDate.parse",
+          "lineNumber": 309
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 309
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "parseDateTime",
+          "lineNumber": 310
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 310
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "ObjectifStatut.valueOf",
+          "lineNumber": 311
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 311
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getInt",
+          "lineNumber": 312
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 313
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "LocalDateTime.parse",
+          "lineNumber": 314
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString(\"date_creation\").replace",
+          "lineNumber": 314
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 314
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "LocalDateTime.parse",
+          "lineNumber": 315
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString(\"date_maj\").replace",
+          "lineNumber": 315
+        },
+        {
+          "caller": "mapObjectif",
+          "callee": "result.getString",
+          "lineNumber": 315
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getString",
+          "lineNumber": 319
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "new Jalon",
+          "lineNumber": 320
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getLong",
+          "lineNumber": 321
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getLong",
+          "lineNumber": 322
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getString",
+          "lineNumber": 323
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getInt",
+          "lineNumber": 324
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "Optional.empty",
+          "lineNumber": 325
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "Optional.of",
+          "lineNumber": 325
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "LocalDate.parse",
+          "lineNumber": 325
+        },
+        {
+          "caller": "mapMilestone",
+          "callee": "result.getInt",
+          "lineNumber": 326
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "value.trim().replace",
+          "lineNumber": 330
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "value.trim",
+          "lineNumber": 330
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "normalized.matches",
+          "lineNumber": 331
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "LocalDate.parse(normalized).atTime",
+          "lineNumber": 331
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "LocalDate.parse",
+          "lineNumber": 331
+        },
+        {
+          "caller": "parseDateTime",
+          "callee": "LocalDateTime.parse",
+          "lineNumber": 332
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 12,
+        "functionCount": 15,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Jalon.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "Jalon",
+          "startLine": 6,
+          "endLine": 12,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Jalon",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Objectif.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "Objectif",
+          "startLine": 6,
+          "endLine": 27,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Objectif",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/ObjectifStatut.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "ObjectifStatut",
+          "startLine": 3,
+          "endLine": 8,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObjectifStatut",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/ObjectifType.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "ObjectifType",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObjectifType",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/NotificationService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 120,
+      "nonEmptyLines": 110,
+      "functions": [
+        {
+          "name": "NotificationService",
+          "startLine": 21,
+          "endLine": 26,
+          "params": [
+            "dao",
+            "objectifService",
+            "defiService"
+          ]
+        },
+        {
+          "name": "findAll",
+          "startLine": 28,
+          "endLine": 30,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "markRead",
+          "startLine": 32,
+          "endLine": 34,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "markAllRead",
+          "startLine": 36,
+          "endLine": 38,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "createDueObjectiveNotifications",
+          "startLine": 44,
+          "endLine": 85,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "createWeeklyRecap",
+          "startLine": 87,
+          "endLine": 119,
+          "params": [
+            "userId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationService",
+          "startLine": 14,
+          "endLine": 120,
+          "methods": [
+            "NotificationService",
+            "findAll",
+            "markRead",
+            "markAllRead",
+            "delete",
+            "createDueObjectiveNotifications",
+            "createWeeklyRecap"
+          ],
+          "properties": [
+            "DEADLINE_TYPE",
+            "WEEKLY_RECAP_TYPE",
+            "dao",
+            "objectifService",
+            "defiService"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationService",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "findAll",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "markRead",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "markAllRead",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "createDueObjectiveNotifications",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "createWeeklyRecap",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "findAll",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 29
+        },
+        {
+          "caller": "markRead",
+          "callee": "dao.markRead",
+          "lineNumber": 33
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "dao.markAllRead",
+          "lineNumber": 37
+        },
+        {
+          "caller": "delete",
+          "callee": "dao.delete",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "new java.util.ArrayList<>",
+          "lineNumber": 45
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "now.plusDays",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectifService.findAll",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.statut",
+          "lineNumber": 50
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.statut",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible().isAfter",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "dao.exists",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.id",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible().toLocalDate",
+          "lineNumber": 55
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible",
+          "lineNumber": 55
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible().isBefore",
+          "lineNumber": 57
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible",
+          "lineNumber": 57
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "deadlineDate.isEqual",
+          "lineNumber": 59
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "now.toLocalDate",
+          "lineNumber": 59
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.titre",
+          "lineNumber": 62
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "deadlineDate.isEqual",
+          "lineNumber": 65
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "now.toLocalDate",
+          "lineNumber": 65
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "deadlineDate.format",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible().format",
+          "lineNumber": 69
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.dateCible",
+          "lineNumber": 69
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 69
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "new Notification",
+          "lineNumber": 71
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 76
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "objectif.id",
+          "lineNumber": 79
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "dao.create",
+          "lineNumber": 81
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "created.add",
+          "lineNumber": 82
+        },
+        {
+          "caller": "createDueObjectiveNotifications",
+          "callee": "List.copyOf",
+          "lineNumber": 84
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "LocalDate.now().with",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "LocalDate.now",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "TemporalAdjusters.previousOrSame",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "weekStart.toEpochDay",
+          "lineNumber": 89
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "dao.exists",
+          "lineNumber": 90
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "List.of",
+          "lineNumber": 90
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "weekStart.atStartOfDay",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "start.plusWeeks",
+          "lineNumber": 93
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defiService.findAll(userId).stream()\r\n            .filter(defi ->\r\n                defi.dateResolution()\r\n                    .filter(date -> !date.isBefore(start) && date.isBefore(end))\r\n                    .isPresent()).count",
+          "lineNumber": 95
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defiService.findAll(userId).stream().filter",
+          "lineNumber": 95
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defiService.findAll(userId).stream",
+          "lineNumber": 95
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defiService.findAll",
+          "lineNumber": 95
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defi.dateResolution()\r\n                    .filter(date -> !date.isBefore(start) && date.isBefore(end)).isPresent",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defi.dateResolution().filter",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "defi.dateResolution",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "date.isBefore",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "date.isBefore",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "new Notification",
+          "lineNumber": 108
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 113
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "dao.createWeeklyRecapIfAbsent(recap).map(List::of).orElseGet",
+          "lineNumber": 118
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "dao.createWeeklyRecapIfAbsent(recap).map",
+          "lineNumber": 118
+        },
+        {
+          "caller": "createWeeklyRecap",
+          "callee": "dao.createWeeklyRecapIfAbsent",
+          "lineNumber": 118
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 8,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/ObjectifService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 128,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "ObjectifService",
+          "startLine": 20,
+          "endLine": 22,
+          "params": [
+            "dao"
+          ]
+        },
+        {
+          "name": "create",
+          "startLine": 24,
+          "endLine": 27,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "findAll",
+          "startLine": 29,
+          "endLine": 31,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "update",
+          "startLine": 33,
+          "endLine": 50,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 52,
+          "endLine": 55,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "findMilestones",
+          "startLine": 57,
+          "endLine": 60,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "addMilestone",
+          "startLine": 62,
+          "endLine": 68,
+          "params": [
+            "userId",
+            "id",
+            "label"
+          ]
+        },
+        {
+          "name": "setMilestoneDone",
+          "startLine": 70,
+          "endLine": 73,
+          "params": [
+            "userId",
+            "id",
+            "done"
+          ]
+        },
+        {
+          "name": "findCompetenceIds",
+          "startLine": 75,
+          "endLine": 78,
+          "params": [
+            "userId",
+            "objectifId"
+          ]
+        },
+        {
+          "name": "setCompetences",
+          "startLine": 80,
+          "endLine": 90,
+          "params": [
+            "userId",
+            "objectifId",
+            "competenceIds"
+          ]
+        },
+        {
+          "name": "progress",
+          "startLine": 92,
+          "endLine": 95,
+          "params": [
+            "userId",
+            "id"
+          ]
+        },
+        {
+          "name": "progress",
+          "startLine": 97,
+          "endLine": 100,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "validate",
+          "startLine": 102,
+          "endLine": 123,
+          "params": [
+            "objectif"
+          ]
+        },
+        {
+          "name": "requireUserId",
+          "startLine": 125,
+          "endLine": 127,
+          "params": [
+            "userId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObjectifService",
+          "startLine": 11,
+          "endLine": 128,
+          "methods": [
+            "ObjectifService",
+            "create",
+            "findAll",
+            "update",
+            "delete",
+            "findMilestones",
+            "addMilestone",
+            "setMilestoneDone",
+            "findCompetenceIds",
+            "setCompetences",
+            "progress",
+            "progress",
+            "validate",
+            "requireUserId"
+          ],
+          "properties": [
+            "MAX_TITLE_LENGTH",
+            "MAX_DESCRIPTION_LENGTH",
+            "MAX_ABANDON_REASON_LENGTH",
+            "MIN_PRIORITY",
+            "MAX_PRIORITY",
+            "dao"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_TITLE_LENGTH",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_DESCRIPTION_LENGTH",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_ABANDON_REASON_LENGTH",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectifService",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "create",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "findAll",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "update",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "findMilestones",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "addMilestone",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "setMilestoneDone",
+          "line": 70,
+          "isDefault": false
+        },
+        {
+          "name": "findCompetenceIds",
+          "line": 75,
+          "isDefault": false
+        },
+        {
+          "name": "setCompetences",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "progress",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "progress",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectifService",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "validate",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create",
+          "callee": "dao.create",
+          "lineNumber": 26
+        },
+        {
+          "caller": "findAll",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 30
+        },
+        {
+          "caller": "update",
+          "callee": "validate",
+          "lineNumber": 34
+        },
+        {
+          "caller": "update",
+          "callee": "new Objectif",
+          "lineNumber": 36
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.id",
+          "lineNumber": 37
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.userId",
+          "lineNumber": 38
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.titre",
+          "lineNumber": 39
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.description",
+          "lineNumber": 40
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.type",
+          "lineNumber": 41
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.dateDebut",
+          "lineNumber": 42
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.dateCible",
+          "lineNumber": 43
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.statut",
+          "lineNumber": 44
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.priorite",
+          "lineNumber": 45
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 46
+        },
+        {
+          "caller": "update",
+          "callee": "objectif.dateCreation",
+          "lineNumber": 47
+        },
+        {
+          "caller": "update",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 48
+        },
+        {
+          "caller": "update",
+          "callee": "dao.update",
+          "lineNumber": 49
+        },
+        {
+          "caller": "delete",
+          "callee": "requireUserId",
+          "lineNumber": 53
+        },
+        {
+          "caller": "delete",
+          "callee": "dao.delete",
+          "lineNumber": 54
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "requireUserId",
+          "lineNumber": 58
+        },
+        {
+          "caller": "findMilestones",
+          "callee": "dao.findMilestones",
+          "lineNumber": 59
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "requireUserId",
+          "lineNumber": 63
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "label.isBlank",
+          "lineNumber": 64
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new ValidationException",
+          "lineNumber": 64
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "label.trim().length",
+          "lineNumber": 65
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "label.trim",
+          "lineNumber": 65
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "new ValidationException",
+          "lineNumber": 66
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "dao.addMilestone",
+          "lineNumber": 67
+        },
+        {
+          "caller": "addMilestone",
+          "callee": "label.trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "requireUserId",
+          "lineNumber": 71
+        },
+        {
+          "caller": "setMilestoneDone",
+          "callee": "dao.setMilestoneDone",
+          "lineNumber": 72
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "requireUserId",
+          "lineNumber": 76
+        },
+        {
+          "caller": "findCompetenceIds",
+          "callee": "dao.findCompetenceIds",
+          "lineNumber": 77
+        },
+        {
+          "caller": "setCompetences",
+          "callee": "requireUserId",
+          "lineNumber": 81
+        },
+        {
+          "caller": "setCompetences",
+          "callee": "new ValidationException",
+          "lineNumber": 83
+        },
+        {
+          "caller": "setCompetences",
+          "callee": "new ValidationException",
+          "lineNumber": 84
+        },
+        {
+          "caller": "setCompetences",
+          "callee": "new ValidationException",
+          "lineNumber": 87
+        },
+        {
+          "caller": "setCompetences",
+          "callee": "dao.replaceCompetences",
+          "lineNumber": 89
+        },
+        {
+          "caller": "progress",
+          "callee": "findMilestones",
+          "lineNumber": 93
+        },
+        {
+          "caller": "progress",
+          "callee": "ProgressionCalculator.milestoneProgress",
+          "lineNumber": 94
+        },
+        {
+          "caller": "progress",
+          "callee": "objectif.statut",
+          "lineNumber": 98
+        },
+        {
+          "caller": "progress",
+          "callee": "progress",
+          "lineNumber": 99
+        },
+        {
+          "caller": "progress",
+          "callee": "objectif.userId",
+          "lineNumber": 99
+        },
+        {
+          "caller": "progress",
+          "callee": "objectif.id",
+          "lineNumber": 99
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 103
+        },
+        {
+          "caller": "validate",
+          "callee": "requireUserId",
+          "lineNumber": 104
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.userId",
+          "lineNumber": 104
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre",
+          "lineNumber": 105
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre().isBlank",
+          "lineNumber": 105
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre",
+          "lineNumber": 105
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 106
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre().trim().length",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre().trim",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.titre",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 108
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.description",
+          "lineNumber": 109
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.description().length",
+          "lineNumber": 109
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.description",
+          "lineNumber": 109
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 110
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateDebut",
+          "lineNumber": 111
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateCible",
+          "lineNumber": 111
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 112
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateCible().toLocalDate().isBefore",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateCible().toLocalDate",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateCible",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.dateDebut",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 114
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.priorite",
+          "lineNumber": 115
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.priorite",
+          "lineNumber": 115
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 116
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 117
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon().length",
+          "lineNumber": 118
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 118
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 119
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.statut",
+          "lineNumber": 120
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 121
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon().isBlank",
+          "lineNumber": 121
+        },
+        {
+          "caller": "validate",
+          "callee": "objectif.motifAbandon",
+          "lineNumber": 121
+        },
+        {
+          "caller": "validate",
+          "callee": "new ValidationException",
+          "lineNumber": 122
+        },
+        {
+          "caller": "requireUserId",
+          "callee": "new ValidationException",
+          "lineNumber": 126
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 16,
+        "functionCount": 14,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/ProgressionCalculator.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "ProgressionCalculator",
+          "startLine": 7,
+          "endLine": 7,
+          "params": []
+        },
+        {
+          "name": "milestoneProgress",
+          "startLine": 9,
+          "endLine": 13,
+          "params": [
+            "jalons"
+          ]
+        },
+        {
+          "name": "weightedGlobalProgress",
+          "startLine": 15,
+          "endLine": 20,
+          "params": [
+            "values"
+          ]
+        },
+        {
+          "name": "resolutionRate",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "resolved",
+            "total"
+          ]
+        },
+        {
+          "name": "weeklyVelocity",
+          "startLine": 26,
+          "endLine": 28,
+          "params": [
+            "resolvedInWeek",
+            "elapsedWeeks"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProgressionCalculator",
+          "startLine": 6,
+          "endLine": 31,
+          "methods": [
+            "ProgressionCalculator",
+            "milestoneProgress",
+            "weightedGlobalProgress",
+            "resolutionRate",
+            "weeklyVelocity"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "milestoneProgress",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "weightedGlobalProgress",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "resolutionRate",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "weeklyVelocity",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "ProgressionCalculator",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "milestoneProgress",
+          "callee": "jalons.isEmpty",
+          "lineNumber": 10
+        },
+        {
+          "caller": "milestoneProgress",
+          "callee": "jalons.stream().filter(Jalon::fait).count",
+          "lineNumber": 11
+        },
+        {
+          "caller": "milestoneProgress",
+          "callee": "jalons.stream().filter",
+          "lineNumber": 11
+        },
+        {
+          "caller": "milestoneProgress",
+          "callee": "jalons.stream",
+          "lineNumber": 11
+        },
+        {
+          "caller": "milestoneProgress",
+          "callee": "jalons.size",
+          "lineNumber": 12
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.isEmpty",
+          "lineNumber": 16
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream().mapToInt(WeightedProgress::priority).sum",
+          "lineNumber": 17
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream().mapToInt",
+          "lineNumber": 17
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream",
+          "lineNumber": 17
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream().mapToDouble(v -> v.progress() * v.priority()).sum",
+          "lineNumber": 19
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream().mapToDouble",
+          "lineNumber": 19
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "values.stream",
+          "lineNumber": 19
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "v.progress",
+          "lineNumber": 19
+        },
+        {
+          "caller": "weightedGlobalProgress",
+          "callee": "v.priority",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ObjectivesPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 601,
+      "nonEmptyLines": 565,
+      "functions": [
+        {
+          "name": "ObjectivesPanel",
+          "startLine": 35,
+          "endLine": 133,
+          "params": [
+            "controller",
+            "utilisateurService"
+          ]
+        },
+        {
+          "name": "refresh",
+          "startLine": 135,
+          "endLine": 170,
+          "params": []
+        },
+        {
+          "name": "applyFilters",
+          "startLine": 172,
+          "endLine": 182,
+          "params": []
+        },
+        {
+          "name": "statusLabel",
+          "startLine": 184,
+          "endLine": 193,
+          "params": [
+            "status"
+          ]
+        },
+        {
+          "name": "typeLabel",
+          "startLine": 195,
+          "endLine": 203,
+          "params": [
+            "type"
+          ]
+        },
+        {
+          "name": "editSelected",
+          "startLine": 205,
+          "endLine": 208,
+          "params": []
+        },
+        {
+          "name": "editObjective",
+          "startLine": 210,
+          "endLine": 342,
+          "params": [
+            "existing"
+          ]
+        },
+        {
+          "name": "dateSpinner",
+          "startLine": 344,
+          "endLine": 356,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "timeSpinner",
+          "startLine": 358,
+          "endLine": 374,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "dateValue",
+          "startLine": 376,
+          "endLine": 379,
+          "params": [
+            "spinner"
+          ]
+        },
+        {
+          "name": "timeValue",
+          "startLine": 381,
+          "endLine": 384,
+          "params": [
+            "spinner"
+          ]
+        },
+        {
+          "name": "showMilestones",
+          "startLine": 386,
+          "endLine": 483,
+          "params": []
+        },
+        {
+          "name": "deleteSelected",
+          "startLine": 485,
+          "endLine": 502,
+          "params": []
+        },
+        {
+          "name": "selectedObjective",
+          "startLine": 504,
+          "endLine": 515,
+          "params": []
+        },
+        {
+          "name": "addFormRow",
+          "startLine": 517,
+          "endLine": 531,
+          "params": [
+            "form",
+            "row",
+            "label",
+            "field"
+          ]
+        },
+        {
+          "name": "rootCause",
+          "startLine": 533,
+          "endLine": 537,
+          "params": [
+            "exception"
+          ]
+        },
+        {
+          "name": "showError",
+          "startLine": 539,
+          "endLine": 545,
+          "params": [
+            "title",
+            "exception"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObjectivesPanel",
+          "startLine": 26,
+          "endLine": 601,
+          "methods": [
+            "ObjectivesPanel",
+            "refresh",
+            "applyFilters",
+            "statusLabel",
+            "typeLabel",
+            "editSelected",
+            "editObjective",
+            "dateSpinner",
+            "timeSpinner",
+            "dateValue",
+            "timeValue",
+            "showMilestones",
+            "deleteSelected",
+            "selectedObjective",
+            "addFormRow",
+            "rootCause",
+            "showError"
+          ],
+          "properties": [
+            "controller",
+            "utilisateurService",
+            "tableModel",
+            "table",
+            "sorter",
+            "search",
+            "statusFilter"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObjectivesPanel",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectivesPanel",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "setLayout",
+          "lineNumber": 38
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 38
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "setOpaque",
+          "lineNumber": 39
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "header.setOpaque",
+          "lineNumber": 42
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 43
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "headings.setOpaque",
+          "lineNumber": 44
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "headings.setLayout",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JLabel",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "title.setFont",
+          "lineNumber": 47
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 47
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "title.getFont",
+          "lineNumber": 47
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JLabel",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "headings.add",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "headings.add",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "headings.add",
+          "lineNumber": 52
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "actions.setOpaque",
+          "lineNumber": 55
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JButton",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "refresh.addActionListener",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "refresh",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JButton",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "create.putClientProperty",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "create.addActionListener",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "editObjective",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "actions.add",
+          "lineNumber": 63
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "actions.add",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "header.add",
+          "lineNumber": 65
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "header.add",
+          "lineNumber": 66
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 68
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 68
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "controls.setOpaque",
+          "lineNumber": 69
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "search.putClientProperty",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "search.getAccessibleContext().setAccessibleName",
+          "lineNumber": 71
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "search.getAccessibleContext",
+          "lineNumber": 71
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "statusFilter.addItem",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "ObjectifStatut.values",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "statusFilter.addItem",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "statusLabel",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "controls.add",
+          "lineNumber": 74
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "controls.add",
+          "lineNumber": 75
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "top.setOpaque",
+          "lineNumber": 77
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "top.add",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "top.add",
+          "lineNumber": 79
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "add",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.setRowHeight",
+          "lineNumber": 82
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.setSelectionMode",
+          "lineNumber": 83
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.getTableHeader().setReorderingAllowed",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.getTableHeader",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.setAutoCreateRowSorter",
+          "lineNumber": 85
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.setRowSorter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.getAccessibleContext().setAccessibleName",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.getAccessibleContext",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "table.addMouseListener",
+          "lineNumber": 88
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new java.awt.event.MouseAdapter",
+          "lineNumber": 89
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "event.getClickCount",
+          "lineNumber": 92
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 92
+        },
+        {
+          "caller": "mouseClicked",
+          "callee": "showMilestones",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JScrollPane",
+          "lineNumber": 95
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "scroll.setBorder",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "add",
+          "lineNumber": 97
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JPanel",
+          "lineNumber": 99
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 99
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "rowActions.setOpaque",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JButton",
+          "lineNumber": 101
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 102
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 102
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "milestones.addActionListener",
+          "lineNumber": 103
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "showMilestones",
+          "lineNumber": 103
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JButton",
+          "lineNumber": 104
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 105
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "edit.addActionListener",
+          "lineNumber": 106
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "editSelected",
+          "lineNumber": 106
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new JButton",
+          "lineNumber": 107
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 107
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 108
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "Messages.get",
+          "lineNumber": 108
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "delete.addActionListener",
+          "lineNumber": 109
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "deleteSelected",
+          "lineNumber": 109
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 110
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 111
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "rowActions.add",
+          "lineNumber": 112
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "add",
+          "lineNumber": 113
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "search\r\n        .getDocument().addDocumentListener",
+          "lineNumber": 115
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "search.getDocument",
+          "lineNumber": 115
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "new DocumentListener",
+          "lineNumber": 118
+        },
+        {
+          "caller": "insertUpdate",
+          "callee": "applyFilters",
+          "lineNumber": 120
+        },
+        {
+          "caller": "removeUpdate",
+          "callee": "applyFilters",
+          "lineNumber": 124
+        },
+        {
+          "caller": "changedUpdate",
+          "callee": "applyFilters",
+          "lineNumber": 128
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "statusFilter.addActionListener",
+          "lineNumber": 131
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "applyFilters",
+          "lineNumber": 131
+        },
+        {
+          "caller": "ObjectivesPanel",
+          "callee": "refresh",
+          "lineNumber": 132
+        },
+        {
+          "caller": "refresh",
+          "callee": "setCursor",
+          "lineNumber": 136
+        },
+        {
+          "caller": "refresh",
+          "callee": "Cursor.getPredefinedCursor",
+          "lineNumber": 136
+        },
+        {
+          "caller": "refresh",
+          "callee": "new SwingWorker<>",
+          "lineNumber": 138
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService\r\n                    .findActive()\r\n                    .orElseThrow(\r\n                        () -> new IllegalStateException(Messages.get(\"common.profile.missing\"))).id",
+          "lineNumber": 142
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService\r\n                    .findActive().orElseThrow",
+          "lineNumber": 142
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 142
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new IllegalStateException",
+          "lineNumber": 145
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "Messages.get",
+          "lineNumber": 145
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new ArrayList<>",
+          "lineNumber": 147
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService().findAll",
+          "lineNumber": 148
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService",
+          "lineNumber": 148
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "rows.add",
+          "lineNumber": 149
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new ObjectiveRow",
+          "lineNumber": 150
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService().progress",
+          "lineNumber": 152
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService",
+          "lineNumber": 152
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService().findMilestones(userId, objectif.id()).size",
+          "lineNumber": 153
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService().findMilestones",
+          "lineNumber": 153
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.objectifService",
+          "lineNumber": 153
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "objectif.id",
+          "lineNumber": 153
+        },
+        {
+          "caller": "done",
+          "callee": "setCursor",
+          "lineNumber": 160
+        },
+        {
+          "caller": "done",
+          "callee": "Cursor.getDefaultCursor",
+          "lineNumber": 160
+        },
+        {
+          "caller": "done",
+          "callee": "tableModel.setValues",
+          "lineNumber": 162
+        },
+        {
+          "caller": "done",
+          "callee": "get",
+          "lineNumber": 162
+        },
+        {
+          "caller": "done",
+          "callee": "applyFilters",
+          "lineNumber": 163
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 165
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 165
+        },
+        {
+          "caller": "done",
+          "callee": "rootCause",
+          "lineNumber": 165
+        },
+        {
+          "caller": "refresh",
+          "callee": "worker.execute",
+          "lineNumber": 169
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "new ArrayList<>",
+          "lineNumber": 173
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "search.getText().trim",
+          "lineNumber": 174
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "search.getText",
+          "lineNumber": 174
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "query.isEmpty",
+          "lineNumber": 175
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "filters.add",
+          "lineNumber": 176
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "RowFilter.regexFilter",
+          "lineNumber": 176
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "java.util.regex.Pattern.quote",
+          "lineNumber": 176
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "statusFilter.getSelectedIndex",
+          "lineNumber": 177
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "statusLabel",
+          "lineNumber": 178
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "ObjectifStatut.values",
+          "lineNumber": 178
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "statusFilter.getSelectedIndex",
+          "lineNumber": 178
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "filters.add",
+          "lineNumber": 179
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "RowFilter.regexFilter",
+          "lineNumber": 179
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "java.util.regex.Pattern.quote",
+          "lineNumber": 179
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "sorter.setRowFilter",
+          "lineNumber": 181
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "filters.isEmpty",
+          "lineNumber": 181
+        },
+        {
+          "caller": "applyFilters",
+          "callee": "RowFilter.andFilter",
+          "lineNumber": 181
+        },
+        {
+          "caller": "statusLabel",
+          "callee": "Messages.get",
+          "lineNumber": 192
+        },
+        {
+          "caller": "typeLabel",
+          "callee": "Messages.get",
+          "lineNumber": 202
+        },
+        {
+          "caller": "editSelected",
+          "callee": "selectedObjective",
+          "lineNumber": 206
+        },
+        {
+          "caller": "editSelected",
+          "callee": "editObjective",
+          "lineNumber": 207
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JTextField",
+          "lineNumber": 211
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.titre",
+          "lineNumber": 211
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JTextArea",
+          "lineNumber": 212
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.description",
+          "lineNumber": 212
+        },
+        {
+          "caller": "editObjective",
+          "callee": "description.setLineWrap",
+          "lineNumber": 213
+        },
+        {
+          "caller": "editObjective",
+          "callee": "description.setWrapStyleWord",
+          "lineNumber": 214
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JComboBox<>",
+          "lineNumber": 215
+        },
+        {
+          "caller": "editObjective",
+          "callee": "ObjectifType.values",
+          "lineNumber": 215
+        },
+        {
+          "caller": "editObjective",
+          "callee": "type.setRenderer",
+          "lineNumber": 216
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JLabel",
+          "lineNumber": 217
+        },
+        {
+          "caller": "editObjective",
+          "callee": "typeLabel",
+          "lineNumber": 217
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setOpaque",
+          "lineNumber": 219
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setBackground",
+          "lineNumber": 220
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionBackground",
+          "lineNumber": 220
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setForeground",
+          "lineNumber": 221
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionForeground",
+          "lineNumber": 221
+        },
+        {
+          "caller": "editObjective",
+          "callee": "type.setSelectedItem",
+          "lineNumber": 225
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.type",
+          "lineNumber": 225
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JTextField",
+          "lineNumber": 227
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.now().toString",
+          "lineNumber": 228
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.now",
+          "lineNumber": 228
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.dateDebut().toString",
+          "lineNumber": 228
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.dateDebut",
+          "lineNumber": 228
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.now().plusMonths(1).atTime",
+          "lineNumber": 230
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.now().plusMonths",
+          "lineNumber": 230
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.now",
+          "lineNumber": 230
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.dateCible",
+          "lineNumber": 230
+        },
+        {
+          "caller": "editObjective",
+          "callee": "dateSpinner",
+          "lineNumber": 231
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetDefault.toLocalDate",
+          "lineNumber": 231
+        },
+        {
+          "caller": "editObjective",
+          "callee": "timeSpinner",
+          "lineNumber": 232
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetDefault.toLocalTime",
+          "lineNumber": 232
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JComboBox<>",
+          "lineNumber": 233
+        },
+        {
+          "caller": "editObjective",
+          "callee": "priority.setSelectedItem",
+          "lineNumber": 234
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.priorite",
+          "lineNumber": 234
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JComboBox<>",
+          "lineNumber": 235
+        },
+        {
+          "caller": "editObjective",
+          "callee": "ObjectifStatut.values",
+          "lineNumber": 235
+        },
+        {
+          "caller": "editObjective",
+          "callee": "status.setRenderer",
+          "lineNumber": 236
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JLabel",
+          "lineNumber": 237
+        },
+        {
+          "caller": "editObjective",
+          "callee": "statusLabel",
+          "lineNumber": 237
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setOpaque",
+          "lineNumber": 239
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setBackground",
+          "lineNumber": 240
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionBackground",
+          "lineNumber": 240
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setForeground",
+          "lineNumber": 241
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionForeground",
+          "lineNumber": 241
+        },
+        {
+          "caller": "editObjective",
+          "callee": "status.setSelectedItem",
+          "lineNumber": 245
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.statut",
+          "lineNumber": 245
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JTextField",
+          "lineNumber": 246
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.motifAbandon",
+          "lineNumber": 246
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.competenceService().findAll",
+          "lineNumber": 247
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.competenceService",
+          "lineNumber": 247
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new DefaultListModel<>",
+          "lineNumber": 248
+        },
+        {
+          "caller": "editObjective",
+          "callee": "availableCompetences.forEach",
+          "lineNumber": 249
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JList<>",
+          "lineNumber": 250
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.setSelectionMode",
+          "lineNumber": 251
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.setVisibleRowCount",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Math.min",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Math.max",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editObjective",
+          "callee": "availableCompetences.size",
+          "lineNumber": 252
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.setCellRenderer",
+          "lineNumber": 253
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JLabel",
+          "lineNumber": 255
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competence.nom",
+          "lineNumber": 256
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competence.niveauActuel",
+          "lineNumber": 258
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competence.niveauCible",
+          "lineNumber": 260
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setOpaque",
+          "lineNumber": 263
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setBackground",
+          "lineNumber": 264
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionBackground",
+          "lineNumber": 264
+        },
+        {
+          "caller": "editObjective",
+          "callee": "label.setForeground",
+          "lineNumber": 265
+        },
+        {
+          "caller": "editObjective",
+          "callee": "list.getSelectionForeground",
+          "lineNumber": 265
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService().findCompetenceIds",
+          "lineNumber": 271
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService",
+          "lineNumber": 271
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.userId",
+          "lineNumber": 271
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.id",
+          "lineNumber": 271
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competenceModel.size",
+          "lineNumber": 272
+        },
+        {
+          "caller": "editObjective",
+          "callee": "selectedIds.contains",
+          "lineNumber": 273
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competenceModel.get(index).id",
+          "lineNumber": 273
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competenceModel.get",
+          "lineNumber": 273
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.addSelectionInterval",
+          "lineNumber": 274
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JPanel",
+          "lineNumber": 277
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new GridBagLayout",
+          "lineNumber": 277
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 278
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 278
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 279
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 279
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 280
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 280
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JPanel",
+          "lineNumber": 281
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new FlowLayout",
+          "lineNumber": 281
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetFields.setOpaque",
+          "lineNumber": 282
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetFields.add",
+          "lineNumber": 283
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetFields.add",
+          "lineNumber": 284
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 285
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 285
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 286
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 286
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 287
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 287
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 288
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 288
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 289
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 289
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new JScrollPane",
+          "lineNumber": 289
+        },
+        {
+          "caller": "editObjective",
+          "callee": "addFormRow",
+          "lineNumber": 290
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 293
+        },
+        {
+          "caller": "editObjective",
+          "callee": "UiComponents.wrappingScrollPane",
+          "lineNumber": 294
+        },
+        {
+          "caller": "editObjective",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 296
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 299
+        },
+        {
+          "caller": "editObjective",
+          "callee": "LocalDate.parse",
+          "lineNumber": 304
+        },
+        {
+          "caller": "editObjective",
+          "callee": "start.getText().trim",
+          "lineNumber": 304
+        },
+        {
+          "caller": "editObjective",
+          "callee": "start.getText",
+          "lineNumber": 304
+        },
+        {
+          "caller": "editObjective",
+          "callee": "dateValue",
+          "lineNumber": 305
+        },
+        {
+          "caller": "editObjective",
+          "callee": "timeValue",
+          "lineNumber": 306
+        },
+        {
+          "caller": "editObjective",
+          "callee": "targetDateLocal.atTime",
+          "lineNumber": 307
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new Objectif",
+          "lineNumber": 309
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.id",
+          "lineNumber": 310
+        },
+        {
+          "caller": "editObjective",
+          "callee": "utilisateurService\r\n                      .findActive()\r\n                      .orElseThrow(\r\n                          () -> new IllegalStateException(Messages.get(\"common.profile.missing\"))).id",
+          "lineNumber": 312
+        },
+        {
+          "caller": "editObjective",
+          "callee": "utilisateurService\r\n                      .findActive().orElseThrow",
+          "lineNumber": 312
+        },
+        {
+          "caller": "editObjective",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 312
+        },
+        {
+          "caller": "editObjective",
+          "callee": "new IllegalStateException",
+          "lineNumber": 315
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 315
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.userId",
+          "lineNumber": 317
+        },
+        {
+          "caller": "editObjective",
+          "callee": "title.getText().trim",
+          "lineNumber": 318
+        },
+        {
+          "caller": "editObjective",
+          "callee": "title.getText",
+          "lineNumber": 318
+        },
+        {
+          "caller": "editObjective",
+          "callee": "description.getText().trim",
+          "lineNumber": 319
+        },
+        {
+          "caller": "editObjective",
+          "callee": "description.getText",
+          "lineNumber": 319
+        },
+        {
+          "caller": "editObjective",
+          "callee": "type.getSelectedItem",
+          "lineNumber": 320
+        },
+        {
+          "caller": "editObjective",
+          "callee": "status.getSelectedItem",
+          "lineNumber": 323
+        },
+        {
+          "caller": "editObjective",
+          "callee": "priority.getSelectedItem",
+          "lineNumber": 324
+        },
+        {
+          "caller": "editObjective",
+          "callee": "reason.getText().trim",
+          "lineNumber": 325
+        },
+        {
+          "caller": "editObjective",
+          "callee": "reason.getText",
+          "lineNumber": 325
+        },
+        {
+          "caller": "editObjective",
+          "callee": "java.time.LocalDateTime.now",
+          "lineNumber": 326
+        },
+        {
+          "caller": "editObjective",
+          "callee": "existing.dateCreation",
+          "lineNumber": 326
+        },
+        {
+          "caller": "editObjective",
+          "callee": "java.time.LocalDateTime.now",
+          "lineNumber": 327
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService().create",
+          "lineNumber": 330
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService",
+          "lineNumber": 330
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService().update",
+          "lineNumber": 331
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService",
+          "lineNumber": 331
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller\r\n          .objectifService().setCompetences",
+          "lineNumber": 332
+        },
+        {
+          "caller": "editObjective",
+          "callee": "controller.objectifService",
+          "lineNumber": 332
+        },
+        {
+          "caller": "editObjective",
+          "callee": "saved.userId",
+          "lineNumber": 335
+        },
+        {
+          "caller": "editObjective",
+          "callee": "saved.id",
+          "lineNumber": 336
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.getSelectedValuesList().stream().map(Competence::id).toList",
+          "lineNumber": 337
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.getSelectedValuesList().stream().map",
+          "lineNumber": 337
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.getSelectedValuesList().stream",
+          "lineNumber": 337
+        },
+        {
+          "caller": "editObjective",
+          "callee": "competences.getSelectedValuesList",
+          "lineNumber": 337
+        },
+        {
+          "caller": "editObjective",
+          "callee": "refresh",
+          "lineNumber": 338
+        },
+        {
+          "caller": "editObjective",
+          "callee": "showError",
+          "lineNumber": 340
+        },
+        {
+          "caller": "editObjective",
+          "callee": "Messages.get",
+          "lineNumber": 340
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "new JSpinner",
+          "lineNumber": 346
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "new SpinnerDateModel",
+          "lineNumber": 347
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "Date.from",
+          "lineNumber": 348
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "value.atStartOfDay(ZoneId.systemDefault()).toInstant",
+          "lineNumber": 348
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "value.atStartOfDay",
+          "lineNumber": 348
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "ZoneId.systemDefault",
+          "lineNumber": 348
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "new JSpinner.DateEditor",
+          "lineNumber": 352
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "spinner.setEditor",
+          "lineNumber": 353
+        },
+        {
+          "caller": "dateSpinner",
+          "callee": "spinner.setName",
+          "lineNumber": 354
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "new JSpinner",
+          "lineNumber": 360
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "new SpinnerDateModel",
+          "lineNumber": 361
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "Date.from",
+          "lineNumber": 362
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "value\r\n                        .atDate(java.time.LocalDate.of(1970, 1, 1))\r\n                        .atZone(ZoneId.systemDefault()).toInstant",
+          "lineNumber": 363
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "value\r\n                        .atDate(java.time.LocalDate.of(1970, 1, 1)).atZone",
+          "lineNumber": 363
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "value.atDate",
+          "lineNumber": 363
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "java.time.LocalDate.of",
+          "lineNumber": 364
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "ZoneId.systemDefault",
+          "lineNumber": 365
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "new JSpinner.DateEditor",
+          "lineNumber": 370
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "spinner.setEditor",
+          "lineNumber": 371
+        },
+        {
+          "caller": "timeSpinner",
+          "callee": "spinner.setName",
+          "lineNumber": 372
+        },
+        {
+          "caller": "dateValue",
+          "callee": "spinner.getValue",
+          "lineNumber": 377
+        },
+        {
+          "caller": "dateValue",
+          "callee": "date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate",
+          "lineNumber": 378
+        },
+        {
+          "caller": "dateValue",
+          "callee": "date.toInstant().atZone",
+          "lineNumber": 378
+        },
+        {
+          "caller": "dateValue",
+          "callee": "date.toInstant",
+          "lineNumber": 378
+        },
+        {
+          "caller": "dateValue",
+          "callee": "ZoneId.systemDefault",
+          "lineNumber": 378
+        },
+        {
+          "caller": "timeValue",
+          "callee": "spinner.getValue",
+          "lineNumber": 382
+        },
+        {
+          "caller": "timeValue",
+          "callee": "date.toInstant().atZone(ZoneId.systemDefault()).toLocalTime().withSecond(0).withNano",
+          "lineNumber": 383
+        },
+        {
+          "caller": "timeValue",
+          "callee": "date.toInstant().atZone(ZoneId.systemDefault()).toLocalTime().withSecond",
+          "lineNumber": 383
+        },
+        {
+          "caller": "timeValue",
+          "callee": "date.toInstant().atZone(ZoneId.systemDefault()).toLocalTime",
+          "lineNumber": 383
+        },
+        {
+          "caller": "timeValue",
+          "callee": "date.toInstant().atZone",
+          "lineNumber": 383
+        },
+        {
+          "caller": "timeValue",
+          "callee": "date.toInstant",
+          "lineNumber": 383
+        },
+        {
+          "caller": "timeValue",
+          "callee": "ZoneId.systemDefault",
+          "lineNumber": 383
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selectedObjective",
+          "lineNumber": 387
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JDialog",
+          "lineNumber": 390
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "SwingUtilities.getWindowAncestor",
+          "lineNumber": 391
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.format",
+          "lineNumber": 392
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.titre",
+          "lineNumber": 392
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.setDefaultCloseOperation",
+          "lineNumber": 394
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new DefaultListModel<>",
+          "lineNumber": 395
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JList<>",
+          "lineNumber": 396
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "list.setCellRenderer",
+          "lineNumber": 397
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JCheckBox",
+          "lineNumber": 398
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "milestone.libelle",
+          "lineNumber": 398
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "milestone.fait",
+          "lineNumber": 398
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "check.setOpaque",
+          "lineNumber": 399
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "check.setBackground",
+          "lineNumber": 400
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "items.getSelectionBackground",
+          "lineNumber": 400
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "items.getBackground",
+          "lineNumber": 400
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "check.setForeground",
+          "lineNumber": 401
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "items.getSelectionForeground",
+          "lineNumber": 401
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "items.getForeground",
+          "lineNumber": 401
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "check.setBorder",
+          "lineNumber": 402
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 402
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "model.clear",
+          "lineNumber": 407
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller\r\n                .objectifService()\r\n                .findMilestones(selected.userId(), selected.id()).forEach",
+          "lineNumber": 409
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller\r\n                .objectifService().findMilestones",
+          "lineNumber": 409
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService",
+          "lineNumber": 409
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.userId",
+          "lineNumber": 411
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.id",
+          "lineNumber": 411
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.dispose",
+          "lineNumber": 414
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "showError",
+          "lineNumber": 415
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 415
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "reload.run",
+          "lineNumber": 418
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JLabel",
+          "lineNumber": 419
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "progress.setText",
+          "lineNumber": 422
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.format",
+          "lineNumber": 423
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "model.size",
+          "lineNumber": 424
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Math.round",
+          "lineNumber": 427
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService().progress",
+          "lineNumber": 427
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService",
+          "lineNumber": 427
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "model.size",
+          "lineNumber": 428
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "updateProgress.run",
+          "lineNumber": 429
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JPanel",
+          "lineNumber": 430
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new BorderLayout",
+          "lineNumber": 430
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "content.setBorder",
+          "lineNumber": 431
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 431
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "content.add",
+          "lineNumber": 432
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "content.add",
+          "lineNumber": 433
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JScrollPane",
+          "lineNumber": 433
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JPanel",
+          "lineNumber": 434
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new FlowLayout",
+          "lineNumber": 434
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JButton",
+          "lineNumber": 435
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 435
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 436
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 437
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "toggle.addActionListener",
+          "lineNumber": 438
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "list.getSelectedValue",
+          "lineNumber": 439
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 441
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 443
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 444
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller\r\n            .objectifService().setMilestoneDone",
+          "lineNumber": 449
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService",
+          "lineNumber": 449
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.userId",
+          "lineNumber": 451
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "milestone.id",
+          "lineNumber": 451
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "milestone.fait",
+          "lineNumber": 451
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "reload.run",
+          "lineNumber": 452
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "updateProgress.run",
+          "lineNumber": 453
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "showError",
+          "lineNumber": 455
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 455
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JButton",
+          "lineNumber": 458
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 458
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 459
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 459
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "add.addActionListener",
+          "lineNumber": 460
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "JOptionPane.showInputDialog",
+          "lineNumber": 461
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 461
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService().addMilestone",
+          "lineNumber": 464
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "controller.objectifService",
+          "lineNumber": 464
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.userId",
+          "lineNumber": 464
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "selected.id",
+          "lineNumber": 464
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "reload.run",
+          "lineNumber": 465
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "updateProgress.run",
+          "lineNumber": 466
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "showError",
+          "lineNumber": 468
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 468
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "new JButton",
+          "lineNumber": 471
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 471
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 472
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "Messages.get",
+          "lineNumber": 472
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "close.addActionListener",
+          "lineNumber": 473
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.dispose",
+          "lineNumber": 473
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "actions.add",
+          "lineNumber": 474
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "actions.add",
+          "lineNumber": 475
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "actions.add",
+          "lineNumber": 476
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "content.add",
+          "lineNumber": 477
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.setContentPane",
+          "lineNumber": 478
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.setSize",
+          "lineNumber": 479
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.setLocationRelativeTo",
+          "lineNumber": 480
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "dialog.setVisible",
+          "lineNumber": 481
+        },
+        {
+          "caller": "showMilestones",
+          "callee": "refresh",
+          "lineNumber": 482
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selectedObjective",
+          "lineNumber": 486
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 488
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.format",
+          "lineNumber": 490
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.titre",
+          "lineNumber": 490
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 491
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.objectifService().delete",
+          "lineNumber": 496
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.objectifService",
+          "lineNumber": 496
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.userId",
+          "lineNumber": 496
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.id",
+          "lineNumber": 496
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "new IllegalStateException",
+          "lineNumber": 497
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 497
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "refresh",
+          "lineNumber": 498
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "showError",
+          "lineNumber": 500
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 500
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 505
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 507
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "Messages.get",
+          "lineNumber": 509
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "Messages.get",
+          "lineNumber": 510
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "tableModel.valueAt(table.convertRowIndexToModel(row)).objectif",
+          "lineNumber": 514
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "tableModel.valueAt",
+          "lineNumber": 514
+        },
+        {
+          "caller": "selectedObjective",
+          "callee": "table.convertRowIndexToModel",
+          "lineNumber": 514
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 518
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 522
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 523
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new JLabel",
+          "lineNumber": 523
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 524
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "new Insets",
+          "lineNumber": 529
+        },
+        {
+          "caller": "addFormRow",
+          "callee": "form.add",
+          "lineNumber": 530
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 535
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 535
+        },
+        {
+          "caller": "showError",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 540
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.format",
+          "lineNumber": 542
+        },
+        {
+          "caller": "showError",
+          "callee": "exception.getMessage",
+          "lineNumber": 542
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.get",
+          "lineNumber": 543
+        },
+        {
+          "caller": "setValues",
+          "callee": "List.copyOf",
+          "lineNumber": 561
+        },
+        {
+          "caller": "setValues",
+          "callee": "fireTableDataChanged",
+          "lineNumber": 562
+        },
+        {
+          "caller": "valueAt",
+          "callee": "values.get",
+          "lineNumber": 566
+        },
+        {
+          "caller": "getRowCount",
+          "callee": "values.size",
+          "lineNumber": 571
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "values.get",
+          "lineNumber": 586
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().titre",
+          "lineNumber": 588
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 588
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "typeLabel",
+          "lineNumber": 589
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().type",
+          "lineNumber": 589
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 589
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().dateCible().format",
+          "lineNumber": 591
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().dateCible",
+          "lineNumber": 591
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 591
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 591
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "statusLabel",
+          "lineNumber": 592
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().statut",
+          "lineNumber": 592
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 592
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().priorite",
+          "lineNumber": 593
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 593
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.milestoneCount",
+          "lineNumber": 595
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif().statut",
+          "lineNumber": 596
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.objectif",
+          "lineNumber": 596
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "String.format",
+          "lineNumber": 597
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.progress",
+          "lineNumber": 597
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 2,
+        "functionCount": 17,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ObjectifDaoJdbcTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 78,
+      "functions": [
+        {
+          "name": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "startLine": 17,
+          "endLine": 81,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObjectifDaoJdbcTest",
+          "startLine": 16,
+          "endLine": 82,
+          "methods": [
+            "persistsObjectivesAndCompletesTheirMilestonesAtomically"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "DriverManager.getConnection",
+          "lineNumber": 19
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "connection.createStatement",
+          "lineNumber": 20
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "statement.execute",
+          "lineNumber": 21
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "statement.execute",
+          "lineNumber": 26
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "statement.execute",
+          "lineNumber": 29
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "connection.setAutoCommit",
+          "lineNumber": 32
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "new ObjectifDaoJdbc",
+          "lineNumber": 33
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "LocalDate.now",
+          "lineNumber": 34
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 35
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.create",
+          "lineNumber": 37
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "new Objectif",
+          "lineNumber": 38
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "today.plusMonths(2).atTime",
+          "lineNumber": 45
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "today.plusMonths",
+          "lineNumber": 45
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.addMilestone",
+          "lineNumber": 51
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 51
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.replaceCompetences",
+          "lineNumber": 52
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 52
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "List.of",
+          "lineNumber": 52
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findCompetenceIds(4, goal.id())).containsExactly",
+          "lineNumber": 53
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 53
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findCompetenceIds",
+          "lineNumber": 53
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 53
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findCompetenceIds(5, goal.id())).isEmpty",
+          "lineNumber": 54
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 54
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findCompetenceIds",
+          "lineNumber": 54
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 54
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findMilestones(5, goal.id())).isEmpty",
+          "lineNumber": 55
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 55
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findMilestones",
+          "lineNumber": 55
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 55
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.delete(5, goal.id())).isFalse",
+          "lineNumber": 56
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 56
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.delete",
+          "lineNumber": 56
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 56
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findAllForUser(4)).extracting(Objectif::id).containsExactly",
+          "lineNumber": 57
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findAllForUser(4)).extracting",
+          "lineNumber": 57
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 57
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 57
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 57
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findAllForUser(4))\r\n          .extracting(Objectif::titre).containsExactly",
+          "lineNumber": 58
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findAllForUser(4)).extracting",
+          "lineNumber": 58
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 58
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findAllForUser",
+          "lineNumber": 58
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "new Objectif",
+          "lineNumber": 63
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 64
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.userId",
+          "lineNumber": 65
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.titre",
+          "lineNumber": 66
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.description",
+          "lineNumber": 67
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.type",
+          "lineNumber": 68
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.dateDebut",
+          "lineNumber": 69
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.dateCible",
+          "lineNumber": 70
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.priorite",
+          "lineNumber": 72
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.dateCreation",
+          "lineNumber": 74
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "now.plusMinutes",
+          "lineNumber": 75
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.update",
+          "lineNumber": 76
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findMilestones(4, goal.id()).getFirst().fait()).isTrue",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findMilestones(4, goal.id()).getFirst().fait",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findMilestones(4, goal.id()).getFirst",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findMilestones",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 77
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.delete(4, goal.id())).isTrue",
+          "lineNumber": 78
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 78
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.delete",
+          "lineNumber": 78
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 78
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat(dao.findMilestones(4, goal.id())).isEmpty",
+          "lineNumber": 79
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "assertThat",
+          "lineNumber": 79
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "dao.findMilestones",
+          "lineNumber": 79
+        },
+        {
+          "caller": "persistsObjectivesAndCompletesTheirMilestonesAtomically",
+          "callee": "goal.id",
+          "lineNumber": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/dao/ShortLivedObjectiveDaoTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 76,
+      "functions": [
+        {
+          "name": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "startLine": 24,
+          "endLine": 79,
+          "params": []
+        },
+        {
+          "name": "assertClosed",
+          "startLine": 81,
+          "endLine": 83,
+          "params": [
+            "lastConnection"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShortLivedObjectiveDaoTest",
+          "startLine": 21,
+          "endLine": 84,
+          "methods": [
+            "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+            "assertClosed"
+          ],
+          "properties": [
+            "tempDirectory"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "DatabaseManager.forPath",
+          "lineNumber": 27
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 27
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "manager.initialize",
+          "lineNumber": 28
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new AtomicInteger",
+          "lineNumber": 29
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new AtomicReference<>",
+          "lineNumber": 30
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "manager.openConnection",
+          "lineNumber": 34
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "openedCount.incrementAndGet",
+          "lineNumber": 35
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "lastConnection.set",
+          "lineNumber": 36
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new CompetenceDaoJdbc(provider).create",
+          "lineNumber": 41
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new CompetenceDaoJdbc",
+          "lineNumber": 41
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new Competence",
+          "lineNumber": 41
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 42
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "LocalDate.now",
+          "lineNumber": 43
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 44
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new ObjectifDaoJdbc",
+          "lineNumber": 45
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.create",
+          "lineNumber": 47
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "new Objectif",
+          "lineNumber": 48
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "today.plusMonths(2).atTime",
+          "lineNumber": 55
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "today.plusMonths",
+          "lineNumber": 55
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 61
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.addMilestone",
+          "lineNumber": 63
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "goal.id",
+          "lineNumber": 63
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 64
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat(dao.setMilestoneDone(1, milestone.id(), true).fait()).isTrue",
+          "lineNumber": 65
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat",
+          "lineNumber": 65
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.setMilestoneDone(1, milestone.id(), true).fait",
+          "lineNumber": 65
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.setMilestoneDone",
+          "lineNumber": 65
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "milestone.id",
+          "lineNumber": 65
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 66
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.replaceCompetences",
+          "lineNumber": 67
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "goal.id",
+          "lineNumber": 67
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "List.of",
+          "lineNumber": 67
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "competence.id",
+          "lineNumber": 67
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 68
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat(dao.findCompetenceIds(1, goal.id())).containsExactly",
+          "lineNumber": 69
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat",
+          "lineNumber": 69
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.findCompetenceIds",
+          "lineNumber": 69
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "goal.id",
+          "lineNumber": 69
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "competence.id",
+          "lineNumber": 69
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 70
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThatThrownBy(() -> dao.replaceCompetences(1, goal.id(), List.of(Long.MAX_VALUE))).isInstanceOf",
+          "lineNumber": 72
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 72
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.replaceCompetences",
+          "lineNumber": 72
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "goal.id",
+          "lineNumber": 72
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "List.of",
+          "lineNumber": 72
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 74
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat(dao.findCompetenceIds(1, goal.id())).containsExactly",
+          "lineNumber": 75
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat",
+          "lineNumber": 75
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "dao.findCompetenceIds",
+          "lineNumber": 75
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "goal.id",
+          "lineNumber": 75
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "competence.id",
+          "lineNumber": 75
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertClosed",
+          "lineNumber": 76
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat(openedCount).hasValue",
+          "lineNumber": 77
+        },
+        {
+          "caller": "objectiveTransactionsUseShortLivedConnectionsAndRollbackAsAUnit",
+          "callee": "assertThat",
+          "lineNumber": 77
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "assertThat(lastConnection.get().isClosed()).isTrue",
+          "lineNumber": 82
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "assertThat",
+          "lineNumber": 82
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "lastConnection.get().isClosed",
+          "lineNumber": 82
+        },
+        {
+          "caller": "assertClosed",
+          "callee": "lastConnection.get",
+          "lineNumber": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/NotificationServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 110,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "startLine": 16,
+          "endLine": 54,
+          "params": []
+        },
+        {
+          "name": "skipsAlreadyNotifiedObjectives",
+          "startLine": 56,
+          "endLine": 82,
+          "params": []
+        },
+        {
+          "name": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "startLine": 84,
+          "endLine": 109,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationServiceTest",
+          "startLine": 15,
+          "endLine": 110,
+          "methods": [
+            "createsOneInAppReminderForAnUpcomingActiveObjective",
+            "skipsAlreadyNotifiedObjectives",
+            "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "mock",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "mock",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "LocalDate.now",
+          "lineNumber": 20
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "new Objectif",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "today.minusDays",
+          "lineNumber": 28
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "today.plusDays(2).atTime",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "today.plusDays",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "when(objectifService.findAll(9)).thenReturn",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "when",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "objectifService.findAll",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "List.of",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "when(notificationDao.exists(9, \"ECHEANCE_OBJECTIF\", \"OBJECTIF\", 4)).thenReturn",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "when",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "notificationDao.exists",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "new NotificationService",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "mock",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "service.createDueObjectiveNotifications",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "org.assertj.core.api.Assertions.assertThat(created).hasSize",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "org.assertj.core.api.Assertions.assertThat",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "org.assertj.core.api.Assertions.assertThat(created.get(0).message())\r\n        .contains(\"Préparer mon portfolio\").contains",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "org.assertj.core.api.Assertions.assertThat(created.get(0).message()).contains",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "org.assertj.core.api.Assertions.assertThat",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "created.get(0).message",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "created.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "verify(notificationDao).create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "verify",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "argThat",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "notification.userId",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "notification.refId",
+          "lineNumber": 50
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "\"IN_APP\".equals",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "notification.canal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "notification.lu",
+          "lineNumber": 52
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "verify(notificationDao).exists",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createsOneInAppReminderForAnUpcomingActiveObjective",
+          "callee": "verify",
+          "lineNumber": 53
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "mock",
+          "lineNumber": 58
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "mock",
+          "lineNumber": 59
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "LocalDate.now",
+          "lineNumber": 60
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "new Objectif",
+          "lineNumber": 62
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "today.minusDays",
+          "lineNumber": 68
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "today.plusDays(2).atTime",
+          "lineNumber": 69
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "today.plusDays",
+          "lineNumber": 69
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 73
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 74
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "when(objectifService.findAll(9)).thenReturn",
+          "lineNumber": 75
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "when",
+          "lineNumber": 75
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "objectifService.findAll",
+          "lineNumber": 75
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "List.of",
+          "lineNumber": 75
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "when(notificationDao.exists(9, \"ECHEANCE_OBJECTIF\", \"OBJECTIF\", 4)).thenReturn",
+          "lineNumber": 76
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "when",
+          "lineNumber": 76
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "notificationDao.exists",
+          "lineNumber": 76
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "new NotificationService(notificationDao, objectifService, mock(DefiService.class)).createDueObjectiveNotifications",
+          "lineNumber": 78
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "new NotificationService",
+          "lineNumber": 78
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "mock",
+          "lineNumber": 78
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "verify(notificationDao, never()).create",
+          "lineNumber": 81
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "verify",
+          "lineNumber": 81
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "never",
+          "lineNumber": 81
+        },
+        {
+          "caller": "skipsAlreadyNotifiedObjectives",
+          "callee": "any",
+          "lineNumber": 81
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "mock",
+          "lineNumber": 86
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "mock",
+          "lineNumber": 87
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when(notificationDao.exists(\r\n            9,\r\n            \"RECAP_HEBDO\",\r\n            \"SEMAINE\",\r\n            LocalDate.now()\r\n                .with(\r\n                    java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))\r\n                .toEpochDay())).thenReturn",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "notificationDao.exists",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "LocalDate.now()\r\n                .with(\r\n                    java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)).toEpochDay",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "LocalDate.now().with",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "LocalDate.now",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "java.time.temporal.TemporalAdjusters.previousOrSame",
+          "lineNumber": 94
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when(defiService.findAll(9)).thenReturn",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "defiService.findAll",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "List.of",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when(notificationDao.createWeeklyRecapIfAbsent(any())).thenAnswer",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "when",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "notificationDao.createWeeklyRecapIfAbsent",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "any",
+          "lineNumber": 98
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "java.util.Optional.of",
+          "lineNumber": 99
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "invocation.getArgument",
+          "lineNumber": 99
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "new NotificationService(notificationDao, mock(ObjectifService.class), defiService).createWeeklyRecap",
+          "lineNumber": 102
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "new NotificationService",
+          "lineNumber": 102
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "mock",
+          "lineNumber": 102
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "org.assertj.core.api.Assertions.assertThat(created).hasSize",
+          "lineNumber": 105
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "org.assertj.core.api.Assertions.assertThat",
+          "lineNumber": 105
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "org.assertj.core.api.Assertions.assertThat(created.getFirst().type()).isEqualTo",
+          "lineNumber": 106
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "org.assertj.core.api.Assertions.assertThat",
+          "lineNumber": 106
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "created.getFirst().type",
+          "lineNumber": 106
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "created.getFirst",
+          "lineNumber": 106
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "verify(notificationDao).createWeeklyRecapIfAbsent",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "verify",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "argThat",
+          "lineNumber": 108
+        },
+        {
+          "caller": "createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey",
+          "callee": "notification.userId",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/ObjectifServiceTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "rejectsOverlongTitleAndDescription",
+          "startLine": 18,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "rejectsPriorityOutsideTheSupportedRange",
+          "startLine": 28,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "objectif",
+          "startLine": 35,
+          "endLine": 50,
+          "params": [
+            "title",
+            "description",
+            "priority"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObjectifServiceTest",
+          "startLine": 15,
+          "endLine": 51,
+          "methods": [
+            "rejectsOverlongTitleAndDescription",
+            "rejectsPriorityOutsideTheSupportedRange",
+            "objectif"
+          ],
+          "properties": [
+            "service"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"x\".repeat(301), \"\", 3)))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"x\".repeat(301), \"\", 3))).isInstanceOf",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "service.create",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "objectif",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "\"x\".repeat",
+          "lineNumber": 20
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"Objectif\", \"x\".repeat(10_001), 3)))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"Objectif\", \"x\".repeat(10_001), 3))).isInstanceOf",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "service.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "objectif",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsOverlongTitleAndDescription",
+          "callee": "\"x\".repeat",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rejectsPriorityOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"Objectif\", \"\", 0)))\r\n        .isInstanceOf(ValidationException.class).hasMessageContaining",
+          "lineNumber": 30
+        },
+        {
+          "caller": "rejectsPriorityOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy(() -> service.create(objectif(\"Objectif\", \"\", 0))).isInstanceOf",
+          "lineNumber": 30
+        },
+        {
+          "caller": "rejectsPriorityOutsideTheSupportedRange",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 30
+        },
+        {
+          "caller": "rejectsPriorityOutsideTheSupportedRange",
+          "callee": "service.create",
+          "lineNumber": 30
+        },
+        {
+          "caller": "rejectsPriorityOutsideTheSupportedRange",
+          "callee": "objectif",
+          "lineNumber": 30
+        },
+        {
+          "caller": "objectif",
+          "callee": "LocalDate.now",
+          "lineNumber": 36
+        },
+        {
+          "caller": "objectif",
+          "callee": "new Objectif",
+          "lineNumber": 37
+        },
+        {
+          "caller": "objectif",
+          "callee": "today.atStartOfDay().plusDays",
+          "lineNumber": 44
+        },
+        {
+          "caller": "objectif",
+          "callee": "today.atStartOfDay",
+          "lineNumber": 44
+        },
+        {
+          "caller": "objectif",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 48
+        },
+        {
+          "caller": "objectif",
+          "callee": "LocalDateTime.now",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/ProgressionCalculatorTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "calculatesMilestoneProgress",
+          "startLine": 11,
+          "endLine": 16,
+          "params": []
+        },
+        {
+          "name": "calculatesResolutionRateAndVelocity",
+          "startLine": 18,
+          "endLine": 22,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProgressionCalculatorTest",
+          "startLine": 10,
+          "endLine": 23,
+          "methods": [
+            "calculatesMilestoneProgress",
+            "calculatesResolutionRateAndVelocity"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "new Jalon",
+          "lineNumber": 13
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "Optional.empty",
+          "lineNumber": 13
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "new Jalon",
+          "lineNumber": 14
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "Optional.empty",
+          "lineNumber": 14
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "assertThat(ProgressionCalculator.milestoneProgress(List.of(one, two))).isEqualTo",
+          "lineNumber": 15
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "assertThat",
+          "lineNumber": 15
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "ProgressionCalculator.milestoneProgress",
+          "lineNumber": 15
+        },
+        {
+          "caller": "calculatesMilestoneProgress",
+          "callee": "List.of",
+          "lineNumber": 15
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "assertThat(ProgressionCalculator.resolutionRate(3, 4)).isEqualTo",
+          "lineNumber": 20
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "assertThat",
+          "lineNumber": 20
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "ProgressionCalculator.resolutionRate",
+          "lineNumber": 20
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "assertThat(ProgressionCalculator.weeklyVelocity(6, 2)).isEqualTo",
+          "lineNumber": 21
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "assertThat",
+          "lineNumber": 21
+        },
+        {
+          "caller": "calculatesResolutionRateAndVelocity",
+          "callee": "ProgressionCalculator.weeklyVelocity",
+          "lineNumber": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,957 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "type": "file",
+      "name": "DefiDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "summary": "DAO interface defining user-scoped CRUD, multi-criteria filtering, and successful-step prerequisite checks for learning challenges.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/DefiDao.java:DefiDao",
+      "type": "class",
+      "name": "DefiDao",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDao.java",
+      "lineRange": [
+        9,
+        30
+      ],
+      "summary": "DefiDao (7 methods, 22 lines): DAO interface defining user-scoped CRUD, multi-criteria filtering, and successful-step prerequisite checks for learning challenges.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "challenges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "type": "file",
+      "name": "DefiDaoJdbc.java",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "summary": "SQLite JDBC implementation of DefiDao handling challenge persistence, keyword/status/category search, and resolution-step verification.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "class",
+      "name": "DefiDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        19,
+        273
+      ],
+      "summary": "DefiDaoJdbc (13 methods, 255 lines): SQLite JDBC implementation of DefiDao handling challenge persistence, keyword/status/category search, and resolution-step verification.",
+      "tags": [
+        "dao",
+        "jdbc",
+        "sqlite",
+        "challenges"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "function",
+      "name": "DefiDaoJdbc",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        23,
+        26
+      ],
+      "summary": "Method DefiDaoJdbc(connection) in DefiDaoJdbc (4 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        33,
+        65
+      ],
+      "summary": "Method create(entity) in DefiDaoJdbc (33 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        67,
+        82
+      ],
+      "summary": "Method findById(userId, id) in DefiDaoJdbc (16 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findAllForUser",
+      "type": "function",
+      "name": "findAllForUser",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        84,
+        87
+      ],
+      "summary": "Method findAllForUser(userId) in DefiDaoJdbc (4 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        89,
+        117
+      ],
+      "summary": "Method update(entity) in DefiDaoJdbc (29 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        119,
+        132
+      ],
+      "summary": "Method delete(userId, id) in DefiDaoJdbc (14 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:search",
+      "type": "function",
+      "name": "search",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        134,
+        189
+      ],
+      "summary": "Method search(userId, statut, tag, objectifId, from, to, difficulty) in DefiDaoJdbc (56 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:hasSuccessfulDemarche",
+      "type": "function",
+      "name": "hasSuccessfulDemarche",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        191,
+        209
+      ],
+      "summary": "Method hasSuccessfulDemarche(userId, defiId) in DefiDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:map",
+      "type": "function",
+      "name": "map",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        211,
+        229
+      ],
+      "summary": "Method map(result) in DefiDaoJdbc (19 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:execute",
+      "type": "function",
+      "name": "execute",
+      "filePath": "src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "lineRange": [
+        240,
+        257
+      ],
+      "summary": "Method execute(connection, errorMessage, write, operation, rollbackOnFailure) in DefiDaoJdbc (18 lines).",
+      "tags": [
+        "dao",
+        "jdbc",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "file",
+      "name": "Defi.java",
+      "filePath": "src/main/java/com/skilltrack/model/Defi.java",
+      "summary": "Immutable domain record modeling a learning challenge with nested fluent Builder, status, difficulty, and resolution/abandon metadata.",
+      "tags": [
+        "data-model",
+        "record",
+        "builder",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Defi.java:Defi",
+      "type": "class",
+      "name": "Defi",
+      "filePath": "src/main/java/com/skilltrack/model/Defi.java",
+      "lineRange": [
+        6,
+        130
+      ],
+      "summary": "Defi (2 methods, 125 lines): Immutable domain record modeling a learning challenge with nested fluent Builder, status, difficulty, and resolution/abandon metadata.",
+      "tags": [
+        "data-model",
+        "record",
+        "builder",
+        "challenges"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/model/Defi.java:builder",
+      "type": "function",
+      "name": "builder",
+      "filePath": "src/main/java/com/skilltrack/model/Defi.java",
+      "lineRange": [
+        24,
+        26
+      ],
+      "summary": "Method builder() in Defi (3 lines).",
+      "tags": [
+        "data-model",
+        "record",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/model/Defi.java:withId",
+      "type": "function",
+      "name": "withId",
+      "filePath": "src/main/java/com/skilltrack/model/Defi.java",
+      "lineRange": [
+        28,
+        42
+      ],
+      "summary": "Method withId(newId) in Defi (15 lines).",
+      "tags": [
+        "data-model",
+        "record",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "type": "file",
+      "name": "DefiStatut.java",
+      "filePath": "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "summary": "Domain enum representing challenge lifecycle states: OUVERT, EN_COURS, RÉSOLU, and ABANDONNÉ.",
+      "tags": [
+        "data-model",
+        "enum",
+        "challenges",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/DefiStatut.java:DefiStatut",
+      "type": "class",
+      "name": "DefiStatut",
+      "filePath": "src/main/java/com/skilltrack/model/DefiStatut.java",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "DefiStatut (0 methods, 6 lines): Domain enum representing challenge lifecycle states: OUVERT, EN_COURS, RÉSOLU, and ABANDONNÉ.",
+      "tags": [
+        "data-model",
+        "enum",
+        "challenges",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "type": "file",
+      "name": "DefiService.java",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "summary": "Service enforcing challenge length and difficulty bounds, successful-step resolution prerequisites, and abandonment motif rules.",
+      "tags": [
+        "service",
+        "validation",
+        "challenges",
+        "business-rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "class",
+      "name": "DefiService",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        12,
+        121
+      ],
+      "summary": "DefiService (11 methods, 110 lines): Service enforcing challenge length and difficulty bounds, successful-step resolution prerequisites, and abandonment motif rules.",
+      "tags": [
+        "service",
+        "validation",
+        "challenges",
+        "business-rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "function",
+      "name": "DefiService",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Method DefiService(dao) in DefiService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        24,
+        27
+      ],
+      "summary": "Method create(defi) in DefiService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        29,
+        32
+      ],
+      "summary": "Method findById(userId, id) in DefiService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        34,
+        37
+      ],
+      "summary": "Method findAll(userId) in DefiService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:resolve",
+      "type": "function",
+      "name": "resolve",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        39,
+        59
+      ],
+      "summary": "Method resolve(userId, id) in DefiService (21 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:abandon",
+      "type": "function",
+      "name": "abandon",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        61,
+        82
+      ],
+      "summary": "Method abandon(userId, id, motif) in DefiService (22 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        84,
+        89
+      ],
+      "summary": "Method update(defi) in DefiService (6 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        91,
+        94
+      ],
+      "summary": "Method delete(userId, id) in DefiService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/DefiService.java:validate",
+      "type": "function",
+      "name": "validate",
+      "filePath": "src/main/java/com/skilltrack/service/DefiService.java",
+      "lineRange": [
+        96,
+        111
+      ],
+      "summary": "Method validate(defi) in DefiService (16 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DefiDao.java:DefiDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DefiDao.java:DefiDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/config/ConnectionProvider.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "target": "class:src/main/java/com/skilltrack/dao/DefiDao.java:DefiDao",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/DefiDaoJdbcTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "file:src/test/java/com/skilltrack/dao/ShortLivedDaoConnectionsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:DefiDaoJdbc",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findAllForUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:findAllForUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:search",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:search",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:hasSuccessfulDemarche",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:hasSuccessfulDemarche",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DefiDaoJdbc.java:execute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "class:src/main/java/com/skilltrack/model/Defi.java:Defi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "class:src/main/java/com/skilltrack/model/Defi.java:Defi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "function:src/main/java/com/skilltrack/model/Defi.java:builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "function:src/main/java/com/skilltrack/model/Defi.java:builder",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "function:src/main/java/com/skilltrack/model/Defi.java:withId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "target": "function:src/main/java/com/skilltrack/model/Defi.java:withId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "target": "class:src/main/java/com/skilltrack/model/DefiStatut.java:DefiStatut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "target": "class:src/main/java/com/skilltrack/model/DefiStatut.java:DefiStatut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/DefiDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "file:src/main/java/com/skilltrack/model/DefiStatut.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "file:src/test/java/com/skilltrack/service/DefiServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "class:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:DefiService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:resolve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:resolve",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:abandon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:abandon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/DefiService.java",
+      "target": "function:src/main/java/com/skilltrack/service/DefiService.java:validate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

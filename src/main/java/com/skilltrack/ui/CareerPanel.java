@@ -16,6 +16,8 @@ public final class CareerPanel extends JPanel {
   private final CompetenceTableModel tableModel = new CompetenceTableModel();
   private final JTable table = new JTable(tableModel);
   private final JTextArea careerGoal = new JTextArea(3, 60);
+  private final JPanel goalCard = new JPanel(new BorderLayout(0, 8));
+  private JScrollPane tableScroll;
 
   public CareerPanel(
       AppController controller, UtilisateurService utilisateurService, Runnable editProfile) {
@@ -52,12 +54,8 @@ public final class CareerPanel extends JPanel {
     header.add(profileAction, BorderLayout.EAST);
     add(header, BorderLayout.NORTH);
 
-    JPanel goalCard = new JPanel(new BorderLayout(0, 8));
-    goalCard.setBackground(UIManager.getColor("Panel.background"));
-    goalCard.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")),
-            BorderFactory.createEmptyBorder(16, 18, 16, 18)));
+    goalCard.setBackground(AppThemePalette.currentPalette().surface());
+    goalCard.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 16, 18, 16, 18));
     JLabel goalHeading = new JLabel(Messages.get("career.goal"));
     goalHeading.setFont(goalHeading.getFont().deriveFont(Font.BOLD, 15f));
     careerGoal.setEditable(false);
@@ -84,8 +82,8 @@ public final class CareerPanel extends JPanel {
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(true);
-    JScrollPane scroll = new JScrollPane(table);
-    scroll.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
+    tableScroll = new JScrollPane(table);
+    tableScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
 
     JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
     actions.setOpaque(false);
@@ -100,7 +98,7 @@ public final class CareerPanel extends JPanel {
     JPanel skills = new JPanel(new BorderLayout(0, 12));
     skills.setOpaque(false);
     skills.add(skillsHeading, BorderLayout.NORTH);
-    skills.add(scroll, BorderLayout.CENTER);
+    skills.add(tableScroll, BorderLayout.CENTER);
     skills.add(actions, BorderLayout.SOUTH);
 
     JPanel body = new JPanel(new BorderLayout(0, 18));
@@ -110,6 +108,16 @@ public final class CareerPanel extends JPanel {
     add(body, BorderLayout.CENTER);
     loadCareerGoal();
     refreshSkills();
+  }
+
+  void refreshThemeColors() {
+    goalCard.setBackground(AppThemePalette.currentPalette().surface());
+    goalCard.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 16, 18, 16, 18));
+    if (tableScroll != null) {
+      tableScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+    }
+    revalidate();
+    repaint();
   }
 
   private void loadCareerGoal() {

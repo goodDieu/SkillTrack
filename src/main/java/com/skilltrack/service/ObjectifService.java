@@ -27,6 +27,7 @@ public final class ObjectifService {
   }
 
   public List<Objectif> findAll(long userId) {
+    requireUserId(userId);
     return dao.findAllForUser(userId);
   }
 
@@ -57,6 +58,11 @@ public final class ObjectifService {
   public List<Jalon> findMilestones(long userId, long id) {
     requireUserId(userId);
     return dao.findMilestones(userId, id);
+  }
+
+  public java.util.Map<Long, List<Jalon>> findMilestonesForUser(long userId) {
+    requireUserId(userId);
+    return dao.findMilestonesForUser(userId);
   }
 
   public Jalon addMilestone(long userId, long id, String label) {
@@ -102,6 +108,10 @@ public final class ObjectifService {
   private void validate(Objectif objectif) {
     if (objectif == null) throw new ValidationException("L’objectif est obligatoire");
     requireUserId(objectif.userId());
+    if (objectif.type() == null) throw new ValidationException("Le type est obligatoire");
+    if (objectif.statut() == null) throw new ValidationException("Le statut est obligatoire");
+    if (objectif.dateCreation() == null)
+      throw new ValidationException("La date de création est obligatoire");
     if (objectif.titre() == null || objectif.titre().isBlank())
       throw new ValidationException("Le titre est obligatoire");
     if (objectif.titre().trim().length() > MAX_TITLE_LENGTH)

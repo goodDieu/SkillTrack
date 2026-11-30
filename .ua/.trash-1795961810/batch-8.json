@@ -1,0 +1,1103 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "type": "file",
+      "name": "NotificationDeliveryService.java",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "summary": "Dispatcher routing notification messages across enabled Email, Telegram, SystemTray, and FileJournal channels while collecting per-channel failure messages.",
+      "tags": [
+        "notification",
+        "service",
+        "dispatch",
+        "channels"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:NotificationDeliveryService",
+      "type": "class",
+      "name": "NotificationDeliveryService",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "lineRange": [
+        6,
+        50
+      ],
+      "summary": "NotificationDeliveryService (2 methods, 45 lines): Dispatcher routing notification messages across enabled Email, Telegram, SystemTray, and FileJournal channels while collecting per-channel failure messages.",
+      "tags": [
+        "notification",
+        "service",
+        "dispatch",
+        "channels"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:deliver",
+      "type": "function",
+      "name": "deliver",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "lineRange": [
+        9,
+        35
+      ],
+      "summary": "Method deliver(message, settings) in NotificationDeliveryService (27 lines).",
+      "tags": [
+        "notification",
+        "service",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "lineRange": [
+        37,
+        47
+      ],
+      "summary": "Method send(channel, message, failures) in NotificationDeliveryService (11 lines).",
+      "tags": [
+        "notification",
+        "service",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "type": "file",
+      "name": "NotificationSettings.java",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "summary": "Immutable configuration record storing SMTP, Telegram, SystemTray, and FileJournal settings with credential redaction in toString().",
+      "tags": [
+        "notification",
+        "config",
+        "record",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/NotificationSettings.java:NotificationSettings",
+      "type": "class",
+      "name": "NotificationSettings",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "lineRange": [
+        5,
+        61
+      ],
+      "summary": "NotificationSettings (2 methods, 57 lines): Immutable configuration record storing SMTP, Telegram, SystemTray, and FileJournal settings with credential redaction in toString().",
+      "tags": [
+        "notification",
+        "config",
+        "record",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:defaults",
+      "type": "function",
+      "name": "defaults",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "lineRange": [
+        21,
+        37
+      ],
+      "summary": "Method defaults() in NotificationSettings (17 lines).",
+      "tags": [
+        "notification",
+        "config",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:toString",
+      "type": "function",
+      "name": "toString",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "lineRange": [
+        39,
+        60
+      ],
+      "summary": "Method toString() in NotificationSettings (22 lines).",
+      "tags": [
+        "notification",
+        "config",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "type": "file",
+      "name": "NotificationSettingsStore.java",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "summary": "Loads and atomically persists local notifications.properties while encrypting SMTP/Telegram credentials via SecretCipher and a co-located key file.",
+      "tags": [
+        "notification",
+        "persistence",
+        "crypto",
+        "settings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "class",
+      "name": "NotificationSettingsStore",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "lineRange": [
+        15,
+        160
+      ],
+      "summary": "NotificationSettingsStore (11 methods, 146 lines): Loads and atomically persists local notifications.properties while encrypting SMTP/Telegram credentials via SecretCipher and a co-located key file.",
+      "tags": [
+        "notification",
+        "persistence",
+        "crypto",
+        "settings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "function",
+      "name": "NotificationSettingsStore",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "lineRange": [
+        21,
+        23
+      ],
+      "summary": "Method NotificationSettingsStore() in NotificationSettingsStore (3 lines).",
+      "tags": [
+        "notification",
+        "persistence",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:load",
+      "type": "function",
+      "name": "load",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "lineRange": [
+        29,
+        61
+      ],
+      "summary": "Method load() in NotificationSettingsStore (33 lines).",
+      "tags": [
+        "notification",
+        "persistence",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "lineRange": [
+        63,
+        102
+      ],
+      "summary": "Method save(settings) in NotificationSettingsStore (40 lines).",
+      "tags": [
+        "notification",
+        "persistence",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:loadOrCreateKey",
+      "type": "function",
+      "name": "loadOrCreateKey",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "lineRange": [
+        118,
+        139
+      ],
+      "summary": "Method loadOrCreateKey() in NotificationSettingsStore (22 lines).",
+      "tags": [
+        "notification",
+        "persistence",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "type": "file",
+      "name": "NotificationSettingsPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "summary": "Swing configuration panel for editing, validating, persisting, and live-testing external notification channels.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "notifications",
+        "settings"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:NotificationSettingsPanel",
+      "type": "class",
+      "name": "NotificationSettingsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        13,
+        327
+      ],
+      "summary": "NotificationSettingsPanel (16 methods, 315 lines): Swing configuration panel for editing, validating, persisting, and live-testing external notification channels.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "notifications"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:NotificationSettingsPanel",
+      "type": "function",
+      "name": "NotificationSettingsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        41,
+        92
+      ],
+      "summary": "Method NotificationSettingsPanel(settingsStore) in NotificationSettingsPanel (52 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildEmailSection",
+      "type": "function",
+      "name": "buildEmailSection",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        94,
+        104
+      ],
+      "summary": "Method buildEmailSection() in NotificationSettingsPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildJournalSection",
+      "type": "function",
+      "name": "buildJournalSection",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        113,
+        123
+      ],
+      "summary": "Method buildJournalSection() in NotificationSettingsPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildSimpleSection",
+      "type": "function",
+      "name": "buildSimpleSection",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        125,
+        135
+      ],
+      "summary": "Method buildSimpleSection(enabled) in NotificationSettingsPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:section",
+      "type": "function",
+      "name": "section",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        137,
+        149
+      ],
+      "summary": "Method section(heading, content) in NotificationSettingsPanel (13 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:addRow",
+      "type": "function",
+      "name": "addRow",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        151,
+        171
+      ],
+      "summary": "Method addRow(panel, row, label, input) in NotificationSettingsPanel (21 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:loadSettings",
+      "type": "function",
+      "name": "loadSettings",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        182,
+        205
+      ],
+      "summary": "Method loadSettings() in NotificationSettingsPanel (24 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:currentSettings",
+      "type": "function",
+      "name": "currentSettings",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        207,
+        223
+      ],
+      "summary": "Method currentSettings() in NotificationSettingsPanel (17 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:saveAndTest",
+      "type": "function",
+      "name": "saveAndTest",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        235,
+        291
+      ],
+      "summary": "Method saveAndTest() in NotificationSettingsPanel (57 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:validateSettings",
+      "type": "function",
+      "name": "validateSettings",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "lineRange": [
+        293,
+        314
+      ],
+      "summary": "Method validateSettings() in NotificationSettingsPanel (22 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "type": "file",
+      "name": "NotificationsPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "summary": "Swing inbox panel displaying reminders and weekly recaps, triggering reminder generation with external channel delivery, and managing read/delete actions.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "notifications"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "class",
+      "name": "NotificationsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        15,
+        279
+      ],
+      "summary": "NotificationsPanel (12 methods, 265 lines): Swing inbox panel displaying reminders and weekly recaps, triggering reminder generation with external channel delivery, and managing read/delete actions.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "notifications"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "function",
+      "name": "NotificationsPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        34,
+        94
+      ],
+      "summary": "Method NotificationsPanel(controller, utilisateurService, loadOnCreate) in NotificationsPanel (61 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:refresh",
+      "type": "function",
+      "name": "refresh",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        102,
+        141
+      ],
+      "summary": "Method refresh() in NotificationsPanel (40 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:showDeliveryFailures",
+      "type": "function",
+      "name": "showDeliveryFailures",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        143,
+        153
+      ],
+      "summary": "Method showDeliveryFailures(failures) in NotificationsPanel (11 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:markSelectedRead",
+      "type": "function",
+      "name": "markSelectedRead",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        155,
+        164
+      ],
+      "summary": "Method markSelectedRead() in NotificationsPanel (10 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:deleteSelected",
+      "type": "function",
+      "name": "deleteSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        175,
+        192
+      ],
+      "summary": "Method deleteSelected() in NotificationsPanel (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:selectedNotification",
+      "type": "function",
+      "name": "selectedNotification",
+      "filePath": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "lineRange": [
+        194,
+        205
+      ],
+      "summary": "Method selectedNotification() in NotificationsPanel (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "type": "file",
+      "name": "SecretCipher.java",
+      "filePath": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "summary": "AES-256-GCM symmetric string encryption utility deriving keys via PBKDF2-HMAC-SHA256 with random per-value salts and 12-byte IVs.",
+      "tags": [
+        "utility",
+        "security",
+        "crypto",
+        "aes-gcm"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/util/SecretCipher.java:SecretCipher",
+      "type": "class",
+      "name": "SecretCipher",
+      "filePath": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "lineRange": [
+        14,
+        70
+      ],
+      "summary": "SecretCipher (4 methods, 57 lines): AES-256-GCM symmetric string encryption utility deriving keys via PBKDF2-HMAC-SHA256 with random per-value salts and 12-byte IVs.",
+      "tags": [
+        "utility",
+        "security",
+        "crypto",
+        "aes-gcm"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/SecretCipher.java:encrypt",
+      "type": "function",
+      "name": "encrypt",
+      "filePath": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "lineRange": [
+        22,
+        36
+      ],
+      "summary": "Method encrypt(password, plaintext) in SecretCipher (15 lines).",
+      "tags": [
+        "utility",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/SecretCipher.java:decrypt",
+      "type": "function",
+      "name": "decrypt",
+      "filePath": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "lineRange": [
+        38,
+        55
+      ],
+      "summary": "Method decrypt(password, encoded) in SecretCipher (18 lines).",
+      "tags": [
+        "utility",
+        "security",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "file:src/main/java/com/skilltrack/notification/TelegramChannel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "file:src/main/java/com/skilltrack/notification/FileJournalChannel.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "file:src/test/java/com/skilltrack/notification/NotificationDeliveryServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:NotificationDeliveryService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:NotificationDeliveryService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:deliver",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:deliver",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationSettings.java:NotificationSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationSettings.java:NotificationSettings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:defaults",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:defaults",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettings.java:toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "file:src/main/java/com/skilltrack/config/AppPaths.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "file:src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "file:src/test/java/com/skilltrack/notification/NotificationSettingsStoreTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:NotificationSettingsStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:load",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "target": "function:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java:loadOrCreateKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "file:src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:NotificationSettingsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:NotificationSettingsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildEmailSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildJournalSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:buildSimpleSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:section",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:addRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:loadSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:currentSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:saveAndTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java:validateSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Notification.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:NotificationsPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:refresh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:showDeliveryFailures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:markSelectedRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:deleteSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/NotificationsPanel.java:selectedNotification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "file:src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "class:src/main/java/com/skilltrack/util/SecretCipher.java:SecretCipher",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "class:src/main/java/com/skilltrack/util/SecretCipher.java:SecretCipher",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "function:src/main/java/com/skilltrack/util/SecretCipher.java:encrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "function:src/main/java/com/skilltrack/util/SecretCipher.java:encrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "function:src/main/java/com/skilltrack/util/SecretCipher.java:decrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "target": "function:src/main/java/com/skilltrack/util/SecretCipher.java:decrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

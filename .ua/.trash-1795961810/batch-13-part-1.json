@@ -1,0 +1,671 @@
+{
+  "nodes": [
+    {
+      "id": "file:.mvn/jvm.config",
+      "type": "file",
+      "name": "jvm.config",
+      "filePath": ".mvn/jvm.config",
+      "summary": "Maven JVM configuration opening internal jdk.compiler packages required by Spotless/google-java-format on JDK 25.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "maven",
+        "jvm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docs/architecture.puml",
+      "type": "file",
+      "name": "architecture.puml",
+      "filePath": "docs/architecture.puml",
+      "summary": "PlantUML package architecture diagram illustrating high-level layers across UI, controller, service, DAO, model, notification, and config.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "diagram",
+        "plantuml"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docs/database.puml",
+      "type": "file",
+      "name": "database.puml",
+      "filePath": "docs/database.puml",
+      "summary": "PlantUML entity-relationship diagram outlining core domain tables and foreign-key cardinalities.",
+      "tags": [
+        "documentation",
+        "database",
+        "diagram",
+        "plantuml"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/linux-package-resources/postinst",
+      "type": "file",
+      "name": "postinst",
+      "filePath": "scripts/linux-package-resources/postinst",
+      "summary": "Debian package post-installation hook registering the SkillTrack desktop menu entry and /usr/bin/skilltrack symlink.",
+      "tags": [
+        "script",
+        "packaging",
+        "linux",
+        "debian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/linux-package-resources/postrm",
+      "type": "file",
+      "name": "postrm",
+      "filePath": "scripts/linux-package-resources/postrm",
+      "summary": "Debian package post-removal hook cleaning up the SkillTrack desktop menu entry and /usr/bin/skilltrack symlink.",
+      "tags": [
+        "script",
+        "packaging",
+        "linux",
+        "debian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/package-linux.sh",
+      "type": "file",
+      "name": "package-linux.sh",
+      "filePath": "scripts/package-linux.sh",
+      "summary": "Linux packaging script building the shaded Maven JAR and creating a Debian .deb installer via jpackage.",
+      "tags": [
+        "script",
+        "packaging",
+        "linux",
+        "jpackage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/package-windows.ps1",
+      "type": "file",
+      "name": "package-windows.ps1",
+      "filePath": "scripts/package-windows.ps1",
+      "summary": "Windows PowerShell packaging script running Maven tests, staging the shaded JAR, and generating MSI and EXE installers via jpackage and WiX.",
+      "tags": [
+        "script",
+        "packaging",
+        "windows",
+        "jpackage"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "type": "file",
+      "name": "DaoException.java",
+      "filePath": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "summary": "Unchecked runtime exception wrapping JDBC and persistence layer errors across all DAO implementations.",
+      "tags": [
+        "dao",
+        "exception",
+        "persistence",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "class",
+      "name": "DaoException",
+      "filePath": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "DaoException (1 method, 5 lines): Unchecked runtime exception wrapping JDBC and persistence layer errors across all DAO implementations.",
+      "tags": [
+        "dao",
+        "exception",
+        "persistence",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "function",
+      "name": "DaoException",
+      "filePath": "src/main/java/com/skilltrack/dao/DaoException.java",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Method DaoException(message, cause) in DaoException (3 lines).",
+      "tags": [
+        "dao",
+        "exception",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/Repository.java",
+      "type": "file",
+      "name": "Repository.java",
+      "filePath": "src/main/java/com/skilltrack/dao/Repository.java",
+      "summary": "Unused generic CRUD repository interface defining create, findById, findAll, update, and delete operations.",
+      "tags": [
+        "dao",
+        "interface",
+        "dead-code",
+        "generic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/Repository.java:Repository",
+      "type": "class",
+      "name": "Repository",
+      "filePath": "src/main/java/com/skilltrack/dao/Repository.java",
+      "lineRange": [
+        7,
+        17
+      ],
+      "summary": "Repository (5 methods, 11 lines): Unused generic CRUD repository interface defining create, findById, findAll, update, and delete operations.",
+      "tags": [
+        "dao",
+        "interface",
+        "dead-code",
+        "generic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Progression.java",
+      "type": "file",
+      "name": "Progression.java",
+      "filePath": "src/main/java/com/skilltrack/model/Progression.java",
+      "summary": "Unused immutable domain record holding goal progress, global progress, weekly velocity, and resolution rate metrics.",
+      "tags": [
+        "data-model",
+        "record",
+        "dead-code",
+        "metrics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Progression.java:Progression",
+      "type": "class",
+      "name": "Progression",
+      "filePath": "src/main/java/com/skilltrack/model/Progression.java",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "Progression (0 methods, 6 lines): Unused immutable domain record holding goal progress, global progress, weekly velocity, and resolution rate metrics.",
+      "tags": [
+        "data-model",
+        "record",
+        "dead-code",
+        "metrics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "type": "file",
+      "name": "EmailChannel.java",
+      "filePath": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "summary": "Jakarta/Angus Mail SMTP notification channel delivering reminder text messages over STARTTLS or SSL.",
+      "tags": [
+        "notification",
+        "channel",
+        "email",
+        "smtp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "class",
+      "name": "EmailChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "lineRange": [
+        7,
+        82
+      ],
+      "summary": "EmailChannel (6 methods, 76 lines): Jakarta/Angus Mail SMTP notification channel delivering reminder text messages over STARTTLS or SSL.",
+      "tags": [
+        "notification",
+        "channel",
+        "email",
+        "smtp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "function",
+      "name": "EmailChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "lineRange": [
+        25,
+        40
+      ],
+      "summary": "Method EmailChannel(host, port, user, password, sender, recipient, ssl) in EmailChannel (16 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:name",
+      "type": "function",
+      "name": "name",
+      "filePath": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "lineRange": [
+        42,
+        44
+      ],
+      "summary": "Method name() in EmailChannel (3 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "lineRange": [
+        46,
+        71
+      ],
+      "summary": "Method send(message) in EmailChannel (26 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "type": "file",
+      "name": "NotificationChannel.java",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "summary": "Strategy interface defining name() and send(String) for pluggable external notification delivery channels.",
+      "tags": [
+        "notification",
+        "interface",
+        "channel",
+        "strategy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "class",
+      "name": "NotificationChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "NotificationChannel (2 methods, 5 lines): Strategy interface defining name() and send(String) for pluggable external notification delivery channels.",
+      "tags": [
+        "notification",
+        "interface",
+        "channel",
+        "strategy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "type": "file",
+      "name": "SystemTrayChannel.java",
+      "filePath": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "summary": "AWT SystemTray notification channel displaying native desktop popup alerts using the SkillTrack AppLogo.",
+      "tags": [
+        "notification",
+        "channel",
+        "awt",
+        "desktop"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:SystemTrayChannel",
+      "type": "class",
+      "name": "SystemTrayChannel",
+      "filePath": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "lineRange": [
+        7,
+        27
+      ],
+      "summary": "SystemTrayChannel (2 methods, 21 lines): AWT SystemTray notification channel displaying native desktop popup alerts using the SkillTrack AppLogo.",
+      "tags": [
+        "notification",
+        "channel",
+        "awt",
+        "desktop"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:name",
+      "type": "function",
+      "name": "name",
+      "filePath": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "lineRange": [
+        11,
+        13
+      ],
+      "summary": "Method name() in SystemTrayChannel (3 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "lineRange": [
+        15,
+        26
+      ],
+      "summary": "Method send(message) in SystemTrayChannel (12 lines).",
+      "tags": [
+        "notification",
+        "channel",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:.mvn/jvm.config",
+      "target": "config:pom.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/architecture.puml",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/architecture.puml",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/database.puml",
+      "target": "table:src/main/resources/db/migration/V1__init.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/linux-package-resources/postinst",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/linux-package-resources/postrm",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/package-linux.sh",
+      "target": "config:pom.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/package-linux.sh",
+      "target": "file:scripts/linux-package-resources/postinst",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/package-linux.sh",
+      "target": "file:scripts/linux-package-resources/postrm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/package-linux.sh",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/package-windows.ps1",
+      "target": "config:pom.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/package-windows.ps1",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "target": "class:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/DaoException.java",
+      "target": "function:src/main/java/com/skilltrack/dao/DaoException.java:DaoException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/Repository.java",
+      "target": "class:src/main/java/com/skilltrack/dao/Repository.java:Repository",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/Repository.java",
+      "target": "class:src/main/java/com/skilltrack/dao/Repository.java:Repository",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Progression.java",
+      "target": "class:src/main/java/com/skilltrack/model/Progression.java:Progression",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Progression.java",
+      "target": "class:src/main/java/com/skilltrack/model/Progression.java:Progression",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:EmailChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:name",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/EmailChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/EmailChannel.java:send",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/NotificationChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "file:src/main/java/com/skilltrack/ui/AppLogo.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:SystemTrayChannel",
+      "target": "class:src/main/java/com/skilltrack/notification/NotificationChannel.java:NotificationChannel",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:SystemTrayChannel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "class:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:SystemTrayChannel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:name",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/notification/SystemTrayChannel.java",
+      "target": "function:src/main/java/com/skilltrack/notification/SystemTrayChannel.java:send",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

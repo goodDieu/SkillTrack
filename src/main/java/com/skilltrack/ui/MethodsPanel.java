@@ -6,6 +6,7 @@ import com.skilltrack.model.Methode;
 import com.skilltrack.service.MarkdownExporter;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -16,9 +17,12 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
 public final class MethodsPanel extends JPanel {
+  private static final DateTimeFormatter UPDATED_DATE_FORMAT =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy");
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final MethodTableModel tableModel = new MethodTableModel();
@@ -26,6 +30,7 @@ public final class MethodsPanel extends JPanel {
   private final TableRowSorter<MethodTableModel> sorter = new TableRowSorter<>(tableModel);
   private final JTextField search = new JTextField(22);
   private List<Defi> challenges = List.of();
+  private SwingWorker<LoadedMethods, Void> activeRefresh;
 
   public MethodsPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = controller;
@@ -76,6 +81,7 @@ public final class MethodsPanel extends JPanel {
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);
+    configureTableRenderers();
     table.getAccessibleContext().setAccessibleName(Messages.get("method.list"));
     table.addMouseListener(
         new java.awt.event.MouseAdapter() {
@@ -123,7 +129,26 @@ public final class MethodsPanel extends JPanel {
     refresh();
   }
 
+  private void configureTableRenderers() {
+    table
+        .getColumnModel()
+        .getColumn(3)
+        .setCellRenderer(
+            new DefaultTableCellRenderer() {
+              @Override
+              protected void setValue(Object value) {
+                setText(
+                    value instanceof LocalDateTime dateTime
+                        ? dateTime.format(UPDATED_DATE_FORMAT)
+                        : "");
+              }
+            });
+  }
+
   private void refresh() {
+    if (activeRefresh != null && !activeRefresh.isDone()) {
+      activeRefresh.cancel(true);
+    }
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     SwingWorker<LoadedMethods, Void> worker =
         new SwingWorker<>() {
@@ -144,6 +169,7 @@ public final class MethodsPanel extends JPanel {
 
           @Override
           protected void done() {
+            if (isCancelled() || activeRefresh != this) return;
             setCursor(Cursor.getDefaultCursor());
             try {
               LoadedMethods loaded = get();
@@ -155,6 +181,7 @@ public final class MethodsPanel extends JPanel {
             }
           }
         };
+    activeRefresh = worker;
     worker.execute();
   }
 
@@ -263,18 +290,43 @@ public final class MethodsPanel extends JPanel {
     JFileChooser chooser = new JFileChooser();
     chooser.setDialogTitle(Messages.get("method.export.title"));
     String safeName = selected.methode().nom().replaceAll("[\\\\/:*?\"<>|]", "_").trim();
+    if (safeName.isEmpty() || safeName.replace("_", "").isEmpty()) safeName = "method";
     chooser.setSelectedFile(new java.io.File(safeName + ".md"));
     if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
-    try {
-      new MarkdownExporter().export(selected.methode(), Path.of(chooser.getSelectedFile().toURI()));
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("method.export.success"),
-          Messages.get("method.export.complete"),
-          JOptionPane.INFORMATION_MESSAGE);
-    } catch (RuntimeException exception) {
-      showError(Messages.get("method.error.export"), exception);
+    Path destination = Path.of(chooser.getSelectedFile().toURI());
+    if (Files.exists(destination)
+        && JOptionPane.showConfirmDialog(
+                this,
+                destination.getFileName().toString(),
+                Messages.get("method.export.title"),
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE)
+            != JOptionPane.YES_OPTION) {
+      return;
     }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        new MarkdownExporter().export(selected.methode(), destination);
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          JOptionPane.showMessageDialog(
+              MethodsPanel.this,
+              Messages.get("method.export.success"),
+              Messages.get("method.export.complete"),
+              JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception exception) {
+          showError(Messages.get("method.error.export"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private void deleteSelected() {
@@ -287,13 +339,26 @@ public final class MethodsPanel extends JPanel {
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE)
         != JOptionPane.YES_OPTION) return;
-    try {
-      if (!controller.methodeService().delete(activeUserId(), selected.methode().id()))
-        throw new IllegalStateException(Messages.get("method.error.missing"));
-      refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("method.error.delete"), exception);
-    }
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        if (!controller.methodeService().delete(activeUserId(), selected.methode().id()))
+          throw new IllegalStateException(Messages.get("method.error.missing"));
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        try {
+          get();
+          refresh();
+        } catch (Exception exception) {
+          showError(Messages.get("method.error.delete"), rootCause(exception));
+        }
+      }
+    }.execute();
   }
 
   private MethodRow selectedMethod() {
@@ -364,11 +429,12 @@ public final class MethodsPanel extends JPanel {
     void setValues(List<Methode> methods, Map<Long, String> challengeTitles) {
       values =
           methods.stream()
-              .map(method ->
-                  new MethodRow(
-                      method,
-                      challengeTitles.getOrDefault(
-                          method.defiId(), Messages.get("challenge.missing"))))
+              .map(
+                  method ->
+                      new MethodRow(
+                          method,
+                          challengeTitles.getOrDefault(
+                              method.defiId(), Messages.get("challenge.missing"))))
               .toList();
       fireTableDataChanged();
     }
@@ -393,6 +459,11 @@ public final class MethodsPanel extends JPanel {
     }
 
     @Override
+    public Class<?> getColumnClass(int columnIndex) {
+      return columnIndex == 3 ? LocalDateTime.class : String.class;
+    }
+
+    @Override
     public Object getValueAt(int row, int column) {
       MethodRow value = values.get(row);
       return switch (column) {
@@ -402,7 +473,7 @@ public final class MethodsPanel extends JPanel {
             value.methode().validee()
                 ? Messages.get("method.status.validated")
                 : Messages.get("method.status.improve");
-        default -> value.methode().dateMaj().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        default -> value.methode().dateMaj();
       };
     }
   }

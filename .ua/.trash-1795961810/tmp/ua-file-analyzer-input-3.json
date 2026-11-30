@@ -1,0 +1,125 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "language": "java",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Competence.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "language": "java",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "language": "java",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "language": "java",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "language": "java",
+      "sizeLines": 295,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "language": "java",
+      "sizeLines": 303,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "language": "java",
+      "sizeLines": 117,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "language": "java",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "language": "java",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "language": "java",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/dao/CompetenceDao.java": [
+      "src/main/java/com/skilltrack/model/Competence.java"
+    ],
+    "src/main/java/com/skilltrack/dao/UtilisateurDao.java": [
+      "src/main/java/com/skilltrack/model/Utilisateur.java"
+    ],
+    "src/main/java/com/skilltrack/model/Competence.java": [],
+    "src/main/java/com/skilltrack/model/Utilisateur.java": [],
+    "src/main/java/com/skilltrack/service/CompetenceService.java": [
+      "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "src/main/java/com/skilltrack/model/Competence.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/service/UtilisateurService.java": [
+      "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/ui/CareerPanel.java": [
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/model/Competence.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java"
+    ],
+    "src/main/java/com/skilltrack/ui/DashboardPanel.java": [
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/model/Defi.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java"
+    ],
+    "src/main/java/com/skilltrack/ui/ProfileDialog.java": [
+      "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/main/java/com/skilltrack/util/ValidationException.java": [],
+    "src/test/java/com/skilltrack/service/CompetenceServiceTest.java": [
+      "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "src/main/java/com/skilltrack/model/Competence.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ],
+    "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java": [
+      "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "src/main/java/com/skilltrack/util/ValidationException.java"
+    ]
+  }
+}

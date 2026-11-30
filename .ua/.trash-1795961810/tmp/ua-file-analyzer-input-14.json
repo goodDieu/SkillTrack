@@ -1,0 +1,84 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "language": "java",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "language": "java",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "language": "java",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "language": "java",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "language": "java",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "language": "java",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "language": "java",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "language": "java",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "language": "java",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/test/java/com/skilltrack/ui/AppIconTest.java": [],
+    "src/test/java/com/skilltrack/ui/MessagesTest.java": [],
+    "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java": [],
+    "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java": [],
+    "src/test/java/com/skilltrack/ui/StartupSplashTest.java": [],
+    "src/test/java/com/skilltrack/ui/UiColorsTest.java": [],
+    "src/test/java/com/skilltrack/ui/UiComponentsTest.java": [],
+    "src/test/java/com/skilltrack/util/HtmlSanitizerTest.java": [],
+    "src/test/java/com/skilltrack/util/PasswordHasherTest.java": [],
+    "src/test/java/com/skilltrack/util/RecoveryCodeTest.java": [],
+    "src/test/java/com/skilltrack/util/SecretCipherTest.java": []
+  }
+}

@@ -26,6 +26,25 @@ public final class DatabaseEncryption {
     if (passphrase == null || passphrase.length < MINIMUM_PASSPHRASE_LENGTH) {
       throw new IllegalArgumentException("La phrase secrète doit contenir au moins 14 caractères.");
     }
+    for (char c : passphrase) {
+      if (c == '\0' || Character.isISOControl(c)) {
+        throw new IllegalArgumentException(
+            "La phrase secrète ne doit pas contenir de caractères de contrôle.");
+      }
+    }
+  }
+
+  public static void validatePassphraseText(String passphrase) {
+    if (passphrase == null || passphrase.length() < MINIMUM_PASSPHRASE_LENGTH) {
+      throw new IllegalArgumentException("La phrase secrète doit contenir au moins 14 caractères.");
+    }
+    for (int i = 0; i < passphrase.length(); i++) {
+      char c = passphrase.charAt(i);
+      if (c == '\0' || Character.isISOControl(c)) {
+        throw new IllegalArgumentException(
+            "La phrase secrète ne doit pas contenir de caractères de contrôle.");
+      }
+    }
   }
 
   public static boolean isPlaintextDatabase(Path path) throws IOException {
@@ -38,6 +57,7 @@ public final class DatabaseEncryption {
   }
 
   public static SQLiteMCConfig encryptedConfig(String passphrase) {
+    validatePassphraseText(passphrase);
     SQLiteMCConfig config = SQLiteMCSqlCipherConfig.getV4Defaults().withKey(passphrase).build();
     configure(config);
     return config;
@@ -70,15 +90,14 @@ public final class DatabaseEncryption {
   }
 
   public static void encryptLegacyDatabase(Path database, String passphrase) throws Exception {
+    validatePassphraseText(passphrase);
     Path absoluteDatabase = database.toAbsolutePath().normalize();
     Path parent = absoluteDatabase.getParent();
-    Path staged = Files.createTempFile(parent, "skilltrack-encrypted-", ".db");
-    Path snapshot = Files.createTempFile(parent, "skilltrack-migration-", ".db");
+    Path stageDir = Files.createTempDirectory(parent, ".skilltrack-encrypt-");
+    PrivateFilePermissions.restrictDirectory(stageDir);
+    Path snapshot = stageDir.resolve("migration-snapshot.db");
+    Path staged = stageDir.resolve("encrypted-staged.db");
     try {
-      restrictFilePermissions(staged);
-      restrictFilePermissions(snapshot);
-      Files.delete(staged);
-      Files.delete(snapshot);
       String snapshotSql =
           "VACUUM INTO '" + snapshot.toAbsolutePath().toString().replace("'", "''") + "'";
       try (Connection source = openPlaintext(absoluteDatabase);
@@ -100,14 +119,17 @@ public final class DatabaseEncryption {
       restrictFilePermissions(absoluteDatabase);
     } finally {
       deleteTemporaryDatabases(staged, snapshot);
+      deleteDirectoryQuietly(stageDir);
     }
   }
 
   public static void encryptLegacyBackup(Path backup, String passphrase) throws Exception {
+    validatePassphraseText(passphrase);
     Path absoluteBackup = backup.toAbsolutePath().normalize();
-    Path staged = Files.createTempFile(absoluteBackup.getParent(), "skilltrack-backup-", ".db");
+    Path stageDir = Files.createTempDirectory(absoluteBackup.getParent(), ".skilltrack-bkp-");
+    PrivateFilePermissions.restrictDirectory(stageDir);
+    Path staged = stageDir.resolve("backup-staged.db");
     try {
-      restrictFilePermissions(staged);
       Files.copy(absoluteBackup, staged, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
       restrictFilePermissions(staged);
       try (Connection connection = openPlaintext(staged);
@@ -121,6 +143,7 @@ public final class DatabaseEncryption {
       restrictFilePermissions(absoluteBackup);
     } finally {
       deleteTemporaryDatabases(staged);
+      deleteDirectoryQuietly(stageDir);
     }
   }
 
@@ -168,36 +191,34 @@ public final class DatabaseEncryption {
   private static void deleteTemporaryDatabases(Path... databases) throws IOException {
     IOException failure = null;
     for (Path database : databases) {
-      for (Path artifact :
-          new Path[] {
-            database,
-            Path.of(database + "-wal"),
-            Path.of(database + "-shm"),
-            Path.of(database + "-journal")
-          }) {
-        try {
-          Files.deleteIfExists(artifact);
-        } catch (IOException exception) {
-          if (failure == null) failure = exception;
-          else failure.addSuppressed(exception);
-        }
+      if (database == null) continue;
+      try {
+        Files.deleteIfExists(database);
+        deleteSidecars(database);
+      } catch (IOException exception) {
+        if (failure == null) failure = exception;
+        else failure.addSuppressed(exception);
       }
     }
     if (failure != null) throw failure;
   }
 
-  public static void restrictFilePermissions(Path path) throws IOException {
-    if (System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")) return;
+  private static void deleteDirectoryQuietly(Path directory) {
+    if (directory == null) return;
     try {
+      Files.deleteIfExists(directory);
+    } catch (IOException ignored) {
+      // Best-effort cleanup of empty staging directory.
+    }
+  }
+
+  public static void restrictFilePermissions(Path path) throws IOException {
+    if (!Files.exists(path)) return;
+    if (Files.getFileStore(path).supportsFileAttributeView("posix")) {
       Files.setPosixFilePermissions(
           path, EnumSet.of(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE));
-    } catch (UnsupportedOperationException exception) {
-      if (!path.toFile().setReadable(false, false)
-          || !path.toFile().setWritable(false, false)
-          || !path.toFile().setReadable(true, true)
-          || !path.toFile().setWritable(true, true)) {
-        throw new IOException("Cannot restrict database file permissions", exception);
-      }
+      return;
     }
+    PrivateFilePermissions.restrictFile(path);
   }
 }

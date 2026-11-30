@@ -1,0 +1,311 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [
+    "pom.xml",
+    "run-dev.bat"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 7
+    }
+  },
+  "results": [
+    {
+      "path": "CHANGELOG.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 61,
+      "nonEmptyLines": 54,
+      "sections": [
+        {
+          "heading": "Changelog",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Unreleased",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Security",
+          "level": 3,
+          "line": 5
+        },
+        {
+          "heading": "Fixed",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "1.0.0",
+          "level": 2,
+          "line": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 20,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "Contributing",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Local development",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Conventions",
+          "level": 2,
+          "line": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "GUIDE_UTILISATEUR.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 98,
+      "nonEmptyLines": 55,
+      "sections": [
+        {
+          "heading": "Guide utilisateur SkillTrack",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Installation sur Windows",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Premier lancement",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Changer le mot de passe",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "Mot de passe oublié",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "Tableau de bord",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "Créer un défi",
+          "level": 2,
+          "line": 49
+        },
+        {
+          "heading": "Documenter une démarche",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Résoudre un défi",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "Créer un objectif",
+          "level": 2,
+          "line": 65
+        },
+        {
+          "heading": "Notifications",
+          "level": 2,
+          "line": 69
+        },
+        {
+          "heading": "Sauvegarde",
+          "level": 2,
+          "line": 82
+        },
+        {
+          "heading": "Méthodes et carrière",
+          "level": 2,
+          "line": 94
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 128,
+      "nonEmptyLines": 93,
+      "sections": [
+        {
+          "heading": "SkillTrack",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Features",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "Quick start",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Build",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Screenshots",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "Packaging",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "Architecture decisions",
+          "level": 2,
+          "line": 112
+        },
+        {
+          "heading": "License",
+          "level": 2,
+          "line": 126
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "SECURITY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 37,
+      "nonEmptyLines": 28,
+      "sections": [
+        {
+          "heading": "Security policy",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Data protection",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Known limitations",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Backups and migration",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Signing and integrity",
+          "level": 2,
+          "line": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 7,
+      "nonEmptyLines": 7,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "run-dev.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

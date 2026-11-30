@@ -1,0 +1,4063 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "deliver",
+          "startLine": 9,
+          "endLine": 35,
+          "params": [
+            "message",
+            "settings"
+          ]
+        },
+        {
+          "name": "send",
+          "startLine": 37,
+          "endLine": 47,
+          "params": [
+            "channel",
+            "message",
+            "failures"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationDeliveryService",
+          "startLine": 6,
+          "endLine": 50,
+          "methods": [
+            "deliver",
+            "send"
+          ],
+          "properties": [
+            "trayChannel"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "deliver",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationDeliveryService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "deliver",
+          "callee": "new ArrayList<>",
+          "lineNumber": 10
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.emailEnabled",
+          "lineNumber": 11
+        },
+        {
+          "caller": "deliver",
+          "callee": "send",
+          "lineNumber": 12
+        },
+        {
+          "caller": "deliver",
+          "callee": "new EmailChannel",
+          "lineNumber": 13
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.smtpHost",
+          "lineNumber": 14
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.smtpPort",
+          "lineNumber": 15
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.smtpUsername",
+          "lineNumber": 16
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.smtpPassword",
+          "lineNumber": 17
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.emailSender",
+          "lineNumber": 18
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.emailRecipient",
+          "lineNumber": 19
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.smtpSsl",
+          "lineNumber": 20
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.telegramEnabled",
+          "lineNumber": 24
+        },
+        {
+          "caller": "deliver",
+          "callee": "send",
+          "lineNumber": 25
+        },
+        {
+          "caller": "deliver",
+          "callee": "new TelegramChannel",
+          "lineNumber": 26
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.telegramToken",
+          "lineNumber": 26
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.telegramChatId",
+          "lineNumber": 26
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.trayEnabled",
+          "lineNumber": 30
+        },
+        {
+          "caller": "deliver",
+          "callee": "send",
+          "lineNumber": 30
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.journalEnabled",
+          "lineNumber": 31
+        },
+        {
+          "caller": "deliver",
+          "callee": "send",
+          "lineNumber": 32
+        },
+        {
+          "caller": "deliver",
+          "callee": "new FileJournalChannel",
+          "lineNumber": 32
+        },
+        {
+          "caller": "deliver",
+          "callee": "settings.journalPath",
+          "lineNumber": 32
+        },
+        {
+          "caller": "deliver",
+          "callee": "List.copyOf",
+          "lineNumber": 34
+        },
+        {
+          "caller": "send",
+          "callee": "channel.send",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "failures.add",
+          "lineNumber": 40
+        },
+        {
+          "caller": "send",
+          "callee": "new DeliveryFailure",
+          "lineNumber": 40
+        },
+        {
+          "caller": "send",
+          "callee": "channel.name",
+          "lineNumber": 40
+        },
+        {
+          "caller": "send",
+          "callee": "failures.add",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "new DeliveryFailure",
+          "lineNumber": 44
+        },
+        {
+          "caller": "send",
+          "callee": "channel.name",
+          "lineNumber": 45
+        },
+        {
+          "caller": "send",
+          "callee": "exception.getClass().getSimpleName",
+          "lineNumber": 45
+        },
+        {
+          "caller": "send",
+          "callee": "exception.getClass",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "defaults",
+          "startLine": 21,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "toString",
+          "startLine": 39,
+          "endLine": 60,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationSettings",
+          "startLine": 5,
+          "endLine": 61,
+          "methods": [
+            "defaults",
+            "toString"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "defaults",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "toString",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationSettings",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "defaults",
+          "callee": "new NotificationSettings",
+          "lineNumber": 22
+        },
+        {
+          "caller": "defaults",
+          "callee": "com.skilltrack.config.AppPaths.dataDirectory().resolve",
+          "lineNumber": 36
+        },
+        {
+          "caller": "defaults",
+          "callee": "com.skilltrack.config.AppPaths.dataDirectory",
+          "lineNumber": 36
+        },
+        {
+          "caller": "toString",
+          "callee": "smtpUsername.isBlank",
+          "lineNumber": 48
+        },
+        {
+          "caller": "toString",
+          "callee": "telegramToken.isBlank",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 144,
+      "functions": [
+        {
+          "name": "NotificationSettingsStore",
+          "startLine": 21,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "NotificationSettingsStore",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "directory"
+          ]
+        },
+        {
+          "name": "load",
+          "startLine": 29,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "save",
+          "startLine": 63,
+          "endLine": 102,
+          "params": [
+            "settings"
+          ]
+        },
+        {
+          "name": "encrypt",
+          "startLine": 104,
+          "endLine": 107,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "decrypt",
+          "startLine": 109,
+          "endLine": 116,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "loadOrCreateKey",
+          "startLine": 118,
+          "endLine": 139,
+          "params": []
+        },
+        {
+          "name": "setOwnerOnly",
+          "startLine": 141,
+          "endLine": 143,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "setOwnerOnlyDirectory",
+          "startLine": 145,
+          "endLine": 147,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "bool",
+          "startLine": 149,
+          "endLine": 151,
+          "params": [
+            "properties",
+            "key"
+          ]
+        },
+        {
+          "name": "integer",
+          "startLine": 153,
+          "endLine": 159,
+          "params": [
+            "properties",
+            "key",
+            "fallback"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationSettingsStore",
+          "startLine": 15,
+          "endLine": 160,
+          "methods": [
+            "NotificationSettingsStore",
+            "NotificationSettingsStore",
+            "load",
+            "save",
+            "encrypt",
+            "decrypt",
+            "loadOrCreateKey",
+            "setOwnerOnly",
+            "setOwnerOnlyDirectory",
+            "bool",
+            "integer"
+          ],
+          "properties": [
+            "SETTINGS_FILE",
+            "KEY_FILE",
+            "directory",
+            "cipher"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationSettingsStore",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationSettingsStore",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "load",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "save",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationSettingsStore",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "NotificationSettingsStore",
+          "callee": "AppPaths.dataDirectory().resolve",
+          "lineNumber": 22
+        },
+        {
+          "caller": "NotificationSettingsStore",
+          "callee": "AppPaths.dataDirectory",
+          "lineNumber": 22
+        },
+        {
+          "caller": "load",
+          "callee": "Files.createDirectories",
+          "lineNumber": 30
+        },
+        {
+          "caller": "load",
+          "callee": "setOwnerOnlyDirectory",
+          "lineNumber": 31
+        },
+        {
+          "caller": "load",
+          "callee": "new Properties",
+          "lineNumber": 32
+        },
+        {
+          "caller": "load",
+          "callee": "directory.resolve",
+          "lineNumber": 33
+        },
+        {
+          "caller": "load",
+          "callee": "Files.exists",
+          "lineNumber": 34
+        },
+        {
+          "caller": "load",
+          "callee": "setOwnerOnly",
+          "lineNumber": 35
+        },
+        {
+          "caller": "load",
+          "callee": "Files.newInputStream",
+          "lineNumber": 36
+        },
+        {
+          "caller": "load",
+          "callee": "properties.load",
+          "lineNumber": 37
+        },
+        {
+          "caller": "load",
+          "callee": "decrypt",
+          "lineNumber": 41
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 41
+        },
+        {
+          "caller": "load",
+          "callee": "decrypt",
+          "lineNumber": 42
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 42
+        },
+        {
+          "caller": "load",
+          "callee": "new NotificationSettings",
+          "lineNumber": 43
+        },
+        {
+          "caller": "load",
+          "callee": "bool",
+          "lineNumber": 44
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 45
+        },
+        {
+          "caller": "load",
+          "callee": "integer",
+          "lineNumber": 46
+        },
+        {
+          "caller": "load",
+          "callee": "decrypt",
+          "lineNumber": 47
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 47
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 50
+        },
+        {
+          "caller": "load",
+          "callee": "bool",
+          "lineNumber": 51
+        },
+        {
+          "caller": "load",
+          "callee": "bool",
+          "lineNumber": 52
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 54
+        },
+        {
+          "caller": "load",
+          "callee": "bool",
+          "lineNumber": 55
+        },
+        {
+          "caller": "load",
+          "callee": "bool",
+          "lineNumber": 56
+        },
+        {
+          "caller": "load",
+          "callee": "Path.of",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load",
+          "callee": "properties.getProperty",
+          "lineNumber": 58
+        },
+        {
+          "caller": "load",
+          "callee": "AppPaths.dataDirectory().resolve(\"logs/notifications.log\").toString",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load",
+          "callee": "AppPaths.dataDirectory().resolve",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load",
+          "callee": "AppPaths.dataDirectory",
+          "lineNumber": 60
+        },
+        {
+          "caller": "save",
+          "callee": "Files.createDirectories",
+          "lineNumber": 64
+        },
+        {
+          "caller": "save",
+          "callee": "setOwnerOnlyDirectory",
+          "lineNumber": 65
+        },
+        {
+          "caller": "save",
+          "callee": "new Properties",
+          "lineNumber": 66
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 67
+        },
+        {
+          "caller": "save",
+          "callee": "Boolean.toString",
+          "lineNumber": 67
+        },
+        {
+          "caller": "save",
+          "callee": "settings.emailEnabled",
+          "lineNumber": 67
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 68
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpHost().trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpHost",
+          "lineNumber": 68
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 69
+        },
+        {
+          "caller": "save",
+          "callee": "Integer.toString",
+          "lineNumber": 69
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpPort",
+          "lineNumber": 69
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 70
+        },
+        {
+          "caller": "save",
+          "callee": "encrypt",
+          "lineNumber": 70
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpUsername().trim",
+          "lineNumber": 70
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpUsername",
+          "lineNumber": 70
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 71
+        },
+        {
+          "caller": "save",
+          "callee": "encrypt",
+          "lineNumber": 71
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpPassword",
+          "lineNumber": 71
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 72
+        },
+        {
+          "caller": "save",
+          "callee": "settings.emailSender().trim",
+          "lineNumber": 72
+        },
+        {
+          "caller": "save",
+          "callee": "settings.emailSender",
+          "lineNumber": 72
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 73
+        },
+        {
+          "caller": "save",
+          "callee": "settings.emailRecipient().trim",
+          "lineNumber": 73
+        },
+        {
+          "caller": "save",
+          "callee": "settings.emailRecipient",
+          "lineNumber": 73
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 74
+        },
+        {
+          "caller": "save",
+          "callee": "Boolean.toString",
+          "lineNumber": 74
+        },
+        {
+          "caller": "save",
+          "callee": "settings.smtpSsl",
+          "lineNumber": 74
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 75
+        },
+        {
+          "caller": "save",
+          "callee": "Boolean.toString",
+          "lineNumber": 75
+        },
+        {
+          "caller": "save",
+          "callee": "settings.telegramEnabled",
+          "lineNumber": 75
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 76
+        },
+        {
+          "caller": "save",
+          "callee": "encrypt",
+          "lineNumber": 76
+        },
+        {
+          "caller": "save",
+          "callee": "settings.telegramToken",
+          "lineNumber": 76
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 77
+        },
+        {
+          "caller": "save",
+          "callee": "settings.telegramChatId().trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "save",
+          "callee": "settings.telegramChatId",
+          "lineNumber": 77
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 78
+        },
+        {
+          "caller": "save",
+          "callee": "Boolean.toString",
+          "lineNumber": 78
+        },
+        {
+          "caller": "save",
+          "callee": "settings.trayEnabled",
+          "lineNumber": 78
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 79
+        },
+        {
+          "caller": "save",
+          "callee": "Boolean.toString",
+          "lineNumber": 79
+        },
+        {
+          "caller": "save",
+          "callee": "settings.journalEnabled",
+          "lineNumber": 79
+        },
+        {
+          "caller": "save",
+          "callee": "properties.setProperty",
+          "lineNumber": 80
+        },
+        {
+          "caller": "save",
+          "callee": "settings.journalPath().toString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "save",
+          "callee": "settings.journalPath",
+          "lineNumber": 80
+        },
+        {
+          "caller": "save",
+          "callee": "directory.resolve",
+          "lineNumber": 82
+        },
+        {
+          "caller": "save",
+          "callee": "Files.createTempFile",
+          "lineNumber": 83
+        },
+        {
+          "caller": "save",
+          "callee": "Files.newOutputStream",
+          "lineNumber": 85
+        },
+        {
+          "caller": "save",
+          "callee": "properties.store",
+          "lineNumber": 86
+        },
+        {
+          "caller": "save",
+          "callee": "setOwnerOnly",
+          "lineNumber": 88
+        },
+        {
+          "caller": "save",
+          "callee": "Files.move",
+          "lineNumber": 90
+        },
+        {
+          "caller": "save",
+          "callee": "Files.move",
+          "lineNumber": 96
+        },
+        {
+          "caller": "save",
+          "callee": "setOwnerOnly",
+          "lineNumber": 98
+        },
+        {
+          "caller": "save",
+          "callee": "Files.deleteIfExists",
+          "lineNumber": 100
+        },
+        {
+          "caller": "encrypt",
+          "callee": "value.isEmpty",
+          "lineNumber": 105
+        },
+        {
+          "caller": "encrypt",
+          "callee": "cipher.encrypt",
+          "lineNumber": 106
+        },
+        {
+          "caller": "encrypt",
+          "callee": "loadOrCreateKey",
+          "lineNumber": 106
+        },
+        {
+          "caller": "decrypt",
+          "callee": "value.isEmpty",
+          "lineNumber": 110
+        },
+        {
+          "caller": "decrypt",
+          "callee": "directory.resolve",
+          "lineNumber": 111
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Files.isRegularFile",
+          "lineNumber": 112
+        },
+        {
+          "caller": "decrypt",
+          "callee": "new IOException",
+          "lineNumber": 113
+        },
+        {
+          "caller": "decrypt",
+          "callee": "cipher.decrypt",
+          "lineNumber": 115
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Files.readString(keyFile).trim",
+          "lineNumber": 115
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Files.readString",
+          "lineNumber": 115
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.createDirectories",
+          "lineNumber": 119
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "setOwnerOnlyDirectory",
+          "lineNumber": 120
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "directory.resolve",
+          "lineNumber": 121
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.exists",
+          "lineNumber": 122
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "setOwnerOnly",
+          "lineNumber": 123
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.readString(keyFile).trim",
+          "lineNumber": 124
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.readString",
+          "lineNumber": 124
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "new SecureRandom().nextBytes",
+          "lineNumber": 128
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "new SecureRandom",
+          "lineNumber": 128
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Base64.getEncoder().encodeToString",
+          "lineNumber": 129
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Base64.getEncoder",
+          "lineNumber": 129
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.createFile",
+          "lineNumber": 131
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "setOwnerOnly",
+          "lineNumber": 132
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.readString(keyFile).trim",
+          "lineNumber": 134
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.readString",
+          "lineNumber": 134
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "Files.writeString",
+          "lineNumber": 136
+        },
+        {
+          "caller": "loadOrCreateKey",
+          "callee": "setOwnerOnly",
+          "lineNumber": 137
+        },
+        {
+          "caller": "setOwnerOnly",
+          "callee": "PrivateFilePermissions.restrictFile",
+          "lineNumber": 142
+        },
+        {
+          "caller": "setOwnerOnlyDirectory",
+          "callee": "PrivateFilePermissions.restrictDirectory",
+          "lineNumber": 146
+        },
+        {
+          "caller": "bool",
+          "callee": "Boolean.parseBoolean",
+          "lineNumber": 150
+        },
+        {
+          "caller": "bool",
+          "callee": "properties.getProperty",
+          "lineNumber": 150
+        },
+        {
+          "caller": "integer",
+          "callee": "Integer.parseInt",
+          "lineNumber": 155
+        },
+        {
+          "caller": "integer",
+          "callee": "properties.getProperty",
+          "lineNumber": 155
+        },
+        {
+          "caller": "integer",
+          "callee": "Integer.toString",
+          "lineNumber": 155
+        },
+        {
+          "caller": "integer",
+          "callee": "new IOException",
+          "lineNumber": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 11,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 327,
+      "nonEmptyLines": 303,
+      "functions": [
+        {
+          "name": "NotificationSettingsPanel",
+          "startLine": 37,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "NotificationSettingsPanel",
+          "startLine": 41,
+          "endLine": 92,
+          "params": [
+            "settingsStore"
+          ]
+        },
+        {
+          "name": "buildEmailSection",
+          "startLine": 94,
+          "endLine": 104,
+          "params": []
+        },
+        {
+          "name": "buildTelegramSection",
+          "startLine": 106,
+          "endLine": 111,
+          "params": []
+        },
+        {
+          "name": "buildJournalSection",
+          "startLine": 113,
+          "endLine": 123,
+          "params": []
+        },
+        {
+          "name": "buildSimpleSection",
+          "startLine": 125,
+          "endLine": 135,
+          "params": [
+            "enabled"
+          ]
+        },
+        {
+          "name": "section",
+          "startLine": 137,
+          "endLine": 149,
+          "params": [
+            "heading",
+            "content"
+          ]
+        },
+        {
+          "name": "addRow",
+          "startLine": 151,
+          "endLine": 171,
+          "params": [
+            "panel",
+            "row",
+            "label",
+            "input"
+          ]
+        },
+        {
+          "name": "chooseJournalPath",
+          "startLine": 173,
+          "endLine": 180,
+          "params": []
+        },
+        {
+          "name": "loadSettings",
+          "startLine": 182,
+          "endLine": 205,
+          "params": []
+        },
+        {
+          "name": "currentSettings",
+          "startLine": 207,
+          "endLine": 223,
+          "params": []
+        },
+        {
+          "name": "saveSettings",
+          "startLine": 225,
+          "endLine": 233,
+          "params": []
+        },
+        {
+          "name": "saveAndTest",
+          "startLine": 235,
+          "endLine": 291,
+          "params": []
+        },
+        {
+          "name": "validateSettings",
+          "startLine": 293,
+          "endLine": 314,
+          "params": []
+        },
+        {
+          "name": "validEmail",
+          "startLine": 316,
+          "endLine": 318,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "showError",
+          "startLine": 320,
+          "endLine": 326,
+          "params": [
+            "message"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationSettingsPanel",
+          "startLine": 13,
+          "endLine": 327,
+          "methods": [
+            "NotificationSettingsPanel",
+            "NotificationSettingsPanel",
+            "buildEmailSection",
+            "buildTelegramSection",
+            "buildJournalSection",
+            "buildSimpleSection",
+            "section",
+            "addRow",
+            "chooseJournalPath",
+            "loadSettings",
+            "currentSettings",
+            "saveSettings",
+            "saveAndTest",
+            "validateSettings",
+            "validEmail",
+            "showError"
+          ],
+          "properties": [
+            "LOGGER",
+            "settingsStore",
+            "deliveryService",
+            "emailEnabled",
+            "smtpHost",
+            "smtpPort",
+            "smtpUsername",
+            "smtpPassword",
+            "emailSender",
+            "emailRecipient",
+            "smtpSsl",
+            "telegramEnabled",
+            "telegramToken",
+            "telegramChatId",
+            "trayEnabled",
+            "journalEnabled",
+            "journalPath",
+            "status",
+            "saveButton",
+            "testButton"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new NotificationSettingsStore",
+          "lineNumber": 38
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "setLayout",
+          "lineNumber": 43
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 43
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "setOpaque",
+          "lineNumber": 44
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "setBorder",
+          "lineNumber": 45
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 46
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 47
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 47
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 48
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 50
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 50
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "title.setFont",
+          "lineNumber": 51
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 51
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "title.getFont",
+          "lineNumber": 51
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 52
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "description.setForeground",
+          "lineNumber": 53
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 53
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 54
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "heading.setOpaque",
+          "lineNumber": 55
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "heading.setLayout",
+          "lineNumber": 56
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 56
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "heading.add",
+          "lineNumber": 57
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "heading.add",
+          "lineNumber": 58
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 58
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "heading.add",
+          "lineNumber": 59
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "add",
+          "lineNumber": 60
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 62
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.setOpaque",
+          "lineNumber": 63
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.setLayout",
+          "lineNumber": 64
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 64
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 65
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buildEmailSection",
+          "lineNumber": 65
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 66
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 66
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 67
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buildTelegramSection",
+          "lineNumber": 67
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 68
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 68
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 69
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buildSimpleSection",
+          "lineNumber": 69
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 70
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 70
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.add",
+          "lineNumber": 71
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buildJournalSection",
+          "lineNumber": 71
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "sections.setAlignmentX",
+          "lineNumber": 72
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "add",
+          "lineNumber": 73
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 75
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 75
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "footer.setOpaque",
+          "lineNumber": 76
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 77
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 77
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buttons.setOpaque",
+          "lineNumber": 78
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 79
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 80
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 81
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 82
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "saveButton.addActionListener",
+          "lineNumber": 83
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "saveSettings",
+          "lineNumber": 83
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "testButton.addActionListener",
+          "lineNumber": 84
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "saveAndTest",
+          "lineNumber": 84
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buttons.add",
+          "lineNumber": 85
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "buttons.add",
+          "lineNumber": 86
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "status.setForeground",
+          "lineNumber": 87
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 87
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "footer.add",
+          "lineNumber": 88
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "footer.add",
+          "lineNumber": 89
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "add",
+          "lineNumber": 90
+        },
+        {
+          "caller": "NotificationSettingsPanel",
+          "callee": "loadSettings",
+          "lineNumber": 91
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "new JPanel",
+          "lineNumber": 95
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "new GridBagLayout",
+          "lineNumber": 95
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 96
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 97
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 97
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 98
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 99
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 100
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 100
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 101
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "Messages.get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "addRow",
+          "lineNumber": 102
+        },
+        {
+          "caller": "buildEmailSection",
+          "callee": "section",
+          "lineNumber": 103
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "new JPanel",
+          "lineNumber": 107
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "new GridBagLayout",
+          "lineNumber": 107
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "addRow",
+          "lineNumber": 108
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "Messages.get",
+          "lineNumber": 108
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "addRow",
+          "lineNumber": 109
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "Messages.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "buildTelegramSection",
+          "callee": "section",
+          "lineNumber": 110
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "new JPanel",
+          "lineNumber": 114
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "new GridBagLayout",
+          "lineNumber": 114
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "new JPanel",
+          "lineNumber": 115
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "new BorderLayout",
+          "lineNumber": 115
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "pathSelector.setOpaque",
+          "lineNumber": 116
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "pathSelector.add",
+          "lineNumber": 117
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "new JButton",
+          "lineNumber": 118
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "Messages.get",
+          "lineNumber": 118
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "browse.addActionListener",
+          "lineNumber": 119
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "chooseJournalPath",
+          "lineNumber": 119
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "pathSelector.add",
+          "lineNumber": 120
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "addRow",
+          "lineNumber": 121
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "Messages.get",
+          "lineNumber": 121
+        },
+        {
+          "caller": "buildJournalSection",
+          "callee": "section",
+          "lineNumber": 122
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "enabled.setText",
+          "lineNumber": 126
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "Messages.get",
+          "lineNumber": 126
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "section",
+          "lineNumber": 127
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "new JPanel",
+          "lineNumber": 127
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "new JLabel",
+          "lineNumber": 128
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "Messages.get",
+          "lineNumber": 128
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "note.setForeground",
+          "lineNumber": 129
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "UIManager.getColor",
+          "lineNumber": 129
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "new JPanel",
+          "lineNumber": 130
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "new BorderLayout",
+          "lineNumber": 130
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "content.setOpaque",
+          "lineNumber": 131
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "content.add",
+          "lineNumber": 132
+        },
+        {
+          "caller": "buildSimpleSection",
+          "callee": "section.add",
+          "lineNumber": 133
+        },
+        {
+          "caller": "section",
+          "callee": "new JPanel",
+          "lineNumber": 138
+        },
+        {
+          "caller": "section",
+          "callee": "new BorderLayout",
+          "lineNumber": 138
+        },
+        {
+          "caller": "section",
+          "callee": "section.setOpaque",
+          "lineNumber": 139
+        },
+        {
+          "caller": "section",
+          "callee": "section.setBorder",
+          "lineNumber": 140
+        },
+        {
+          "caller": "section",
+          "callee": "BorderFactory.createCompoundBorder",
+          "lineNumber": 141
+        },
+        {
+          "caller": "section",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 142
+        },
+        {
+          "caller": "section",
+          "callee": "UIManager.getColor",
+          "lineNumber": 142
+        },
+        {
+          "caller": "section",
+          "callee": "BorderFactory.createEmptyBorder",
+          "lineNumber": 143
+        },
+        {
+          "caller": "section",
+          "callee": "heading.setOpaque",
+          "lineNumber": 144
+        },
+        {
+          "caller": "section",
+          "callee": "section.add",
+          "lineNumber": 145
+        },
+        {
+          "caller": "section",
+          "callee": "content.setOpaque",
+          "lineNumber": 146
+        },
+        {
+          "caller": "section",
+          "callee": "section.add",
+          "lineNumber": 147
+        },
+        {
+          "caller": "addRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 152
+        },
+        {
+          "caller": "addRow",
+          "callee": "new Insets",
+          "lineNumber": 156
+        },
+        {
+          "caller": "addRow",
+          "callee": "label.isBlank",
+          "lineNumber": 157
+        },
+        {
+          "caller": "addRow",
+          "callee": "new JLabel",
+          "lineNumber": 158
+        },
+        {
+          "caller": "addRow",
+          "callee": "fieldLabel.setLabelFor",
+          "lineNumber": 159
+        },
+        {
+          "caller": "addRow",
+          "callee": "panel.add",
+          "lineNumber": 160
+        },
+        {
+          "caller": "addRow",
+          "callee": "new GridBagConstraints",
+          "lineNumber": 163
+        },
+        {
+          "caller": "addRow",
+          "callee": "new Insets",
+          "lineNumber": 169
+        },
+        {
+          "caller": "addRow",
+          "callee": "panel.add",
+          "lineNumber": 170
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "new JFileChooser",
+          "lineNumber": 174
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.setDialogTitle",
+          "lineNumber": 175
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "Messages.get",
+          "lineNumber": 175
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.setSelectedFile",
+          "lineNumber": 176
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "Path.of(journalPath.getText()).toFile",
+          "lineNumber": 176
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "Path.of",
+          "lineNumber": 176
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "journalPath.getText",
+          "lineNumber": 176
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.showSaveDialog",
+          "lineNumber": 177
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "journalPath.setText",
+          "lineNumber": 178
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.getSelectedFile().toPath().toAbsolutePath().toString",
+          "lineNumber": 178
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.getSelectedFile().toPath().toAbsolutePath",
+          "lineNumber": 178
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.getSelectedFile().toPath",
+          "lineNumber": 178
+        },
+        {
+          "caller": "chooseJournalPath",
+          "callee": "chooser.getSelectedFile",
+          "lineNumber": 178
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settingsStore.load",
+          "lineNumber": 184
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "emailEnabled.setSelected",
+          "lineNumber": 185
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.emailEnabled",
+          "lineNumber": 185
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "smtpHost.setText",
+          "lineNumber": 186
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.smtpHost",
+          "lineNumber": 186
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "smtpPort.setValue",
+          "lineNumber": 187
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.smtpPort",
+          "lineNumber": 187
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "smtpUsername.setText",
+          "lineNumber": 188
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.smtpUsername",
+          "lineNumber": 188
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "smtpPassword.setText",
+          "lineNumber": 189
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.smtpPassword",
+          "lineNumber": 189
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "emailSender.setText",
+          "lineNumber": 190
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.emailSender",
+          "lineNumber": 190
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "emailRecipient.setText",
+          "lineNumber": 191
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.emailRecipient",
+          "lineNumber": 191
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "smtpSsl.setSelected",
+          "lineNumber": 192
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.smtpSsl",
+          "lineNumber": 192
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "telegramEnabled.setSelected",
+          "lineNumber": 193
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.telegramEnabled",
+          "lineNumber": 193
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "telegramToken.setText",
+          "lineNumber": 194
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.telegramToken",
+          "lineNumber": 194
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "telegramChatId.setText",
+          "lineNumber": 195
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.telegramChatId",
+          "lineNumber": 195
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "trayEnabled.setSelected",
+          "lineNumber": 196
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.trayEnabled",
+          "lineNumber": 196
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "journalEnabled.setSelected",
+          "lineNumber": 197
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.journalEnabled",
+          "lineNumber": 197
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "journalPath.setText",
+          "lineNumber": 198
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.journalPath().toString",
+          "lineNumber": 198
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "settings.journalPath",
+          "lineNumber": 198
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "LOGGER.error",
+          "lineNumber": 200
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "saveButton.setEnabled",
+          "lineNumber": 201
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "testButton.setEnabled",
+          "lineNumber": 202
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "status.setText",
+          "lineNumber": 203
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "Messages.format",
+          "lineNumber": 203
+        },
+        {
+          "caller": "loadSettings",
+          "callee": "exception.getMessage",
+          "lineNumber": 203
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "new NotificationSettings",
+          "lineNumber": 208
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "emailEnabled.isSelected",
+          "lineNumber": 209
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "smtpHost.getText",
+          "lineNumber": 210
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "smtpPort.getValue",
+          "lineNumber": 211
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "smtpUsername.getText",
+          "lineNumber": 212
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "new String",
+          "lineNumber": 213
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "smtpPassword.getPassword",
+          "lineNumber": 213
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "emailSender.getText",
+          "lineNumber": 214
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "emailRecipient.getText",
+          "lineNumber": 215
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "smtpSsl.isSelected",
+          "lineNumber": 216
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "telegramEnabled.isSelected",
+          "lineNumber": 217
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "new String",
+          "lineNumber": 218
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "telegramToken.getPassword",
+          "lineNumber": 218
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "telegramChatId.getText",
+          "lineNumber": 219
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "trayEnabled.isSelected",
+          "lineNumber": 220
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "journalEnabled.isSelected",
+          "lineNumber": 221
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "Path.of",
+          "lineNumber": 222
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "journalPath.getText().trim",
+          "lineNumber": 222
+        },
+        {
+          "caller": "currentSettings",
+          "callee": "journalPath.getText",
+          "lineNumber": 222
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "validateSettings",
+          "lineNumber": 227
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "settingsStore.save",
+          "lineNumber": 228
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "currentSettings",
+          "lineNumber": 228
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "status.setText",
+          "lineNumber": 229
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "Messages.get",
+          "lineNumber": 229
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "showError",
+          "lineNumber": 231
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "exception.getMessage",
+          "lineNumber": 231
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "validateSettings",
+          "lineNumber": 238
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "currentSettings",
+          "lineNumber": 239
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "settingsStore.save",
+          "lineNumber": 240
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "showError",
+          "lineNumber": 242
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "exception.getMessage",
+          "lineNumber": 242
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "saveButton.setEnabled",
+          "lineNumber": 246
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "testButton.setEnabled",
+          "lineNumber": 247
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "settings.emailEnabled",
+          "lineNumber": 248
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "settings.telegramEnabled",
+          "lineNumber": 249
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "settings.trayEnabled",
+          "lineNumber": 250
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "settings.journalEnabled",
+          "lineNumber": 251
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "saveButton.setEnabled",
+          "lineNumber": 252
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "testButton.setEnabled",
+          "lineNumber": 253
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "status.setText",
+          "lineNumber": 254
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "Messages.get",
+          "lineNumber": 254
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "status.setText",
+          "lineNumber": 257
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "Messages.get",
+          "lineNumber": 257
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "new SwingWorker<>",
+          "lineNumber": 259
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "deliveryService.deliver",
+          "lineNumber": 262
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "Messages.get",
+          "lineNumber": 263
+        },
+        {
+          "caller": "done",
+          "callee": "saveButton.setEnabled",
+          "lineNumber": 268
+        },
+        {
+          "caller": "done",
+          "callee": "testButton.setEnabled",
+          "lineNumber": 269
+        },
+        {
+          "caller": "done",
+          "callee": "get",
+          "lineNumber": 271
+        },
+        {
+          "caller": "done",
+          "callee": "failures.isEmpty",
+          "lineNumber": 272
+        },
+        {
+          "caller": "done",
+          "callee": "status.setText",
+          "lineNumber": 273
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 273
+        },
+        {
+          "caller": "done",
+          "callee": "status.setText",
+          "lineNumber": 275
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 275
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 276
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.format",
+          "lineNumber": 277
+        },
+        {
+          "caller": "done",
+          "callee": "failures.stream()\r\n                            .map(failure -> failure.channel() + \" : \" + failure.message()).collect",
+          "lineNumber": 279
+        },
+        {
+          "caller": "done",
+          "callee": "failures.stream().map",
+          "lineNumber": 279
+        },
+        {
+          "caller": "done",
+          "callee": "failures.stream",
+          "lineNumber": 279
+        },
+        {
+          "caller": "done",
+          "callee": "failure.channel",
+          "lineNumber": 280
+        },
+        {
+          "caller": "done",
+          "callee": "failure.message",
+          "lineNumber": 280
+        },
+        {
+          "caller": "done",
+          "callee": "java.util.stream.Collectors.joining",
+          "lineNumber": 281
+        },
+        {
+          "caller": "done",
+          "callee": "status.setText",
+          "lineNumber": 284
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 284
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 285
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.format",
+          "lineNumber": 286
+        },
+        {
+          "caller": "done",
+          "callee": "exception.getMessage",
+          "lineNumber": 286
+        },
+        {
+          "caller": "saveAndTest",
+          "callee": "worker.execute",
+          "lineNumber": 290
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "journalPath.getText().isBlank",
+          "lineNumber": 294
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "journalPath.getText",
+          "lineNumber": 294
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 295
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "Messages.get",
+          "lineNumber": 295
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailEnabled.isSelected",
+          "lineNumber": 297
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "smtpHost.getText().isBlank",
+          "lineNumber": 298
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "smtpHost.getText",
+          "lineNumber": 298
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailSender.getText().isBlank",
+          "lineNumber": 299
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailSender.getText",
+          "lineNumber": 299
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailRecipient.getText().isBlank",
+          "lineNumber": 300
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailRecipient.getText",
+          "lineNumber": 300
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 301
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "Messages.get",
+          "lineNumber": 301
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "validEmail",
+          "lineNumber": 303
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailSender.getText",
+          "lineNumber": 303
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "validEmail",
+          "lineNumber": 303
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "emailRecipient.getText",
+          "lineNumber": 303
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 304
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "Messages.get",
+          "lineNumber": 304
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "smtpUsername.getText().isBlank",
+          "lineNumber": 306
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "smtpUsername.getText",
+          "lineNumber": 306
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "smtpPassword.getPassword",
+          "lineNumber": 306
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 307
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "Messages.get",
+          "lineNumber": 307
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "telegramEnabled.isSelected",
+          "lineNumber": 310
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "telegramToken.getPassword",
+          "lineNumber": 311
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "telegramChatId.getText().isBlank",
+          "lineNumber": 311
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "telegramChatId.getText",
+          "lineNumber": 311
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "new IllegalArgumentException",
+          "lineNumber": 312
+        },
+        {
+          "caller": "validateSettings",
+          "callee": "Messages.get",
+          "lineNumber": 312
+        },
+        {
+          "caller": "validEmail",
+          "callee": "value.matches",
+          "lineNumber": 317
+        },
+        {
+          "caller": "showError",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 321
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.get",
+          "lineNumber": 324
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 16,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 279,
+      "nonEmptyLines": 253,
+      "functions": [
+        {
+          "name": "NotificationsPanel",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "controller",
+            "utilisateurService"
+          ]
+        },
+        {
+          "name": "NotificationsPanel",
+          "startLine": 34,
+          "endLine": 94,
+          "params": [
+            "controller",
+            "utilisateurService",
+            "loadOnCreate"
+          ]
+        },
+        {
+          "name": "loadIfNeeded",
+          "startLine": 96,
+          "endLine": 100,
+          "params": []
+        },
+        {
+          "name": "refresh",
+          "startLine": 102,
+          "endLine": 141,
+          "params": []
+        },
+        {
+          "name": "showDeliveryFailures",
+          "startLine": 143,
+          "endLine": 153,
+          "params": [
+            "failures"
+          ]
+        },
+        {
+          "name": "markSelectedRead",
+          "startLine": 155,
+          "endLine": 164,
+          "params": []
+        },
+        {
+          "name": "markAllRead",
+          "startLine": 166,
+          "endLine": 173,
+          "params": []
+        },
+        {
+          "name": "deleteSelected",
+          "startLine": 175,
+          "endLine": 192,
+          "params": []
+        },
+        {
+          "name": "selectedNotification",
+          "startLine": 194,
+          "endLine": 205,
+          "params": []
+        },
+        {
+          "name": "activeUserId",
+          "startLine": 207,
+          "endLine": 212,
+          "params": []
+        },
+        {
+          "name": "rootCause",
+          "startLine": 214,
+          "endLine": 218,
+          "params": [
+            "exception"
+          ]
+        },
+        {
+          "name": "showError",
+          "startLine": 220,
+          "endLine": 226,
+          "params": [
+            "title",
+            "exception"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationsPanel",
+          "startLine": 15,
+          "endLine": 279,
+          "methods": [
+            "NotificationsPanel",
+            "NotificationsPanel",
+            "loadIfNeeded",
+            "refresh",
+            "showDeliveryFailures",
+            "markSelectedRead",
+            "markAllRead",
+            "deleteSelected",
+            "selectedNotification",
+            "activeUserId",
+            "rootCause",
+            "showError"
+          ],
+          "properties": [
+            "controller",
+            "utilisateurService",
+            "tableModel",
+            "table",
+            "sorter",
+            "center",
+            "emptyState",
+            "notificationSettingsStore",
+            "notificationDeliveryService",
+            "initialLoadPending"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsPanel",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "NotificationsPanel",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "NotificationsPanel",
+          "callee": "setLayout",
+          "lineNumber": 39
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 39
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "setOpaque",
+          "lineNumber": 40
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 42
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new BorderLayout",
+          "lineNumber": 42
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "header.setOpaque",
+          "lineNumber": 43
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 44
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "headings.setOpaque",
+          "lineNumber": 45
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "headings.setLayout",
+          "lineNumber": 46
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new BoxLayout",
+          "lineNumber": 46
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 47
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "title.setFont",
+          "lineNumber": 48
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "title.getFont().deriveFont",
+          "lineNumber": 48
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "title.getFont",
+          "lineNumber": 48
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JLabel",
+          "lineNumber": 49
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "subtitle.setForeground",
+          "lineNumber": 50
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 50
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "headings.add",
+          "lineNumber": 51
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "headings.add",
+          "lineNumber": 52
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Box.createVerticalStrut",
+          "lineNumber": 52
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "headings.add",
+          "lineNumber": 53
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JButton",
+          "lineNumber": 54
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 54
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 55
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refresh.setMargin",
+          "lineNumber": 56
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new Insets",
+          "lineNumber": 56
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refresh.addActionListener",
+          "lineNumber": 57
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refresh",
+          "lineNumber": 57
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "header.add",
+          "lineNumber": 58
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 59
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 59
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refreshAction.setOpaque",
+          "lineNumber": 60
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refreshAction.add",
+          "lineNumber": 61
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "header.add",
+          "lineNumber": 62
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "add",
+          "lineNumber": 63
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.setRowHeight",
+          "lineNumber": 65
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.setSelectionMode",
+          "lineNumber": 66
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.getTableHeader().setReorderingAllowed",
+          "lineNumber": 67
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.getTableHeader",
+          "lineNumber": 67
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.setAutoCreateRowSorter",
+          "lineNumber": 68
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.setRowSorter",
+          "lineNumber": 69
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.getAccessibleContext().setAccessibleName",
+          "lineNumber": 70
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "table.getAccessibleContext",
+          "lineNumber": 70
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 70
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JScrollPane",
+          "lineNumber": 71
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "scroll.setBorder",
+          "lineNumber": 72
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "BorderFactory.createLineBorder",
+          "lineNumber": 72
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 72
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "emptyState.setForeground",
+          "lineNumber": 73
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UIManager.getColor",
+          "lineNumber": 73
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "center.add",
+          "lineNumber": 74
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "center.add",
+          "lineNumber": 75
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "add",
+          "lineNumber": 76
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JPanel",
+          "lineNumber": 78
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new FlowLayout",
+          "lineNumber": 78
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "actions.setOpaque",
+          "lineNumber": 79
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JButton",
+          "lineNumber": 80
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 80
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 81
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 81
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "markRead.addActionListener",
+          "lineNumber": 82
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "markSelectedRead",
+          "lineNumber": 82
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JButton",
+          "lineNumber": 83
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 83
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 84
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "markAll.addActionListener",
+          "lineNumber": 85
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "markAllRead",
+          "lineNumber": 85
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "new JButton",
+          "lineNumber": 86
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 86
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "UiComponents.withIcon",
+          "lineNumber": 87
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "Messages.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "delete.addActionListener",
+          "lineNumber": 88
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "deleteSelected",
+          "lineNumber": 88
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "actions.add",
+          "lineNumber": 89
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "actions.add",
+          "lineNumber": 90
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "actions.add",
+          "lineNumber": 91
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "add",
+          "lineNumber": 92
+        },
+        {
+          "caller": "NotificationsPanel",
+          "callee": "refresh",
+          "lineNumber": 93
+        },
+        {
+          "caller": "loadIfNeeded",
+          "callee": "refresh",
+          "lineNumber": 99
+        },
+        {
+          "caller": "refresh",
+          "callee": "setCursor",
+          "lineNumber": 103
+        },
+        {
+          "caller": "refresh",
+          "callee": "Cursor.getPredefinedCursor",
+          "lineNumber": 103
+        },
+        {
+          "caller": "refresh",
+          "callee": "new SwingWorker<>",
+          "lineNumber": 105
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "activeUserId",
+          "lineNumber": 108
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new java.util.ArrayList<>",
+          "lineNumber": 110
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService().createDueObjectiveNotifications",
+          "lineNumber": 111
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService",
+          "lineNumber": 111
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "created.addAll",
+          "lineNumber": 112
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService().createWeeklyRecap",
+          "lineNumber": 112
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService",
+          "lineNumber": 112
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new java.util.ArrayList<>",
+          "lineNumber": 114
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "created.isEmpty",
+          "lineNumber": 115
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "notificationSettingsStore.load",
+          "lineNumber": 116
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "failures.addAll",
+          "lineNumber": 118
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "notificationDeliveryService.deliver",
+          "lineNumber": 119
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "notification.message",
+          "lineNumber": 119
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "new RefreshResult",
+          "lineNumber": 122
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService().findAll",
+          "lineNumber": 122
+        },
+        {
+          "caller": "doInBackground",
+          "callee": "controller.notificationService",
+          "lineNumber": 122
+        },
+        {
+          "caller": "done",
+          "callee": "setCursor",
+          "lineNumber": 127
+        },
+        {
+          "caller": "done",
+          "callee": "Cursor.getDefaultCursor",
+          "lineNumber": 127
+        },
+        {
+          "caller": "done",
+          "callee": "get",
+          "lineNumber": 129
+        },
+        {
+          "caller": "done",
+          "callee": "result.notifications",
+          "lineNumber": 130
+        },
+        {
+          "caller": "done",
+          "callee": "tableModel.setValues",
+          "lineNumber": 131
+        },
+        {
+          "caller": "done",
+          "callee": "((CardLayout) center.getLayout()).show",
+          "lineNumber": 132
+        },
+        {
+          "caller": "done",
+          "callee": "center.getLayout",
+          "lineNumber": 132
+        },
+        {
+          "caller": "done",
+          "callee": "notifications.isEmpty",
+          "lineNumber": 133
+        },
+        {
+          "caller": "done",
+          "callee": "result.failures().isEmpty",
+          "lineNumber": 134
+        },
+        {
+          "caller": "done",
+          "callee": "result.failures",
+          "lineNumber": 134
+        },
+        {
+          "caller": "done",
+          "callee": "showDeliveryFailures",
+          "lineNumber": 134
+        },
+        {
+          "caller": "done",
+          "callee": "result.failures",
+          "lineNumber": 134
+        },
+        {
+          "caller": "done",
+          "callee": "showError",
+          "lineNumber": 136
+        },
+        {
+          "caller": "done",
+          "callee": "Messages.get",
+          "lineNumber": 136
+        },
+        {
+          "caller": "done",
+          "callee": "rootCause",
+          "lineNumber": 136
+        },
+        {
+          "caller": "refresh",
+          "callee": "worker.execute",
+          "lineNumber": 140
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "failures.stream()\r\n            .map(failure -> failure.channel() + \" : \" + failure.message()).collect",
+          "lineNumber": 145
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "failures.stream().map",
+          "lineNumber": 145
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "failures.stream",
+          "lineNumber": 145
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "failure.channel",
+          "lineNumber": 146
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "failure.message",
+          "lineNumber": 146
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "java.util.stream.Collectors.joining",
+          "lineNumber": 147
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 148
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "Messages.format",
+          "lineNumber": 150
+        },
+        {
+          "caller": "showDeliveryFailures",
+          "callee": "Messages.get",
+          "lineNumber": 151
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "selectedNotification",
+          "lineNumber": 156
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "controller.notificationService().markRead",
+          "lineNumber": 159
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "controller.notificationService",
+          "lineNumber": 159
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "activeUserId",
+          "lineNumber": 159
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "selected.id",
+          "lineNumber": 159
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "refresh",
+          "lineNumber": 160
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "showError",
+          "lineNumber": 162
+        },
+        {
+          "caller": "markSelectedRead",
+          "callee": "Messages.get",
+          "lineNumber": 162
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "controller.notificationService().markAllRead",
+          "lineNumber": 168
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "controller.notificationService",
+          "lineNumber": 168
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "activeUserId",
+          "lineNumber": 168
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "refresh",
+          "lineNumber": 169
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "showError",
+          "lineNumber": 171
+        },
+        {
+          "caller": "markAllRead",
+          "callee": "Messages.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selectedNotification",
+          "lineNumber": 176
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "JOptionPane.showConfirmDialog",
+          "lineNumber": 178
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 180
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 181
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.notificationService().delete",
+          "lineNumber": 186
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "controller.notificationService",
+          "lineNumber": 186
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "activeUserId",
+          "lineNumber": 186
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "selected.id",
+          "lineNumber": 186
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "new IllegalStateException",
+          "lineNumber": 187
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 187
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "refresh",
+          "lineNumber": 188
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "showError",
+          "lineNumber": 190
+        },
+        {
+          "caller": "deleteSelected",
+          "callee": "Messages.get",
+          "lineNumber": 190
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "table.getSelectedRow",
+          "lineNumber": 195
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 197
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "Messages.get",
+          "lineNumber": 199
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "Messages.get",
+          "lineNumber": 200
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "tableModel.valueAt",
+          "lineNumber": 204
+        },
+        {
+          "caller": "selectedNotification",
+          "callee": "table.convertRowIndexToModel",
+          "lineNumber": 204
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService\r\n        .findActive()\r\n        .orElseThrow(() -> new IllegalStateException(Messages.get(\"common.profile.missing\"))).id",
+          "lineNumber": 208
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService\r\n        .findActive().orElseThrow",
+          "lineNumber": 208
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "utilisateurService.findActive",
+          "lineNumber": 208
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "new IllegalStateException",
+          "lineNumber": 210
+        },
+        {
+          "caller": "activeUserId",
+          "callee": "Messages.get",
+          "lineNumber": 210
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 216
+        },
+        {
+          "caller": "rootCause",
+          "callee": "current.getCause",
+          "lineNumber": 216
+        },
+        {
+          "caller": "showError",
+          "callee": "JOptionPane.showMessageDialog",
+          "lineNumber": 221
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.format",
+          "lineNumber": 223
+        },
+        {
+          "caller": "showError",
+          "callee": "exception.getMessage",
+          "lineNumber": 223
+        },
+        {
+          "caller": "showError",
+          "callee": "Messages.get",
+          "lineNumber": 224
+        },
+        {
+          "caller": "setValues",
+          "callee": "List.copyOf",
+          "lineNumber": 238
+        },
+        {
+          "caller": "setValues",
+          "callee": "fireTableDataChanged",
+          "lineNumber": 239
+        },
+        {
+          "caller": "valueAt",
+          "callee": "values.get",
+          "lineNumber": 243
+        },
+        {
+          "caller": "getRowCount",
+          "callee": "values.size",
+          "lineNumber": 248
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "values.get",
+          "lineNumber": 263
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.lu",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.get",
+          "lineNumber": 267
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "Messages.get",
+          "lineNumber": 268
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.message",
+          "lineNumber": 269
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.dateCreation().format",
+          "lineNumber": 270
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.dateCreation",
+          "lineNumber": 270
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "DateTimeFormatter.ofPattern",
+          "lineNumber": 270
+        },
+        {
+          "caller": "getValueAt",
+          "callee": "value.canal",
+          "lineNumber": 271
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 12,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "encrypt",
+          "startLine": 22,
+          "endLine": 36,
+          "params": [
+            "password",
+            "plaintext"
+          ]
+        },
+        {
+          "name": "decrypt",
+          "startLine": 38,
+          "endLine": 55,
+          "params": [
+            "password",
+            "encoded"
+          ]
+        },
+        {
+          "name": "derive",
+          "startLine": 57,
+          "endLine": 63,
+          "params": [
+            "password",
+            "salt"
+          ]
+        },
+        {
+          "name": "randomBytes",
+          "startLine": 65,
+          "endLine": 69,
+          "params": [
+            "length"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SecretCipher",
+          "startLine": 14,
+          "endLine": 70,
+          "methods": [
+            "encrypt",
+            "decrypt",
+            "derive",
+            "randomBytes"
+          ],
+          "properties": [
+            "ITERATIONS",
+            "KEY_LENGTH",
+            "GCM_TAG_BITS",
+            "IV_LENGTH",
+            "SALT_LENGTH",
+            "random"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "encrypt",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "decrypt",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "SecretCipher",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "encrypt",
+          "callee": "randomBytes",
+          "lineNumber": 24
+        },
+        {
+          "caller": "encrypt",
+          "callee": "randomBytes",
+          "lineNumber": 25
+        },
+        {
+          "caller": "encrypt",
+          "callee": "derive",
+          "lineNumber": 26
+        },
+        {
+          "caller": "encrypt",
+          "callee": "Cipher.getInstance",
+          "lineNumber": 27
+        },
+        {
+          "caller": "encrypt",
+          "callee": "cipher.init",
+          "lineNumber": 28
+        },
+        {
+          "caller": "encrypt",
+          "callee": "new GCMParameterSpec",
+          "lineNumber": 28
+        },
+        {
+          "caller": "encrypt",
+          "callee": "cipher.doFinal",
+          "lineNumber": 29
+        },
+        {
+          "caller": "encrypt",
+          "callee": "plaintext.getBytes",
+          "lineNumber": 29
+        },
+        {
+          "caller": "encrypt",
+          "callee": "ByteBuffer.allocate",
+          "lineNumber": 30
+        },
+        {
+          "caller": "encrypt",
+          "callee": "buffer.put(salt).put(iv).put",
+          "lineNumber": 31
+        },
+        {
+          "caller": "encrypt",
+          "callee": "buffer.put(salt).put",
+          "lineNumber": 31
+        },
+        {
+          "caller": "encrypt",
+          "callee": "buffer.put",
+          "lineNumber": 31
+        },
+        {
+          "caller": "encrypt",
+          "callee": "Base64.getEncoder().encodeToString",
+          "lineNumber": 32
+        },
+        {
+          "caller": "encrypt",
+          "callee": "Base64.getEncoder",
+          "lineNumber": 32
+        },
+        {
+          "caller": "encrypt",
+          "callee": "buffer.array",
+          "lineNumber": 32
+        },
+        {
+          "caller": "encrypt",
+          "callee": "new IllegalStateException",
+          "lineNumber": 34
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Base64.getDecoder().decode",
+          "lineNumber": 40
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Base64.getDecoder",
+          "lineNumber": 40
+        },
+        {
+          "caller": "decrypt",
+          "callee": "ByteBuffer.wrap",
+          "lineNumber": 43
+        },
+        {
+          "caller": "decrypt",
+          "callee": "buffer.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "decrypt",
+          "callee": "buffer.get",
+          "lineNumber": 45
+        },
+        {
+          "caller": "decrypt",
+          "callee": "buffer.remaining",
+          "lineNumber": 46
+        },
+        {
+          "caller": "decrypt",
+          "callee": "buffer.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "decrypt",
+          "callee": "derive",
+          "lineNumber": 48
+        },
+        {
+          "caller": "decrypt",
+          "callee": "Cipher.getInstance",
+          "lineNumber": 49
+        },
+        {
+          "caller": "decrypt",
+          "callee": "cipher.init",
+          "lineNumber": 50
+        },
+        {
+          "caller": "decrypt",
+          "callee": "new GCMParameterSpec",
+          "lineNumber": 50
+        },
+        {
+          "caller": "decrypt",
+          "callee": "new String",
+          "lineNumber": 51
+        },
+        {
+          "caller": "decrypt",
+          "callee": "cipher.doFinal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "decrypt",
+          "callee": "new IllegalStateException",
+          "lineNumber": 53
+        },
+        {
+          "caller": "derive",
+          "callee": "new PBEKeySpec",
+          "lineNumber": 58
+        },
+        {
+          "caller": "derive",
+          "callee": "password.toCharArray",
+          "lineNumber": 58
+        },
+        {
+          "caller": "derive",
+          "callee": "SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret(spec).getEncoded",
+          "lineNumber": 60
+        },
+        {
+          "caller": "derive",
+          "callee": "SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret",
+          "lineNumber": 60
+        },
+        {
+          "caller": "derive",
+          "callee": "SecretKeyFactory.getInstance",
+          "lineNumber": 60
+        },
+        {
+          "caller": "derive",
+          "callee": "spec.clearPassword",
+          "lineNumber": 61
+        },
+        {
+          "caller": "derive",
+          "callee": "new SecretKeySpec",
+          "lineNumber": 62
+        },
+        {
+          "caller": "randomBytes",
+          "callee": "random.nextBytes",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    }
+  ]
+}

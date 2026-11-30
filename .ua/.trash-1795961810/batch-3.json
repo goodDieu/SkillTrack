@@ -1,0 +1,1481 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "type": "file",
+      "name": "CompetenceDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "summary": "DAO interface defining CRUD persistence operations for tracked user skills (Competence records).",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "competence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/CompetenceDao.java:CompetenceDao",
+      "type": "class",
+      "name": "CompetenceDao",
+      "filePath": "src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "lineRange": [
+        7,
+        17
+      ],
+      "summary": "CompetenceDao (5 methods, 11 lines): DAO interface defining CRUD persistence operations for tracked user skills (Competence records).",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "competence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "type": "file",
+      "name": "UtilisateurDao.java",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "summary": "DAO interface defining retrieval and upsert persistence for the single local user profile.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/dao/UtilisateurDao.java:UtilisateurDao",
+      "type": "class",
+      "name": "UtilisateurDao",
+      "filePath": "src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "lineRange": [
+        7,
+        11
+      ],
+      "summary": "UtilisateurDao (2 methods, 5 lines): DAO interface defining retrieval and upsert persistence for the single local user profile.",
+      "tags": [
+        "dao",
+        "interface",
+        "persistence",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "file",
+      "name": "Competence.java",
+      "filePath": "src/main/java/com/skilltrack/model/Competence.java",
+      "summary": "Immutable domain record modeling a tracked skill with current level, target level, category, and non-blank name invariant.",
+      "tags": [
+        "data-model",
+        "record",
+        "competence",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Competence.java:Competence",
+      "type": "class",
+      "name": "Competence",
+      "filePath": "src/main/java/com/skilltrack/model/Competence.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "Competence (0 methods, 5 lines): Immutable domain record modeling a tracked skill with current level, target level, category, and non-blank name invariant.",
+      "tags": [
+        "data-model",
+        "record",
+        "competence",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "file",
+      "name": "Utilisateur.java",
+      "filePath": "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "summary": "Immutable domain record representing the local user profile, career objective, creation timestamp, and JSON preferences.",
+      "tags": [
+        "data-model",
+        "record",
+        "profile",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/model/Utilisateur.java:Utilisateur",
+      "type": "class",
+      "name": "Utilisateur",
+      "filePath": "src/main/java/com/skilltrack/model/Utilisateur.java",
+      "lineRange": [
+        5,
+        11
+      ],
+      "summary": "Utilisateur (0 methods, 7 lines): Immutable domain record representing the local user profile, career objective, creation timestamp, and JSON preferences.",
+      "tags": [
+        "data-model",
+        "record",
+        "profile",
+        "domain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "type": "file",
+      "name": "CompetenceService.java",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "summary": "Service enforcing skill name length and 1-to-5 level bounds, normalizing whitespace, and delegating CRUD persistence to CompetenceDao.",
+      "tags": [
+        "service",
+        "validation",
+        "competence",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "class",
+      "name": "CompetenceService",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        9,
+        58
+      ],
+      "summary": "CompetenceService (8 methods, 50 lines): Service enforcing skill name length and 1-to-5 level bounds, normalizing whitespace, and delegating CRUD persistence to CompetenceDao.",
+      "tags": [
+        "service",
+        "validation",
+        "competence",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "function",
+      "name": "CompetenceService",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        12,
+        14
+      ],
+      "summary": "Method CompetenceService(dao) in CompetenceService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        16,
+        19
+      ],
+      "summary": "Method create(competence) in CompetenceService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findAll",
+      "type": "function",
+      "name": "findAll",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        21,
+        23
+      ],
+      "summary": "Method findAll() in CompetenceService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findById",
+      "type": "function",
+      "name": "findById",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        25,
+        27
+      ],
+      "summary": "Method findById(id) in CompetenceService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:update",
+      "type": "function",
+      "name": "update",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        29,
+        32
+      ],
+      "summary": "Method update(competence) in CompetenceService (4 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        34,
+        36
+      ],
+      "summary": "Method delete(id) in CompetenceService (3 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/CompetenceService.java:validate",
+      "type": "function",
+      "name": "validate",
+      "filePath": "src/main/java/com/skilltrack/service/CompetenceService.java",
+      "lineRange": [
+        38,
+        48
+      ],
+      "summary": "Method validate(competence) in CompetenceService (11 lines).",
+      "tags": [
+        "service",
+        "validation",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "file",
+      "name": "UtilisateurService.java",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "summary": "Service encapsulating onboarding detection, profile input validation, and upsert persistence while preserving existing profile metadata.",
+      "tags": [
+        "service",
+        "profile",
+        "validation",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "class",
+      "name": "UtilisateurService",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "lineRange": [
+        10,
+        55
+      ],
+      "summary": "UtilisateurService (4 methods, 46 lines): Service encapsulating onboarding detection, profile input validation, and upsert persistence while preserving existing profile metadata.",
+      "tags": [
+        "service",
+        "profile",
+        "validation",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "function",
+      "name": "UtilisateurService",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "lineRange": [
+        15,
+        17
+      ],
+      "summary": "Method UtilisateurService(dao) in UtilisateurService (3 lines).",
+      "tags": [
+        "service",
+        "profile",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:findActive",
+      "type": "function",
+      "name": "findActive",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "lineRange": [
+        19,
+        21
+      ],
+      "summary": "Method findActive() in UtilisateurService (3 lines).",
+      "tags": [
+        "service",
+        "profile",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:requiresOnboarding",
+      "type": "function",
+      "name": "requiresOnboarding",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "lineRange": [
+        23,
+        28
+      ],
+      "summary": "Method requiresOnboarding() in UtilisateurService (6 lines).",
+      "tags": [
+        "service",
+        "profile",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "lineRange": [
+        30,
+        54
+      ],
+      "summary": "Method save(nom, email, objectifCarriere) in UtilisateurService (25 lines).",
+      "tags": [
+        "service",
+        "profile",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "type": "file",
+      "name": "CareerPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "summary": "Swing panel displaying the user career goal card alongside a sortable skills table with modal dialogs for skill CRUD.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "career",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "class",
+      "name": "CareerPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        12,
+        295
+      ],
+      "summary": "CareerPanel (10 methods, 284 lines): Swing panel displaying the user career goal card alongside a sortable skills table with modal dialogs for skill CRUD.",
+      "tags": [
+        "ui",
+        "swing",
+        "component",
+        "career"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "function",
+      "name": "CareerPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        20,
+        113
+      ],
+      "summary": "Method CareerPanel(controller, utilisateurService, editProfile) in CareerPanel (94 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:loadCareerGoal",
+      "type": "function",
+      "name": "loadCareerGoal",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        115,
+        126
+      ],
+      "summary": "Method loadCareerGoal() in CareerPanel (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:refreshSkills",
+      "type": "function",
+      "name": "refreshSkills",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        128,
+        146
+      ],
+      "summary": "Method refreshSkills() in CareerPanel (19 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:editCompetence",
+      "type": "function",
+      "name": "editCompetence",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        153,
+        187
+      ],
+      "summary": "Method editCompetence(existing) in CareerPanel (35 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:deleteSelected",
+      "type": "function",
+      "name": "deleteSelected",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        189,
+        206
+      ],
+      "summary": "Method deleteSelected() in CareerPanel (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:selectedCompetence",
+      "type": "function",
+      "name": "selectedCompetence",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        208,
+        219
+      ],
+      "summary": "Method selectedCompetence() in CareerPanel (12 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:addFormRow",
+      "type": "function",
+      "name": "addFormRow",
+      "filePath": "src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "lineRange": [
+        221,
+        235
+      ],
+      "summary": "Method addFormRow(form, row, label, field) in CareerPanel (15 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "type": "file",
+      "name": "DashboardPanel.java",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "summary": "Swing overview dashboard computing challenge KPI cards, displaying recent challenges, and rendering a 7-day JFreeChart resolution line chart.",
+      "tags": [
+        "ui",
+        "swing",
+        "dashboard",
+        "charts",
+        "metrics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "class",
+      "name": "DashboardPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        22,
+        303
+      ],
+      "summary": "DashboardPanel (7 methods, 282 lines): Swing overview dashboard computing challenge KPI cards, displaying recent challenges, and rendering a 7-day JFreeChart resolution line chart.",
+      "tags": [
+        "ui",
+        "swing",
+        "dashboard",
+        "charts"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "function",
+      "name": "DashboardPanel",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        30,
+        113
+      ],
+      "summary": "Method DashboardPanel(controller, utilisateurService) in DashboardPanel (84 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:refreshThemeColors",
+      "type": "function",
+      "name": "refreshThemeColors",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        124,
+        150
+      ],
+      "summary": "Method refreshThemeColors() in DashboardPanel (27 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:buildLowerSection",
+      "type": "function",
+      "name": "buildLowerSection",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        152,
+        198
+      ],
+      "summary": "Method buildLowerSection(challenges) in DashboardPanel (47 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:buildWeeklyChart",
+      "type": "function",
+      "name": "buildWeeklyChart",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        200,
+        270
+      ],
+      "summary": "Method buildWeeklyChart(challenges) in DashboardPanel (71 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:metric",
+      "type": "function",
+      "name": "metric",
+      "filePath": "src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "lineRange": [
+        280,
+        302
+      ],
+      "summary": "Method metric(title, value, caption) in DashboardPanel (23 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "type": "file",
+      "name": "ProfileDialog.java",
+      "filePath": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "summary": "Modal Swing dialog allowing the user to configure or update their local profile name, email address, and career objective.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "profile",
+        "onboarding"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "class",
+      "name": "ProfileDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "lineRange": [
+        23,
+        117
+      ],
+      "summary": "ProfileDialog (3 methods, 95 lines): Modal Swing dialog allowing the user to configure or update their local profile name, email address, and career objective.",
+      "tags": [
+        "ui",
+        "swing",
+        "dialog",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "function",
+      "name": "ProfileDialog",
+      "filePath": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "lineRange": [
+        26,
+        33
+      ],
+      "summary": "Method ProfileDialog(owner, service) in ProfileDialog (8 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:buildContent",
+      "type": "function",
+      "name": "buildContent",
+      "filePath": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "lineRange": [
+        35,
+        97
+      ],
+      "summary": "Method buildContent() in ProfileDialog (63 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:addField",
+      "type": "function",
+      "name": "addField",
+      "filePath": "src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "lineRange": [
+        99,
+        116
+      ],
+      "summary": "Method addField(form, row, label, field) in ProfileDialog (18 lines).",
+      "tags": [
+        "ui",
+        "swing",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "file",
+      "name": "ValidationException.java",
+      "filePath": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "summary": "Unchecked domain exception thrown by services when user input violates business validation rules.",
+      "tags": [
+        "utility",
+        "exception",
+        "validation",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "class",
+      "name": "ValidationException",
+      "filePath": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "lineRange": [
+        3,
+        7
+      ],
+      "summary": "ValidationException (1 method, 5 lines): Unchecked domain exception thrown by services when user input violates business validation rules.",
+      "tags": [
+        "utility",
+        "exception",
+        "validation",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "function",
+      "name": "ValidationException",
+      "filePath": "src/main/java/com/skilltrack/util/ValidationException.java",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Method ValidationException(message) in ValidationException (3 lines).",
+      "tags": [
+        "utility",
+        "exception",
+        "method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "type": "file",
+      "name": "CompetenceServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "summary": "JUnit 5 unit test verifying CompetenceService rejects skill levels outside the supported 1-to-5 bounds.",
+      "tags": [
+        "test",
+        "unit-test",
+        "competence",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "type": "file",
+      "name": "UtilisateurServiceTest.java",
+      "filePath": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "summary": "Mockito unit test suite verifying UtilisateurService onboarding detection, valid profile saving, and malformed email rejection.",
+      "tags": [
+        "test",
+        "unit-test",
+        "profile",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java:UtilisateurServiceTest",
+      "type": "class",
+      "name": "UtilisateurServiceTest",
+      "filePath": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "lineRange": [
+        16,
+        51
+      ],
+      "summary": "UtilisateurServiceTest (3 methods, 36 lines): Mockito unit test suite verifying UtilisateurService onboarding detection, valid profile saving, and malformed email rejection.",
+      "tags": [
+        "test",
+        "unit-test",
+        "profile",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java:savesTrimmedValidProfile",
+      "type": "function",
+      "name": "savesTrimmedValidProfile",
+      "filePath": "src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "lineRange": [
+        27,
+        40
+      ],
+      "summary": "Method savesTrimmedValidProfile() in UtilisateurServiceTest (14 lines).",
+      "tags": [
+        "test",
+        "unit-test",
+        "method"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/CompetenceDao.java:CompetenceDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/CompetenceDao.java:CompetenceDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/UtilisateurDao.java:UtilisateurDao",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "target": "class:src/main/java/com/skilltrack/dao/UtilisateurDao.java:UtilisateurDao",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "target": "class:src/main/java/com/skilltrack/model/Competence.java:Competence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "target": "class:src/main/java/com/skilltrack/model/Competence.java:Competence",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "target": "class:src/main/java/com/skilltrack/model/Utilisateur.java:Utilisateur",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "target": "class:src/main/java/com/skilltrack/model/Utilisateur.java:Utilisateur",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "file:src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "class:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "class:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:CompetenceService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:create",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findAll",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:findById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:update",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/CompetenceService.java",
+      "target": "function:src/main/java/com/skilltrack/service/CompetenceService.java:validate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "class:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "class:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:UtilisateurService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:findActive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:findActive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:requiresOnboarding",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:requiresOnboarding",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "target": "function:src/main/java/com/skilltrack/service/UtilisateurService.java:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:CareerPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:loadCareerGoal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:refreshSkills",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:editCompetence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:deleteSelected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:selectedCompetence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/CareerPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/CareerPanel.java:addFormRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "file:src/main/java/com/skilltrack/controller/AppController.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Defi.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "class:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:DashboardPanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:refreshThemeColors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:buildLowerSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:buildWeeklyChart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/DashboardPanel.java",
+      "target": "function:src/main/java/com/skilltrack/ui/DashboardPanel.java:metric",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "file:src/main/java/com/skilltrack/service/UtilisateurService.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "class:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:ProfileDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:buildContent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/ui/ProfileDialog.java",
+      "target": "function:src/main/java/com/skilltrack/ui/ProfileDialog.java:addField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "target": "class:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "target": "class:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "target": "function:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "target": "function:src/main/java/com/skilltrack/util/ValidationException.java:ValidationException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/CompetenceDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Competence.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/CompetenceServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/dao/UtilisateurDao.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/model/Utilisateur.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "target": "file:src/main/java/com/skilltrack/util/ValidationException.java",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "target": "class:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java:UtilisateurServiceTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java",
+      "target": "function:src/test/java/com/skilltrack/service/UtilisateurServiceTest.java:savesTrimmedValidProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

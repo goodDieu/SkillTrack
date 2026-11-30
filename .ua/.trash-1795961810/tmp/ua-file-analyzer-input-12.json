@@ -1,0 +1,28 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/resources/logback.xml",
+      "language": "xml",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/messages_en.properties",
+      "language": "properties",
+      "sizeLines": 412,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/messages_fr.properties",
+      "language": "properties",
+      "sizeLines": 412,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "src/main/resources/logback.xml": [],
+    "src/main/resources/messages_en.properties": [],
+    "src/main/resources/messages_fr.properties": []
+  }
+}

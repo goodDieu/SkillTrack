@@ -96,3 +96,22 @@ Choisissez **Exporter les données en JSON** pour enregistrer les tables métier
 Dans **Méthodes**, associez une solution à un défi, décrivez-la, conservez un extrait et ses sources, puis marquez-la comme validée. Une méthode peut être exportée en Markdown.
 
 Dans **Carrière**, mettez à jour votre objectif professionnel et gérez vos compétences avec un niveau actuel et un niveau cible de 1 à 5.
+
+
+## Programmes d’apprentissage et de lecture (Sprint 3)
+
+La section **Programmes** propose des parcours guidés clé en main avec découpage quotidien, chronométrage et suivi de série (*streak*) :
+
+- **Lire le Nouveau Testament en 30 jours** : 260 chapitres répartis (~9 chapitres par jour, ~20 min).
+- **Lire toute la Bible en 30 jours** : 1 189 chapitres (~40 chapitres par jour, ~2 h).
+- **Lire le Coran en 30 jours** : un Juz’ par jour (avec repères de sourates et versets).
+
+> **Important** : L’application est un outil de suivi de lecture et n’embarque aucun texte sacré. Vous lisez dans votre propre Bible ou Mushaf.
+
+### Fonctionnement
+
+1. **Démarrage d'un programme** : cliquez sur **Démarrer** sur le modèle de votre choix. L’application génère automatiquement un Objectif avec 30 jalons quotidiens.
+2. **Chronomètre de session** : utilisez le bouton **Démarrer le chrono** pendant votre lecture, puis **Arrêter et enregistrer** pour consigner votre temps accumulé et une note facultative.
+3. **Validation quotidienne** : cliquez sur le jour en cours pour afficher le texte de lecture assigné et validez avec **Marquer le jour comme lu**. Le jalon correspondant passe automatiquement à l'état fait dans vos objectifs et se reflète sur votre tableau de bord.
+4. **Report automatique** : si vous sautez une journée, le programme ne casse pas tout : le jour manqué reste reporté et l’application indique le retard sans perdre votre avancement.
+5. **Mode Portable vs Installeur Windows** : pour tester ou utiliser SkillTrack sans passer par le service d’installation Windows (qui peut se figer si une instance tourne en arrière-plan ou lors des vérifications SmartScreen), utilisez directement la version portable dist\SkillTrack\SkillTrack.exe : elle se lance instantanément sans aucune installation.

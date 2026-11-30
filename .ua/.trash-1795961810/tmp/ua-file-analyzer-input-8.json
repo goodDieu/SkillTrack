@@ -1,0 +1,63 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "language": "java",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "language": "java",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "language": "java",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java",
+      "language": "java",
+      "sizeLines": 327,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/ui/NotificationsPanel.java",
+      "language": "java",
+      "sizeLines": 279,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/skilltrack/util/SecretCipher.java",
+      "language": "java",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java": [],
+    "src/main/java/com/skilltrack/notification/NotificationSettings.java": [],
+    "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java": [
+      "src/main/java/com/skilltrack/config/AppPaths.java",
+      "src/main/java/com/skilltrack/config/PrivateFilePermissions.java",
+      "src/main/java/com/skilltrack/util/SecretCipher.java"
+    ],
+    "src/main/java/com/skilltrack/ui/NotificationSettingsPanel.java": [
+      "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "src/main/java/com/skilltrack/notification/NotificationSettings.java",
+      "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java"
+    ],
+    "src/main/java/com/skilltrack/ui/NotificationsPanel.java": [
+      "src/main/java/com/skilltrack/controller/AppController.java",
+      "src/main/java/com/skilltrack/model/Notification.java",
+      "src/main/java/com/skilltrack/notification/NotificationDeliveryService.java",
+      "src/main/java/com/skilltrack/notification/NotificationSettingsStore.java",
+      "src/main/java/com/skilltrack/service/UtilisateurService.java"
+    ],
+    "src/main/java/com/skilltrack/util/SecretCipher.java": []
+  }
+}

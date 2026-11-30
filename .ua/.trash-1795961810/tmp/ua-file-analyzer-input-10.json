@@ -1,0 +1,56 @@
+{
+  "projectRoot": "C:\\Users\\Rodolpho Gouba\\Music\\DIEU EST FORT\\SkillTrack",
+  "batchFiles": [
+    {
+      "path": "src/main/resources/db/migration/V1__init.sql",
+      "language": "sql",
+      "sizeLines": 144,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V2__local_auth.sql",
+      "language": "sql",
+      "sizeLines": 7,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V3__challenge_abandon_reason.sql",
+      "language": "sql",
+      "sizeLines": 1,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V4__objectif_deadline_datetime.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V5__remembered_device_session.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V6__auth_hardening.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "src/main/resources/db/migration/V7__unique_weekly_recap.sql",
+      "language": "sql",
+      "sizeLines": 3,
+      "fileCategory": "data"
+    }
+  ],
+  "batchImportData": {
+    "src/main/resources/db/migration/V1__init.sql": [],
+    "src/main/resources/db/migration/V2__local_auth.sql": [],
+    "src/main/resources/db/migration/V3__challenge_abandon_reason.sql": [],
+    "src/main/resources/db/migration/V4__objectif_deadline_datetime.sql": [],
+    "src/main/resources/db/migration/V5__remembered_device_session.sql": [],
+    "src/main/resources/db/migration/V6__auth_hardening.sql": [],
+    "src/main/resources/db/migration/V7__unique_weekly_recap.sql": []
+  }
+}

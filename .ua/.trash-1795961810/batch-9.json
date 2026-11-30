@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/build.yml",
+      "type": "pipeline",
+      "name": "build.yml",
+      "filePath": ".github/workflows/build.yml",
+      "summary": "GitHub Actions CI pipeline building and verifying SkillTrack with Maven on JDK 25 (Ubuntu) and uploading Surefire and JaCoCo artifacts.",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "build",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "type": "pipeline",
+      "name": "release.yml",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Tag-triggered GitHub Actions release workflow packaging Windows MSI/EXE and Linux DEB installers and publishing them to GitHub Releases.",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "release",
+        "packaging"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline:.github/workflows/build.yml",
+      "target": "config:pom.xml",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:scripts/package-windows.ps1",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:scripts/package-linux.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

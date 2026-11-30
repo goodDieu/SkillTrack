@@ -1,0 +1,1816 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 11,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 11,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 11,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/test/java/com/skilltrack/ui/AppIconTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "iconsPaintIntoTheirDeclaredBounds",
+          "startLine": 9,
+          "endLine": 28,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppIconTest",
+          "startLine": 8,
+          "endLine": 29,
+          "methods": [
+            "iconsPaintIntoTheirDeclaredBounds"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "AppIcon.Name.values",
+          "lineNumber": 11
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "new AppIcon",
+          "lineNumber": 12
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "new BufferedImage",
+          "lineNumber": 14
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconWidth",
+          "lineNumber": 14
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconHeight",
+          "lineNumber": 14
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.paintIcon",
+          "lineNumber": 16
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "image.getGraphics",
+          "lineNumber": 16
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat(icon.getIconWidth()).isEqualTo",
+          "lineNumber": 18
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconWidth",
+          "lineNumber": 18
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat(icon.getIconHeight()).isEqualTo",
+          "lineNumber": 19
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat",
+          "lineNumber": 19
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconHeight",
+          "lineNumber": 19
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconWidth",
+          "lineNumber": 21
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "icon.getIconHeight",
+          "lineNumber": 22
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "image.getRGB",
+          "lineNumber": 23
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat(hasPaintedPixel).isTrue",
+          "lineNumber": 26
+        },
+        {
+          "caller": "iconsPaintIntoTheirDeclaredBounds",
+          "callee": "assertThat",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/MessagesTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "setUp",
+          "startLine": 17,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "tearDown",
+          "startLine": 23,
+          "endLine": 32,
+          "params": []
+        },
+        {
+          "name": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "startLine": 34,
+          "endLine": 45,
+          "params": []
+        },
+        {
+          "name": "rejectsUnsupportedLanguageCodes",
+          "startLine": 47,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "startLine": 54,
+          "endLine": 65,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "MessagesTest",
+          "startLine": 14,
+          "endLine": 66,
+          "methods": [
+            "setUp",
+            "tearDown",
+            "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+            "rejectsUnsupportedLanguageCodes",
+            "languagePreferenceIsVisibleToMessageLookupsImmediately"
+          ],
+          "properties": [
+            "testNode"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot().node",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "UUID.randomUUID",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Messages.usePreferencesForTesting",
+          "lineNumber": 20
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.nodeExists",
+          "lineNumber": 26
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.removeNode",
+          "lineNumber": 27
+        },
+        {
+          "caller": "tearDown",
+          "callee": "Messages.resetPreferences",
+          "lineNumber": 30
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat(Messages.get(\"nav.challenges\", Locale.FRENCH)).isEqualTo",
+          "lineNumber": 36
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat",
+          "lineNumber": 36
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat(Messages.get(\"nav.challenges\", Locale.ENGLISH)).isEqualTo",
+          "lineNumber": 37
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat",
+          "lineNumber": 37
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat(Messages.get(\"dashboard.week.empty\", Locale.FRENCH)).isEqualTo",
+          "lineNumber": 38
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.get",
+          "lineNumber": 38
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat(Messages.get(\"dashboard.week.empty\", Locale.ENGLISH)).isEqualTo",
+          "lineNumber": 40
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat(Messages.navigationKey(\"Objectifs\")).isEqualTo",
+          "lineNumber": 42
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThat",
+          "lineNumber": 42
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.navigationKey",
+          "lineNumber": 42
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThatThrownBy(() -> Messages.navigationKey(\"Unknown\")).isInstanceOf",
+          "lineNumber": 43
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 43
+        },
+        {
+          "caller": "resolvesNavigationAndDashboardMessagesInFrenchAndEnglish",
+          "callee": "Messages.navigationKey",
+          "lineNumber": 43
+        },
+        {
+          "caller": "rejectsUnsupportedLanguageCodes",
+          "callee": "assertThatThrownBy(() -> Messages.setLanguage(\"de\"))\r\n        .isInstanceOf(IllegalArgumentException.class).hasMessageContaining",
+          "lineNumber": 49
+        },
+        {
+          "caller": "rejectsUnsupportedLanguageCodes",
+          "callee": "assertThatThrownBy(() -> Messages.setLanguage(\"de\")).isInstanceOf",
+          "lineNumber": 49
+        },
+        {
+          "caller": "rejectsUnsupportedLanguageCodes",
+          "callee": "assertThatThrownBy",
+          "lineNumber": 49
+        },
+        {
+          "caller": "rejectsUnsupportedLanguageCodes",
+          "callee": "Messages.setLanguage",
+          "lineNumber": 49
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.locale().getLanguage",
+          "lineNumber": 56
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.locale",
+          "lineNumber": 56
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.setLanguage",
+          "lineNumber": 58
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "assertThat(Messages.get(\"nav.challenges\")).isEqualTo",
+          "lineNumber": 59
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "assertThat",
+          "lineNumber": 59
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.setLanguage",
+          "lineNumber": 60
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "assertThat(Messages.get(\"nav.challenges\")).isEqualTo",
+          "lineNumber": 61
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "assertThat",
+          "lineNumber": 61
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "languagePreferenceIsVisibleToMessageLookupsImmediately",
+          "callee": "Messages.setLanguage",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/NotificationSettingsPanelTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 78,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "setUp",
+          "startLine": 26,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "tearDown",
+          "startLine": 32,
+          "endLine": 41,
+          "params": []
+        },
+        {
+          "name": "presentsEveryExternalNotificationChannel",
+          "startLine": 43,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "countScrollPanes",
+          "startLine": 64,
+          "endLine": 70,
+          "params": [
+            "component"
+          ]
+        },
+        {
+          "name": "collectCheckBoxes",
+          "startLine": 72,
+          "endLine": 77,
+          "params": [
+            "component",
+            "labels"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationSettingsPanelTest",
+          "startLine": 22,
+          "endLine": 78,
+          "methods": [
+            "setUp",
+            "tearDown",
+            "presentsEveryExternalNotificationChannel",
+            "countScrollPanes",
+            "collectCheckBoxes"
+          ],
+          "properties": [
+            "tempDirectory",
+            "testNode"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot().node",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "UUID.randomUUID",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "Messages.usePreferencesForTesting",
+          "lineNumber": 29
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.nodeExists",
+          "lineNumber": 35
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.removeNode",
+          "lineNumber": 36
+        },
+        {
+          "caller": "tearDown",
+          "callee": "Messages.resetPreferences",
+          "lineNumber": 39
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "new AtomicReference<>",
+          "lineNumber": 45
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "EventQueue.invokeAndWait",
+          "lineNumber": 46
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "panel.set",
+          "lineNumber": 47
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "new NotificationSettingsPanel",
+          "lineNumber": 48
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "new com.skilltrack.notification.NotificationSettingsStore",
+          "lineNumber": 49
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "tempDirectory.resolve",
+          "lineNumber": 50
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "new ArrayList<>",
+          "lineNumber": 52
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "collectCheckBoxes",
+          "lineNumber": 53
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "panel.get",
+          "lineNumber": 53
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "assertThat(options).contains",
+          "lineNumber": 55
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "assertThat",
+          "lineNumber": 55
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "assertThat(countScrollPanes(panel.get())).isZero",
+          "lineNumber": 61
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "assertThat",
+          "lineNumber": 61
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "countScrollPanes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "presentsEveryExternalNotificationChannel",
+          "callee": "panel.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "countScrollPanes",
+          "callee": "container.getComponents",
+          "lineNumber": 67
+        },
+        {
+          "caller": "countScrollPanes",
+          "callee": "countScrollPanes",
+          "lineNumber": 67
+        },
+        {
+          "caller": "collectCheckBoxes",
+          "callee": "labels.add",
+          "lineNumber": 73
+        },
+        {
+          "caller": "collectCheckBoxes",
+          "callee": "checkBox.getText",
+          "lineNumber": 73
+        },
+        {
+          "caller": "collectCheckBoxes",
+          "callee": "container.getComponents",
+          "lineNumber": 75
+        },
+        {
+          "caller": "collectCheckBoxes",
+          "callee": "collectCheckBoxes",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/PasswordVisibilityControlTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 54,
+      "functions": [
+        {
+          "name": "setUp",
+          "startLine": 17,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "tearDown",
+          "startLine": 23,
+          "endLine": 32,
+          "params": []
+        },
+        {
+          "name": "togglesBetweenMaskedAndVisibleStates",
+          "startLine": 34,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "startLine": 54,
+          "endLine": 68,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "PasswordVisibilityControlTest",
+          "startLine": 14,
+          "endLine": 69,
+          "methods": [
+            "setUp",
+            "tearDown",
+            "togglesBetweenMaskedAndVisibleStates",
+            "togglesDatabasePassphraseVisibilityWithPassphraseLabels"
+          ],
+          "properties": [
+            "testNode"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot().node",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Preferences.userRoot",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "UUID.randomUUID",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Messages.usePreferencesForTesting",
+          "lineNumber": 20
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.nodeExists",
+          "lineNumber": 26
+        },
+        {
+          "caller": "tearDown",
+          "callee": "testNode.removeNode",
+          "lineNumber": 27
+        },
+        {
+          "caller": "tearDown",
+          "callee": "Messages.resetPreferences",
+          "lineNumber": 30
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "new JPasswordField",
+          "lineNumber": 36
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "password.getEchoChar",
+          "lineNumber": 37
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "PasswordVisibilityControl.attach",
+          "lineNumber": 38
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(maskedCharacter).isNotEqualTo",
+          "lineNumber": 40
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(password.getEchoChar()).isEqualTo",
+          "lineNumber": 41
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 41
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "password.getEchoChar",
+          "lineNumber": 41
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "visibility.doClick",
+          "lineNumber": 43
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(password.getEchoChar()).isEqualTo",
+          "lineNumber": 45
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 45
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "password.getEchoChar",
+          "lineNumber": 45
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(visibility.getToolTipText()).isEqualTo",
+          "lineNumber": 46
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "visibility.getToolTipText",
+          "lineNumber": 46
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "visibility.doClick",
+          "lineNumber": 48
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(password.getEchoChar()).isEqualTo",
+          "lineNumber": 50
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 50
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "password.getEchoChar",
+          "lineNumber": 50
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat(visibility.getToolTipText()).isEqualTo",
+          "lineNumber": 51
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "assertThat",
+          "lineNumber": 51
+        },
+        {
+          "caller": "togglesBetweenMaskedAndVisibleStates",
+          "callee": "visibility.getToolTipText",
+          "lineNumber": 51
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "new JPasswordField",
+          "lineNumber": 56
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "PasswordVisibilityControl.attach",
+          "lineNumber": 58
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat(visibility.getToolTipText()).isEqualTo",
+          "lineNumber": 60
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat",
+          "lineNumber": 60
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "visibility.getToolTipText",
+          "lineNumber": 60
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "visibility.doClick",
+          "lineNumber": 62
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat(passphrase.getEchoChar()).isEqualTo",
+          "lineNumber": 64
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat",
+          "lineNumber": 64
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "passphrase.getEchoChar",
+          "lineNumber": 64
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat(visibility.getToolTipText()).isEqualTo",
+          "lineNumber": 65
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat",
+          "lineNumber": 65
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "visibility.getToolTipText",
+          "lineNumber": 65
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat(visibility.getAccessibleContext().getAccessibleName()).isEqualTo",
+          "lineNumber": 66
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "assertThat",
+          "lineNumber": 66
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "visibility.getAccessibleContext().getAccessibleName",
+          "lineNumber": 66
+        },
+        {
+          "caller": "togglesDatabasePassphraseVisibilityWithPassphraseLabels",
+          "callee": "visibility.getAccessibleContext",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/StartupSplashTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "logoIsAvailableAsAnApplicationResource",
+          "startLine": 11,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "startLine": 20,
+          "endLine": 31,
+          "params": []
+        },
+        {
+          "name": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "startLine": 33,
+          "endLine": 39,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "StartupSplashTest",
+          "startLine": 10,
+          "endLine": 40,
+          "methods": [
+            "logoIsAvailableAsAnApplicationResource",
+            "logoIconFitsItsSquareBoundsWithoutDistortion",
+            "windowIconSizesAreProvidedForLinuxWindowManagers"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "AppLogo.loadImage",
+          "lineNumber": 13
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat(logo).isNotNull",
+          "lineNumber": 15
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat",
+          "lineNumber": 15
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat(logo.getWidth(null)).isEqualTo",
+          "lineNumber": 16
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat",
+          "lineNumber": 16
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "logo.getWidth",
+          "lineNumber": 16
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat(logo.getHeight(null)).isEqualTo",
+          "lineNumber": 17
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "assertThat",
+          "lineNumber": 17
+        },
+        {
+          "caller": "logoIsAvailableAsAnApplicationResource",
+          "callee": "logo.getHeight",
+          "lineNumber": 17
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "AppLogo.createIcon",
+          "lineNumber": 22
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat(icon.getIconWidth()).isEqualTo",
+          "lineNumber": 24
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat",
+          "lineNumber": 24
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "icon.getIconWidth",
+          "lineNumber": 24
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat(icon.getIconHeight()).isEqualTo",
+          "lineNumber": 25
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat",
+          "lineNumber": 25
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "icon.getIconHeight",
+          "lineNumber": 25
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "new BufferedImage",
+          "lineNumber": 27
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "icon.getIconWidth",
+          "lineNumber": 27
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "icon.getIconHeight",
+          "lineNumber": 27
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "icon.paintIcon",
+          "lineNumber": 28
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "image.getGraphics",
+          "lineNumber": 28
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat(image.getRGB(0, 0) >>> 24).isEqualTo",
+          "lineNumber": 29
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat",
+          "lineNumber": 29
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "image.getRGB",
+          "lineNumber": 29
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat(image.getRGB(20, 20) >>> 24).isGreaterThan",
+          "lineNumber": 30
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "assertThat",
+          "lineNumber": 30
+        },
+        {
+          "caller": "logoIconFitsItsSquareBoundsWithoutDistortion",
+          "callee": "image.getRGB",
+          "lineNumber": 30
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "AppLogo.createWindowIcons",
+          "lineNumber": 35
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "assertThat(icons.stream().map(image -> image.getWidth(null)).toList()).containsExactly",
+          "lineNumber": 37
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "assertThat",
+          "lineNumber": 37
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "icons.stream().map(image -> image.getWidth(null)).toList",
+          "lineNumber": 37
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "icons.stream().map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "icons.stream",
+          "lineNumber": 37
+        },
+        {
+          "caller": "windowIconSizesAreProvidedForLinuxWindowManagers",
+          "callee": "image.getWidth",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiColorsTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "startLine": 9,
+          "endLine": 19,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "UiColorsTest",
+          "startLine": 8,
+          "endLine": 20,
+          "methods": [
+            "authAccentTextMeetsWcagAaContrastInBothThemes"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "new Color",
+          "lineNumber": 11
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "new Color",
+          "lineNumber": 12
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat(UiColors.contrastRatio(UiColors.accentText(false), lightSurface)).isGreaterThanOrEqualTo",
+          "lineNumber": 14
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat",
+          "lineNumber": 14
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "UiColors.contrastRatio",
+          "lineNumber": 14
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "UiColors.accentText",
+          "lineNumber": 14
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat(UiColors.contrastRatio(UiColors.accentText(true), darkSurface)).isGreaterThanOrEqualTo",
+          "lineNumber": 16
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat",
+          "lineNumber": 16
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "UiColors.contrastRatio",
+          "lineNumber": 16
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "UiColors.accentText",
+          "lineNumber": 16
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat(UiColors.contrastRatio(Color.WHITE, UiColors.ACCENT)).isGreaterThanOrEqualTo",
+          "lineNumber": 18
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "authAccentTextMeetsWcagAaContrastInBothThemes",
+          "callee": "UiColors.contrastRatio",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/ui/UiComponentsTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "startLine": 14,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "startLine": 25,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "assertHandCursor",
+          "startLine": 50,
+          "endLine": 52,
+          "params": [
+            "component"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "UiComponentsTest",
+          "startLine": 13,
+          "endLine": 53,
+          "methods": [
+            "globalCursorInstallerCoversControlsAddedAfterStartup",
+            "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+            "assertHandCursor"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "callee": "UiComponents.installInteractiveCursors",
+          "lineNumber": 16
+        },
+        {
+          "caller": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "callee": "new JPanel",
+          "lineNumber": 17
+        },
+        {
+          "caller": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "callee": "new JButton",
+          "lineNumber": 18
+        },
+        {
+          "caller": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "callee": "root.add",
+          "lineNumber": 20
+        },
+        {
+          "caller": "globalCursorInstallerCoversControlsAddedAfterStartup",
+          "callee": "assertHandCursor",
+          "lineNumber": 22
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JPanel",
+          "lineNumber": 27
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JButton",
+          "lineNumber": 28
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JLabel",
+          "lineNumber": 29
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "clickableLabel.addMouseListener",
+          "lineNumber": 30
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new MouseAdapter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JTextField",
+          "lineNumber": 31
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "root.add",
+          "lineNumber": 32
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "root.add",
+          "lineNumber": 33
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "root.add",
+          "lineNumber": 34
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "UiComponents.installInteractiveCursors",
+          "lineNumber": 36
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "assertHandCursor",
+          "lineNumber": 38
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "assertHandCursor",
+          "lineNumber": 39
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "assertThat(textField.getCursor().getType()).isNotEqualTo",
+          "lineNumber": 40
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "assertThat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "textField.getCursor().getType",
+          "lineNumber": 40
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "textField.getCursor",
+          "lineNumber": 40
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JPanel",
+          "lineNumber": 42
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "root.add",
+          "lineNumber": 43
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "new JButton",
+          "lineNumber": 44
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "addedLater.add",
+          "lineNumber": 45
+        },
+        {
+          "caller": "assignsHandCursorToInteractiveComponentsIncludingLaterChildren",
+          "callee": "assertHandCursor",
+          "lineNumber": 47
+        },
+        {
+          "caller": "assertHandCursor",
+          "callee": "assertThat(component.getCursor().getType()).isEqualTo",
+          "lineNumber": 51
+        },
+        {
+          "caller": "assertHandCursor",
+          "callee": "assertThat",
+          "lineNumber": 51
+        },
+        {
+          "caller": "assertHandCursor",
+          "callee": "component.getCursor().getType",
+          "lineNumber": 51
+        },
+        {
+          "caller": "assertHandCursor",
+          "callee": "component.getCursor",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/HtmlSanitizerTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "escapesUserHtml",
+          "startLine": 8,
+          "endLine": 12,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "HtmlSanitizerTest",
+          "startLine": 7,
+          "endLine": 13,
+          "methods": [
+            "escapesUserHtml"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "escapesUserHtml",
+          "callee": "assertThat(HtmlSanitizer.escape(\"<script>\\\"x\\\" & y\")).isEqualTo",
+          "lineNumber": 10
+        },
+        {
+          "caller": "escapesUserHtml",
+          "callee": "assertThat",
+          "lineNumber": 10
+        },
+        {
+          "caller": "escapesUserHtml",
+          "callee": "HtmlSanitizer.escape",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/PasswordHasherTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "hashesAndVerifiesPassword",
+          "startLine": 8,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "startLine": 21,
+          "endLine": 30,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "PasswordHasherTest",
+          "startLine": 7,
+          "endLine": 31,
+          "methods": [
+            "hashesAndVerifiesPassword",
+            "verifiesWithTheIterationCountStoredAlongsideTheHash"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "new PasswordHasher",
+          "lineNumber": 10
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "hasher.createSalt",
+          "lineNumber": 11
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "\"StrongPassword1!\".toCharArray",
+          "lineNumber": 12
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "hasher.hash",
+          "lineNumber": 13
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "password.clone",
+          "lineNumber": 13
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat(hash).isNotBlank",
+          "lineNumber": 15
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat",
+          "lineNumber": 15
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat(hash).isNotEqualTo",
+          "lineNumber": 16
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat",
+          "lineNumber": 16
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat(hasher.matches(\"StrongPassword1!\".toCharArray(), salt, hash)).isTrue",
+          "lineNumber": 17
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat",
+          "lineNumber": 17
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "hasher.matches",
+          "lineNumber": 17
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "\"StrongPassword1!\".toCharArray",
+          "lineNumber": 17
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat(hasher.matches(\"DifferentPassword1!\".toCharArray(), salt, hash)).isFalse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "hasher.matches",
+          "lineNumber": 18
+        },
+        {
+          "caller": "hashesAndVerifiesPassword",
+          "callee": "\"DifferentPassword1!\".toCharArray",
+          "lineNumber": 18
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "new PasswordHasher",
+          "lineNumber": 23
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "hasher.createSalt",
+          "lineNumber": 24
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "hasher.hash",
+          "lineNumber": 25
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "\"StrongPassword1!\".toCharArray",
+          "lineNumber": 25
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "assertThat(hasher.matches(\"StrongPassword1!\".toCharArray(), salt, legacyHash, 100_000)).isTrue",
+          "lineNumber": 27
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "assertThat",
+          "lineNumber": 27
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "hasher.matches",
+          "lineNumber": 27
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "\"StrongPassword1!\".toCharArray",
+          "lineNumber": 27
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "assertThat(hasher.matches(\"StrongPassword1!\".toCharArray(), salt, legacyHash)).isFalse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "assertThat",
+          "lineNumber": 29
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "hasher.matches",
+          "lineNumber": 29
+        },
+        {
+          "caller": "verifiesWithTheIterationCountStoredAlongsideTheHash",
+          "callee": "\"StrongPassword1!\".toCharArray",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/RecoveryCodeTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+          "startLine": 9,
+          "endLine": 14,
+          "params": []
+        },
+        {
+          "name": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "startLine": 16,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "RecoveryCodeTest",
+          "startLine": 8,
+          "endLine": 21,
+          "methods": [
+            "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+            "normalizationIgnoresCaseSeparatorsAndWhitespace"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+          "callee": "RecoveryCode.generate",
+          "lineNumber": 11
+        },
+        {
+          "caller": "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+          "callee": "new SecureRandom",
+          "lineNumber": 11
+        },
+        {
+          "caller": "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+          "callee": "assertThat(code).matches",
+          "lineNumber": 13
+        },
+        {
+          "caller": "generatesReadableGroupedCodesWithoutAmbiguousCharacters",
+          "callee": "assertThat",
+          "lineNumber": 13
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "assertThat(new String(RecoveryCode.normalize(\" abcd-efgh jkmn \"))).isEqualTo",
+          "lineNumber": 18
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "assertThat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "new String",
+          "lineNumber": 18
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "RecoveryCode.normalize",
+          "lineNumber": 18
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "assertThat(RecoveryCode.normalize(null)).isEmpty",
+          "lineNumber": 19
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "assertThat",
+          "lineNumber": 19
+        },
+        {
+          "caller": "normalizationIgnoresCaseSeparatorsAndWhitespace",
+          "callee": "RecoveryCode.normalize",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/test/java/com/skilltrack/util/SecretCipherTest.java",
+      "language": "java",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "roundTripsEncryptedSecret",
+          "startLine": 8,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "SecretCipherTest",
+          "startLine": 7,
+          "endLine": 15,
+          "methods": [
+            "roundTripsEncryptedSecret"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "new SecretCipher",
+          "lineNumber": 10
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "cipher.encrypt",
+          "lineNumber": 11
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "assertThat(encrypted).isNotEqualTo",
+          "lineNumber": 12
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "assertThat",
+          "lineNumber": 12
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "assertThat(cipher.decrypt(\"master-password\", encrypted)).isEqualTo",
+          "lineNumber": 13
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "assertThat",
+          "lineNumber": 13
+        },
+        {
+          "caller": "roundTripsEncryptedSecret",
+          "callee": "cipher.decrypt",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    }
+  ]
+}

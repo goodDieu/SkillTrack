@@ -16,23 +16,12 @@ public final class MethodeService {
 
   public Methode create(long userId, Methode methode) {
     validateUserId(userId);
-    validate(methode);
-    return dao.create(
-        userId,
-        new Methode(
-            methode.id(),
-            methode.defiId(),
-            methode.demarcheId(),
-            methode.nom().trim(),
-            normalize(methode.description()),
-            normalize(methode.snippet()),
-            normalize(methode.sources()),
-            methode.validee(),
-            methode.dateCreation(),
-            LocalDateTime.now()));
+    Methode normalized = validateAndNormalize(methode);
+    return dao.create(userId, normalized);
   }
 
   public List<Methode> findAll(long userId) {
+    validateUserId(userId);
     return dao.findAllForUser(userId);
   }
 
@@ -43,20 +32,8 @@ public final class MethodeService {
 
   public Methode update(long userId, Methode methode) {
     validateUserId(userId);
-    validate(methode);
-    return dao.update(
-        userId,
-        new Methode(
-            methode.id(),
-            methode.defiId(),
-            methode.demarcheId(),
-            methode.nom().trim(),
-            normalize(methode.description()),
-            normalize(methode.snippet()),
-            normalize(methode.sources()),
-            methode.validee(),
-            methode.dateCreation(),
-            LocalDateTime.now()));
+    Methode normalized = validateAndNormalize(methode);
+    return dao.update(userId, normalized);
   }
 
   public boolean delete(long userId, long id) {
@@ -68,23 +45,34 @@ public final class MethodeService {
     if (userId <= 0) throw new ValidationException("Le profil est invalide");
   }
 
-  private void validate(Methode methode) {
+  private Methode validateAndNormalize(Methode methode) {
     if (methode == null) throw new ValidationException("La méthode est obligatoire");
     if (methode.defiId() <= 0) throw new ValidationException("Sélectionnez un défi");
     if (methode.nom() == null || methode.nom().isBlank())
       throw new ValidationException("Le nom de la méthode est obligatoire");
-    if (methode.nom().trim().length() > 200)
+    String nom = methode.nom().trim();
+    String description = normalize(methode.description());
+    String snippet = normalize(methode.snippet());
+    String sources = normalize(methode.sources());
+    if (nom.length() > 200)
       throw new ValidationException("Le nom ne doit pas dépasser 200 caractères");
-    if (length(methode.description()) > 10_000)
+    if (description.length() > 10_000)
       throw new ValidationException("La description ne doit pas dépasser 10 000 caractères");
-    if (length(methode.snippet()) > 20_000)
+    if (snippet.length() > 20_000)
       throw new ValidationException("L’extrait ne doit pas dépasser 20 000 caractères");
-    if (length(methode.sources()) > 10_000)
+    if (sources.length() > 10_000)
       throw new ValidationException("Les sources ne doivent pas dépasser 10 000 caractères");
-  }
-
-  private int length(String value) {
-    return value == null ? 0 : value.length();
+    return new Methode(
+        methode.id(),
+        methode.defiId(),
+        methode.demarcheId(),
+        nom,
+        description,
+        snippet,
+        sources,
+        methode.validee(),
+        methode.dateCreation(),
+        LocalDateTime.now());
   }
 
   private String normalize(String value) {

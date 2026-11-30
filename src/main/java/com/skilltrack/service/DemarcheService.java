@@ -4,7 +4,9 @@ import com.skilltrack.dao.DemarcheDao;
 import com.skilltrack.model.Demarche;
 import com.skilltrack.model.DemarcheResultat;
 import com.skilltrack.util.ValidationException;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 public final class DemarcheService {
   public static final int MAX_DESCRIPTION_LENGTH = 10_000;
@@ -31,6 +33,20 @@ public final class DemarcheService {
   public List<Demarche> findByDefiId(long userId, long defiId) {
     if (userId <= 0) throw new ValidationException("Le profil est invalide");
     return dao.findByDefiId(userId, defiId);
+  }
+
+  public List<Demarche> findByUserInRange(
+      long userId, LocalDate fromInclusive, LocalDate toInclusive) {
+    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (fromInclusive == null || toInclusive == null || toInclusive.isBefore(fromInclusive)) {
+      throw new ValidationException("La plage de dates est invalide");
+    }
+    return dao.findByUserInRange(userId, fromInclusive, toInclusive);
+  }
+
+  public Map<Long, Integer> sumMinutesByDefi(long userId) {
+    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    return dao.sumMinutesByDefi(userId);
   }
 
   public boolean hasSuccessfulStep(long userId, long defiId) {

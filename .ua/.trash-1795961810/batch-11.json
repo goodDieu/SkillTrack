@@ -1,0 +1,246 @@
+{
+  "nodes": [
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "Project release history documenting v1.0.0 baseline features and unreleased security, encryption, and UX hardening changes.",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "Contributor guidelines detailing JDK 25 prerequisites, Maven verification, Spotless formatting, and repository conventions.",
+      "tags": [
+        "documentation",
+        "contributing",
+        "development"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:GUIDE_UTILISATEUR.md",
+      "type": "document",
+      "name": "GUIDE_UTILISATEUR.md",
+      "filePath": "GUIDE_UTILISATEUR.md",
+      "summary": "French end-user guide covering installation, SQLCipher startup passphrase, local authentication, core workflows, notifications, and encrypted backups.",
+      "tags": [
+        "documentation",
+        "user-guide",
+        "french"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Primary project documentation detailing SkillTrack features, architecture decisions, build/packaging instructions, and UI screenshots.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:SECURITY.md",
+      "type": "document",
+      "name": "SECURITY.md",
+      "filePath": "SECURITY.md",
+      "summary": "Security policy documenting SQLCipher, AES-GCM, PBKDF2, lockout controls, threat model boundaries, backup migration, and known limitations.",
+      "tags": [
+        "documentation",
+        "security",
+        "policy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Docker Compose definition providing an eclipse-temurin:25-jdk container service to build Linux Debian packages via package-linux.sh.",
+      "tags": [
+        "infrastructure",
+        "containerization",
+        "docker",
+        "packaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pom.xml",
+      "type": "config",
+      "name": "pom.xml",
+      "filePath": "pom.xml",
+      "summary": "Maven build manifest targeting Java 25 and managing SQLite/SQLCipher, Flyway, FlatLaf, Jackson, JFreeChart, Angus Mail, Logback, Shade, JaCoCo, and Spotless.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "maven",
+        "java"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:run-dev.bat",
+      "type": "file",
+      "name": "run-dev.bat",
+      "filePath": "run-dev.bat",
+      "summary": "Windows batch launcher script invoking Maven exec:java to start SkillTrack during local development.",
+      "tags": [
+        "script",
+        "windows",
+        "development",
+        "launcher"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:run-dev.sh",
+      "type": "file",
+      "name": "run-dev.sh",
+      "filePath": "run-dev.sh",
+      "summary": "POSIX shell launcher script invoking Maven exec:java to start SkillTrack during local development.",
+      "tags": [
+        "script",
+        "linux",
+        "development",
+        "launcher"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "config:pom.xml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:GUIDE_UTILISATEUR.md",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:GUIDE_UTILISATEUR.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:src/main/java/com/skilltrack/config/DatabaseEncryption.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:src/main/java/com/skilltrack/util/SecretCipher.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:src/main/java/com/skilltrack/service/AuthService.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:scripts/package-linux.sh",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:pom.xml",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pom.xml",
+      "target": "config:src/main/resources/logback.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:run-dev.bat",
+      "target": "config:pom.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:run-dev.bat",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:run-dev.sh",
+      "target": "config:pom.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:run-dev.sh",
+      "target": "file:src/main/java/com/skilltrack/Main.java",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}
