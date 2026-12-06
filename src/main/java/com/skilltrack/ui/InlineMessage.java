@@ -259,7 +259,7 @@ final class InlineMessage extends JLabel {
       } catch (ValidationException | IllegalArgumentException exception) {
         // Services throw ValidationException; model records reject blank values with
         // IllegalArgumentException. Both are input mistakes the user can fix in the form.
-        JComponent field = fieldFor == null ? null : fieldFor.apply(exception.getMessage());
+        JComponent field = fieldFor == null ? null : fieldFor.apply(fieldHint(exception));
         message.error(exception.getMessage(), field);
       }
     }
@@ -287,8 +287,18 @@ final class InlineMessage extends JLabel {
   }
 
   /**
-   * Maps a validation message to a field by keyword: {@code byKeyword("titre", title, "date",
-   * start)} returns {@code title} for a message mentioning "titre". The first match wins.
+   * What {@link #byKeyword} matches for {@code exception}: the message key of a {@link
+   * ValidationException}, which does not depend on the interface language, otherwise the message.
+   */
+  static String fieldHint(Throwable exception) {
+    return exception instanceof ValidationException validation
+        ? validation.key()
+        : exception.getMessage();
+  }
+
+  /**
+   * Maps a validation error to a field by keyword: {@code byKeyword("title", title, "date", start)}
+   * returns {@code title} for the key {@code validation.title.required}. The first match wins.
    */
   static Function<String, JComponent> byKeyword(Object... keywordsAndFields) {
     return text -> {

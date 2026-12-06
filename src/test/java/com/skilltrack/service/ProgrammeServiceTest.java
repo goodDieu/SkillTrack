@@ -187,13 +187,19 @@ class ProgrammeServiceTest {
     assertThat(objectifs.isProgrammeObjective(alice, programme.objectifId())).isTrue();
     assertThatThrownBy(() -> objectifs.deleteMilestone(alice, milestone.id()))
         .isInstanceOf(ValidationException.class)
-        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
+        .isInstanceOfSatisfying(
+            ValidationException.class,
+            error -> assertThat(error.key()).isEqualTo(ObjectifService.PROGRAMME_MILESTONE_KEY));
     assertThatThrownBy(() -> objectifs.updateMilestone(alice, milestone.id(), "Autre", null))
         .isInstanceOf(ValidationException.class)
-        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
+        .isInstanceOfSatisfying(
+            ValidationException.class,
+            error -> assertThat(error.key()).isEqualTo(ObjectifService.PROGRAMME_MILESTONE_KEY));
     assertThatThrownBy(() -> objectifs.addMilestone(alice, programme.objectifId(), "Jour 2"))
         .isInstanceOf(ValidationException.class)
-        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
+        .isInstanceOfSatisfying(
+            ValidationException.class,
+            error -> assertThat(error.key()).isEqualTo(ObjectifService.PROGRAMME_MILESTONE_KEY));
     assertThat(count("jalon")).isEqualTo(1);
     assertThat(service.overview(alice, programme.id(), TODAY).dailyPlan()).containsExactly("Étape");
   }

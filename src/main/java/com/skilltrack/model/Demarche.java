@@ -1,5 +1,6 @@
 package com.skilltrack.model;
 
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDateTime;
 
 public record Demarche(
@@ -12,6 +13,6 @@ public record Demarche(
     Integer tempsPasseMin) {
   public Demarche {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("La description est obligatoire");
+      throw new ValidationException("validation.description.required");
   }
 }

@@ -20,7 +20,7 @@ class DemarcheServiceTest {
 
     assertThatThrownBy(
             () -> new Demarche(0, 1, " ", LocalDateTime.now(), DemarcheResultat.PARTIEL, "", null))
-        .isInstanceOf(IllegalArgumentException.class)
+        .isInstanceOf(ValidationException.class)
         .hasMessageContaining("description");
     assertThatThrownBy(() -> service.create(1, negativeTime))
         .isInstanceOf(ValidationException.class)

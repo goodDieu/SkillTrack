@@ -1,5 +1,6 @@
 package com.skilltrack.config;
 
+import com.skilltrack.util.ValidationException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -193,7 +194,7 @@ public final class DatabaseManager implements AutoCloseable {
     java.nio.file.Path normalizedDatabase = databasePath.toAbsolutePath().normalize();
     if (normalizedBackup.equals(normalizedDatabase))
       throw new IllegalArgumentException(
-          "La base actuellement ouverte ne peut pas être restaurée sur elle-même.");
+          ValidationException.localized("validation.backup.sameDatabase"));
     com.skilltrack.service.BackupService.validateBackup(normalizedBackup, passphraseString());
     java.nio.file.Path safetyCopy;
     try {
@@ -254,7 +255,7 @@ public final class DatabaseManager implements AutoCloseable {
     java.nio.file.Path normalizedDatabase = databasePath.toAbsolutePath().normalize();
     if (normalizedBackup.equals(normalizedDatabase)) {
       throw new IllegalArgumentException(
-          "La base actuellement ouverte ne peut pas être restaurée sur elle-même.");
+          ValidationException.localized("validation.backup.sameDatabase"));
     }
 
     java.nio.file.Path stageDir = null;

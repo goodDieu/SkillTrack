@@ -136,6 +136,6 @@ public final class NotificationService {
   }
 
   private void requireUserId(long userId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
   }
 }

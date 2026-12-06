@@ -303,7 +303,7 @@ final class MilestonesDialog {
         return saved;
       } catch (ValidationException exception) {
         JComponent field =
-            doneDate != null && exception.getMessage().contains("date") ? doneDate : label;
+            doneDate != null && exception.key().contains("doneDate") ? doneDate : label;
         formMessage.error(exception.getMessage(), field);
       } catch (RuntimeException exception) {
         InlineMessage.exclusive(message);

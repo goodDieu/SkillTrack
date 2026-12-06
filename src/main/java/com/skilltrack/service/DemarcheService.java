@@ -17,35 +17,36 @@ public final class DemarcheService {
   }
 
   public Demarche create(long userId, Demarche demarche) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
-    if (demarche.defiId() <= 0) throw new ValidationException("Le défi est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
+    if (demarche.defiId() <= 0) throw new ValidationException("validation.challenge.invalid");
     if (demarche.description() == null || demarche.description().isBlank())
-      throw new ValidationException("La description de la démarche est obligatoire");
+      throw new ValidationException("validation.step.description.required");
     if (demarche.description().length() > MAX_DESCRIPTION_LENGTH)
-      throw new ValidationException("La description ne doit pas dépasser 10 000 caractères");
-    if (demarche.resultat() == null) throw new ValidationException("Le résultat est obligatoire");
-    if (demarche.date() == null) throw new ValidationException("La date est obligatoire");
+      throw new ValidationException("validation.description.max10000");
+    if (demarche.resultat() == null)
+      throw new ValidationException("validation.step.result.required");
+    if (demarche.date() == null) throw new ValidationException("validation.date.required");
     if (demarche.tempsPasseMin() != null && demarche.tempsPasseMin() < 0)
-      throw new ValidationException("Le temps passé ne peut pas être négatif");
+      throw new ValidationException("validation.step.time.negative");
     return dao.create(userId, demarche);
   }
 
   public List<Demarche> findByDefiId(long userId, long defiId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
     return dao.findByDefiId(userId, defiId);
   }
 
   public List<Demarche> findByUserInRange(
       long userId, LocalDate fromInclusive, LocalDate toInclusive) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
     if (fromInclusive == null || toInclusive == null || toInclusive.isBefore(fromInclusive)) {
-      throw new ValidationException("La plage de dates est invalide");
+      throw new ValidationException("validation.dateRange.invalid");
     }
     return dao.findByUserInRange(userId, fromInclusive, toInclusive);
   }
 
   public Map<Long, Integer> sumMinutesByDefi(long userId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
     return dao.sumMinutesByDefi(userId);
   }
 

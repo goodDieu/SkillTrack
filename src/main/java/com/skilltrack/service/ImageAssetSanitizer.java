@@ -31,26 +31,26 @@ public final class ImageAssetSanitizer {
   private static final int MAX_SOURCE_DIMENSION = 10_000;
 
   public SanitizedImage sanitize(Path sourcePath, TemplateImageSlot slot) {
-    if (sourcePath == null) throw new ValidationException("Image file is required");
-    if (slot == null) throw new ValidationException("Image slot is required");
+    if (sourcePath == null) throw new ValidationException("validation.image.file.required");
+    if (slot == null) throw new ValidationException("validation.image.slot.required");
     try {
       if (!Files.isRegularFile(sourcePath))
-        throw new ValidationException("Selected image file does not exist");
+        throw new ValidationException("validation.image.file.missing");
       long size = Files.size(sourcePath);
       if (size <= 0 || size > MAX_RAW_INPUT_BYTES)
-        throw new ValidationException("Image file must be between 1 byte and 10 MB");
+        throw new ValidationException("validation.image.size.range");
       return sanitize(Files.readAllBytes(sourcePath), slot);
     } catch (IOException exception) {
-      throw new ValidationException("Unable to read selected image: " + exception.getMessage());
+      throw new ValidationException("validation.image.read", exception.getMessage());
     }
   }
 
   public SanitizedImage sanitize(byte[] rawBytes, TemplateImageSlot slot) {
     if (rawBytes == null || rawBytes.length == 0)
-      throw new ValidationException("Image data is empty");
+      throw new ValidationException("validation.image.empty");
     if (rawBytes.length > MAX_RAW_INPUT_BYTES)
-      throw new ValidationException("Image file must not exceed 10 MB");
-    if (slot == null) throw new ValidationException("Image slot is required");
+      throw new ValidationException("validation.image.size.max");
+    if (slot == null) throw new ValidationException("validation.image.slot.required");
 
     BufferedImage source = decodeWithinBounds(rawBytes);
     int width = source.getWidth();
@@ -74,9 +74,9 @@ public final class ImageAssetSanitizer {
         }
         quality -= 0.12f;
       }
-      throw new ValidationException("Encoded image still exceeds the 1 MB storage limit");
+      throw new ValidationException("validation.image.encoded.tooLarge");
     } catch (IOException exception) {
-      throw new ValidationException("Unable to re-encode image");
+      throw new ValidationException("validation.image.reencode");
     }
   }
 
@@ -84,11 +84,11 @@ public final class ImageAssetSanitizer {
     try (ImageInputStream input =
         ImageIO.createImageInputStream(new ByteArrayInputStream(rawBytes))) {
       if (input == null) {
-        throw new ValidationException("Unsupported image format (use PNG, JPG, or GIF)");
+        throw new ValidationException("validation.image.format");
       }
       Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
       if (!readers.hasNext()) {
-        throw new ValidationException("Unsupported image format (use PNG, JPG, or GIF)");
+        throw new ValidationException("validation.image.format");
       }
       ImageReader reader = readers.next();
       try {
@@ -100,18 +100,18 @@ public final class ImageAssetSanitizer {
             || width > MAX_SOURCE_DIMENSION
             || height > MAX_SOURCE_DIMENSION
             || (long) width * height > MAX_SOURCE_PIXELS) {
-          throw new ValidationException("Image dimensions exceed supported pixel bounds");
+          throw new ValidationException("validation.image.dimensions");
         }
         BufferedImage decoded = reader.read(0);
         if (decoded == null) {
-          throw new ValidationException("Unsupported image format (use PNG, JPG, or GIF)");
+          throw new ValidationException("validation.image.format");
         }
         return decoded;
       } finally {
         reader.dispose();
       }
     } catch (IOException exception) {
-      throw new ValidationException("Unable to decode image file");
+      throw new ValidationException("validation.image.decode");
     }
   }
 

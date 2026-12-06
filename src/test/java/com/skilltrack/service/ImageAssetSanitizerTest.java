@@ -62,6 +62,6 @@ class ImageAssetSanitizerTest {
     assertThatThrownBy(() ->
             new ImageAssetSanitizer().sanitize(oversizedHeader, TemplateImageSlot.PROFILE_AVATAR))
         .isInstanceOf(ValidationException.class)
-        .hasMessageContaining("pixel bounds");
+        .hasMessageContaining("dimensions");
   }
 }

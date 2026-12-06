@@ -32,14 +32,14 @@ public final class TemplateStudioService {
   }
 
   public TemplateConfig saveConfig(TemplateConfig config) {
-    if (config == null) throw new ValidationException("Configuration is required");
+    if (config == null) throw new ValidationException("validation.studio.config.required");
     requireUserId(config.userId());
     String headline = normalize(config.headline());
     String tagline = normalize(config.tagline());
     if (headline.length() > MAX_HEADLINE_LENGTH)
-      throw new ValidationException("Headline must not exceed 120 characters");
+      throw new ValidationException("validation.studio.headline.max120");
     if (tagline.length() > MAX_TAGLINE_LENGTH)
-      throw new ValidationException("Tagline must not exceed 260 characters");
+      throw new ValidationException("validation.studio.tagline.max260");
     return templateDao.saveConfig(
         new TemplateConfig(
             config.userId(),
@@ -70,12 +70,12 @@ public final class TemplateStudioService {
 
   public boolean removeImage(long userId, TemplateImageSlot slot) {
     requireUserId(userId);
-    if (slot == null) throw new ValidationException("Image slot is required");
+    if (slot == null) throw new ValidationException("validation.image.slot.required");
     return templateDao.deleteAsset(userId, slot);
   }
 
   private void requireUserId(long userId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
   }
 
   private String normalize(String value) {

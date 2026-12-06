@@ -1,5 +1,6 @@
 package com.skilltrack.model;
 
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -14,11 +15,11 @@ public record Programme(
     int dureeJours,
     LocalDateTime dateMaj) {
   public Programme {
-    if (type == null) throw new IllegalArgumentException("Le type est obligatoire");
+    if (type == null) throw new ValidationException("validation.type.required");
     if (packId == null || packId.isBlank())
-      throw new IllegalArgumentException("Le modèle est obligatoire");
-    if (dateDebut == null) throw new IllegalArgumentException("La date de début est obligatoire");
+      throw new ValidationException("validation.programme.template.required");
+    if (dateDebut == null) throw new ValidationException("validation.startDate.required");
     if (dureeJours < 1 || dureeJours > 366)
-      throw new IllegalArgumentException("La durée doit être comprise entre 1 et 366 jours");
+      throw new ValidationException("validation.programme.duration.range");
   }
 }

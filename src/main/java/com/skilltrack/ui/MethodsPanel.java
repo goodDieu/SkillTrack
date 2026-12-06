@@ -257,11 +257,11 @@ public final class MethodsPanel extends JPanel {
               form,
               Messages.get(existing == null ? "method.form.create" : "method.form.edit"),
               InlineMessage.byKeyword(
-                  "défi",
+                  "challenge",
                   challenge,
-                  "nom",
+                  "name",
                   name,
-                  "extrait",
+                  "excerpt",
                   snippet,
                   "sources",
                   sources,
@@ -270,7 +270,7 @@ public final class MethodsPanel extends JPanel {
               () -> {
                 Defi selectedChallenge = (Defi) challenge.getSelectedItem();
                 if (selectedChallenge == null)
-                  throw new ValidationException(Messages.get("method.challenge.select"));
+                  throw new ValidationException("method.challenge.select");
                 java.util.Optional<Long> stepId =
                     existing == null || existing.defiId() != selectedChallenge.id()
                         ? java.util.Optional.empty()

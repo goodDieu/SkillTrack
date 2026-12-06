@@ -501,14 +501,16 @@ public final class StudioPanel extends JPanel {
   }
 
   /**
-   * Reason shown to the user for a refused image, in the interface language. The service reports
-   * technical messages in English; they are not shown as such.
+   * Reason shown to the user for a refused image, in the interface language: the size, the
+   * dimensions or the format, chosen from the message key of the service error.
    */
   static String imageErrorReason(Throwable cause) {
-    String text = cause.getMessage() == null ? "" : cause.getMessage();
-    if (!(cause instanceof com.skilltrack.util.ValidationException)) return text;
-    if (text.contains("MB")) return Messages.get("studio.error.image.size");
-    if (text.contains("dimensions")) return Messages.get("studio.error.image.dimensions");
+    if (!(cause instanceof com.skilltrack.util.ValidationException validation))
+      return cause.getMessage() == null ? "" : cause.getMessage();
+    String key = validation.key();
+    if (key.startsWith("validation.image.size") || key.endsWith("tooLarge"))
+      return Messages.get("studio.error.image.size");
+    if (key.endsWith("dimensions")) return Messages.get("studio.error.image.dimensions");
     return Messages.get("studio.error.image.format");
   }
 

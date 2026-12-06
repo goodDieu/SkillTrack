@@ -36,15 +36,15 @@ public final class CompetenceService {
   }
 
   private void validate(Competence competence) {
-    if (competence == null) throw new ValidationException("La compétence est obligatoire");
+    if (competence == null) throw new ValidationException("validation.skill.required");
     if (competence.nom() == null || competence.nom().isBlank())
-      throw new ValidationException("Le nom est obligatoire");
+      throw new ValidationException("validation.name.required");
     if (competence.nom().trim().length() > 150)
-      throw new ValidationException("Le nom ne doit pas dépasser 150 caractères");
+      throw new ValidationException("validation.name.max150");
     if (competence.niveauActuel() < 1 || competence.niveauActuel() > 5)
-      throw new ValidationException("Le niveau actuel doit être compris entre 1 et 5");
+      throw new ValidationException("validation.skill.current.range");
     if (competence.niveauCible() < 1 || competence.niveauCible() > 5)
-      throw new ValidationException("Le niveau cible doit être compris entre 1 et 5");
+      throw new ValidationException("validation.skill.target.range");
   }
 
   private Competence normalize(Competence competence) {

@@ -110,13 +110,22 @@ class MessagesTest {
     Messages.setLanguage("fr");
     assertThat(
             StudioPanel.imageErrorReason(
-                new com.skilltrack.util.ValidationException(
-                    "Unsupported image format (use PNG, JPG, or GIF)")))
+                new com.skilltrack.util.ValidationException("validation.image.format")))
         .isEqualTo("le fichier n’est pas une image PNG, JPG ou GIF lisible.");
     Messages.setLanguage("en");
     assertThat(
             StudioPanel.imageErrorReason(
-                new com.skilltrack.util.ValidationException("Image file must not exceed 10 MB")))
+                new com.skilltrack.util.ValidationException("validation.image.size.max")))
         .isEqualTo("the image is larger than allowed (10 MB).");
+  }
+
+  @Test
+  void serviceErrorsFollowTheInterfaceLanguage() {
+    Messages.setLanguage("fr");
+    com.skilltrack.util.ValidationException error =
+        new com.skilltrack.util.ValidationException("validation.name.required");
+    assertThat(error.getMessage()).isEqualTo("Le nom est obligatoire");
+    Messages.setLanguage("en");
+    assertThat(error.getMessage()).isEqualTo("The name is required");
   }
 }

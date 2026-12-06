@@ -1,5 +1,6 @@
 package com.skilltrack.config;
 
+import com.skilltrack.util.ValidationException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -24,25 +25,27 @@ public final class DatabaseEncryption {
 
   public static void validatePassphrase(char[] passphrase) {
     if (passphrase == null || passphrase.length < MINIMUM_PASSPHRASE_LENGTH) {
-      throw new IllegalArgumentException("La phrase secrète doit contenir au moins 14 caractères.");
+      throw new IllegalArgumentException(
+          ValidationException.localized("validation.passphrase.length"));
     }
     for (char c : passphrase) {
       if (c == '\0' || Character.isISOControl(c)) {
         throw new IllegalArgumentException(
-            "La phrase secrète ne doit pas contenir de caractères de contrôle.");
+            ValidationException.localized("validation.passphrase.control"));
       }
     }
   }
 
   public static void validatePassphraseText(String passphrase) {
     if (passphrase == null || passphrase.length() < MINIMUM_PASSPHRASE_LENGTH) {
-      throw new IllegalArgumentException("La phrase secrète doit contenir au moins 14 caractères.");
+      throw new IllegalArgumentException(
+          ValidationException.localized("validation.passphrase.length"));
     }
     for (int i = 0; i < passphrase.length(); i++) {
       char c = passphrase.charAt(i);
       if (c == '\0' || Character.isISOControl(c)) {
         throw new IllegalArgumentException(
-            "La phrase secrète ne doit pas contenir de caractères de contrôle.");
+            ValidationException.localized("validation.passphrase.control"));
       }
     }
   }
@@ -153,12 +156,13 @@ public final class DatabaseEncryption {
         Statement statement = connection.createStatement()) {
       try (var result = statement.executeQuery("PRAGMA integrity_check")) {
         if (!result.next() || !"ok".equalsIgnoreCase(result.getString(1))) {
-          throw new SQLException("La base SQLite chiffrée est endommagée.");
+          throw new SQLException(ValidationException.localized("validation.database.corrupted"));
         }
       }
       try (var tables =
           connection.getMetaData().getTables(null, null, "utilisateur", new String[] {"TABLE"})) {
-        if (!tables.next()) throw new SQLException("La base ne contient pas le profil SkillTrack.");
+        if (!tables.next())
+          throw new SQLException(ValidationException.localized("validation.database.noProfile"));
       }
     }
   }

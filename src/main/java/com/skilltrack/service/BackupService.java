@@ -3,6 +3,7 @@ package com.skilltrack.service;
 import com.skilltrack.config.AppPaths;
 import com.skilltrack.config.DatabaseEncryption;
 import com.skilltrack.config.PrivateFilePermissions;
+import com.skilltrack.util.ValidationException;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -144,36 +145,38 @@ public final class BackupService {
   public static void validateBackup(Path backup, String passphrase) {
     Path normalizedBackup = backup.toAbsolutePath().normalize();
     if (!Files.isRegularFile(normalizedBackup))
-      throw new IllegalArgumentException("Le fichier de sauvegarde est introuvable.");
+      throw new IllegalArgumentException(
+          ValidationException.localized("validation.backup.missing"));
     if (passphrase != null) {
       try {
         if (DatabaseEncryption.isPlaintextDatabase(normalizedBackup)) {
           throw new IllegalArgumentException(
-              "Cette sauvegarde n’est pas chiffrée et ne peut pas être restaurée.");
+              ValidationException.localized("validation.backup.notEncrypted"));
         }
         DatabaseEncryption.validateEncryptedDatabase(normalizedBackup, passphrase);
         return;
       } catch (java.io.IOException | java.sql.SQLException exception) {
         throw new IllegalArgumentException(
-            "La phrase secrète ne permet pas d’ouvrir cette sauvegarde SkillTrack.", exception);
+            ValidationException.localized("validation.backup.passphrase"), exception);
       }
     }
     try (var connection = DatabaseEncryption.openPlaintext(normalizedBackup);
         var statement = connection.createStatement()) {
       try (var result = statement.executeQuery("PRAGMA integrity_check")) {
         if (!result.next() || !"ok".equalsIgnoreCase(result.getString(1))) {
-          throw new IllegalArgumentException("La sauvegarde SQLite est endommagée.");
+          throw new IllegalArgumentException(
+              ValidationException.localized("validation.backup.corrupted"));
         }
       }
       try (var tables =
           connection.getMetaData().getTables(null, null, "utilisateur", new String[] {"TABLE"})) {
         if (!tables.next())
           throw new IllegalArgumentException(
-              "La sauvegarde ne contient pas de profil SkillTrack valide.");
+              ValidationException.localized("validation.backup.noProfile"));
       }
     } catch (java.sql.SQLException exception) {
       throw new IllegalArgumentException(
-          "Le fichier sélectionné n’est pas une sauvegarde SkillTrack valide.", exception);
+          ValidationException.localized("validation.backup.invalid"), exception);
     }
   }
 }

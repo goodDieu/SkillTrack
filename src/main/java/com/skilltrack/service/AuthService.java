@@ -27,8 +27,7 @@ public final class AuthService {
 
   private static final long BASE_LOCK_MINUTES = 5;
   private static final long MAX_LOCK_MINUTES = 60;
-  private static final String INVALID_RECOVERY =
-      "Code de récupération invalide, absent ou compte temporairement verrouillé";
+  private static final String INVALID_RECOVERY = "validation.recovery.invalid";
   private static final String DUMMY_SALT = Base64.getEncoder().encodeToString(new byte[16]);
   private static final String DUMMY_HASH = Base64.getEncoder().encodeToString(new byte[32]);
 
@@ -152,14 +151,14 @@ public final class AuthService {
                 PasswordHasher.ITERATIONS,
                 recovery.hash(),
                 recovery.salt()))) {
-      throw new ValidationException("Un compte existe déjà sur cet ordinateur");
+      throw new ValidationException("validation.account.exists");
     }
     return recovery.displayCode();
   }
 
   public void changePassword(String email, char[] currentPassword, char[] newPassword) {
     if (!authenticate(email, currentPassword)) {
-      throw new ValidationException("Mot de passe actuel incorrect");
+      throw new ValidationException("validation.password.current.incorrect");
     }
     validatePassword(newPassword);
     String salt = hasher.createSalt();
@@ -215,7 +214,7 @@ public final class AuthService {
    */
   public String regenerateRecoveryCode(String email, char[] currentPassword) {
     if (!authenticate(email, currentPassword)) {
-      throw new ValidationException("Mot de passe actuel incorrect");
+      throw new ValidationException("validation.password.current.incorrect");
     }
     RecoveryMaterial recovery = newRecoveryMaterial();
     if (!withDao(dao -> dao.updateRecoveryCode(email, recovery.hash(), recovery.salt()))) {
@@ -226,18 +225,18 @@ public final class AuthService {
 
   private void validateRegistration(String name, String email, String career, char[] password) {
     if (name == null || name.isBlank() || name.trim().length() > 100) {
-      throw new ValidationException("Le nom doit contenir entre 1 et 100 caractères");
+      throw new ValidationException("validation.name.length100");
     }
     validateEmail(email);
     if (career != null && career.length() > 10_000) {
-      throw new ValidationException("Objectif professionnel trop long");
+      throw new ValidationException("validation.career.tooLong");
     }
     validatePassword(password);
   }
 
   private void validateEmail(String email) {
     if (email == null || !EMAIL.matcher(email.trim()).matches()) {
-      throw new ValidationException("Adresse électronique invalide");
+      throw new ValidationException("validation.email.invalid");
     }
   }
 
@@ -249,9 +248,7 @@ public final class AuthService {
         || !contains(password, Character::isLowerCase)
         || !contains(password, Character::isDigit)
         || !contains(password, character -> !Character.isLetterOrDigit(character))) {
-      throw new ValidationException(
-          "Le mot de passe doit contenir 12 caractères minimum, une majuscule, "
-              + "une minuscule, un chiffre et un symbole");
+      throw new ValidationException("validation.password.policy");
     }
   }
 

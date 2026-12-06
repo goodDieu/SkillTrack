@@ -56,15 +56,16 @@ public final class ProgrammeService {
       long userId, ProgrammeType type, String packId, String title, LocalDate today) {
     requireUserId(userId);
     if (type != ProgrammeType.LECTURE)
-      throw new ValidationException("Ce type de programme n'est pas encore disponible");
-    if (title == null || title.isBlank()) throw new ValidationException("Le titre est obligatoire");
+      throw new ValidationException("validation.programme.type.unavailable");
+    if (title == null || title.isBlank())
+      throw new ValidationException("validation.title.required");
     if (title.trim().length() > ObjectifService.MAX_TITLE_LENGTH)
-      throw new ValidationException("Le titre est trop long");
+      throw new ValidationException("validation.title.max300");
     ReadingPlan plan;
     try {
       plan = ReadingPlan.load(packId);
     } catch (IllegalArgumentException exception) {
-      throw new ValidationException("Modèle de programme inconnu");
+      throw new ValidationException("validation.programme.template.unknown");
     }
     List<String> labels = new ArrayList<>();
     for (int day = 1; day <= plan.durationDays(); day++) {
@@ -83,8 +84,8 @@ public final class ProgrammeService {
     requireUserId(userId);
     validateTitle(title);
     if (durationDays < 1 || durationDays > 366)
-      throw new ValidationException("La durée doit être comprise entre 1 et 366 jours");
-    if (today == null) throw new ValidationException("La date de début est obligatoire");
+      throw new ValidationException("validation.programme.duration.range");
+    if (today == null) throw new ValidationException("validation.startDate.required");
     List<String> labels = dailyLabels(durationDays, dailyPlan);
     return create(
         userId, ProgrammeType.LECTURE, CUSTOM_PLAN_ID, title, durationDays, today, labels, null);
@@ -101,13 +102,13 @@ public final class ProgrammeService {
     Programme existing = require(userId, programmeId);
     validateTitle(title);
     if (durationDays < 1 || durationDays > 366)
-      throw new ValidationException("La durée doit être comprise entre 1 et 366 jours");
+      throw new ValidationException("validation.programme.duration.range");
     List<String> labels = dailyLabels(durationDays, dailyPlan);
     Objectif objective =
         objectifService.findAll(userId).stream()
             .filter(value -> value.id() == existing.objectifId())
             .findFirst()
-            .orElseThrow(() -> new ValidationException("Objectif du programme introuvable"));
+            .orElseThrow(() -> new ValidationException("validation.programme.objective.notFound"));
     List<Jalon> milestones = objectifService.findMilestones(userId, existing.objectifId());
     boolean complete =
         durationDays <= milestones.size()
@@ -148,15 +149,15 @@ public final class ProgrammeService {
 
   private static List<String> dailyLabels(int durationDays, List<String> dailyPlan) {
     if (dailyPlan == null || dailyPlan.size() != durationDays)
-      throw new ValidationException("Il faut définir une étape pour chaque jour du programme");
+      throw new ValidationException("validation.programme.steps.count");
     List<String> labels = new ArrayList<>(durationDays);
     for (int day = 1; day <= durationDays; day++) {
       String step = dailyPlan.get(day - 1);
       if (step == null || step.isBlank())
-        throw new ValidationException("Chaque jour doit avoir une étape définie");
+        throw new ValidationException("validation.programme.step.required");
       String cleanStep = step.trim();
       if (cleanStep.length() > 289)
-        throw new ValidationException("Une étape ne doit pas dépasser 289 caractères");
+        throw new ValidationException("validation.programme.step.max289");
       labels.add("Jour " + day + " : " + cleanStep);
     }
     return List.copyOf(labels);
@@ -236,9 +237,10 @@ public final class ProgrammeService {
   }
 
   private static void validateTitle(String title) {
-    if (title == null || title.isBlank()) throw new ValidationException("Le titre est obligatoire");
+    if (title == null || title.isBlank())
+      throw new ValidationException("validation.title.required");
     if (title.trim().length() > ObjectifService.MAX_TITLE_LENGTH)
-      throw new ValidationException("Le titre est trop long");
+      throw new ValidationException("validation.title.max300");
   }
 
   private static int currentDay(int totalDays, Set<Integer> doneDays) {
@@ -270,13 +272,13 @@ public final class ProgrammeService {
   public void setDayDone(long userId, long programmeId, int day, boolean done) {
     Programme programme = require(userId, programmeId);
     if (day < 1 || day > programme.dureeJours())
-      throw new ValidationException("Jour hors du programme");
+      throw new ValidationException("validation.programme.day.outOfRange");
     List<Jalon> milestones = objectifService.findMilestones(userId, programme.objectifId());
     Jalon target =
         milestones.stream()
             .filter(m -> m.ordre() == day)
             .findFirst()
-            .orElseThrow(() -> new ValidationException("Jour introuvable"));
+            .orElseThrow(() -> new ValidationException("validation.programme.day.notFound"));
     if (target.fait() != done) objectifService.setMilestoneDone(userId, target.id(), done);
 
     boolean allDone =
@@ -311,12 +313,12 @@ public final class ProgrammeService {
       long userId, long programmeId, int day, int minutes, String note, LocalDate today) {
     Programme programme = require(userId, programmeId);
     if (day < 1 || day > programme.dureeJours())
-      throw new ValidationException("Jour hors du programme");
+      throw new ValidationException("validation.programme.day.outOfRange");
     if (minutes < 1 || minutes > MAX_SESSION_MINUTES)
-      throw new ValidationException("La durée doit être comprise entre 1 et 1440 minutes");
+      throw new ValidationException("validation.session.duration.range");
     String cleanNote = note == null ? null : note.trim();
     if (cleanNote != null && cleanNote.length() > MAX_NOTE_LENGTH)
-      throw new ValidationException("La note ne doit pas dépasser 500 caractères");
+      throw new ValidationException("validation.session.note.max500");
     return dao.addSession(
         userId, programmeId, new ProgrammeSession(0, programmeId, day, today, minutes, cleanNote));
   }
@@ -329,10 +331,10 @@ public final class ProgrammeService {
   private Programme require(long userId, long programmeId) {
     requireUserId(userId);
     return dao.find(userId, programmeId)
-        .orElseThrow(() -> new ValidationException("Programme introuvable"));
+        .orElseThrow(() -> new ValidationException("validation.programme.notFound"));
   }
 
   private static void requireUserId(long userId) {
-    if (userId <= 0) throw new ValidationException("Profil utilisateur invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
   }
 }

@@ -406,21 +406,22 @@ public final class ObjectivesPanel extends JPanel {
                 : controller.objectifService().update(value);
       } catch (ValidationException | IllegalArgumentException exception) {
         // The service and the Objectif record both reject invalid input.
-        String text = exception.getMessage();
-        String lower = text.toLowerCase(java.util.Locale.ROOT);
         JComponent field =
-            lower.contains("titre")
-                ? title
-                : lower.contains("échéance")
-                        || lower.contains("dates")
-                        || lower.contains("date cible")
-                    ? targetDate
-                    : lower.contains("motif")
-                        ? reason
-                        : lower.contains("description")
-                            ? description
-                            : lower.contains("priorité") ? priority : null;
-        formMessage.error(text, field);
+            InlineMessage.byKeyword(
+                    "title",
+                    title,
+                    "deadline",
+                    targetDate,
+                    "dates",
+                    targetDate,
+                    "abandonReason",
+                    reason,
+                    "description",
+                    description,
+                    "priority",
+                    priority)
+                .apply(InlineMessage.fieldHint(exception));
+        formMessage.error(exception.getMessage(), field);
         continue;
       } catch (RuntimeException exception) {
         showError(Messages.get("objective.error.save"), exception);

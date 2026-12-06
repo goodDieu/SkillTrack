@@ -12,6 +12,11 @@ public final class Messages {
   private static volatile Preferences preferences =
       Preferences.userNodeForPackage(com.skilltrack.Main.class);
 
+  static {
+    // Service errors carry message keys; they read in the language chosen here.
+    com.skilltrack.util.ValidationException.useLocale(Messages::locale);
+  }
+
   private Messages() {}
 
   static void usePreferencesForTesting(Preferences testPreferences) {

@@ -102,20 +102,20 @@ final class ChallengeDialogs {
           form,
           Messages.get(existing == null ? "challenge.form.create" : "challenge.form.edit"),
           InlineMessage.byKeyword(
-              "titre",
+              "title",
               title,
-              "motif",
+              "abandonReason",
               abandonReason,
               "description",
               description,
-              "difficulté",
+              "difficulty",
               difficulty,
-              "démarche",
+              "resolve",
               status),
           () -> {
             String challengeTitle = title.getText().trim();
             if (challengeTitle.isEmpty())
-              throw new ValidationException(Messages.get("challenge.form.title.required"));
+              throw new ValidationException("challenge.form.title.required");
             DefiStatut newStatus = (DefiStatut) status.getSelectedItem();
             LocalDateTime now = LocalDateTime.now();
             Defi challenge =
@@ -125,8 +125,8 @@ final class ChallengeDialogs {
                         existing == null
                             ? utilisateurService
                                 .findActive()
-                                .orElseThrow(() ->
-                                    new ValidationException(Messages.get("common.profile.missing")))
+                                .orElseThrow(
+                                    () -> new ValidationException("common.profile.missing"))
                                 .id()
                             : existing.userId())
                     .objectifId(existing == null ? null : existing.objectifId().orElse(null))
@@ -313,7 +313,7 @@ final class ChallengeDialogs {
           form,
           Messages.get("challenge.steps.document"),
           InlineMessage.byKeyword(
-              "description", title, "résultat", result, "temps", minutes, "notes", notes),
+              "description", title, "result", result, "time", minutes, "notes", notes),
           () ->
               controller
                   .demarcheService()

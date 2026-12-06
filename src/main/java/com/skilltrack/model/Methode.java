@@ -1,5 +1,6 @@
 package com.skilltrack.model;
 
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -15,6 +16,6 @@ public record Methode(
     LocalDateTime dateCreation,
     LocalDateTime dateMaj) {
   public Methode {
-    if (nom == null || nom.isBlank()) throw new IllegalArgumentException("Le nom est obligatoire");
+    if (nom == null || nom.isBlank()) throw new ValidationException("validation.name.required");
   }
 }

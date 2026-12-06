@@ -29,16 +29,16 @@ public final class UtilisateurService {
 
   public Utilisateur save(String nom, String email, String objectifCarriere) {
     if (nom == null || nom.isBlank()) {
-      throw new ValidationException("Le nom est obligatoire");
+      throw new ValidationException("validation.name.required");
     }
     if (nom.trim().length() > 100) {
-      throw new ValidationException("Le nom ne doit pas dépasser 100 caractères");
+      throw new ValidationException("validation.name.max100");
     }
     if (email != null && !email.isBlank() && !EMAIL.matcher(email.trim()).matches()) {
-      throw new ValidationException("Adresse électronique invalide");
+      throw new ValidationException("validation.email.invalid");
     }
     if (objectifCarriere != null && objectifCarriere.length() > 10_000) {
-      throw new ValidationException("Objectif professionnel trop long");
+      throw new ValidationException("validation.career.tooLong");
     }
 
     Optional<Utilisateur> active = findActive();

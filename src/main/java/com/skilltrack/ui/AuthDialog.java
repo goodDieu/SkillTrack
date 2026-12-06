@@ -256,16 +256,7 @@ public final class AuthDialog extends JDialog {
     message.dismissOn(name, email, career, password, confirmation);
     var fieldFor =
         InlineMessage.byKeyword(
-            "nom",
-            name,
-            "électronique",
-            email,
-            "compte existe",
-            email,
-            "objectif",
-            career,
-            "mot de passe",
-            password);
+            "name", name, "email", email, "account", email, "career", career, "password", password);
     JButton create = primaryButton("auth.button.create", "auth.tip.create");
     create.addActionListener(event -> {
       char[] pwd = password.getPassword();
@@ -282,7 +273,7 @@ public final class AuthDialog extends JDialog {
         RecoveryCodeDialog.show(this, recoveryCode);
         dispose();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage(), fieldFor.apply(exception.getMessage()));
+        message.error(exception.getMessage(), fieldFor.apply(InlineMessage.fieldHint(exception)));
       } finally {
         Arrays.fill(pwd, '\0');
         Arrays.fill(confirm, '\0');
@@ -485,7 +476,7 @@ public final class AuthDialog extends JDialog {
     message.dismissOn(email, current, newPassword, confirmation);
     var changeFieldFor =
         InlineMessage.byKeyword(
-            "actuel", current, "mot de passe", newPassword, "électronique", email);
+            "password.current", current, "password", newPassword, "email", email);
     JButton change = primaryButton("auth.button.update", "auth.tip.update");
     change.addActionListener(event -> {
       char[] cur = current.getPassword();
@@ -502,7 +493,8 @@ public final class AuthDialog extends JDialog {
         confirmation.setText("");
         message.success(Messages.get("auth.password.changed"));
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage(), changeFieldFor.apply(exception.getMessage()));
+        message.error(
+            exception.getMessage(), changeFieldFor.apply(InlineMessage.fieldHint(exception)));
       } finally {
         Arrays.fill(cur, '\0');
         Arrays.fill(next, '\0');
@@ -519,7 +511,8 @@ public final class AuthDialog extends JDialog {
         RecoveryCodeDialog.show(this, authService.regenerateRecoveryCode(email.getText(), cur));
         message.clearError();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage(), changeFieldFor.apply(exception.getMessage()));
+        message.error(
+            exception.getMessage(), changeFieldFor.apply(InlineMessage.fieldHint(exception)));
       } finally {
         Arrays.fill(cur, '\0');
       }
@@ -545,8 +538,7 @@ public final class AuthDialog extends JDialog {
 
     message.dismissOn(email, recoveryCode, newPassword, confirmation);
     var resetFieldFor =
-        InlineMessage.byKeyword(
-            "récupération", recoveryCode, "mot de passe", newPassword, "électronique", email);
+        InlineMessage.byKeyword("recovery", recoveryCode, "password", newPassword, "email", email);
     JButton reset = primaryButton("auth.button.reset", "auth.tip.reset");
     reset.addActionListener(event -> {
       char[] next = newPassword.getPassword();
@@ -572,7 +564,8 @@ public final class AuthDialog extends JDialog {
         cards.show(cardsPanel, "login");
         message.clear();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage(), resetFieldFor.apply(exception.getMessage()));
+        message.error(
+            exception.getMessage(), resetFieldFor.apply(InlineMessage.fieldHint(exception)));
       } finally {
         Arrays.fill(next, '\0');
         Arrays.fill(confirm, '\0');

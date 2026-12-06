@@ -42,26 +42,25 @@ public final class MethodeService {
   }
 
   private void validateUserId(long userId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
   }
 
   private Methode validateAndNormalize(Methode methode) {
-    if (methode == null) throw new ValidationException("La méthode est obligatoire");
-    if (methode.defiId() <= 0) throw new ValidationException("Sélectionnez un défi");
+    if (methode == null) throw new ValidationException("validation.method.required");
+    if (methode.defiId() <= 0) throw new ValidationException("validation.challenge.select");
     if (methode.nom() == null || methode.nom().isBlank())
-      throw new ValidationException("Le nom de la méthode est obligatoire");
+      throw new ValidationException("validation.method.name.required");
     String nom = methode.nom().trim();
     String description = normalize(methode.description());
     String snippet = normalize(methode.snippet());
     String sources = normalize(methode.sources());
-    if (nom.length() > 200)
-      throw new ValidationException("Le nom ne doit pas dépasser 200 caractères");
+    if (nom.length() > 200) throw new ValidationException("validation.name.max200");
     if (description.length() > 10_000)
-      throw new ValidationException("La description ne doit pas dépasser 10 000 caractères");
+      throw new ValidationException("validation.description.max10000");
     if (snippet.length() > 20_000)
-      throw new ValidationException("L’extrait ne doit pas dépasser 20 000 caractères");
+      throw new ValidationException("validation.method.excerpt.max20000");
     if (sources.length() > 10_000)
-      throw new ValidationException("Les sources ne doivent pas dépasser 10 000 caractères");
+      throw new ValidationException("validation.method.sources.max10000");
     return new Methode(
         methode.id(),
         methode.defiId(),

@@ -12,8 +12,10 @@ import java.util.List;
 public final class ObjectifService {
   public static final int MAX_TITLE_LENGTH = 300;
   public static final int MAX_MILESTONE_LENGTH = 300;
-  public static final String PROGRAMME_MILESTONE_MESSAGE =
-      "Ce jalon est un jour de programme : modifiez-le depuis l’écran Programmes";
+
+  /** Message key of the error raised when a programme day is edited from the milestones. */
+  public static final String PROGRAMME_MILESTONE_KEY = "validation.milestone.programme";
+
   public static final int MAX_DESCRIPTION_LENGTH = 10_000;
   public static final int MAX_ABANDON_REASON_LENGTH = 500;
   private static final int MIN_PRIORITY = 1;
@@ -73,7 +75,7 @@ public final class ObjectifService {
     requireUserId(userId);
     String clean = validMilestoneLabel(label);
     if (dao.isProgrammeObjective(userId, id))
-      throw new ValidationException(PROGRAMME_MILESTONE_MESSAGE);
+      throw new ValidationException(PROGRAMME_MILESTONE_KEY);
     return dao.addMilestone(userId, id, clean);
   }
 
@@ -91,7 +93,7 @@ public final class ObjectifService {
     String clean = validMilestoneLabel(label);
     Jalon existing = requireEditableMilestone(userId, id);
     if (existing.fait() && doneDate != null && doneDate.isAfter(LocalDate.now()))
-      throw new ValidationException("La date de réalisation ne peut pas être dans le futur");
+      throw new ValidationException("validation.milestone.doneDate.future");
     return dao.updateMilestone(userId, id, clean, existing.fait() ? doneDate : null);
   }
 
@@ -112,20 +114,21 @@ public final class ObjectifService {
   }
 
   private Jalon requireEditableMilestone(long userId, long id) {
-    if (id <= 0) throw new ValidationException("Le jalon est invalide");
+    if (id <= 0) throw new ValidationException("validation.milestone.invalid");
     Jalon existing =
         dao.findMilestone(userId, id)
-            .orElseThrow(() -> new ValidationException("Ce jalon n’existe plus"));
+            .orElseThrow(() -> new ValidationException("validation.milestone.notFound"));
     if (dao.isProgrammeObjective(userId, existing.objectifId()))
-      throw new ValidationException(PROGRAMME_MILESTONE_MESSAGE);
+      throw new ValidationException(PROGRAMME_MILESTONE_KEY);
     return existing;
   }
 
   private static String validMilestoneLabel(String label) {
-    if (label == null || label.isBlank()) throw new ValidationException("Le jalon est obligatoire");
+    if (label == null || label.isBlank())
+      throw new ValidationException("validation.milestone.required");
     String clean = label.trim();
     if (clean.length() > MAX_MILESTONE_LENGTH)
-      throw new ValidationException("Le jalon ne doit pas dépasser 300 caractères");
+      throw new ValidationException("validation.milestone.max300");
     return clean;
   }
 
@@ -136,12 +139,11 @@ public final class ObjectifService {
 
   public void setCompetences(long userId, long objectifId, List<Long> competenceIds) {
     requireUserId(userId);
-    if (competenceIds == null)
-      throw new ValidationException("La sélection de compétences est invalide");
-    if (objectifId <= 0) throw new ValidationException("L’objectif est invalide");
+    if (competenceIds == null) throw new ValidationException("validation.skill.selection.invalid");
+    if (objectifId <= 0) throw new ValidationException("validation.objective.invalid");
     for (Long competenceId : competenceIds) {
       if (competenceId == null || competenceId <= 0)
-        throw new ValidationException("Une compétence sélectionnée est invalide");
+        throw new ValidationException("validation.skill.invalid");
     }
     dao.replaceCompetences(userId, objectifId, competenceIds);
   }
@@ -157,33 +159,33 @@ public final class ObjectifService {
   }
 
   private void validate(Objectif objectif) {
-    if (objectif == null) throw new ValidationException("L’objectif est obligatoire");
+    if (objectif == null) throw new ValidationException("validation.objective.required");
     requireUserId(objectif.userId());
-    if (objectif.type() == null) throw new ValidationException("Le type est obligatoire");
-    if (objectif.statut() == null) throw new ValidationException("Le statut est obligatoire");
+    if (objectif.type() == null) throw new ValidationException("validation.type.required");
+    if (objectif.statut() == null) throw new ValidationException("validation.status.required");
     if (objectif.dateCreation() == null)
-      throw new ValidationException("La date de création est obligatoire");
+      throw new ValidationException("validation.creationDate.required");
     if (objectif.titre() == null || objectif.titre().isBlank())
-      throw new ValidationException("Le titre est obligatoire");
+      throw new ValidationException("validation.title.required");
     if (objectif.titre().trim().length() > MAX_TITLE_LENGTH)
-      throw new ValidationException("Le titre ne doit pas dépasser 300 caractères");
+      throw new ValidationException("validation.title.max300");
     if (objectif.description() != null && objectif.description().length() > MAX_DESCRIPTION_LENGTH)
-      throw new ValidationException("La description ne doit pas dépasser 10 000 caractères");
+      throw new ValidationException("validation.description.max10000");
     if (objectif.dateDebut() == null || objectif.dateCible() == null)
-      throw new ValidationException("Les dates de début et d’échéance sont obligatoires");
+      throw new ValidationException("validation.objective.dates.required");
     if (objectif.dateCible().toLocalDate().isBefore(objectif.dateDebut()))
-      throw new ValidationException("L’échéance ne peut pas précéder la date de début");
+      throw new ValidationException("validation.objective.deadline.beforeStart");
     if (objectif.priorite() < MIN_PRIORITY || objectif.priorite() > MAX_PRIORITY)
-      throw new ValidationException("La priorité doit être comprise entre 1 et 5");
+      throw new ValidationException("validation.objective.priority.range");
     if (objectif.motifAbandon() != null
         && objectif.motifAbandon().length() > MAX_ABANDON_REASON_LENGTH)
-      throw new ValidationException("Le motif d’abandon ne doit pas dépasser 500 caractères");
+      throw new ValidationException("validation.abandonReason.max500");
     if (objectif.statut() == ObjectifStatut.ABANDONNÉ
         && (objectif.motifAbandon() == null || objectif.motifAbandon().isBlank()))
-      throw new ValidationException("Un motif d’abandon est obligatoire");
+      throw new ValidationException("validation.abandonReason.required");
   }
 
   private void requireUserId(long userId) {
-    if (userId <= 0) throw new ValidationException("Le profil est invalide");
+    if (userId <= 0) throw new ValidationException("validation.profile.invalid");
   }
 }

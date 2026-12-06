@@ -1,5 +1,6 @@
 package com.skilltrack.model;
 
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -18,7 +19,7 @@ public record Defi(
     LocalDateTime dateMaj) {
   public Defi {
     if (titre == null || titre.isBlank())
-      throw new IllegalArgumentException("Le titre est obligatoire");
+      throw new ValidationException("validation.title.required");
   }
 
   public static Builder builder() {

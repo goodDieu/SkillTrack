@@ -1,5 +1,6 @@
 package com.skilltrack.model;
 
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -18,10 +19,10 @@ public record Objectif(
     LocalDateTime dateMaj) {
   public Objectif {
     if (titre == null || titre.isBlank())
-      throw new IllegalArgumentException("Le titre est obligatoire");
+      throw new ValidationException("validation.title.required");
     if (dateCible.toLocalDate().isBefore(dateDebut))
-      throw new IllegalArgumentException("Date cible antérieure à la date de début");
+      throw new ValidationException("validation.objective.deadline.beforeStart");
     if (statut == ObjectifStatut.ABANDONNÉ && (motifAbandon == null || motifAbandon.isBlank()))
-      throw new IllegalArgumentException("Un motif d'abandon est obligatoire");
+      throw new ValidationException("validation.abandonReason.required");
   }
 }

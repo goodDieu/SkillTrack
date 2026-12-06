@@ -185,7 +185,7 @@ public final class CareerPanel extends JPanel {
               form,
               Messages.get(existing == null ? "career.form.add.skill" : "career.form.edit.skill"),
               InlineMessage.byKeyword(
-                  "nom", name, "compétence", name, "actuel", current, "cible", target),
+                  "name", name, "skill.required", name, "current", current, "target", target),
               () -> {
                 Competence value =
                     new Competence(

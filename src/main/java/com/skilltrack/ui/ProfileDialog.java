@@ -97,8 +97,8 @@ public final class ProfileDialog extends JDialog {
       } catch (ValidationException exception) {
         message.error(
             exception.getMessage(),
-            InlineMessage.byKeyword("nom", name, "électronique", email, "objectif", career)
-                .apply(exception.getMessage()));
+            InlineMessage.byKeyword("name", name, "email", email, "career", career)
+                .apply(InlineMessage.fieldHint(exception)));
       }
     });
     actions.add(cancel);
