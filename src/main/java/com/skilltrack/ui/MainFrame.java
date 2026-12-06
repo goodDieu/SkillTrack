@@ -28,6 +28,7 @@ public final class MainFrame extends JFrame {
   private final AuthService authService;
   private TemplateStyle currentStyle = AppThemePalette.loadSavedStyle();
   private BufferedImage accountAvatar;
+  private String profileName;
   private JPanel navigation;
   private JPanel sidebar;
   private JPanel brand;
@@ -306,9 +307,9 @@ public final class MainFrame extends JFrame {
   }
 
   private JButton buildAccountButton() {
-    String profileName = currentProfileName();
+    String name = currentProfileName();
     JButton button =
-        new JButton(profileName) {
+        new JButton(name) {
           @Override
           public Icon getIcon() {
             return AvatarHelper.createCircularIcon(
@@ -319,9 +320,7 @@ public final class MainFrame extends JFrame {
     button.setIconTextGap(DesignTokens.SPACE_S);
     button.setHorizontalTextPosition(SwingConstants.LEFT);
     button.setToolTipText(Messages.get("account.menu.tooltip"));
-    button
-        .getAccessibleContext()
-        .setAccessibleName(Messages.format("account.menu.name", profileName));
+    button.getAccessibleContext().setAccessibleName(Messages.format("account.menu.name", name));
     button.addActionListener(event -> {
       JPopupMenu menu = new JPopupMenu();
       menu.add(menuHeading(currentProfileName()));
@@ -599,7 +598,9 @@ public final class MainFrame extends JFrame {
 
   private void openProfile() {
     new ProfileDialog(this, utilisateurService).setVisible(true);
+    reloadProfileName();
     String name = currentProfileName();
+    accountButton.setText(name);
     accountButton
         .getAccessibleContext()
         .setAccessibleName(Messages.format("account.menu.name", name));
@@ -607,11 +608,19 @@ public final class MainFrame extends JFrame {
     dashboardPanel.refreshProfileName();
   }
 
+  /**
+   * Name of the active profile, read once from the database and kept: the account button paints its
+   * initials on every repaint and theme refresh, and each query opens the encrypted database (a key
+   * derivation of several hundred milliseconds) on the Swing thread.
+   */
   private String currentProfileName() {
-    return utilisateurService
-        .findActive()
-        .map(Utilisateur::nom)
-        .orElse(Messages.get("account.name"));
+    if (profileName == null) reloadProfileName();
+    return profileName;
+  }
+
+  private void reloadProfileName() {
+    profileName =
+        utilisateurService.findActive().map(Utilisateur::nom).orElse(Messages.get("account.name"));
   }
 
   private String initials(String name) {

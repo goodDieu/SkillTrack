@@ -51,6 +51,9 @@ public final class StudioPanel extends JPanel {
   private TemplateStyle selectedStyle = AppThemePalette.currentStyle();
   private SwingWorker<LoadedStudio, Void> activeLoad;
 
+  /** Configuration read when the screen was loaded, then the one last saved. */
+  private TemplateConfig loadedConfig;
+
   public StudioPanel(AppController controller, UtilisateurService utilisateurService) {
     this(controller, utilisateurService, ignored -> {}, () -> {});
   }
@@ -69,7 +72,9 @@ public final class StudioPanel extends JPanel {
     setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
     setOpaque(false);
 
-    JButton applyButton = UiComponents.primary(new JButton(Messages.get("studio.apply")));
+    BusyButton applyButton =
+        UiComponents.primary(
+            new BusyButton(Messages.get("studio.apply"), Messages.get("studio.apply.saving")));
     applyButton.addActionListener(event -> saveAndApplyConfiguration(applyButton));
     JPanel header =
         UiComponents.pageHeader(
@@ -377,37 +382,57 @@ public final class StudioPanel extends JPanel {
   }
 
   private void persistConfigQuietly() {
+    TemplateConfig base = loadedConfig;
     TemplateStyle chosen = selectedStyle;
     String headline = headlineField.getText().trim();
     String tagline = taglineField.getText().trim();
     boolean motion = motionCheck.isSelected();
-    new SwingWorker<Void, Void>() {
+    new SwingWorker<TemplateConfig, Void>() {
       @Override
-      protected Void doInBackground() {
-        Utilisateur user = activeUser();
-        TemplateConfig existing = controller.templateStudioService().loadConfig(user.id());
-        TemplateConfig updated =
-            new TemplateConfig(
-                user.id(),
-                chosen,
-                headline,
-                tagline,
-                motion,
-                existing.showKpis(),
-                existing.showWeeklyChart(),
-                existing.showChallenges(),
-                existing.showObjectives(),
-                existing.showSkills(),
-                existing.showMethods(),
-                LocalDateTime.now());
-        controller.templateStudioService().saveConfig(updated);
-        return null;
+      protected TemplateConfig doInBackground() {
+        return controller
+            .templateStudioService()
+            .saveConfig(configToSave(base, chosen, headline, tagline, motion));
+      }
+
+      @Override
+      protected void done() {
+        try {
+          loadedConfig = get();
+        } catch (Exception ignored) {
+          // Saved again with the next explicit save; the style is already applied.
+        }
       }
     }.execute();
   }
 
+  /**
+   * The configuration to store: the options of this screen over the loaded configuration. Reusing
+   * the configuration read when the screen opened saves two database connections per save (the
+   * encrypted database derives its key on each connection). Runs off the Swing thread.
+   */
+  private TemplateConfig configToSave(
+      TemplateConfig base, TemplateStyle chosen, String headline, String tagline, boolean motion) {
+    TemplateConfig existing =
+        base != null ? base : controller.templateStudioService().loadConfig(activeUser().id());
+    return new TemplateConfig(
+        existing.userId(),
+        chosen,
+        headline,
+        tagline,
+        motion,
+        existing.showKpis(),
+        existing.showWeeklyChart(),
+        existing.showChallenges(),
+        existing.showObjectives(),
+        existing.showSkills(),
+        existing.showMethods(),
+        LocalDateTime.now());
+  }
+
   private void applyLoaded(LoadedStudio loaded) {
     TemplateConfig cfg = loaded.config();
+    loadedConfig = cfg;
     currentProfileName = loaded.profileName();
     avatarUserNameLabel.setText(currentProfileName);
     currentAvatarImage = loaded.avatarImage();
@@ -549,47 +574,37 @@ public final class StudioPanel extends JPanel {
     }.execute();
   }
 
-  private void saveAndApplyConfiguration(JButton button) {
-    button.setEnabled(false);
+  private void saveAndApplyConfiguration(BusyButton button) {
+    if (button.isBusy()) return;
+    button.setBusy(true);
+    statusMessage.clear();
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    TemplateConfig base = loadedConfig;
     TemplateStyle chosen = selectedStyle;
     String headline = headlineField.getText().trim();
     String tagline = taglineField.getText().trim();
     boolean motion = motionCheck.isSelected();
-    new SwingWorker<Void, Void>() {
+    new SwingWorker<TemplateConfig, Void>() {
       @Override
-      protected Void doInBackground() {
-        Utilisateur user = activeUser();
-        TemplateConfig existing = controller.templateStudioService().loadConfig(user.id());
-        TemplateConfig updated =
-            new TemplateConfig(
-                user.id(),
-                chosen,
-                headline,
-                tagline,
-                motion,
-                existing.showKpis(),
-                existing.showWeeklyChart(),
-                existing.showChallenges(),
-                existing.showObjectives(),
-                existing.showSkills(),
-                existing.showMethods(),
-                LocalDateTime.now());
-        controller.templateStudioService().saveConfig(updated);
-        return null;
+      protected TemplateConfig doInBackground() {
+        return controller
+            .templateStudioService()
+            .saveConfig(configToSave(base, chosen, headline, tagline, motion));
       }
 
       @Override
       protected void done() {
-        button.setEnabled(true);
         setCursor(Cursor.getDefaultCursor());
         try {
-          get();
+          loadedConfig = get();
           AppThemePalette.saveStylePreference(chosen);
           onStyleApplied.accept(chosen);
+          // Success fades out on its own after a few seconds.
           statusMessage.success(Messages.get("studio.apply.success"));
         } catch (Exception exception) {
           showError(Messages.get("studio.error.save"), rootCause(exception));
+        } finally {
+          button.setBusy(false);
         }
       }
     }.execute();
