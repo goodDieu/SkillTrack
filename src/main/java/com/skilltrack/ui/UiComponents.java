@@ -332,6 +332,49 @@ public final class UiComponents {
     return button;
   }
 
+  /**
+   * Asks before an action that loses data (deletion, replacement, restore). The action button
+   * carries an explicit verb ({@code actionKey}, for example "Supprimer") in the danger style; the
+   * default button, focused when the dialog opens and pressed by Enter, is Cancel. Escape or
+   * closing the window cancels too.
+   *
+   * @return true only when the user pressed the action button
+   */
+  static boolean confirmDestructive(
+      Component parent, Object message, String title, String actionKey) {
+    javax.swing.JOptionPane pane = destructiveConfirmPane(message, actionKey);
+    javax.swing.JDialog dialog = pane.createDialog(parent, title);
+    dialog.getRootPane().setDefaultButton(cancelButtonOf(pane));
+    dialog.setVisible(true);
+    dialog.dispose();
+    return pane.getValue() == actionButtonOf(pane);
+  }
+
+  /** The option pane shown by {@link #confirmDestructive}: [action] [Cancel], Cancel selected. */
+  static javax.swing.JOptionPane destructiveConfirmPane(Object message, String actionKey) {
+    JButton action = danger(new JButton(Messages.get(actionKey)));
+    JButton cancel = new JButton(Messages.get("option.cancel"));
+    javax.swing.JOptionPane pane =
+        new javax.swing.JOptionPane(
+            message,
+            javax.swing.JOptionPane.WARNING_MESSAGE,
+            javax.swing.JOptionPane.DEFAULT_OPTION,
+            null,
+            new Object[] {action, cancel},
+            cancel);
+    action.addActionListener(event -> pane.setValue(action));
+    cancel.addActionListener(event -> pane.setValue(cancel));
+    return pane;
+  }
+
+  static JButton actionButtonOf(javax.swing.JOptionPane pane) {
+    return (JButton) pane.getOptions()[0];
+  }
+
+  static JButton cancelButtonOf(javax.swing.JOptionPane pane) {
+    return (JButton) pane.getOptions()[1];
+  }
+
   static JButton iconButton(AppIcon.Name icon, String tooltip) {
     JButton button = new JButton(new AppIcon(icon, DesignTokens.ICON_SIZE));
     button.setToolTipText(tooltip);

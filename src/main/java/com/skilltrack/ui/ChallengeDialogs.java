@@ -343,13 +343,11 @@ final class ChallengeDialogs {
   }
 
   boolean confirmDelete(Defi selected) {
-    return JOptionPane.showConfirmDialog(
-            parent,
-            Messages.format("challenge.delete.confirm", selected.titre()),
-            Messages.get("challenge.delete.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        == JOptionPane.YES_OPTION;
+    return UiComponents.confirmDestructive(
+        parent,
+        Messages.format("challenge.delete.confirm", selected.titre()),
+        Messages.get("challenge.delete.title"),
+        "confirm.delete");
   }
 
   /** Asks for a short closing note when a challenge without successful step is resolved. */

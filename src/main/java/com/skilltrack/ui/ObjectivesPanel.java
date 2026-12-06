@@ -500,13 +500,11 @@ public final class ObjectivesPanel extends JPanel {
   private void deleteSelected() {
     Objectif selected = selectedObjective();
     if (selected == null) return;
-    if (JOptionPane.showConfirmDialog(
-            this,
-            Messages.format("objective.delete.confirm", selected.titre()),
-            Messages.get("objective.delete.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.format("objective.delete.confirm", selected.titre()),
+        Messages.get("objective.delete.title"),
+        "confirm.delete")) return;
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {
       @Override

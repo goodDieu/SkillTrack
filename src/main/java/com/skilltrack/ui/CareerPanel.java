@@ -208,13 +208,11 @@ public final class CareerPanel extends JPanel {
   private void deleteSelected() {
     Competence selected = selectedCompetence();
     if (selected == null) return;
-    if (JOptionPane.showConfirmDialog(
-            this,
-            Messages.format("career.skill.delete.confirm", selected.nom()),
-            Messages.get("career.skill.delete.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.format("career.skill.delete.confirm", selected.nom()),
+        Messages.get("career.skill.delete.title"),
+        "confirm.delete")) return;
     try {
       if (!controller.competenceService().delete(selected.id()))
         throw new IllegalStateException(Messages.get("career.error.skill.missing"));

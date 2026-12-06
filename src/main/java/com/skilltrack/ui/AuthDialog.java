@@ -409,14 +409,11 @@ public final class AuthDialog extends JDialog {
       return;
     }
 
-    int confirmation =
-        JOptionPane.showConfirmDialog(
-            this,
-            UiComponents.wrappingText(Messages.get("auth.restore.confirm"), 40),
-            Messages.get("auth.restore.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE);
-    if (confirmation != JOptionPane.YES_OPTION) {
+    if (!UiComponents.confirmDestructive(
+        this,
+        UiComponents.wrappingText(Messages.get("auth.restore.confirm"), 40),
+        Messages.get("auth.restore.title"),
+        "confirm.restore")) {
       Arrays.fill(backupPassphrase, '\0');
       return;
     }
@@ -548,14 +545,11 @@ public final class AuthDialog extends JDialog {
           message.error(Messages.get("auth.password.mismatch"), confirmation);
           return;
         }
-        int confirmationChoice =
-            JOptionPane.showConfirmDialog(
-                this,
-                Messages.get("auth.reset.confirm"),
-                Messages.get("auth.button.reset"),
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
-        if (confirmationChoice != JOptionPane.YES_OPTION) return;
+        if (!UiComponents.confirmDestructive(
+            this,
+            Messages.get("auth.reset.confirm"),
+            Messages.get("auth.button.reset"),
+            "confirm.reset")) return;
         String nextCode = authService.resetPassword(email.getText(), recoveryCode.getText(), next);
         RecoveryCodeDialog.show(this, nextCode);
         newPassword.setText("");

@@ -527,14 +527,11 @@ public final class ProgrammesPanel extends JPanel {
 
   private void deleteSelected() {
     if (overview == null) return;
-    int choice =
-        JOptionPane.showConfirmDialog(
-            this,
-            Messages.get("programme.delete.confirm"),
-            Messages.get("programme.delete"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE);
-    if (choice != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.get("programme.delete.confirm"),
+        Messages.get("programme.delete"),
+        "confirm.delete")) return;
     long programmeId = overview.programme().id();
     stopTimerQuietly();
     runUpdate(
@@ -613,13 +610,11 @@ public final class ProgrammesPanel extends JPanel {
       }
     }
     if (newDuration < selected.totalDays()
-        && JOptionPane.showConfirmDialog(
-                this,
-                Messages.get("programme.edit.shrink.confirm"),
-                Messages.get("programme.edit"),
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE)
-            != JOptionPane.YES_OPTION) return;
+        && !UiComponents.confirmDestructive(
+            this,
+            Messages.get("programme.edit.shrink.confirm"),
+            Messages.get("programme.edit"),
+            "confirm.shorten")) return;
     long programmeId = selected.programme().id();
     int days = newDuration;
     List<String> steps = dailyPlan;

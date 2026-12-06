@@ -241,13 +241,11 @@ public final class NotificationsPanel extends JPanel {
   private void deleteSelected() {
     Notification selected = selectedNotification();
     if (selected == null) return;
-    if (JOptionPane.showConfirmDialog(
-            this,
-            Messages.get("notification.delete.confirm"),
-            Messages.get("notification.delete.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.get("notification.delete.confirm"),
+        Messages.get("notification.delete.title"),
+        "confirm.delete")) return;
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {
       @Override

@@ -283,13 +283,11 @@ public final class SettingsPanel extends JPanel {
       statusMessage.info(Messages.get("settings.backup.select"));
       return;
     }
-    if (JOptionPane.showConfirmDialog(
-            this,
-            Messages.get("settings.backup.restore.confirm"),
-            Messages.get("settings.backup.restore.prepare"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.get("settings.backup.restore.confirm"),
+        Messages.get("settings.backup.restore.prepare"),
+        "confirm.restore")) return;
     button.setEnabled(false);
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {

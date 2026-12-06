@@ -321,14 +321,12 @@ final class MilestonesDialog {
   private void deleteSelected() {
     Jalon milestone = list.getSelectedValue();
     if (milestone == null) return;
-    if (JOptionPane.showConfirmDialog(
-            dialog,
-            UiComponents.wrappingText(
-                Messages.format("objective.milestones.delete.confirm", milestone.libelle()), 40),
-            Messages.get("objective.milestones.delete"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        dialog,
+        UiComponents.wrappingText(
+            Messages.format("objective.milestones.delete.confirm", milestone.libelle()), 40),
+        Messages.get("objective.milestones.delete"),
+        "confirm.delete")) return;
     try {
       service.deleteMilestone(objective.userId(), milestone.id());
       if (reload(-1)) message.success(Messages.get("objective.milestones.deleted"));

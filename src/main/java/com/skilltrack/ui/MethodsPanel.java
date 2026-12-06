@@ -311,13 +311,11 @@ public final class MethodsPanel extends JPanel {
     if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
     Path destination = Path.of(chooser.getSelectedFile().toURI());
     if (Files.exists(destination)
-        && JOptionPane.showConfirmDialog(
-                this,
-                destination.getFileName().toString(),
-                Messages.get("method.export.title"),
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE)
-            != JOptionPane.YES_OPTION) {
+        && !UiComponents.confirmDestructive(
+            this,
+            Messages.format("method.export.replace.confirm", destination.getFileName()),
+            Messages.get("method.export.title"),
+            "confirm.replace")) {
       return;
     }
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -344,13 +342,11 @@ public final class MethodsPanel extends JPanel {
   private void deleteSelected() {
     MethodRow selected = selectedMethod();
     if (selected == null) return;
-    if (JOptionPane.showConfirmDialog(
-            this,
-            Messages.format("method.delete.confirm", selected.methode().nom()),
-            Messages.get("method.delete.title"),
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE)
-        != JOptionPane.YES_OPTION) return;
+    if (!UiComponents.confirmDestructive(
+        this,
+        Messages.format("method.delete.confirm", selected.methode().nom()),
+        Messages.get("method.delete.title"),
+        "confirm.delete")) return;
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {
       @Override
