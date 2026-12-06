@@ -40,6 +40,7 @@ public final class AppThemePalette {
   private static final String STYLE_KEY = "uiStyle";
   private static final String LAST_LIGHT_STYLE_KEY = "uiLastLightStyle";
   private static final String DARK_THEME_KEY = "darkTheme";
+  private static final String SIDEBAR_COLLAPSED_KEY = "sidebarCollapsed";
   private static volatile Preferences preferences = Preferences.userNodeForPackage(Main.class);
   private static volatile TemplateStyle currentStyle = TemplateStyle.PAPER_CUTOUT;
 
@@ -66,6 +67,15 @@ public final class AppThemePalette {
     boolean dark = preferences.getBoolean(DARK_THEME_KEY, false);
     currentStyle = dark ? TemplateStyle.MOTION_3D : TemplateStyle.PAPER_CUTOUT;
     return currentStyle;
+  }
+
+  /** Whether the user collapsed the sidebar, kept with the theme between two launches. */
+  static boolean loadSidebarCollapsed() {
+    return preferences.getBoolean(SIDEBAR_COLLAPSED_KEY, false);
+  }
+
+  static void saveSidebarCollapsed(boolean collapsed) {
+    preferences.putBoolean(SIDEBAR_COLLAPSED_KEY, collapsed);
   }
 
   public static void saveStylePreference(TemplateStyle style) {

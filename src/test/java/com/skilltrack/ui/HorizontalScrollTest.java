@@ -32,8 +32,24 @@ import org.junit.jupiter.api.io.TempDir;
  * horizontal scroll bar.
  */
 class HorizontalScrollTest {
-  /** Content width of the main window at its minimum (1024 px) and default (1280 px) width. */
-  private static final int[] CONTENT_WIDTHS = {1024 - DesignTokens.SIDEBAR_WIDTH - 64, 1280 - 296};
+  /**
+   * Content width of the main window at 1024 px and at its default 1280 px, sidebar expanded then
+   * collapsed, and at the smallest window (860 px), where the sidebar is collapsed on its own.
+   */
+  private static final int[] CONTENT_WIDTHS = {
+    contentWidth(1024, false),
+    contentWidth(1280, false),
+    contentWidth(1024, true),
+    contentWidth(1280, true),
+    contentWidth(Sidebar.MIN_WINDOW_WIDTH, true)
+  };
+
+  /** Window width minus the sidebar and the side margins of the page area. */
+  private static int contentWidth(int windowWidth, boolean collapsed) {
+    return windowWidth
+        - (collapsed ? Sidebar.COLLAPSED_WIDTH : Sidebar.EXPANDED_WIDTH)
+        - 2 * DesignTokens.SPACE_XL;
+  }
 
   private static final String LONG_ERROR =
       "La durée doit être un nombre entier de jours compris entre 1 et 365 ; corrigez la valeur"

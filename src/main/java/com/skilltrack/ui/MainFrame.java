@@ -29,15 +29,11 @@ public final class MainFrame extends JFrame {
   private TemplateStyle currentStyle = AppThemePalette.loadSavedStyle();
   private BufferedImage accountAvatar;
   private String profileName;
-  private JPanel navigation;
-  private JPanel sidebar;
-  private JPanel brand;
-  private JPanel sidebarFooter;
+  private Sidebar sidebar;
   private JPanel workspace;
   private JPanel pageArea;
   private JPanel topbar;
   private JPanel appFooter;
-  private JButton themeButton;
   private JButton accountButton;
   private DashboardPanel dashboardPanel;
   private ChallengesPanel challengesPanel;
@@ -54,7 +50,8 @@ public final class MainFrame extends JFrame {
     super(Messages.get("app.name"));
     setIconImages(AppLogo.createWindowIcons());
     AppThemePalette.applyToFlatLaf(currentStyle);
-    setMinimumSize(new Dimension(1024, 700));
+    // Below 900 px the sidebar collapses on its own, so the content keeps its 1024 px width.
+    setMinimumSize(new Dimension(Sidebar.MIN_WINDOW_WIDTH, 700));
     setSize(1280, 800);
     setLocationByPlatform(true);
     setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -75,6 +72,18 @@ public final class MainFrame extends JFrame {
             event -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)),
             javax.swing.KeyStroke.getKeyStroke(KeyEvent.VK_D, InputEvent.CTRL_DOWN_MASK),
             JComponent.WHEN_IN_FOCUSED_WINDOW);
+    getRootPane()
+        .registerKeyboardAction(
+            event -> sidebar.toggle(),
+            javax.swing.KeyStroke.getKeyStroke(KeyEvent.VK_B, InputEvent.CTRL_DOWN_MASK),
+            JComponent.WHEN_IN_FOCUSED_WINDOW);
+    addComponentListener(
+        new java.awt.event.ComponentAdapter() {
+          @Override
+          public void componentResized(java.awt.event.ComponentEvent event) {
+            if (sidebar != null) sidebar.setWindowWidth(getWidth());
+          }
+        });
     getRootPane()
         .registerKeyboardAction(
             event -> navigateTo("Défis"),
@@ -98,175 +107,24 @@ public final class MainFrame extends JFrame {
     "Paramètres"
   };
 
-  private JPanel buildSidebar() {
-    JPanel panel = new JPanel(new BorderLayout());
-    panel.setPreferredSize(new Dimension(DesignTokens.SIDEBAR_WIDTH, 700));
-    panel.setBackground(DesignTokens.sidebar());
-    panel.setBorder(AppThemePalette.matte(0, 0, 0, 1, DesignTokens.border()));
-
-    brand = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S + 4, 0));
-    brand.setOpaque(false);
-    brand.setBorder(
-        BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, 10, DesignTokens.SPACE_L, DesignTokens.SPACE_M));
-    brand.add(new JLabel(AppLogo.createIcon(28)));
-    JLabel brandName = new JLabel(Messages.get("app.name"));
-    brandName.setFont(DesignTokens.sectionTitleFont());
-    brand.add(brandName);
-
-    navigation = new JPanel();
-    navigation.setOpaque(false);
-    navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
-    navigation.setBorder(
-        BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_S + 4, 0, DesignTokens.SPACE_S + 4));
-    for (String screen : SCREENS) {
-      if ("Notifications".equals(screen)) {
-        navigation.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
-        JSeparator separator = new JSeparator();
-        separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
-        separator.setAlignmentX(Component.LEFT_ALIGNMENT);
-        navigation.add(separator);
-        navigation.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
-      }
-      NavigationButton button = new NavigationButton(screen);
-      button.addActionListener(e -> navigateTo(screen));
-      navigation.add(button);
-      navigation.add(Box.createVerticalStrut(2));
-    }
-    selectNavigation(navigation, "Dashboard");
-
-    sidebarFooter = new JPanel(new BorderLayout());
-    sidebarFooter.setOpaque(false);
-    sidebarFooter.setBorder(
-        BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_S,
-            DesignTokens.SPACE_S + 4,
-            DesignTokens.SPACE_M,
-            DesignTokens.SPACE_S + 4));
-    themeButton = new JButton();
-    themeButton.setHorizontalAlignment(SwingConstants.LEFT);
-    themeButton.setIconTextGap(DesignTokens.SPACE_S + 4);
-    themeButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
-    themeButton.setBorder(
-        BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 10, DesignTokens.SPACE_S, 10));
-    UiComponents.quiet(themeButton);
-    updateThemeButton();
-    themeButton.addActionListener(
-        e -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)));
-    sidebarFooter.add(themeButton, BorderLayout.CENTER);
-    JLabel author = UiComponents.caption(Messages.get("footer.sidebar"));
-    author.setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 10, 0, 0));
-    sidebarFooter.add(author, BorderLayout.SOUTH);
-
-    panel.add(brand, BorderLayout.NORTH);
-    panel.add(navigation, BorderLayout.CENTER);
-    panel.add(sidebarFooter, BorderLayout.SOUTH);
-    return panel;
+  private Sidebar buildSidebar() {
+    Sidebar built =
+        new Sidebar(
+            SCREENS,
+            this::navigateTo,
+            () -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)),
+            this::widenForExpandedSidebar,
+            getWidth() > 0 && getWidth() < Sidebar.AUTO_COLLAPSE_BELOW);
+    built.select(currentScreen);
+    return built;
   }
 
-  private void selectNavigation(JPanel navigation, String selectedLabel) {
-    for (Component component : navigation.getComponents()) {
-      if (component instanceof NavigationButton button) {
-        button.setSelected(selectedLabel.equals(button.screen));
-      }
-    }
-  }
-
-  private static AppIcon.Name navigationIcon(String screen) {
-    return switch (screen) {
-      case "Dashboard" -> AppIcon.Name.DASHBOARD;
-      case "Défis" -> AppIcon.Name.CHALLENGE;
-      case "Objectifs" -> AppIcon.Name.GOAL;
-      case "Méthodes" -> AppIcon.Name.METHOD;
-      case "Carrière" -> AppIcon.Name.CAREER;
-      case "Programmes" -> AppIcon.Name.PROGRAMME;
-      case "Studio" -> AppIcon.Name.STUDIO;
-      case "Notifications" -> AppIcon.Name.NOTIFICATION;
-      default -> AppIcon.Name.SETTINGS;
-    };
-  }
-
-  /** Sidebar entry: icon and label, rounded neutral highlight when hovered or selected. */
-  private static final class NavigationButton extends JButton {
-    private final String screen;
-    private boolean selected;
-    private boolean hovered;
-
-    NavigationButton(String screen) {
-      super(Messages.get(Messages.navigationKey(screen)));
-      this.screen = screen;
-      String label = getText();
-      setToolTipText(Messages.format("nav.open", label));
-      getAccessibleContext().setAccessibleName(getToolTipText());
-      setAlignmentX(Component.LEFT_ALIGNMENT);
-      setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
-      setPreferredSize(new Dimension(200, 36));
-      setHorizontalAlignment(SwingConstants.LEFT);
-      setIconTextGap(DesignTokens.SPACE_S + 4);
-      setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
-      setContentAreaFilled(false);
-      setOpaque(false);
-      setFocusPainted(false);
-      setRolloverEnabled(true);
-      getModel()
-          .addChangeListener(event -> {
-            boolean rollover = getModel().isRollover();
-            if (rollover != hovered) {
-              hovered = rollover;
-              repaint();
-            }
-          });
-      applyState();
-    }
-
-    @Override
-    public boolean isSelected() {
-      return selected;
-    }
-
-    @Override
-    public void setSelected(boolean selected) {
-      this.selected = selected;
-      applyState();
-      repaint();
-    }
-
-    @Override
-    public void updateUI() {
-      super.updateUI();
-      if (screen != null) {
-        setContentAreaFilled(false);
-        setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
-        applyState();
-      }
-    }
-
-    private void applyState() {
-      setIcon(
-          new AppIcon(
-              navigationIcon(screen),
-              selected ? DesignTokens.accent() : DesignTokens.muted(),
-              DesignTokens.ICON_SIZE));
-      setForeground(selected ? DesignTokens.text() : DesignTokens.muted());
-      setFont(selected ? DesignTokens.bodyStrongFont() : DesignTokens.bodyFont());
-      putClientProperty("JButton.selected", selected);
-    }
-
-    @Override
-    protected void paintComponent(Graphics graphics) {
-      if (selected || hovered) {
-        Graphics2D g = (Graphics2D) graphics.create();
-        try {
-          g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-          g.setColor(selected ? DesignTokens.accentSubtle() : DesignTokens.hover());
-          int arc = DesignTokens.RADIUS * 2;
-          g.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
-        } finally {
-          g.dispose();
-        }
-      }
-      super.paintComponent(graphics);
-    }
+  /** Expanding the sidebar in a narrow window: give the content the room it had at 1024 px. */
+  private void widenForExpandedSidebar() {
+    if ((getExtendedState() & Frame.MAXIMIZED_HORIZ) != 0) return;
+    int wanted = Math.max(getWidth(), 1024);
+    java.awt.Rectangle screen = getGraphicsConfiguration().getBounds();
+    setSize(Math.min(wanted, screen.width), getHeight());
   }
 
   private JPanel buildTopbar() {
@@ -426,8 +284,8 @@ public final class MainFrame extends JFrame {
     Color surface = DesignTokens.surface();
     applyThemeColors(getContentPane(), surface);
     if (sidebar != null) {
-      sidebar.setBackground(DesignTokens.sidebar());
-      sidebar.setBorder(AppThemePalette.matte(0, 0, 0, 1, DesignTokens.border()));
+      sidebar.refreshThemeColors(AppThemePalette.forStyle(currentStyle).dark());
+      sidebar.select(currentScreen);
     }
     if (workspace != null) workspace.setBackground(DesignTokens.canvas());
     if (pageArea != null) pageArea.setBackground(DesignTokens.canvas());
@@ -445,26 +303,9 @@ public final class MainFrame extends JFrame {
     if (programmesPanel != null) programmesPanel.refreshThemeColors();
     if (studioPanel != null) studioPanel.refreshThemeColors();
     if (settingsPanel != null) settingsPanel.refreshThemeColors();
-    if (navigation != null) selectNavigation(navigation, currentScreen);
     if (accountButton != null) accountButton.repaint();
-    updateThemeButton();
     revalidate();
     repaint();
-  }
-
-  private void updateThemeButton() {
-    if (themeButton == null) return;
-    boolean dark = AppThemePalette.forStyle(currentStyle).dark();
-    themeButton.setIcon(
-        new AppIcon(
-            dark ? AppIcon.Name.SUN : AppIcon.Name.MOON,
-            DesignTokens.muted(),
-            DesignTokens.ICON_SIZE));
-    themeButton.setForeground(DesignTokens.muted());
-    themeButton.setText(
-        Messages.format("theme.change", Messages.get(dark ? "theme.light" : "theme.dark")));
-    themeButton.setToolTipText(Messages.get("theme.accessible"));
-    themeButton.getAccessibleContext().setAccessibleName(themeButton.getText());
   }
 
   /**
@@ -553,7 +394,7 @@ public final class MainFrame extends JFrame {
     add(workspace, BorderLayout.CENTER);
     cards.show(content, currentScreen);
     if ("Notifications".equals(currentScreen)) notificationsPanel.loadIfNeeded();
-    selectNavigation(navigation, currentScreen);
+    sidebar.select(currentScreen);
     applyChromeColors();
     revalidate();
     repaint();
@@ -579,7 +420,7 @@ public final class MainFrame extends JFrame {
     // Challenges created since the last visit must be offered when attaching a method.
     if ("Méthodes".equals(screen) && methodsPanel != null) methodsPanel.refresh();
     if ("Notifications".equals(screen)) notificationsPanel.loadIfNeeded();
-    selectNavigation(navigation, screen);
+    sidebar.select(screen);
     content.revalidate();
     content.repaint();
   }

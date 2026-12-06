@@ -27,6 +27,12 @@ public final class DesignTokens {
   public static final int CONTROL_HEIGHT = 32;
   public static final int SIDEBAR_WIDTH = 232;
 
+  /**
+   * Width of the collapsed sidebar: twice the x of the centre of the navigation icons, so the icons
+   * are centred once collapsed and do not move while the width changes.
+   */
+  public static final int SIDEBAR_COLLAPSED_WIDTH = 2 * (SPACE_S + 4 + 10) + ICON_SIZE;
+
   /** Type scale: page title, section title, body, caption. */
   public static final int SIZE_PAGE_TITLE = 22;
 

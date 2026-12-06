@@ -54,7 +54,9 @@ public final class AppIcon implements Icon {
     CHEVRON_RIGHT,
     PIN,
     PIN_FILLED,
-    CLOCK
+    CLOCK,
+    SIDEBAR_COLLAPSE,
+    SIDEBAR_EXPAND
   }
 
   private final Name name;
@@ -143,6 +145,7 @@ public final class AppIcon implements Icon {
         g.draw(new Line2D.Double(15, 12, 9, 18));
       }
       case PIN, PIN_FILLED -> pin(g, name == Name.PIN_FILLED);
+      case SIDEBAR_COLLAPSE, SIDEBAR_EXPAND -> sidebarToggle(g, name == Name.SIDEBAR_EXPAND);
       case CLOCK -> {
         g.draw(new Ellipse2D.Double(4, 4, 16, 16));
         g.draw(new Line2D.Double(12, 8, 12, 12));
@@ -454,5 +457,18 @@ public final class AppIcon implements Icon {
     if (filled) g.fill(head);
     g.draw(head);
     g.draw(new Line2D.Double(12, 14, 12, 20));
+  }
+
+  /** A window with its side panel, and a chevron pointing where the panel goes. */
+  private static void sidebarToggle(Graphics2D g, boolean expand) {
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(3, 4, 18, 16, 4, 4));
+    g.draw(new Line2D.Double(9, 4, 9, 20));
+    if (expand) {
+      g.draw(new Line2D.Double(13.5, 9, 16.5, 12));
+      g.draw(new Line2D.Double(16.5, 12, 13.5, 15));
+    } else {
+      g.draw(new Line2D.Double(16.5, 9, 13.5, 12));
+      g.draw(new Line2D.Double(13.5, 12, 16.5, 15));
+    }
   }
 }
