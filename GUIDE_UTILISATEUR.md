@@ -46,6 +46,10 @@ Le tableau de bord présente les défis actifs, les défis résolus, les résolu
 
 ![Tableau de bord](docs/screenshots/dashboard-home.png)
 
+## Barre latérale
+
+Le bouton en bas de la barre latérale (infobulle « Réduire le menu ») ou le raccourci Ctrl+B réduit la barre à ses icônes ; le nom de chaque écran apparaît alors au survol. Le même bouton (« Agrandir le menu ») ou Ctrl+B la rétablit. SkillTrack retient ce choix d’un lancement à l’autre. Quand la fenêtre fait moins de 900 pixels de large, la barre se réduit d’elle-même, puis reprend l’état choisi quand la fenêtre est de nouveau assez large. Ctrl+D bascule entre les thèmes clair et sombre.
+
 ## Créer un défi
 
 1. Sélectionnez **Défis**.

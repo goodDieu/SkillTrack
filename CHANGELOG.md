@@ -2,7 +2,41 @@
 
 ## Unreleased
 
+### Added
+
+- Collapsible sidebar (`ui/Sidebar`): a discreet button at the bottom of the sidebar (Collapse the
+  menu / Expand the menu, with an accessible name) or Ctrl+B reduces it to its icons. Collapsed, the
+  icons are centred at the same x as when expanded, the screen name shows as a tooltip, the
+  selection stays visible, the logo stays alone and no label is cut: labels hide before the column
+  narrows and come back once it is wide. The width changes in 150 ms. The state is kept with the
+  theme between launches. Below 900 px the sidebar collapses on its own without changing the user's
+  choice, restored when the window is wide again; the smallest window is now 860 px, where the
+  content is as wide as at 1024 px expanded. Works in light and dark, after a theme switch, in
+  French and English. `SidebarTest` covers states, persistence, width and centring;
+  `HorizontalScrollTest` covers both states and the smallest window.
+
 ### Fixed
+
+- Service validation messages were hard-coded in French: `ValidationException` now carries a key
+  of the `messages` bundles and its arguments, resolved in the interface language. Forms find the
+  faulty field from the key instead of French keywords. Backup and passphrase errors keep their
+  exception type with a translated text. A test checks every thrown key exists in both bundles.
+- The file chooser mixed English labels (Look In, File Name) into the French interface:
+  `ui/SwingTexts` installs every `FileChooser.*` text, tooltip, header, error and mnemonic from the
+  bundles, with the theme and after each language change.
+- Settings: field labels of the e-mail, Telegram and file blocks share one column width, so the
+  fields start at the same x in both languages.
+- Delete confirmations defaulted to Yes: every destructive confirmation (delete, replace an export,
+  restore, reset the password, shorten a programme) now names its action (Delete, Replace...) in
+  the danger style, and Cancel is focused and the default button; Escape cancels.
+- Appearance: saving took several seconds without feedback. The account button read the profile
+  from the encrypted database on every repaint, deriving the key on the Swing thread at each theme
+  refresh; the name is now kept in memory. Saving reuses the loaded configuration (one connection
+  instead of three). The button shows Saving... at a constant width and a success message fades
+  out. Measured in the real application: 7.5 s before, 0.9 s after.
+- Branch history: every commit compiles on its own (the caption commit merged with the one that
+  introduced `WrappingCaption`, the Studio commit merged with the design tokens it needs, and the
+  table header commit placed before its first use).
 
 - No horizontal scroll bar on any screen at the default or minimum window size, also with a long
   error. Programmes was the reported case: its body now follows the viewport width

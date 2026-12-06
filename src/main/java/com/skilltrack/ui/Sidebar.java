@@ -128,7 +128,8 @@ final class Sidebar extends JPanel {
     themeButton.addActionListener(event -> onToggleTheme.run());
     rowButton(toggleButton);
     toggleButton.addActionListener(event -> toggle());
-    JPanel toggleRow = new JPanel(new BorderLayout(DesignTokens.SPACE_S, 0));
+    // "Mode local" starts where the theme button text starts.
+    JPanel toggleRow = new JPanel(new BorderLayout(DesignTokens.SPACE_S + 4 - ITEM_INSET, 0));
     toggleRow.setOpaque(false);
     toggleRow.setAlignmentX(Component.LEFT_ALIGNMENT);
     toggleRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, DesignTokens.CONTROL_HEIGHT + 4));
@@ -360,6 +361,18 @@ final class Sidebar extends JPanel {
       setOpaque(false);
       setFocusPainted(false);
       setRolloverEnabled(true);
+      addFocusListener(
+          new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent event) {
+              repaint();
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent event) {
+              repaint();
+            }
+          });
       getModel()
           .addChangeListener(event -> {
             boolean rollover = getModel().isRollover();
@@ -434,6 +447,19 @@ final class Sidebar extends JPanel {
         }
       }
       super.paintComponent(graphics);
+      if (isFocusOwner()) {
+        // Keyboard focus stays visible, also when only the icon is shown.
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+          g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+          g.setColor(DesignTokens.accent());
+          g.setStroke(new java.awt.BasicStroke(2f));
+          int arc = DesignTokens.RADIUS * 2;
+          g.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, arc, arc);
+        } finally {
+          g.dispose();
+        }
+      }
     }
   }
 }
