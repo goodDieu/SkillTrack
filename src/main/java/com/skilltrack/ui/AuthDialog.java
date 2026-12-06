@@ -39,6 +39,7 @@ import org.slf4j.LoggerFactory;
 public final class AuthDialog extends JDialog {
   private static final Logger LOGGER = LoggerFactory.getLogger(AuthDialog.class);
   private static final int FIELD_WIDTH = 300;
+  private JLabel headingTitle;
 
   private final AuthService authService;
   private final boolean openPasswordTab;
@@ -187,7 +188,8 @@ public final class AuthDialog extends JDialog {
 
     JPanel heading = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
     heading.setOpaque(false);
-    heading.add(UiComponents.pageTitle(Messages.get("auth.heading.title")), BorderLayout.WEST);
+    headingTitle = UiComponents.pageTitle(Messages.get("auth.heading.title"));
+    heading.add(headingTitle, BorderLayout.WEST);
     JPanel settingsArea = UiComponents.flowRight(DesignTokens.SPACE_S);
     settingsArea.add(buildThemeButton());
     settingsArea.add(buildLanguageSelector());
@@ -291,7 +293,21 @@ public final class AuthDialog extends JDialog {
     JButton loginLink = linkButton(Messages.get("auth.link.have.account"));
     loginLink.addActionListener(event -> cards.show(cardsPanel, "login"));
     panel.add(loginLink, grid(row, 1));
-    return wrapTop(panel);
+    JPanel card = wrapTop(panel);
+    // The page title names the form on display: sign-in or account creation.
+    card.addComponentListener(
+        new java.awt.event.ComponentAdapter() {
+          @Override
+          public void componentShown(java.awt.event.ComponentEvent event) {
+            headingTitle.setText(Messages.get("auth.heading.register"));
+          }
+
+          @Override
+          public void componentHidden(java.awt.event.ComponentEvent event) {
+            headingTitle.setText(Messages.get("auth.heading.title"));
+          }
+        });
+    return card;
   }
 
   private JPanel buildLoginPanel(CardLayout cards, JPanel cardsPanel) {
