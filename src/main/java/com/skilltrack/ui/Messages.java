@@ -57,6 +57,7 @@ public final class Messages {
       throw new IllegalArgumentException("Unsupported UI language: " + language);
     }
     preferences.put(LANGUAGE_KEY, language);
+    SwingTexts.install();
   }
 
   static String navigationKey(String screen) {

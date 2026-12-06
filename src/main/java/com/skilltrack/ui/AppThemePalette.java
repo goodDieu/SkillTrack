@@ -421,15 +421,9 @@ public final class AppThemePalette {
     installOptionPaneTexts();
   }
 
-  /** Localized labels for the standard JOptionPane buttons, which Swing does not translate. */
+  /** Localized labels of the standard dialogs, which Swing does not translate. */
   static void installOptionPaneTexts() {
-    UIManager.put("OptionPane.yesButtonText", Messages.get("option.yes"));
-    UIManager.put("OptionPane.noButtonText", Messages.get("option.no"));
-    UIManager.put("OptionPane.okButtonText", Messages.get("option.ok"));
-    UIManager.put("OptionPane.cancelButtonText", Messages.get("option.cancel"));
-    UIManager.put("FileChooser.openButtonText", Messages.get("option.open"));
-    UIManager.put("FileChooser.saveButtonText", Messages.get("option.save"));
-    UIManager.put("FileChooser.cancelButtonText", Messages.get("option.cancel"));
+    SwingTexts.install();
   }
 
   private static Color primaryHover(Palette p) {
