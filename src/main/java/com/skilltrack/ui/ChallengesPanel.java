@@ -158,6 +158,7 @@ public final class ChallengesPanel extends JPanel {
     table.setRowHeight(40);
     table.setIntercellSpacing(new Dimension(0, 0));
     table.getTableHeader().setReorderingAllowed(false);
+    UiComponents.leftAlignedHeader(table);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);

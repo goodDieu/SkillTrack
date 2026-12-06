@@ -88,4 +88,20 @@ class UiComponentsTest {
       }
     });
   }
+
+  @Test
+  void tableHeadersStayLeftAlignedAfterAThemeChange() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      javax.swing.JTable table = new javax.swing.JTable(1, 2);
+      UiComponents.leftAlignedHeader(table);
+      javax.swing.SwingUtilities.updateComponentTreeUI(table.getTableHeader());
+      java.awt.Component title =
+          table
+              .getTableHeader()
+              .getDefaultRenderer()
+              .getTableCellRendererComponent(table, "Compétence", false, false, -1, 0);
+      assertThat(((JLabel) title).getHorizontalAlignment())
+          .isEqualTo(javax.swing.SwingConstants.LEADING);
+    });
+  }
 }

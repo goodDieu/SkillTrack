@@ -91,6 +91,7 @@ public final class ObjectivesPanel extends JPanel {
     table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
+    UiComponents.leftAlignedHeader(table);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);
     configureTableRenderers();

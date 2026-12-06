@@ -345,6 +345,23 @@ public final class UiComponents {
   }
 
   /** Transparent right-aligned row whose last child lines up with the container edge. */
+  /**
+   * Aligns the column titles of {@code table} on the left, like its cells, and keeps them so after
+   * a theme change.
+   */
+  static void leftAlignedHeader(JTable table) {
+    javax.swing.table.JTableHeader header = table.getTableHeader();
+    Runnable apply =
+        () -> {
+          if (header.getDefaultRenderer() instanceof JLabel label) {
+            label.setHorizontalAlignment(SwingConstants.LEADING);
+          }
+        };
+    apply.run();
+    header.addPropertyChangeListener("UI", event -> apply.run());
+    header.addPropertyChangeListener("defaultRenderer", event -> apply.run());
+  }
+
   /** Left-aligned row of controls that wraps onto new lines when the width runs out. */
   static JPanel wrapLeft(int gap) {
     JPanel panel = new JPanel(new WrapLayout(gap));

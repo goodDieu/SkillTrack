@@ -85,6 +85,7 @@ public final class CareerPanel extends JPanel {
     table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
+    UiComponents.leftAlignedHeader(table);
     table.setAutoCreateRowSorter(true);
     tableScroll = new JScrollPane(table);
     tableScroll.setBorder(DesignTokens.outline());
