@@ -114,17 +114,17 @@ public final class AppThemePalette {
       case MOTION_3D ->
           new Palette(
               true,
-              new Color(0x161618),
-              new Color(0x1F1F22),
-              new Color(0x1A1A1D),
-              new Color(0x8DB3DB),
-              new Color(0x10161C),
-              new Color(0x333337),
-              new Color(0xECECEC),
-              new Color(0xA3A3AA),
-              new Color(0x7FB894),
+              new Color(0x131416),
+              new Color(0x1C1D20),
+              new Color(0x17181A),
+              new Color(0x75A0D4),
+              new Color(0x0B1320),
+              new Color(0x2E3034),
+              new Color(0xE6E7E9),
+              new Color(0x9C9FA6),
+              new Color(0x7DB892),
               new Color(0xD2B06A),
-              new Color(0xE08A82));
+              new Color(0xE38A82));
       case VECTOR ->
           new Palette(
               false,
@@ -165,9 +165,9 @@ public final class AppThemePalette {
     extra.put("@accentColor", hex(p.accent()));
     extra.put("@background", hex(p.surface()));
     extra.put("@foreground", hex(p.text()));
-    extra.put("@componentBackground", hex(p.dark() ? p.canvas() : p.surface()));
+    extra.put("@componentBackground", hex(p.input()));
     extra.put("@buttonBackground", hex(p.surface()));
-    extra.put("@menuBackground", hex(p.surface()));
+    extra.put("@menuBackground", hex(p.raised()));
     FlatLaf.setGlobalExtraDefaults(extra);
     if (p.dark()) {
       FlatDarkLaf.setup();
@@ -186,7 +186,6 @@ public final class AppThemePalette {
     UIManager.put("ScrollBar.thumbArc", 999);
     UIManager.put("ScrollBar.width", 10);
     UIManager.put("ScrollBar.thumbInsets", new Insets(2, 2, 2, 2));
-    UIManager.put("ScrollBar.track", p.surface());
     UIManager.put("Table.selectionArc", arc);
     UIManager.put("Component.focusWidth", 1);
     UIManager.put("Component.innerFocusWidth", 0);
@@ -195,7 +194,13 @@ public final class AppThemePalette {
     UIManager.put("Label.foreground", p.text());
     UIManager.put("Label.disabledForeground", p.muted());
 
-    Color inputSurface = p.dark() ? p.canvas() : p.surface();
+    Color inputSurface = p.input();
+    Color inputBorder = p.inputBorder();
+    Color raised = p.raised();
+    Color selection = p.selection();
+    Color inactiveSelection = p.inactiveSelection();
+    Color disabledInput = p.dark() ? DesignTokens.mix(p.surface(), p.canvas(), 0.5) : p.canvas();
+    Color disabledText = DesignTokens.mix(p.muted(), p.surface(), p.dark() ? 0.3 : 0.2);
     for (String key :
         new String[] {
           "TextField",
@@ -204,65 +209,100 @@ public final class AppThemePalette {
           "PasswordField",
           "ComboBox",
           "Spinner",
-          "List",
           "EditorPane",
           "TextPane"
         }) {
       UIManager.put(key + ".background", inputSurface);
       UIManager.put(key + ".foreground", p.text());
-      UIManager.put(key + ".disabledBackground", inputSurface);
-      UIManager.put(key + ".inactiveBackground", inputSurface);
-      UIManager.put(key + ".disabledForeground", p.muted());
-      UIManager.put(key + ".borderColor", p.border());
+      UIManager.put(key + ".disabledBackground", disabledInput);
+      UIManager.put(key + ".inactiveBackground", disabledInput);
+      UIManager.put(key + ".disabledForeground", disabledText);
+      UIManager.put(key + ".inactiveForeground", disabledText);
+      UIManager.put(key + ".borderColor", inputBorder);
     }
+    UIManager.put("ComboBox.editableBackground", inputSurface);
+    UIManager.put("ComboBox.focusedBackground", inputSurface);
     UIManager.put("ComboBox.buttonBackground", inputSurface);
     UIManager.put("ComboBox.buttonEditableBackground", inputSurface);
+    UIManager.put("ComboBox.buttonFocusedBackground", inputSurface);
     UIManager.put("ComboBox.buttonArrowColor", p.muted());
-    UIManager.put("Component.borderColor", p.border());
+    UIManager.put("ComboBox.buttonHoverArrowColor", p.text());
+    UIManager.put("ComboBox.buttonDisabledArrowColor", disabledText);
+    UIManager.put("ComboBox.buttonSeparatorColor", inputSurface);
+    UIManager.put("ComboBox.buttonDisabledSeparatorColor", disabledInput);
+    UIManager.put("ComboBox.popupBackground", raised);
+    UIManager.put("ComboBox.selectionBackground", p.hoverOn(raised));
+    UIManager.put("ComboBox.selectionForeground", p.text());
+    UIManager.put("ComboBox.selectionInsets", new Insets(0, 4, 0, 4));
+    UIManager.put("ComboBox.selectionArc", 6);
+    UIManager.put("ComboBox.popupInsets", new Insets(4, 0, 4, 0));
+    UIManager.put("Spinner.buttonBackground", inputSurface);
+    UIManager.put("Spinner.buttonSeparatorColor", inputBorder);
+    UIManager.put("Spinner.buttonArrowColor", p.muted());
+    UIManager.put("Spinner.buttonHoverArrowColor", p.text());
+    UIManager.put("Spinner.buttonDisabledArrowColor", disabledText);
+    UIManager.put("Component.borderColor", inputBorder);
     UIManager.put("Component.disabledBorderColor", p.border());
     UIManager.put("Component.focusedBorderColor", p.accent());
-    UIManager.put("Component.focusColor", DesignTokens.withAlpha(p.accent(), 90));
-    UIManager.put("TextComponent.selectionBackground", p.accent());
-    UIManager.put("TextComponent.selectionForeground", p.onAccent());
+    UIManager.put("Component.focusColor", DesignTokens.withAlpha(p.accent(), p.dark() ? 70 : 90));
+    UIManager.put("Component.error.focusedBorderColor", p.danger());
+    UIManager.put("Component.error.borderColor", DesignTokens.mix(inputBorder, p.danger(), 0.6));
+    UIManager.put("TextComponent.selectionBackground", selection);
+    UIManager.put("TextComponent.selectionForeground", p.text());
     UIManager.put("TextField.caretForeground", p.text());
     UIManager.put("TextArea.caretForeground", p.text());
     UIManager.put("TextField.placeholderForeground", p.muted());
-    UIManager.put("List.selectionBackground", DesignTokens.mix(p.surface(), p.accent(), 0.16));
+    UIManager.put("List.background", p.surface());
+    UIManager.put("List.foreground", p.text());
+    UIManager.put("List.disabledForeground", disabledText);
+    UIManager.put("List.selectionBackground", selection);
     UIManager.put("List.selectionForeground", p.text());
-    UIManager.put(
-        "List.selectionInactiveBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
+    UIManager.put("List.selectionInactiveBackground", inactiveSelection);
+    UIManager.put("List.selectionInactiveForeground", p.text());
     UIManager.put("Table.background", p.surface());
     UIManager.put("Table.foreground", p.text());
-    UIManager.put("Table.selectionBackground", DesignTokens.mix(p.surface(), p.accent(), 0.16));
+    UIManager.put("Table.selectionBackground", selection);
     UIManager.put("Table.selectionForeground", p.text());
-    UIManager.put(
-        "Table.selectionInactiveBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
+    UIManager.put("Table.selectionInactiveBackground", inactiveSelection);
     UIManager.put("Table.selectionInactiveForeground", p.text());
+    UIManager.put("Table.focusCellBackground", selection);
+    UIManager.put("Table.focusCellForeground", p.text());
+    UIManager.put("Table.focusCellHighlightBorder", BorderFactory.createEmptyBorder(1, 1, 1, 1));
+    UIManager.put(
+        "Table.focusSelectedCellHighlightBorder", BorderFactory.createEmptyBorder(1, 1, 1, 1));
     UIManager.put("Table.gridColor", p.border());
     UIManager.put("Table.showHorizontalLines", true);
     UIManager.put("Table.showVerticalLines", false);
+    UIManager.put("Table.rowHeight", 36);
     UIManager.put(
         "Table.cellMargins", new Insets(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
     UIManager.put("TableHeader.background", p.surface());
     UIManager.put("TableHeader.foreground", p.muted());
+    UIManager.put("TableHeader.hoverBackground", p.hoverOn(p.surface()));
     UIManager.put("TableHeader.separatorColor", p.surface());
     UIManager.put("TableHeader.bottomSeparatorColor", p.border());
     UIManager.put("TableHeader.height", 32);
     UIManager.put("Button.background", p.surface());
     UIManager.put("Button.foreground", p.text());
-    UIManager.put("Button.borderColor", p.border());
-    UIManager.put("Button.hoverBorderColor", DesignTokens.mix(p.border(), p.text(), 0.25));
-    UIManager.put("Button.hoverBackground", DesignTokens.mix(p.surface(), p.text(), 0.04));
-    UIManager.put("Button.pressedBackground", DesignTokens.mix(p.surface(), p.text(), 0.08));
+    UIManager.put("Button.disabledText", disabledText);
+    UIManager.put("Button.disabledBackground", p.surface());
+    UIManager.put("Button.borderColor", inputBorder);
+    UIManager.put("Button.disabledBorderColor", p.border());
+    UIManager.put("Button.hoverBorderColor", DesignTokens.mix(inputBorder, p.text(), 0.2));
+    UIManager.put("Button.hoverBackground", p.hoverOn(p.surface()));
+    UIManager.put("Button.pressedBackground", DesignTokens.mix(p.surface(), p.text(), 0.1));
     UIManager.put("Button.focusedBorderColor", p.accent());
-    UIManager.put("Button.toolbar.hoverBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
+    UIManager.put("Button.toolbar.hoverBackground", p.hoverOn(p.surface()));
     UIManager.put("Button.toolbar.pressedBackground", DesignTokens.mix(p.surface(), p.text(), 0.1));
-    UIManager.put(
-        "Button.toolbar.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
+    UIManager.put("Button.toolbar.selectedBackground", selection);
     UIManager.put("Button.default.background", p.accent());
     UIManager.put("Button.default.foreground", p.onAccent());
     UIManager.put("Button.default.borderColor", p.accent());
-    UIManager.put("Button.default.hoverBackground", DesignTokens.mix(p.accent(), p.text(), 0.12));
+    UIManager.put("Button.default.hoverBorderColor", p.accent());
+    UIManager.put("Button.default.focusedBorderColor", p.text());
+    UIManager.put("Button.default.focusColor", DesignTokens.withAlpha(p.accent(), 90));
+    UIManager.put("Button.default.hoverBackground", primaryHover(p));
+    UIManager.put("Button.default.pressedBackground", primaryPressed(p));
     UIManager.put("Button.default.focusedBackground", p.accent());
     UIManager.put("Button.default.boldText", false);
     UIManager.put("Button.margin", new Insets(6, 14, 6, 14));
@@ -274,36 +314,93 @@ public final class AppThemePalette {
     UIManager.put("Spinner.editorBorderPainted", false);
     UIManager.put("ComboBox.padding", new Insets(5, 8, 5, 8));
     UIManager.put("Button.minimumHeight", DesignTokens.CONTROL_HEIGHT);
-    UIManager.put(
-        "ToggleButton.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
+    UIManager.put("ToggleButton.selectedBackground", selection);
     UIManager.put("ToggleButton.selectedForeground", p.text());
     UIManager.put("ToggleButton.background", p.surface());
+    UIManager.put("ToggleButton.hoverBackground", p.hoverOn(p.surface()));
+    UIManager.put("ToggleButton.disabledSelectedBackground", inactiveSelection);
     UIManager.put("ProgressBar.foreground", p.accent());
-    UIManager.put("ProgressBar.background", DesignTokens.mix(p.surface(), p.text(), 0.08));
+    UIManager.put(
+        "ProgressBar.background", DesignTokens.mix(p.surface(), p.text(), p.dark() ? 0.1 : 0.08));
     UIManager.put("ProgressBar.selectionForeground", p.text());
     UIManager.put("ProgressBar.selectionBackground", p.text());
     UIManager.put("Separator.foreground", p.border());
-    UIManager.put("PopupMenu.borderColor", p.border());
-    UIManager.put("PopupMenu.background", p.surface());
-    UIManager.put("MenuItem.selectionBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
-    UIManager.put("MenuItem.selectionForeground", p.text());
+    UIManager.put("PopupMenu.borderColor", p.raisedBorder());
+    UIManager.put("PopupMenu.background", raised);
+    UIManager.put("PopupMenuSeparator.foreground", p.raisedBorder());
+    UIManager.put("Popup.dropShadowColor", Color.BLACK);
+    UIManager.put("Popup.dropShadowOpacity", p.dark() ? 0.5 : 0.15);
+    for (String key :
+        new String[] {"MenuItem", "Menu", "CheckBoxMenuItem", "RadioButtonMenuItem"}) {
+      UIManager.put(key + ".background", raised);
+      UIManager.put(key + ".foreground", p.text());
+      UIManager.put(key + ".disabledForeground", disabledText);
+      UIManager.put(key + ".selectionBackground", p.hoverOn(raised));
+      UIManager.put(key + ".selectionForeground", p.text());
+      UIManager.put(key + ".acceleratorForeground", p.muted());
+      UIManager.put(key + ".acceleratorSelectionForeground", p.muted());
+    }
+    UIManager.put("MenuItem.selectionArc", 6);
+    UIManager.put("MenuItem.selectionInsets", new Insets(0, 4, 0, 4));
+    UIManager.put("TabbedPane.foreground", p.muted());
+    UIManager.put("TabbedPane.selectedForeground", p.text());
     UIManager.put("TabbedPane.underlineColor", p.accent());
     UIManager.put("TabbedPane.inactiveUnderlineColor", p.border());
-    UIManager.put("TabbedPane.hoverColor", DesignTokens.mix(p.surface(), p.text(), 0.04));
+    UIManager.put("TabbedPane.hoverColor", p.hoverOn(p.surface()));
     UIManager.put("TabbedPane.focusColor", p.surface());
     UIManager.put("TabbedPane.selectedBackground", p.surface());
     UIManager.put("TabbedPane.contentAreaColor", p.border());
+    UIManager.put("TabbedPane.tabSeparatorColor", p.border());
     UIManager.put("TabbedPane.tabHeight", 36);
-    UIManager.put("ToolTip.background", p.surface());
+    UIManager.put("ToolTip.background", raised);
     UIManager.put("ToolTip.foreground", p.text());
-    UIManager.put("ToolTip.border", BorderFactory.createLineBorder(p.border()));
+    UIManager.put(
+        "ToolTip.border",
+        BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(p.raisedBorder()),
+            BorderFactory.createEmptyBorder(4, 8, 4, 8)));
     UIManager.put("OptionPane.background", p.surface());
+    UIManager.put("OptionPane.foreground", p.text());
+    UIManager.put("OptionPane.messageForeground", p.text());
+    UIManager.put("OptionPane.icon.foreground", p.dark() ? p.canvas() : Color.WHITE);
+    UIManager.put("OptionPane.icon.informationColor", p.accent());
+    UIManager.put("OptionPane.icon.questionColor", p.accent());
+    UIManager.put("OptionPane.icon.warningColor", p.warning());
+    UIManager.put("OptionPane.icon.errorColor", p.danger());
+    UIManager.put("Dialog.background", p.surface());
+    UIManager.put("Dialog.foreground", p.text());
+    UIManager.put("RootPane.background", p.surface());
     UIManager.put("ScrollPane.background", p.surface());
     UIManager.put("ScrollPane.borderColor", p.border());
+    UIManager.put("ScrollBar.track", DesignTokens.withAlpha(p.surface(), 0));
+    UIManager.put(
+        "ScrollBar.thumb", DesignTokens.mix(p.surface(), p.text(), p.dark() ? 0.2 : 0.18));
+    UIManager.put(
+        "ScrollBar.hoverThumbColor",
+        DesignTokens.mix(p.surface(), p.text(), p.dark() ? 0.32 : 0.3));
+    UIManager.put(
+        "ScrollBar.pressedThumbColor",
+        DesignTokens.mix(p.surface(), p.text(), p.dark() ? 0.4 : 0.38));
+    UIManager.put("ScrollBar.hoverTrackColor", DesignTokens.withAlpha(p.text(), 10));
     UIManager.put("TitledBorder.titleColor", p.text());
-    UIManager.put("CheckBox.icon.selectedBackground", p.accent());
-    UIManager.put("CheckBox.icon.checkmarkColor", p.onAccent());
-    UIManager.put("CheckBox.icon.selectedBorderColor", p.accent());
+    UIManager.put("CheckBox.foreground", p.text());
+    UIManager.put("RadioButton.foreground", p.text());
+    UIManager.put("CheckBox.disabledText", disabledText);
+    UIManager.put("RadioButton.disabledText", disabledText);
+    for (String key : new String[] {"CheckBox", "RadioButton"}) {
+      UIManager.put(key + ".icon.background", inputSurface);
+      UIManager.put(key + ".icon.borderColor", DesignTokens.mix(inputBorder, p.text(), 0.15));
+      UIManager.put(key + ".icon.hoverBorderColor", DesignTokens.mix(inputBorder, p.text(), 0.35));
+      UIManager.put(key + ".icon.focusedBorderColor", p.accent());
+      UIManager.put(key + ".icon.disabledBackground", disabledInput);
+      UIManager.put(key + ".icon.disabledBorderColor", p.border());
+      UIManager.put(key + ".icon.selectedBackground", p.accent());
+      UIManager.put(key + ".icon.selectedBorderColor", p.accent());
+      UIManager.put(key + ".icon.hoverSelectedBackground", primaryHover(p));
+      UIManager.put(key + ".icon.checkmarkColor", p.onAccent());
+      UIManager.put(key + ".icon.centerDiameter", 6);
+    }
+    UIManager.put("RadioButton.icon.centerColor", p.onAccent());
     UIManager.put("Slider.thumbColor", p.accent());
     UIManager.put("Slider.trackValueColor", p.accent());
     UIManager.put("Slider.trackColor", p.border());
@@ -312,6 +409,26 @@ public final class AppThemePalette {
     UIManager.put(
         "[style]Button.danger",
         "foreground: " + hex(p.danger()) + "; hoverBorderColor: " + hex(p.danger()));
+    installOptionPaneTexts();
+  }
+
+  /** Localized labels for the standard JOptionPane buttons, which Swing does not translate. */
+  static void installOptionPaneTexts() {
+    UIManager.put("OptionPane.yesButtonText", Messages.get("option.yes"));
+    UIManager.put("OptionPane.noButtonText", Messages.get("option.no"));
+    UIManager.put("OptionPane.okButtonText", Messages.get("option.ok"));
+    UIManager.put("OptionPane.cancelButtonText", Messages.get("option.cancel"));
+    UIManager.put("FileChooser.openButtonText", Messages.get("option.open"));
+    UIManager.put("FileChooser.saveButtonText", Messages.get("option.save"));
+    UIManager.put("FileChooser.cancelButtonText", Messages.get("option.cancel"));
+  }
+
+  private static Color primaryHover(Palette p) {
+    return DesignTokens.mix(p.accent(), p.dark() ? p.text() : Color.BLACK, p.dark() ? 0.14 : 0.1);
+  }
+
+  private static Color primaryPressed(Palette p) {
+    return DesignTokens.mix(p.accent(), p.dark() ? p.canvas() : Color.BLACK, 0.18);
   }
 
   private static String primaryButtonStyle(Palette p) {
@@ -326,9 +443,13 @@ public final class AppThemePalette {
         + "; focusedBorderColor: "
         + hex(p.text())
         + "; hoverBackground: "
-        + hex(DesignTokens.mix(p.accent(), p.text(), 0.12))
+        + hex(primaryHover(p))
         + "; pressedBackground: "
-        + hex(DesignTokens.mix(p.accent(), p.text(), 0.2));
+        + hex(primaryPressed(p))
+        + "; disabledBackground: "
+        + hex(DesignTokens.mix(p.surface(), p.accent(), 0.35))
+        + "; disabledText: "
+        + hex(DesignTokens.mix(p.onAccent(), p.surface(), 0.3));
   }
 
   static String hex(Color color) {
@@ -395,7 +516,46 @@ public final class AppThemePalette {
       Color muted,
       Color success,
       Color warning,
-      Color danger) {}
+      Color danger) {
+
+    /**
+     * Background of text fields, combo boxes and spinners. In dark themes inputs sit one step above
+     * the card they are placed on, so that they never read as holes.
+     */
+    public Color input() {
+      return dark ? DesignTokens.mix(surface, text, 0.035) : surface;
+    }
+
+    /** Border of input controls: slightly stronger than the card border in dark themes. */
+    public Color inputBorder() {
+      return dark ? DesignTokens.mix(border, text, 0.08) : border;
+    }
+
+    /** Elevated layer for popup menus, drop-down lists and tooltips. */
+    public Color raised() {
+      return dark ? DesignTokens.mix(surface, text, 0.06) : surface;
+    }
+
+    /** Border of elevated layers. */
+    public Color raisedBorder() {
+      return dark ? DesignTokens.mix(border, text, 0.1) : border;
+    }
+
+    /** Neutral hover tint on the given background. */
+    public Color hoverOn(Color background) {
+      return DesignTokens.mix(background, text, dark ? 0.07 : 0.05);
+    }
+
+    /** Accent tint used for selected rows, list items and navigation entries. */
+    public Color selection() {
+      return DesignTokens.mix(surface, accent, dark ? 0.22 : 0.14);
+    }
+
+    /** Selection tint once the owning component has lost the focus. */
+    public Color inactiveSelection() {
+      return DesignTokens.mix(surface, text, dark ? 0.09 : 0.06);
+    }
+  }
 
   /**
    * Anti-aliased 1 px rounded border. The corners outside the radius are painted with the

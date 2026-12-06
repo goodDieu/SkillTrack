@@ -97,15 +97,21 @@ class AppThemePaletteTest {
       for (TemplateStyle style : TemplateStyle.values()) {
         AppThemePalette.applyToFlatLaf(style);
         AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
-        Color inputSurface = palette.dark() ? palette.canvas() : palette.surface();
+        Color inputSurface = palette.input();
         assertThat(UIManager.getInt("Component.arc")).isEqualTo(DesignTokens.RADIUS);
         assertThat(UIManager.getColor("TextField.background")).isEqualTo(inputSurface);
         assertThat(UIManager.getColor("TextArea.background")).isEqualTo(inputSurface);
         assertThat(UIManager.getColor("ComboBox.background")).isEqualTo(inputSurface);
-        assertThat(UIManager.getColor("TextField.disabledBackground")).isEqualTo(inputSurface);
+        assertThat(UIManager.getColor("ComboBox.popupBackground")).isEqualTo(palette.raised());
         assertThat(UIManager.getColor("TextField.foreground")).isEqualTo(palette.text());
         assertThat(UIManager.getColor("TextComponent.selectionBackground"))
-            .isEqualTo(palette.accent());
+            .isEqualTo(palette.selection());
+        assertThat(
+                palette.dark()
+                    ? DesignTokens.contrastRatio(palette.text(), palette.raised())
+                    : 21.0)
+            .isGreaterThanOrEqualTo(7.0);
+        assertThat(UIManager.getColor("OptionPane.icon.warningColor")).isEqualTo(palette.warning());
       }
     } finally {
       AppThemePalette.applyToFlatLaf(previousStyle);
