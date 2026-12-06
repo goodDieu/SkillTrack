@@ -9,9 +9,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class DemarcheDaoJdbc implements DemarcheDao {
   private final JdbcConnectionAccess connections;
@@ -73,22 +76,69 @@ public final class DemarcheDaoJdbc implements DemarcheDao {
             statement.setLong(2, defiId);
             try (ResultSet result = statement.executeQuery()) {
               List<Demarche> values = new ArrayList<>();
-              while (result.next()) {
-                int minutes = result.getInt("temps_passe_min");
-                Integer elapsedMinutes = result.wasNull() ? null : minutes;
-                values.add(
-                    new Demarche(
-                        result.getLong("id"),
-                        result.getLong("defi_id"),
-                        result.getString("description"),
-                        LocalDateTime.parse(result.getString("date").replace(' ', 'T')),
-                        DemarcheResultat.valueOf(result.getString("resultat")),
-                        result.getString("notes"),
-                        elapsedMinutes));
-              }
+              while (result.next()) values.add(mapStep(result));
               return values;
             }
           }
         });
+  }
+
+  @Override
+  public List<Demarche> findByUserInRange(
+      long userId, LocalDate fromInclusive, LocalDate toInclusive) {
+    return connections.read(
+        "Unable to read challenge steps in date range",
+        connection -> {
+          String sql =
+              "SELECT step.* FROM demarche step JOIN defi challenge ON challenge.id=step.defi_id "
+                  + "WHERE challenge.user_id=? AND date(step.date)>=? AND date(step.date)<=? "
+                  + "ORDER BY step.date DESC,step.id DESC";
+          try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, userId);
+            statement.setString(2, fromInclusive.toString());
+            statement.setString(3, toInclusive.toString());
+            try (ResultSet result = statement.executeQuery()) {
+              List<Demarche> values = new ArrayList<>();
+              while (result.next()) values.add(mapStep(result));
+              return values;
+            }
+          }
+        });
+  }
+
+  @Override
+  public Map<Long, Integer> sumMinutesByDefi(long userId) {
+    return connections.read(
+        "Unable to aggregate challenge minutes",
+        connection -> {
+          String sql =
+              "SELECT step.defi_id, COALESCE(SUM(step.temps_passe_min), 0) AS total_min "
+                  + "FROM demarche step JOIN defi challenge ON challenge.id=step.defi_id "
+                  + "WHERE challenge.user_id=? AND step.temps_passe_min IS NOT NULL "
+                  + "GROUP BY step.defi_id";
+          try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              Map<Long, Integer> totals = new HashMap<>();
+              while (result.next()) {
+                totals.put(result.getLong(1), result.getInt(2));
+              }
+              return totals;
+            }
+          }
+        });
+  }
+
+  private static Demarche mapStep(ResultSet result) throws SQLException {
+    int minutes = result.getInt("temps_passe_min");
+    Integer elapsedMinutes = result.wasNull() ? null : minutes;
+    return new Demarche(
+        result.getLong("id"),
+        result.getLong("defi_id"),
+        result.getString("description"),
+        LocalDateTime.parse(result.getString("date").replace(' ', 'T')),
+        DemarcheResultat.valueOf(result.getString("resultat")),
+        result.getString("notes"),
+        elapsedMinutes);
   }
 }

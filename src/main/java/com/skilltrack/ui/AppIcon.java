@@ -19,6 +19,8 @@ public final class AppIcon implements Icon {
     GOAL,
     METHOD,
     CAREER,
+    STUDIO,
+    PROGRAMME,
     NOTIFICATION,
     SETTINGS,
     PLUS,
@@ -42,7 +44,12 @@ public final class AppIcon implements Icon {
     RESTORE,
     SEARCH,
     SUN,
-    MOON
+    MOON,
+    COPY,
+    STAR,
+    KANBAN,
+    LIST,
+    MORE
   }
 
   private final Name name;
@@ -83,6 +90,8 @@ public final class AppIcon implements Icon {
       case GOAL -> goal(g);
       case METHOD -> method(g);
       case CAREER -> career(g);
+      case STUDIO -> studio(g);
+      case PROGRAMME -> programme(g);
       case NOTIFICATION -> notification(g);
       case SETTINGS -> settings(g);
       case PLUS -> {
@@ -112,6 +121,11 @@ public final class AppIcon implements Icon {
       case SEARCH -> search(g);
       case SUN -> sun(g);
       case MOON -> moon(g);
+      case COPY -> copy(g);
+      case STAR -> star(g);
+      case KANBAN -> kanban(g);
+      case LIST -> listView(g);
+      case MORE -> more(g);
     }
     g.dispose();
   }
@@ -330,5 +344,79 @@ public final class AppIcon implements Icon {
     crescent.curveTo(16, 17, 13, 13, 13, 9);
     crescent.curveTo(13, 6, 14, 4, 17, 3);
     g.draw(crescent);
+  }
+
+  private void programme(Graphics2D g) {
+    Path2D book = new Path2D.Double();
+    book.moveTo(12, 6);
+    book.curveTo(10, 4.5, 6.5, 4, 3.5, 4.5);
+    book.lineTo(3.5, 18.5);
+    book.curveTo(6.5, 18, 10, 18.5, 12, 20);
+    book.curveTo(14, 18.5, 17.5, 18, 20.5, 18.5);
+    book.lineTo(20.5, 4.5);
+    book.curveTo(17.5, 4, 14, 4.5, 12, 6);
+    g.draw(book);
+    g.draw(new java.awt.geom.Line2D.Double(12, 6, 12, 20));
+  }
+
+  private void studio(Graphics2D g) {
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(3, 4, 18, 16, 3, 3));
+    g.draw(new Ellipse2D.Double(6.5, 7.5, 3, 3));
+    Path2D hills = new Path2D.Double();
+    hills.moveTo(4, 17);
+    hills.lineTo(10, 12);
+    hills.lineTo(14, 15.5);
+    hills.lineTo(17.5, 11.5);
+    hills.lineTo(20, 17);
+    g.draw(hills);
+  }
+
+  private void copy(Graphics2D g) {
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(8, 8, 12, 13, 2.5, 2.5));
+    Path2D back = new Path2D.Double();
+    back.moveTo(16, 8);
+    back.lineTo(16, 5.5);
+    back.quadTo(16, 3.5, 14, 3.5);
+    back.lineTo(6.5, 3.5);
+    back.quadTo(4.5, 3.5, 4.5, 5.5);
+    back.lineTo(4.5, 14.5);
+    back.quadTo(4.5, 16.5, 6.5, 16.5);
+    back.lineTo(8, 16.5);
+    g.draw(back);
+  }
+
+  private void star(Graphics2D g) {
+    Path2D star = new Path2D.Double();
+    for (int i = 0; i < 10; i++) {
+      double angle = Math.toRadians(-90 + i * 36);
+      double radius = (i % 2 == 0) ? 9.2 : 4.2;
+      double px = 12 + Math.cos(angle) * radius;
+      double py = 12 + Math.sin(angle) * radius;
+      if (i == 0) star.moveTo(px, py);
+      else star.lineTo(px, py);
+    }
+    star.closePath();
+    g.draw(star);
+  }
+
+  private void kanban(Graphics2D g) {
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(3, 4, 4.8, 16, 1.5, 1.5));
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(9.6, 4, 4.8, 11.5, 1.5, 1.5));
+    g.draw(new java.awt.geom.RoundRectangle2D.Double(16.2, 4, 4.8, 14, 1.5, 1.5));
+  }
+
+  private void listView(Graphics2D g) {
+    g.draw(new Line2D.Double(8, 6, 20, 6));
+    g.draw(new Line2D.Double(8, 12, 20, 12));
+    g.draw(new Line2D.Double(8, 18, 20, 18));
+    g.fill(new Ellipse2D.Double(3.5, 4.8, 2.4, 2.4));
+    g.fill(new Ellipse2D.Double(3.5, 10.8, 2.4, 2.4));
+    g.fill(new Ellipse2D.Double(3.5, 16.8, 2.4, 2.4));
+  }
+
+  private void more(Graphics2D g) {
+    g.fill(new Ellipse2D.Double(10, 4, 4, 4));
+    g.fill(new Ellipse2D.Double(10, 10, 4, 4));
+    g.fill(new Ellipse2D.Double(10, 16, 4, 4));
   }
 }

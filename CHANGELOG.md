@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### Changed
+
+- The light theme now uses soft sage surfaces instead of white; the dark theme uses Mineral Plum.
+- Kanban cards now emphasize status, readable descriptions, and rounded metadata badges.
+- Programmes are created from blank user-defined plans instead of prefilled reading templates.
+- Form fields, text areas, selectors and disabled controls now follow the selected palette; the
+  programme creation action uses its theme accent.
+
+### Added
+
+- Programme plans can now be edited as well as created, viewed and deleted. Shrinking a plan
+  requires confirmation and removes data for the days that are removed.
+- Objective milestones can be deleted and are renumbered; programme days are edited through their
+  programme to keep the schedule consistent.
+- Mineral Plum and soft-sage programme panel screenshots are available in `docs/screenshots/`.
+- **Programmes** screen (Sprint 3a): user-defined plans with a name, duration, and one custom step
+  per day. Each programme creates an objective with daily milestones, a stopwatch for accumulated
+  time, a streak, and carry-over of missed days. No values are prefilled. Legacy reading packs stay
+  available internally so existing programmes remain readable. See `docs/programmes.md`.
+  Migration `V10__programmes.sql`.
+
 ### Security
 
 - SQLite databases and managed backups now use the SQLCipher v4-compatible cipher provided by

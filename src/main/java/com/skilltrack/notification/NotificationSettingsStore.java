@@ -38,13 +38,13 @@ public final class NotificationSettingsStore {
       }
     }
 
-    String smtpPassword = decrypt(properties.getProperty("smtp.password", ""));
-    String telegramToken = decrypt(properties.getProperty("telegram.token", ""));
+    String smtpPassword = decrypt("smtp.password", properties.getProperty("smtp.password", ""));
+    String telegramToken = decrypt("telegram.token", properties.getProperty("telegram.token", ""));
     return new NotificationSettings(
         bool(properties, "email.enabled"),
         properties.getProperty("smtp.host", ""),
         integer(properties, "smtp.port", 587),
-        decrypt(properties.getProperty("smtp.username", "")),
+        decrypt("smtp.username", properties.getProperty("smtp.username", "")),
         smtpPassword,
         properties.getProperty("email.sender", ""),
         properties.getProperty("email.recipient", ""),
@@ -67,13 +67,14 @@ public final class NotificationSettingsStore {
     properties.setProperty("email.enabled", Boolean.toString(settings.emailEnabled()));
     properties.setProperty("smtp.host", settings.smtpHost().trim());
     properties.setProperty("smtp.port", Integer.toString(settings.smtpPort()));
-    properties.setProperty("smtp.username", encrypt(settings.smtpUsername().trim()));
-    properties.setProperty("smtp.password", encrypt(settings.smtpPassword()));
+    properties.setProperty(
+        "smtp.username", encrypt("smtp.username", settings.smtpUsername().trim()));
+    properties.setProperty("smtp.password", encrypt("smtp.password", settings.smtpPassword()));
     properties.setProperty("email.sender", settings.emailSender().trim());
     properties.setProperty("email.recipient", settings.emailRecipient().trim());
     properties.setProperty("smtp.ssl", Boolean.toString(settings.smtpSsl()));
     properties.setProperty("telegram.enabled", Boolean.toString(settings.telegramEnabled()));
-    properties.setProperty("telegram.token", encrypt(settings.telegramToken()));
+    properties.setProperty("telegram.token", encrypt("telegram.token", settings.telegramToken()));
     properties.setProperty("telegram.chatId", settings.telegramChatId().trim());
     properties.setProperty("tray.enabled", Boolean.toString(settings.trayEnabled()));
     properties.setProperty("journal.enabled", Boolean.toString(settings.journalEnabled()));
@@ -101,18 +102,18 @@ public final class NotificationSettingsStore {
     }
   }
 
-  private String encrypt(String value) throws IOException {
+  private String encrypt(String context, String value) throws IOException {
     if (value == null || value.isEmpty()) return "";
-    return cipher.encrypt(loadOrCreateKey(), value);
+    return cipher.encrypt(loadOrCreateKey(), value, context);
   }
 
-  private String decrypt(String value) throws IOException {
+  private String decrypt(String context, String value) throws IOException {
     if (value.isEmpty()) return "";
     Path keyFile = directory.resolve(KEY_FILE);
     if (!Files.isRegularFile(keyFile)) {
       throw new IOException("Notification encryption key is missing.");
     }
-    return cipher.decrypt(Files.readString(keyFile).trim(), value);
+    return cipher.decrypt(Files.readString(keyFile).trim(), value, context);
   }
 
   private String loadOrCreateKey() throws IOException {
@@ -127,15 +128,21 @@ public final class NotificationSettingsStore {
     byte[] bytes = new byte[32];
     new SecureRandom().nextBytes(bytes);
     String key = Base64.getEncoder().encodeToString(bytes);
+    Path temporary = Files.createTempFile(directory, "notifications-key-", ".tmp");
     try {
-      Files.createFile(keyFile);
+      setOwnerOnly(temporary);
+      Files.writeString(temporary, key);
+      try {
+        // No REPLACE_EXISTING: a concurrent creator wins and readers never see a partial key.
+        Files.move(temporary, keyFile);
+      } catch (java.nio.file.FileAlreadyExistsException exception) {
+        return Files.readString(keyFile).trim();
+      }
       setOwnerOnly(keyFile);
-    } catch (java.nio.file.FileAlreadyExistsException exception) {
-      return Files.readString(keyFile).trim();
+      return key;
+    } finally {
+      Files.deleteIfExists(temporary);
     }
-    Files.writeString(keyFile, key);
-    setOwnerOnly(keyFile);
-    return key;
   }
 
   private void setOwnerOnly(Path path) throws IOException {

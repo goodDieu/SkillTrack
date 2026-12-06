@@ -64,7 +64,7 @@ Le défi ne peut passer à **RÉSOLU** qu'après l'ajout d'au moins une démarch
 
 ## Créer un objectif
 
-Dans **Objectifs**, créez un objectif avec son type, sa date de début, sa date d’échéance et son heure d’échéance sélectionnables, sa priorité et sa description. La date cible ne peut pas précéder la date de début. Ouvrez **Jalons et progression** pour ajouter des étapes, puis cochez ou décochez celles qui avancent. Passer le statut à **ATTEINT** valide automatiquement tous ses jalons et fixe sa progression à 100 %. Un motif est demandé avant de marquer un objectif comme abandonné.
+Dans **Objectifs**, créez un objectif avec son type, sa date de début, sa date d’échéance et son heure d’échéance sélectionnables, sa priorité et sa description. La date cible ne peut pas précéder la date de début. Ouvrez **Jalons et progression** pour ajouter, cocher ou décocher une étape. Un jalon sélectionné peut aussi être supprimé après confirmation; les jalons suivants sont renumérotés. Les jours d’un programme se modifient depuis **Programmes**. Passer le statut à **ATTEINT** valide automatiquement tous les jalons et fixe sa progression à 100 %. Un motif est demandé avant de marquer un objectif comme abandonné.
 
 ## Notifications
 
@@ -96,3 +96,22 @@ Choisissez **Exporter les données en JSON** pour enregistrer les tables métier
 Dans **Méthodes**, associez une solution à un défi, décrivez-la, conservez un extrait et ses sources, puis marquez-la comme validée. Une méthode peut être exportée en Markdown.
 
 Dans **Carrière**, mettez à jour votre objectif professionnel et gérez vos compétences avec un niveau actuel et un niveau cible de 1 à 5.
+
+
+## Programmes personnalisés
+
+La section **Programmes** vous permet de créer un parcours sans modèle ni valeur préremplie. Saisissez un nom, une durée de 1 à 366 jours et une étape par jour, une ligne par étape. SkillTrack crée un objectif avec un jalon pour chaque étape.
+
+### Fonctionnement
+
+1. **Création** : donnez un nom, indiquez le nombre de jours et entrez exactement une étape par jour.
+2. **Consultation et modification** : choisissez un programme dans la liste; **Modifier le programme** permet de changer le nom, la durée et les étapes. La progression des jours conservés est gardée.
+3. **Réduction de durée** : après confirmation, les jalons et sessions des jours supprimés sont effacés.
+4. **Chronomètre de session** : utilisez le bouton **Démarrer le chrono**, puis **Arrêter et enregistrer** pour consigner le temps et une note facultative.
+5. **Validation** : sélectionnez une étape puis marquez-la comme terminée. Son jalon se met à jour dans les objectifs et sur le tableau de bord.
+6. **Suppression** : **Supprimer le programme** retire aussi l’objectif, ses jalons et le temps enregistré.
+7. **Report** : les étapes manquées restent disponibles; la progression n’est pas perdue.
+
+## Version portable sur Windows
+
+Pour tester ou utiliser SkillTrack sans passer par le service d’installation Windows (qui peut se figer si une instance tourne en arrière-plan ou lors des vérifications SmartScreen), utilisez directement la version portable `dist\SkillTrack\SkillTrack.exe` : elle se lance sans installation.

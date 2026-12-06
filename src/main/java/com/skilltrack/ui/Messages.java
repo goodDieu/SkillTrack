@@ -61,6 +61,8 @@ final class Messages {
       case "Objectifs" -> "nav.objectives";
       case "Méthodes" -> "nav.methods";
       case "Carrière" -> "nav.career";
+      case "Programmes" -> "nav.programmes";
+      case "Studio" -> "nav.studio";
       case "Notifications" -> "nav.notifications";
       case "Paramètres" -> "nav.settings";
       default -> throw new IllegalArgumentException("Unknown screen: " + screen);

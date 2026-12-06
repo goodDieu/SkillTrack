@@ -27,6 +27,7 @@ public final class ObjectifService {
   }
 
   public List<Objectif> findAll(long userId) {
+    requireUserId(userId);
     return dao.findAllForUser(userId);
   }
 
@@ -59,6 +60,11 @@ public final class ObjectifService {
     return dao.findMilestones(userId, id);
   }
 
+  public java.util.Map<Long, List<Jalon>> findMilestonesForUser(long userId) {
+    requireUserId(userId);
+    return dao.findMilestonesForUser(userId);
+  }
+
   public Jalon addMilestone(long userId, long id, String label) {
     requireUserId(userId);
     if (label == null || label.isBlank()) throw new ValidationException("Le jalon est obligatoire");
@@ -70,6 +76,12 @@ public final class ObjectifService {
   public Jalon setMilestoneDone(long userId, long id, boolean done) {
     requireUserId(userId);
     return dao.setMilestoneDone(userId, id, done);
+  }
+
+  public boolean deleteMilestone(long userId, long id) {
+    requireUserId(userId);
+    if (id <= 0) throw new ValidationException("Le jalon est invalide");
+    return dao.deleteMilestone(userId, id);
   }
 
   public List<Long> findCompetenceIds(long userId, long objectifId) {
@@ -102,6 +114,10 @@ public final class ObjectifService {
   private void validate(Objectif objectif) {
     if (objectif == null) throw new ValidationException("L’objectif est obligatoire");
     requireUserId(objectif.userId());
+    if (objectif.type() == null) throw new ValidationException("Le type est obligatoire");
+    if (objectif.statut() == null) throw new ValidationException("Le statut est obligatoire");
+    if (objectif.dateCreation() == null)
+      throw new ValidationException("La date de création est obligatoire");
     if (objectif.titre() == null || objectif.titre().isBlank())
       throw new ValidationException("Le titre est obligatoire");
     if (objectif.titre().trim().length() > MAX_TITLE_LENGTH)

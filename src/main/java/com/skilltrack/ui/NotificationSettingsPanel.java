@@ -33,6 +33,7 @@ final class NotificationSettingsPanel extends JPanel {
   private final JLabel status = new JLabel(" ");
   private final JButton saveButton = new JButton(Messages.get("notification.settings.save"));
   private final JButton testButton = new JButton(Messages.get("notification.settings.test"));
+  private final java.util.List<JPanel> subSections = new java.util.ArrayList<>();
 
   NotificationSettingsPanel() {
     this(new NotificationSettingsStore());
@@ -41,11 +42,9 @@ final class NotificationSettingsPanel extends JPanel {
   NotificationSettingsPanel(NotificationSettingsStore settingsStore) {
     this.settingsStore = settingsStore;
     setLayout(new BorderLayout(0, 10));
-    setOpaque(false);
-    setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")),
-            BorderFactory.createEmptyBorder(18, 18, 14, 18)));
+    setOpaque(true);
+    setBackground(AppThemePalette.currentPalette().surface());
+    setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 14, 18));
 
     JLabel title = new JLabel(Messages.get("notification.settings.title"));
     title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
@@ -89,6 +88,17 @@ final class NotificationSettingsPanel extends JPanel {
     footer.add(buttons, BorderLayout.SOUTH);
     add(footer, BorderLayout.SOUTH);
     loadSettings();
+  }
+
+  void refreshThemeColors() {
+    setBackground(AppThemePalette.currentPalette().surface());
+    setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 14, 18));
+    for (JPanel sub : subSections) {
+      sub.setBorder(
+          AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 8, 10, 8, 10));
+    }
+    revalidate();
+    repaint();
   }
 
   private JPanel buildEmailSection() {
@@ -138,9 +148,8 @@ final class NotificationSettingsPanel extends JPanel {
     JPanel section = new JPanel(new BorderLayout(6, 6));
     section.setOpaque(false);
     section.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")),
-            BorderFactory.createEmptyBorder(8, 10, 8, 10)));
+        AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 8, 10, 8, 10));
+    subSections.add(section);
     heading.setOpaque(false);
     section.add(heading, BorderLayout.NORTH);
     content.setOpaque(false);

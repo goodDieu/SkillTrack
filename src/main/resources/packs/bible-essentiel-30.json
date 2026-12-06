@@ -1,0 +1,114 @@
+{
+    "id":  "bible-essentiel-30",
+    "durationDays":  30,
+    "units":  [
+                  {
+                      "label":  "Matthieu",
+                      "chapters":  28
+                  },
+                  {
+                      "label":  "Marc",
+                      "chapters":  16
+                  },
+                  {
+                      "label":  "Luc",
+                      "chapters":  24
+                  },
+                  {
+                      "label":  "Jean",
+                      "chapters":  21
+                  },
+                  {
+                      "label":  "Actes",
+                      "chapters":  28
+                  },
+                  {
+                      "label":  "Romains",
+                      "chapters":  16
+                  },
+                  {
+                      "label":  "1 Corinthiens",
+                      "chapters":  16
+                  },
+                  {
+                      "label":  "2 Corinthiens",
+                      "chapters":  13
+                  },
+                  {
+                      "label":  "Galates",
+                      "chapters":  6
+                  },
+                  {
+                      "label":  "Éphésiens",
+                      "chapters":  6
+                  },
+                  {
+                      "label":  "Philippiens",
+                      "chapters":  4
+                  },
+                  {
+                      "label":  "Colossiens",
+                      "chapters":  4
+                  },
+                  {
+                      "label":  "1 Thessaloniciens",
+                      "chapters":  5
+                  },
+                  {
+                      "label":  "2 Thessaloniciens",
+                      "chapters":  3
+                  },
+                  {
+                      "label":  "1 Timothée",
+                      "chapters":  6
+                  },
+                  {
+                      "label":  "2 Timothée",
+                      "chapters":  4
+                  },
+                  {
+                      "label":  "Tite",
+                      "chapters":  3
+                  },
+                  {
+                      "label":  "Philémon",
+                      "chapters":  1
+                  },
+                  {
+                      "label":  "Hébreux",
+                      "chapters":  13
+                  },
+                  {
+                      "label":  "Jacques",
+                      "chapters":  5
+                  },
+                  {
+                      "label":  "1 Pierre",
+                      "chapters":  5
+                  },
+                  {
+                      "label":  "2 Pierre",
+                      "chapters":  3
+                  },
+                  {
+                      "label":  "1 Jean",
+                      "chapters":  5
+                  },
+                  {
+                      "label":  "2 Jean",
+                      "chapters":  1
+                  },
+                  {
+                      "label":  "3 Jean",
+                      "chapters":  1
+                  },
+                  {
+                      "label":  "Jude",
+                      "chapters":  1
+                  },
+                  {
+                      "label":  "Apocalypse",
+                      "chapters":  22
+                  }
+              ]
+}

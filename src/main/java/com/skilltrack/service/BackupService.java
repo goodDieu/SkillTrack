@@ -2,6 +2,7 @@ package com.skilltrack.service;
 
 import com.skilltrack.config.AppPaths;
 import com.skilltrack.config.DatabaseEncryption;
+import com.skilltrack.config.PrivateFilePermissions;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,6 +10,7 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.UUID;
 
 public final class BackupService {
   private static final int RETENTION_DAYS = 30;
@@ -31,16 +33,24 @@ public final class BackupService {
   }
 
   public Path createBackup() {
+    Path stageDir = null;
     Path snapshot = null;
     try {
       if (passphrase == null)
         throw new IllegalStateException("A database passphrase is required to create a backup.");
+      DatabaseEncryption.validatePassphraseText(passphrase);
       if (!Files.isRegularFile(source))
         throw new java.io.IOException("Database file does not exist");
       Files.createDirectories(backupDirectory);
+      PrivateFilePermissions.restrictDirectory(backupDirectory);
+
+      // Private 0700 staging directory eliminates the delete-then-VACUUM TOCTOU race.
+      stageDir = Files.createTempDirectory(backupDirectory, ".skilltrack-stage-");
+      PrivateFilePermissions.restrictDirectory(stageDir);
       String stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS").format(LocalDateTime.now());
-      snapshot = Files.createTempFile(backupDirectory, "skilltrack-" + stamp + "-", ".tmp");
-      Files.delete(snapshot);
+      String uniqueId = UUID.randomUUID().toString().substring(0, 8);
+      snapshot = stageDir.resolve("skilltrack-" + stamp + "-" + uniqueId + ".tmp");
+
       String snapshotSql =
           "VACUUM INTO '" + snapshot.toAbsolutePath().toString().replace("'", "''") + "'";
       try (var connection = DatabaseEncryption.openEncrypted(source, passphrase);
@@ -48,36 +58,53 @@ public final class BackupService {
         statement.execute(snapshotSql);
       }
       DatabaseEncryption.restrictFilePermissions(snapshot);
-      Path destination =
-          snapshot.resolveSibling(snapshot.getFileName().toString().replaceFirst("\\.tmp$", ".db"));
       validateBackup(snapshot, passphrase);
       DatabaseEncryption.deleteSidecars(snapshot);
+
+      Path destination = backupDirectory.resolve("skilltrack-" + stamp + "-" + uniqueId + ".db");
       try {
         Files.move(snapshot, destination, StandardCopyOption.ATOMIC_MOVE);
       } catch (AtomicMoveNotSupportedException exception) {
         Files.move(snapshot, destination);
       }
+      DatabaseEncryption.restrictFilePermissions(destination);
       rotate();
       return destination;
     } catch (java.io.IOException exception) {
-      cleanupSnapshot(snapshot, exception);
+      cleanupSnapshot(snapshot, stageDir, exception);
       throw new IllegalStateException("Cannot create database backup", exception);
     } catch (java.sql.SQLException exception) {
-      cleanupSnapshot(snapshot, exception);
+      cleanupSnapshot(snapshot, stageDir, exception);
       throw new IllegalStateException("Cannot create database backup", exception);
     } catch (RuntimeException exception) {
-      cleanupSnapshot(snapshot, exception);
+      cleanupSnapshot(snapshot, stageDir, exception);
       throw exception;
+    } finally {
+      if (stageDir != null) {
+        try {
+          Files.deleteIfExists(stageDir);
+        } catch (java.io.IOException ignored) {
+          // Best-effort staging dir cleanup.
+        }
+      }
     }
   }
 
-  private void cleanupSnapshot(Path snapshot, Exception cause) {
-    if (snapshot == null) return;
-    try {
-      Files.deleteIfExists(snapshot);
-      DatabaseEncryption.deleteSidecars(snapshot);
-    } catch (java.io.IOException exception) {
-      cause.addSuppressed(exception);
+  private void cleanupSnapshot(Path snapshot, Path stageDir, Exception cause) {
+    if (snapshot != null) {
+      try {
+        Files.deleteIfExists(snapshot);
+        DatabaseEncryption.deleteSidecars(snapshot);
+      } catch (java.io.IOException exception) {
+        cause.addSuppressed(exception);
+      }
+    }
+    if (stageDir != null) {
+      try {
+        Files.deleteIfExists(stageDir);
+      } catch (java.io.IOException exception) {
+        cause.addSuppressed(exception);
+      }
     }
   }
 
@@ -101,6 +128,7 @@ public final class BackupService {
   }
 
   public List<Path> backups() throws java.io.IOException {
+    if (!Files.isDirectory(backupDirectory)) return List.of();
     try (var stream = Files.list(backupDirectory)) {
       return stream
           .filter(path -> path.toString().endsWith(".db"))
@@ -119,34 +147,33 @@ public final class BackupService {
       throw new IllegalArgumentException("Le fichier de sauvegarde est introuvable.");
     if (passphrase != null) {
       try {
+        if (DatabaseEncryption.isPlaintextDatabase(normalizedBackup)) {
+          throw new IllegalArgumentException(
+              "Cette sauvegarde n’est pas chiffrée et ne peut pas être restaurée.");
+        }
         DatabaseEncryption.validateEncryptedDatabase(normalizedBackup, passphrase);
         return;
-      } catch (IllegalArgumentException exception) {
-        throw exception;
-      } catch (Exception exception) {
+      } catch (java.io.IOException | java.sql.SQLException exception) {
         throw new IllegalArgumentException(
-            "Impossible de valider la sauvegarde chiffrée SkillTrack.", exception);
+            "La phrase secrète ne permet pas d’ouvrir cette sauvegarde SkillTrack.", exception);
       }
     }
-    try {
-      Class.forName("org.sqlite.JDBC");
-      try (var connection =
-              java.sql.DriverManager.getConnection("jdbc:sqlite:" + normalizedBackup);
-          var statement = connection.createStatement();
-          var result = statement.executeQuery("PRAGMA integrity_check")) {
-        if (!result.next() || !"ok".equalsIgnoreCase(result.getString(1)))
+    try (var connection = DatabaseEncryption.openPlaintext(normalizedBackup);
+        var statement = connection.createStatement()) {
+      try (var result = statement.executeQuery("PRAGMA integrity_check")) {
+        if (!result.next() || !"ok".equalsIgnoreCase(result.getString(1))) {
           throw new IllegalArgumentException("La sauvegarde SQLite est endommagée.");
-        try (var tables =
-            connection.getMetaData().getTables(null, null, "utilisateur", new String[] {"TABLE"})) {
-          if (!tables.next())
-            throw new IllegalArgumentException("Ce fichier ne contient pas une base SkillTrack.");
         }
       }
-    } catch (IllegalArgumentException exception) {
-      throw exception;
-    } catch (Exception exception) {
+      try (var tables =
+          connection.getMetaData().getTables(null, null, "utilisateur", new String[] {"TABLE"})) {
+        if (!tables.next())
+          throw new IllegalArgumentException(
+              "La sauvegarde ne contient pas de profil SkillTrack valide.");
+      }
+    } catch (java.sql.SQLException exception) {
       throw new IllegalArgumentException(
-          "Impossible de valider la sauvegarde SkillTrack.", exception);
+          "Le fichier sélectionné n’est pas une sauvegarde SkillTrack valide.", exception);
     }
   }
 }

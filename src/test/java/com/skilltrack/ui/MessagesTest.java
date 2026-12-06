@@ -63,4 +63,34 @@ class MessagesTest {
       Messages.setLanguage(previousLanguage);
     }
   }
+
+  @Test
+  void allHardcodedMessageKeysInSourceExistInBothLanguages() throws Exception {
+    java.nio.file.Path srcDir = java.nio.file.Path.of("src", "main", "java");
+    if (!java.nio.file.Files.isDirectory(srcDir)) return;
+    java.util.regex.Pattern pattern =
+        java.util.regex.Pattern.compile("Messages\\.(?:get|format)\\(\\s*\"([a-zA-Z0-9._-]+)\"");
+    try (var stream = java.nio.file.Files.walk(srcDir)) {
+      stream
+          .filter(p -> p.toString().endsWith(".java"))
+          .forEach(path -> {
+            try {
+              String content = java.nio.file.Files.readString(path);
+              var matcher = pattern.matcher(content);
+              while (matcher.find()) {
+                String key = matcher.group(1);
+                if (key.endsWith(".")) continue;
+                assertThat(Messages.get(key, Locale.ENGLISH))
+                    .as("Key %s in %s (EN)", key, path)
+                    .isNotBlank();
+                assertThat(Messages.get(key, Locale.FRENCH))
+                    .as("Key %s in %s (FR)", key, path)
+                    .isNotBlank();
+              }
+            } catch (Exception e) {
+              throw new RuntimeException(e);
+            }
+          });
+    }
+  }
 }

@@ -29,6 +29,7 @@ public final class MethodeDaoJdbc implements MethodeDao {
     return connections.write(
         "Unable to create method",
         connection -> {
+          LocalDateTime updatedAt = LocalDateTime.now();
           String sql =
               "INSERT INTO methode(defi_id,demarche_id,nom,description,snippet,sources,validee,"
                   + "date_creation,date_maj) "
@@ -45,7 +46,7 @@ public final class MethodeDaoJdbc implements MethodeDao {
             statement.setString(index++, methode.sources());
             statement.setInt(index++, methode.validee() ? 1 : 0);
             statement.setString(index++, methode.dateCreation().toString());
-            statement.setString(index++, LocalDateTime.now().toString());
+            statement.setString(index++, updatedAt.toString());
             statement.setLong(index++, methode.defiId());
             statement.setLong(index, userId);
             if (statement.executeUpdate() != 1)
@@ -62,7 +63,7 @@ public final class MethodeDaoJdbc implements MethodeDao {
                   methode.sources(),
                   methode.validee(),
                   methode.dateCreation(),
-                  methode.dateMaj());
+                  updatedAt);
             }
           }
         });
@@ -110,18 +111,29 @@ public final class MethodeDaoJdbc implements MethodeDao {
     return connections.write(
         "Unable to update method",
         connection -> {
+          LocalDateTime updatedAt = LocalDateTime.now();
           String sql =
               "UPDATE methode SET defi_id=?,demarche_id=?,nom=?,description=?,snippet=?,sources=?,"
                   + "validee=?,date_maj=? WHERE id=? "
                   + "AND EXISTS (SELECT 1 FROM defi old WHERE old.id=methode.defi_id AND old.user_id=?) "
                   + "AND EXISTS (SELECT 1 FROM defi target WHERE target.id=? AND target.user_id=?)";
           try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            bind(statement, methode);
+            bind(statement, methode, updatedAt);
             statement.setLong(10, userId);
             statement.setLong(11, methode.defiId());
             statement.setLong(12, userId);
             if (statement.executeUpdate() != 1) throw new SQLException("Method does not exist");
-            return methode;
+            return new Methode(
+                methode.id(),
+                methode.defiId(),
+                methode.demarcheId(),
+                methode.nom(),
+                methode.description(),
+                methode.snippet(),
+                methode.sources(),
+                methode.validee(),
+                methode.dateCreation(),
+                updatedAt);
           }
         });
   }
@@ -143,7 +155,8 @@ public final class MethodeDaoJdbc implements MethodeDao {
         });
   }
 
-  private void bind(PreparedStatement statement, Methode methode) throws SQLException {
+  private void bind(PreparedStatement statement, Methode methode, LocalDateTime updatedAt)
+      throws SQLException {
     int index = 1;
     statement.setLong(index++, methode.defiId());
     if (methode.demarcheId().isPresent()) statement.setLong(index++, methode.demarcheId().get());
@@ -153,7 +166,7 @@ public final class MethodeDaoJdbc implements MethodeDao {
     statement.setString(index++, methode.snippet());
     statement.setString(index++, methode.sources());
     statement.setInt(index++, methode.validee() ? 1 : 0);
-    statement.setString(index++, LocalDateTime.now().toString());
+    statement.setString(index++, updatedAt.toString());
     statement.setLong(index, methode.id());
   }
 

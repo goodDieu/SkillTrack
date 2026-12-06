@@ -46,10 +46,11 @@ class DatabaseEncryptionTest {
     }
 
     assertThat(DatabaseEncryption.isPlaintextDatabase(database)).isFalse();
-    assertThat(
-            new String(Files.readAllBytes(database), StandardCharsets.ISO_8859_1)
-                .contains("Donnée avant chiffrement"))
+    byte[] raw = Files.readAllBytes(database);
+    assertThat(startsWith(raw, "SQLite format 3\0".getBytes(StandardCharsets.US_ASCII))).isFalse();
+    assertThat(containsBytes(raw, "Donnée avant chiffrement".getBytes(StandardCharsets.UTF_8)))
         .isFalse();
+    assertThat(containsBytes(raw, "Migration".getBytes(StandardCharsets.UTF_8))).isFalse();
     assertThatThrownBy(() -> DatabaseEncryption.openEncrypted(database, WRONG_PASSPHRASE))
         .isInstanceOf(java.sql.SQLException.class);
   }
@@ -268,8 +269,23 @@ class DatabaseEncryptionTest {
     }
   }
 
+  private static boolean startsWith(byte[] data, byte[] prefix) {
+    if (data.length < prefix.length) return false;
+    for (int i = 0; i < prefix.length; i++) if (data[i] != prefix[i]) return false;
+    return true;
+  }
+
+  private static boolean containsBytes(byte[] data, byte[] needle) {
+    outer:
+    for (int i = 0; i <= data.length - needle.length; i++) {
+      for (int j = 0; j < needle.length; j++) if (data[i + j] != needle[j]) continue outer;
+      return true;
+    }
+    return false;
+  }
+
   private boolean containsText(Path path, String value) throws Exception {
     if (!Files.isRegularFile(path)) return false;
-    return new String(Files.readAllBytes(path), StandardCharsets.UTF_8).contains(value);
+    return containsBytes(Files.readAllBytes(path), value.getBytes(StandardCharsets.UTF_8));
   }
 }

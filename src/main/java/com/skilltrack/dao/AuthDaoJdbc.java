@@ -5,13 +5,30 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public final class AuthDaoJdbc {
+  private static final DateTimeFormatter FIXED_TIMESTAMP =
+      DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
   private final Connection connection;
 
   public AuthDaoJdbc(Connection connection) {
     this.connection = connection;
+  }
+
+  public static String formatTimestamp(LocalDateTime dateTime) {
+    return dateTime == null ? null : dateTime.format(FIXED_TIMESTAMP);
+  }
+
+  public static LocalDateTime parseTimestamp(String raw) {
+    if (raw == null || raw.isBlank()) return null;
+    return LocalDateTime.parse(raw.trim().replace(' ', 'T'));
+  }
+
+  public static boolean isLockedAt(String lockedUntil, LocalDateTime now) {
+    LocalDateTime parsed = parseTimestamp(lockedUntil);
+    return parsed != null && parsed.isAfter(now);
   }
 
   public boolean hasRegisteredAccount() {
@@ -54,7 +71,7 @@ public final class AuthDaoJdbc {
         "UPDATE utilisateur SET derniere_connexion=?,compte_verrouille_jusqua=NULL,"
             + "tentatives_echouees=0 WHERE LOWER(email)=LOWER(?)",
         "Unable to update local account login",
-        now.toString(),
+        formatTimestamp(now),
         email.trim());
   }
 
@@ -208,30 +225,74 @@ public final class AuthDaoJdbc {
             + "SELECT 1,id,?,? FROM utilisateur WHERE LOWER(email)=LOWER(?) "
             + "ON CONFLICT(id) DO UPDATE SET user_id=excluded.user_id,"
             + "token_hash=excluded.token_hash,expires_at=excluded.expires_at";
-    return executeUpdate(sql, "Unable to create remembered session", tokenHash, expiresAt, email);
+    return executeUpdate(
+        sql, "Unable to create remembered session", tokenHash, formatTimestamp(expiresAt), email);
+  }
+
+  public boolean hasValidRememberedSession(String tokenHash, LocalDateTime now) {
+    String sql =
+        "SELECT rs.expires_at, u.compte_verrouille_jusqua "
+            + "FROM remembered_session rs "
+            + "JOIN utilisateur u ON u.id = rs.user_id "
+            + "WHERE rs.id = 1 AND rs.token_hash = ? "
+            + "AND u.mot_de_passe_hash IS NOT NULL AND u.mot_de_passe_hash <> ''";
+    try (PreparedStatement statement = connection.prepareStatement(sql)) {
+      statement.setString(1, tokenHash);
+      try (ResultSet result = statement.executeQuery()) {
+        if (!result.next()) return false;
+        LocalDateTime expiresAt = parseTimestamp(result.getString("expires_at"));
+        String lockedUntil = result.getString("compte_verrouille_jusqua");
+        return expiresAt != null && expiresAt.isAfter(now) && !isLockedAt(lockedUntil, now);
+      }
+    } catch (SQLException exception) {
+      throw new DaoException("Unable to inspect remembered session", exception);
+    }
   }
 
   public boolean rotateRememberedSession(
       String oldTokenHash, String replacementHash, LocalDateTime now, LocalDateTime expiresAt) {
-    String sql =
-        "UPDATE remembered_session SET token_hash=?,expires_at=? "
-            + "WHERE id=1 AND token_hash=? AND expires_at>? "
-            + "AND EXISTS (SELECT 1 FROM utilisateur WHERE utilisateur.id=remembered_session.user_id "
-            + "AND mot_de_passe_hash IS NOT NULL AND mot_de_passe_hash<>'')";
-    try (PreparedStatement statement = connection.prepareStatement(sql)) {
-      statement.setString(1, replacementHash);
-      statement.setString(2, expiresAt.toString());
-      statement.setString(3, oldTokenHash);
-      statement.setString(4, now.toString());
-      if (statement.executeUpdate() != 1) {
-        connection.rollback();
-        return false;
+    String inspectSql =
+        "SELECT rs.user_id, rs.expires_at, u.compte_verrouille_jusqua "
+            + "FROM remembered_session rs "
+            + "JOIN utilisateur u ON u.id = rs.user_id "
+            + "WHERE rs.id = 1 AND rs.token_hash = ? "
+            + "AND u.mot_de_passe_hash IS NOT NULL AND u.mot_de_passe_hash <> ''";
+    try {
+      long userId;
+      try (PreparedStatement inspect = connection.prepareStatement(inspectSql)) {
+        inspect.setString(1, oldTokenHash);
+        try (ResultSet result = inspect.executeQuery()) {
+          if (!result.next()) {
+            connection.rollback();
+            return false;
+          }
+          LocalDateTime currentExpiry = parseTimestamp(result.getString("expires_at"));
+          String lockedUntil = result.getString("compte_verrouille_jusqua");
+          if (currentExpiry == null
+              || !currentExpiry.isAfter(now)
+              || isLockedAt(lockedUntil, now)) {
+            connection.rollback();
+            return false;
+          }
+          userId = result.getLong("user_id");
+        }
+      }
+      try (PreparedStatement updateSession =
+          connection.prepareStatement(
+              "UPDATE remembered_session SET token_hash=?, expires_at=? "
+                  + "WHERE id=1 AND token_hash=?")) {
+        updateSession.setString(1, replacementHash);
+        updateSession.setString(2, formatTimestamp(expiresAt));
+        updateSession.setString(3, oldTokenHash);
+        if (updateSession.executeUpdate() != 1) {
+          connection.rollback();
+          return false;
+        }
       }
       try (PreparedStatement loginUpdate =
-          connection.prepareStatement(
-              "UPDATE utilisateur SET derniere_connexion=? "
-                  + "WHERE id=(SELECT user_id FROM remembered_session WHERE id=1)")) {
-        loginUpdate.setString(1, now.toString());
+          connection.prepareStatement("UPDATE utilisateur SET derniere_connexion=? WHERE id=?")) {
+        loginUpdate.setString(1, formatTimestamp(now));
+        loginUpdate.setLong(2, userId);
         loginUpdate.executeUpdate();
       }
       connection.commit();
@@ -253,7 +314,7 @@ public final class AuthDaoJdbc {
         statement.setObject(
             index + 1,
             parameters[index] instanceof LocalDateTime dateTime
-                ? dateTime.toString()
+                ? formatTimestamp(dateTime)
                 : parameters[index]);
       }
       int updated = statement.executeUpdate();
@@ -272,11 +333,11 @@ public final class AuthDaoJdbc {
     }
   }
 
-  private void rollback(SQLException cause) {
+  private void rollback(SQLException exception) {
     try {
       connection.rollback();
     } catch (SQLException rollbackException) {
-      cause.addSuppressed(rollbackException);
+      exception.addSuppressed(rollbackException);
     }
   }
 

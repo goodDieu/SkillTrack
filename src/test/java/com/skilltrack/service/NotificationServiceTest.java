@@ -1,20 +1,25 @@
 package com.skilltrack.service;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import com.skilltrack.dao.NotificationDao;
+import com.skilltrack.model.Notification;
 import com.skilltrack.model.Objectif;
 import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.model.ObjectifType;
+import com.skilltrack.util.ValidationException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class NotificationServiceTest {
   @Test
-  void createsOneInAppReminderForAnUpcomingActiveObjective() {
+  void createsOneInAppReminderForAnUpcomingActiveObjectiveAndReturnsPersistedId() {
     NotificationDao notificationDao = mock(NotificationDao.class);
     ObjectifService objectifService = mock(ObjectifService.class);
     LocalDate today = LocalDate.now();
@@ -34,15 +39,31 @@ class NotificationServiceTest {
             LocalDateTime.now());
     when(objectifService.findAll(9)).thenReturn(List.of(objective));
     when(notificationDao.exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4)).thenReturn(false);
+    when(notificationDao.create(any()))
+        .thenAnswer(invocation -> {
+          Notification input = invocation.getArgument(0);
+          return new Notification(
+              42L,
+              input.userId(),
+              input.type(),
+              input.message(),
+              input.dateCreation(),
+              input.lu(),
+              input.refType(),
+              input.refId(),
+              input.canal());
+        });
     NotificationService service =
         new NotificationService(notificationDao, objectifService, mock(DefiService.class));
 
     var created = service.createDueObjectiveNotifications(9);
 
-    org.assertj.core.api.Assertions.assertThat(created).hasSize(1);
-    org.assertj.core.api.Assertions.assertThat(created.get(0).message())
+    assertThat(created).hasSize(1);
+    assertThat(created.getFirst().id()).isEqualTo(42L);
+    assertThat(created.getFirst().message())
         .contains("Préparer mon portfolio")
-        .contains("18:30");
+        .contains("18:30")
+        .doesNotContain("  ");
     verify(notificationDao)
         .create(
             argThat(notification ->
@@ -51,6 +72,42 @@ class NotificationServiceTest {
                     && "IN_APP".equals(notification.canal())
                     && !notification.lu()));
     verify(notificationDao).exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4);
+  }
+
+  @Test
+  void formatsSameDayOverdueReminderWithoutMissingDate() {
+    NotificationDao notificationDao = mock(NotificationDao.class);
+    ObjectifService objectifService = mock(ObjectifService.class);
+    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime earlierToday =
+        now.toLocalDate().atStartOfDay().isBefore(now) ? now.minusMinutes(1) : now;
+    if (!earlierToday.isBefore(now)) return;
+    Objectif objective =
+        new Objectif(
+            7,
+            9,
+            "Livrer sprint",
+            "",
+            ObjectifType.COURT_TERME,
+            now.toLocalDate().minusDays(1),
+            earlierToday,
+            ObjectifStatut.EN_COURS,
+            3,
+            null,
+            now.minusDays(1),
+            now.minusDays(1));
+    when(objectifService.findAll(9)).thenReturn(List.of(objective));
+    when(notificationDao.exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 7)).thenReturn(false);
+    when(notificationDao.create(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+    var created =
+        new NotificationService(notificationDao, objectifService, mock(DefiService.class))
+            .createDueObjectiveNotifications(9);
+
+    assertThat(created).hasSize(1);
+    assertThat(created.getFirst().message())
+        .contains("était prévue aujourd’hui à ")
+        .doesNotContain("  ");
   }
 
   @Test
@@ -85,26 +142,27 @@ class NotificationServiceTest {
   void createsOneWeeklyRecapAndUsesWeekAsTheIdempotencyKey() {
     NotificationDao notificationDao = mock(NotificationDao.class);
     DefiService defiService = mock(DefiService.class);
-    when(notificationDao.exists(
-            9,
-            "RECAP_HEBDO",
-            "SEMAINE",
-            LocalDate.now()
-                .with(
-                    java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
-                .toEpochDay()))
-        .thenReturn(false);
     when(defiService.findAll(9)).thenReturn(List.of());
     when(notificationDao.createWeeklyRecapIfAbsent(any()))
-        .thenAnswer(invocation -> java.util.Optional.of(invocation.getArgument(0)));
+        .thenAnswer(invocation -> Optional.of(invocation.getArgument(0)));
 
     var created =
         new NotificationService(notificationDao, mock(ObjectifService.class), defiService)
             .createWeeklyRecap(9);
 
-    org.assertj.core.api.Assertions.assertThat(created).hasSize(1);
-    org.assertj.core.api.Assertions.assertThat(created.getFirst().type()).isEqualTo("RECAP_HEBDO");
+    assertThat(created).hasSize(1);
+    assertThat(created.getFirst().type()).isEqualTo("RECAP_HEBDO");
     verify(notificationDao)
         .createWeeklyRecapIfAbsent(argThat(notification -> notification.userId() == 9));
+  }
+
+  @Test
+  void rejectsInvalidUserId() {
+    NotificationService service =
+        new NotificationService(
+            mock(NotificationDao.class), mock(ObjectifService.class), mock(DefiService.class));
+
+    assertThatThrownBy(() -> service.findAll(0)).isInstanceOf(ValidationException.class);
+    assertThatThrownBy(() -> service.createWeeklyRecap(-1)).isInstanceOf(ValidationException.class);
   }
 }
