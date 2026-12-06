@@ -71,20 +71,22 @@ final class AvatarHelper {
       if (squareAvatar != null) {
         g.drawImage(squareAvatar, x, y, diameter, diameter, null);
       } else {
-        g.setColor(accent == null ? UiColors.ACCENT : accent);
+        Color tone = accent == null ? DesignTokens.accent() : accent;
+        g.setColor(DesignTokens.badgeBackground(tone));
         g.fill(circle);
         String text = (initials == null || initials.isBlank()) ? "?" : initials;
-        g.setColor(Color.WHITE);
-        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, Math.max(11, Math.round(diameter * 0.34f))));
+        g.setColor(tone);
+        g.setFont(
+            DesignTokens.bodyStrongFont().deriveFont(Math.max(11f, Math.round(diameter * 0.36f))));
         FontMetrics fm = g.getFontMetrics();
         int tx = x + (diameter - fm.stringWidth(text)) / 2;
         int ty = y + (diameter - fm.getHeight()) / 2 + fm.getAscent();
         g.drawString(text, tx, ty);
       }
       g.setClip(null);
-      g.setColor(new Color(255, 255, 255, 90));
-      g.setStroke(new BasicStroke(1.25f));
-      g.draw(new Ellipse2D.Double(x + 0.6, y + 0.6, diameter - 1.2, diameter - 1.2));
+      g.setColor(DesignTokens.border());
+      g.setStroke(new BasicStroke(1f));
+      g.draw(new Ellipse2D.Double(x + 0.5, y + 0.5, diameter - 1.0, diameter - 1.0));
     } finally {
       g.dispose();
     }

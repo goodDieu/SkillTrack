@@ -8,8 +8,6 @@ import com.skilltrack.model.TemplateStyle;
 import com.skilltrack.model.Utilisateur;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
-import java.awt.geom.Ellipse2D;
-import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -25,9 +23,8 @@ import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
- * Live Swing Appearance & Avatar Studio allowing users to preview and instantly apply SkillTrack's
- * 4 visual styles (Paper Cutout, Mineral Plum, Vector, Claymation), customize their circular
- * profile avatar across the app, and manage encrypted local visual assets.
+ * Appearance screen: choose one of the four themes, set the profile picture and manage the images
+ * and texts stored with the template configuration.
  */
 public final class StudioPanel extends JPanel {
   private final AppController controller;
@@ -41,15 +38,12 @@ public final class StudioPanel extends JPanel {
   private final Map<TemplateImageSlot, JButton> slotResetButtons =
       new EnumMap<>(TemplateImageSlot.class);
   private final Map<TemplateImageSlot, JPanel> slotCards = new EnumMap<>(TemplateImageSlot.class);
-  private final java.util.List<JPanel> sectionCards = new java.util.ArrayList<>();
   private final JTextField headlineField = new JTextField(26);
   private final JTextField taglineField = new JTextField(34);
   private final JCheckBox motionCheck = new JCheckBox(Messages.get("studio.motion.enabled"), true);
-  private final JLabel subtitleLabel = new JLabel(Messages.get("studio.subtitle"));
-  private final JLabel styleHintLabel = new JLabel(Messages.get("studio.preview.live"));
   private final JLabel avatarPreviewLabel = new JLabel();
   private final JLabel avatarUserNameLabel = new JLabel();
-  private final JLabel avatarSubtitleLabel = new JLabel(Messages.get("studio.avatar.subtitle"));
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final JButton avatarChooseButton = new JButton(Messages.get("studio.avatar.choose"));
   private final JButton avatarResetButton = new JButton(Messages.get("studio.slot.reset"));
   private BufferedImage currentAvatarImage;
@@ -71,31 +65,19 @@ public final class StudioPanel extends JPanel {
     this.onStyleApplied = onStyleApplied == null ? ignored -> {} : onStyleApplied;
     this.onAvatarChanged = onAvatarChanged == null ? () -> {} : onAvatarChanged;
 
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
-    JPanel header = new JPanel(new BorderLayout(12, 12));
-    header.setOpaque(false);
-    JPanel headings = new JPanel();
-    headings.setOpaque(false);
-    headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
-    JLabel title = new JLabel(Messages.get("studio.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
-    subtitleLabel.setForeground(UIManager.getColor("Label.disabledForeground"));
-    headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
-    headings.add(subtitleLabel);
-
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-    actions.setOpaque(false);
-    JButton applyButton = new JButton(Messages.get("studio.apply"));
-    UiComponents.withIcon(applyButton, AppIcon.Name.CHECK, Messages.get("studio.apply"));
-    applyButton.putClientProperty("JButton.buttonType", "roundRect");
+    JButton applyButton = UiComponents.primary(new JButton(Messages.get("studio.apply")));
     applyButton.addActionListener(event -> saveAndApplyConfiguration(applyButton));
-    actions.add(applyButton);
-    header.add(headings, BorderLayout.WEST);
-    header.add(actions, BorderLayout.EAST);
-    add(header, BorderLayout.NORTH);
+    JPanel header =
+        UiComponents.pageHeader(
+            Messages.get("studio.title"), Messages.get("studio.subtitle"), applyButton);
+    JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    top.setOpaque(false);
+    top.add(header, BorderLayout.NORTH);
+    top.add(statusMessage, BorderLayout.SOUTH);
+    add(top, BorderLayout.NORTH);
 
     JPanel body = new StudioContentPanel();
     body.setOpaque(false);
@@ -110,11 +92,11 @@ public final class StudioPanel extends JPanel {
     imageSection.setAlignmentX(LEFT_ALIGNMENT);
     optionsSection.setAlignmentX(LEFT_ALIGNMENT);
     body.add(styleSection);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(avatarSection);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(imageSection);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(optionsSection);
 
     JScrollPane scroll = new JScrollPane(body);
@@ -175,27 +157,12 @@ public final class StudioPanel extends JPanel {
   }
 
   void refreshThemeColors() {
-    TemplateStyle active = AppThemePalette.currentStyle();
-    AppThemePalette.Palette palette = AppThemePalette.forStyle(active);
-    subtitleLabel.setForeground(palette.muted());
-    styleHintLabel.setForeground(palette.muted());
-    avatarSubtitleLabel.setForeground(palette.muted());
-    for (JPanel section : sectionCards) {
-      section.setBackground(palette.surface());
-      section.setBorder(AppThemePalette.cardBorder(active));
-    }
     for (var entry : styleCards.entrySet()) {
-      boolean isSelected = entry.getKey() == selectedStyle;
-      entry.getValue().setBackground(palette.surface());
-      entry.getValue().setBorder(AppThemePalette.cardBorder(active, isSelected, 12, 12, 12, 12));
-    }
-    for (var entry : slotCards.entrySet()) {
-      entry.getValue().setBackground(palette.surface());
-      entry.getValue().setBorder(AppThemePalette.cardBorder(active, false, 12, 12, 12, 12));
+      ((UiComponents.Card) entry.getValue()).setSelected(entry.getKey() == selectedStyle);
     }
     for (JLabel preview : slotPreviews.values()) {
-      preview.setForeground(palette.muted());
-      preview.setBorder(BorderFactory.createDashedBorder(palette.border()));
+      preview.setForeground(DesignTokens.muted());
+      preview.setBorder(DesignTokens.outline());
     }
     updateAvatarPreview();
     revalidate();
@@ -204,17 +171,7 @@ public final class StudioPanel extends JPanel {
 
   private JPanel buildStyleSection() {
     JPanel section = cardSection(Messages.get("studio.styles.heading"));
-    JPanel topCopy = new JPanel(new BorderLayout(0, 6));
-    topCopy.setOpaque(false);
-    JLabel heading = new JLabel(Messages.get("studio.styles.heading"));
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 16f));
-    styleHintLabel.setForeground(UIManager.getColor("Label.disabledForeground"));
-    topCopy.add(heading, BorderLayout.NORTH);
-    topCopy.add(styleHintLabel, BorderLayout.SOUTH);
-    section.removeAll();
-    section.add(topCopy, BorderLayout.NORTH);
-
-    JPanel grid = new JPanel(new GridLayout(1, 4, 14, 14));
+    JPanel grid = new JPanel(new GridLayout(1, 4, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     grid.setOpaque(false);
     ButtonGroup group = new ButtonGroup();
     grid.add(
@@ -241,38 +198,33 @@ public final class StudioPanel extends JPanel {
             TemplateStyle.CLAYMATION,
             Messages.get("studio.style.claymation"),
             Messages.get("studio.style.claymation.desc")));
-    section.add(grid, BorderLayout.CENTER);
+    JPanel content = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
+    content.setOpaque(false);
+    content.add(UiComponents.caption(Messages.get("studio.preview.live")), BorderLayout.NORTH);
+    content.add(grid, BorderLayout.CENTER);
+    section.add(content, BorderLayout.CENTER);
     return section;
   }
 
   private JPanel styleCard(
       ButtonGroup group, TemplateStyle style, String title, String description) {
-    JPanel card = new JPanel(new BorderLayout(0, 10));
-    card.setBackground(AppThemePalette.currentPalette().surface());
-    card.setBorder(
-        AppThemePalette.cardBorder(
-            AppThemePalette.currentStyle(), style == selectedStyle, 12, 12, 12, 12));
+    UiComponents.Card card =
+        UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_S + 4), DesignTokens.SPACE_S + 4);
+    card.setSelected(style == selectedStyle);
     card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
     StylePreviewCanvas preview = new StylePreviewCanvas(style);
 
     JRadioButton radio = new JRadioButton(title);
     radio.setOpaque(false);
-    radio.setFont(radio.getFont().deriveFont(Font.BOLD, 13.5f));
+    radio.setFont(DesignTokens.bodyStrongFont());
     radio.addActionListener(event -> applyStyleSelection(style, true));
     group.add(radio);
 
-    JTextArea desc = new JTextArea(description);
-    desc.setEditable(false);
-    desc.setFocusable(false);
-    desc.setOpaque(false);
-    desc.setLineWrap(true);
-    desc.setWrapStyleWord(true);
-    desc.setRows(2);
-    desc.setForeground(UIManager.getColor("Label.disabledForeground"));
-    desc.setBorder(BorderFactory.createEmptyBorder());
+    JTextArea desc = UiComponents.mutedText(description, 14);
+    desc.setFont(DesignTokens.captionFont());
 
-    JPanel text = new JPanel(new BorderLayout(0, 4));
+    JPanel text = new JPanel(new BorderLayout(0, DesignTokens.SPACE_XS));
     text.setOpaque(false);
     text.add(radio, BorderLayout.NORTH);
     text.add(desc, BorderLayout.CENTER);
@@ -299,28 +251,25 @@ public final class StudioPanel extends JPanel {
   private JPanel buildAvatarSection() {
     JPanel section = cardSection(Messages.get("studio.avatar.heading"));
 
-    JPanel content = new JPanel(new BorderLayout(16, 0));
+    JPanel content = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
     content.setOpaque(false);
 
-    avatarPreviewLabel.setPreferredSize(new Dimension(72, 72));
+    avatarPreviewLabel.setPreferredSize(new Dimension(64, 64));
     avatarPreviewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
     JPanel meta = new JPanel();
     meta.setOpaque(false);
     meta.setLayout(new BoxLayout(meta, BoxLayout.Y_AXIS));
-    avatarUserNameLabel.setFont(avatarUserNameLabel.getFont().deriveFont(Font.BOLD, 15f));
+    avatarUserNameLabel.setFont(DesignTokens.bodyStrongFont());
     avatarUserNameLabel.setText(currentProfileName);
-    avatarSubtitleLabel.setForeground(UIManager.getColor("Label.disabledForeground"));
     meta.add(Box.createVerticalGlue());
     meta.add(avatarUserNameLabel);
-    meta.add(Box.createVerticalStrut(4));
-    meta.add(avatarSubtitleLabel);
+    meta.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
+    meta.add(UiComponents.caption(Messages.get("studio.avatar.subtitle")));
     meta.add(Box.createVerticalGlue());
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 16));
+    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     actions.setOpaque(false);
-    UiComponents.withIcon(
-        avatarChooseButton, AppIcon.Name.PROFILE, Messages.get("studio.avatar.choose"));
     avatarChooseButton.addActionListener(
         event -> chooseImageForSlot(TemplateImageSlot.PROFILE_AVATAR, avatarChooseButton));
     avatarResetButton.setEnabled(false);
@@ -328,17 +277,20 @@ public final class StudioPanel extends JPanel {
         event -> resetImageForSlot(TemplateImageSlot.PROFILE_AVATAR, avatarResetButton));
     actions.add(avatarResetButton);
     actions.add(avatarChooseButton);
+    JPanel actionsWrapper = new JPanel(new GridBagLayout());
+    actionsWrapper.setOpaque(false);
+    actionsWrapper.add(actions);
 
     content.add(avatarPreviewLabel, BorderLayout.WEST);
     content.add(meta, BorderLayout.CENTER);
-    content.add(actions, BorderLayout.EAST);
+    content.add(actionsWrapper, BorderLayout.EAST);
     section.add(content, BorderLayout.CENTER);
     return section;
   }
 
   private JPanel buildImageSection() {
     JPanel section = cardSection(Messages.get("studio.images.heading"));
-    JPanel grid = new JPanel(new GridLayout(1, 2, 14, 14));
+    JPanel grid = new JPanel(new GridLayout(1, 2, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     grid.setOpaque(false);
     grid.add(
         imageSlotCard(
@@ -355,30 +307,24 @@ public final class StudioPanel extends JPanel {
   }
 
   private JPanel imageSlotCard(TemplateImageSlot slot, String title, String hint) {
-    JPanel card = new JPanel(new BorderLayout(0, 8));
-    card.setBackground(AppThemePalette.currentPalette().surface());
-    card.setBorder(
-        AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 12, 12, 12, 12));
+    JPanel card = UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_S), DesignTokens.SPACE_S + 4);
 
     JPanel top = new JPanel();
     top.setOpaque(false);
     top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
     JLabel label = new JLabel(title);
-    label.setFont(label.getFont().deriveFont(Font.BOLD, 13f));
-    JLabel sub = new JLabel(hint);
-    sub.setForeground(UIManager.getColor("Label.disabledForeground"));
+    label.setFont(DesignTokens.bodyStrongFont());
     top.add(label);
     top.add(Box.createVerticalStrut(2));
-    top.add(sub);
+    top.add(UiComponents.caption(hint));
 
     JLabel preview = new JLabel(Messages.get("studio.slot.default"), SwingConstants.CENTER);
     preview.setPreferredSize(new Dimension(210, 96));
-    preview.setBorder(
-        BorderFactory.createDashedBorder(UIManager.getColor("Component.borderColor")));
-    preview.setForeground(UIManager.getColor("Label.disabledForeground"));
+    preview.setBorder(DesignTokens.outline());
+    preview.setForeground(DesignTokens.muted());
     slotPreviews.put(slot, preview);
 
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     buttons.setOpaque(false);
     JButton upload = new JButton(Messages.get("studio.slot.upload"));
     upload.addActionListener(event -> chooseImageForSlot(slot, upload));
@@ -417,10 +363,9 @@ public final class StudioPanel extends JPanel {
 
   private void applyStyleSelection(TemplateStyle style, boolean liveApply) {
     selectedStyle = style == null ? TemplateStyle.PAPER_CUTOUT : style;
-    TemplateStyle borderStyle = liveApply ? selectedStyle : AppThemePalette.currentStyle();
     for (var entry : styleCards.entrySet()) {
       boolean active = entry.getKey() == selectedStyle;
-      entry.getValue().setBorder(AppThemePalette.cardBorder(borderStyle, active, 12, 12, 12, 12));
+      ((UiComponents.Card) entry.getValue()).setSelected(active);
       styleRadios.get(entry.getKey()).setSelected(active);
     }
     if (liveApply) {
@@ -618,11 +563,7 @@ public final class StudioPanel extends JPanel {
           get();
           AppThemePalette.saveStylePreference(chosen);
           onStyleApplied.accept(chosen);
-          JOptionPane.showMessageDialog(
-              StudioPanel.this,
-              Messages.get("studio.apply.success"),
-              Messages.get("studio.title"),
-              JOptionPane.INFORMATION_MESSAGE);
+          statusMessage.success(Messages.get("studio.apply.success"));
         } catch (Exception exception) {
           showError(Messages.get("studio.error.save"), rootCause(exception));
         }
@@ -637,13 +578,8 @@ public final class StudioPanel extends JPanel {
   }
 
   private JPanel cardSection(String title) {
-    JPanel card = new JPanel(new BorderLayout(0, 12));
-    card.setBackground(AppThemePalette.currentPalette().surface());
-    card.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle()));
-    JLabel heading = new JLabel(title);
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 16f));
-    card.add(heading, BorderLayout.NORTH);
-    sectionCards.add(card);
+    JPanel card = UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
+    card.add(UiComponents.sectionTitle(title), BorderLayout.NORTH);
     return card;
   }
 
@@ -652,14 +588,14 @@ public final class StudioPanel extends JPanel {
     lc.gridx = 0;
     lc.gridy = row;
     lc.anchor = GridBagConstraints.WEST;
-    lc.insets = new Insets(6, 0, 6, 12);
+    lc.insets = new Insets(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_S, DesignTokens.SPACE_M);
     form.add(new JLabel(label), lc);
     GridBagConstraints fc = new GridBagConstraints();
     fc.gridx = 1;
     fc.gridy = row;
     fc.weightx = 1;
     fc.fill = GridBagConstraints.HORIZONTAL;
-    fc.insets = new Insets(4, 0, 6, 0);
+    fc.insets = new Insets(0, 0, DesignTokens.SPACE_S, 0);
     form.add(field, fc);
   }
 
@@ -697,11 +633,7 @@ public final class StudioPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private record LoadedStudio(
@@ -712,14 +644,14 @@ public final class StudioPanel extends JPanel {
 
   private record ImportedImage(ImageIcon thumbnail, BufferedImage avatarImage) {}
 
-  /** Custom-painted live mini-mockup showing the actual feel of each visual style. */
+  /** Miniature of the application layout drawn with the colors of one theme. */
   private static final class StylePreviewCanvas extends JComponent {
     private final TemplateStyle style;
 
     StylePreviewCanvas(TemplateStyle style) {
       this.style = style;
-      setPreferredSize(new Dimension(210, 114));
-      setMinimumSize(new Dimension(150, 108));
+      setPreferredSize(new Dimension(200, 104));
+      setMinimumSize(new Dimension(140, 96));
       setOpaque(false);
     }
 
@@ -731,151 +663,46 @@ public final class StudioPanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
         AppThemePalette.Palette p = AppThemePalette.forStyle(style);
-        int r = Math.min(18, p.cardRadius());
-        RoundRectangle2D clip = new RoundRectangle2D.Double(1, 1, w - 2, h - 2, r, r);
-        g.setClip(clip);
+        int arc = DesignTokens.RADIUS * 2;
+        RoundRectangle2D frame = new RoundRectangle2D.Double(0.5, 0.5, w - 1.0, h - 1.0, arc, arc);
+        g.setClip(frame);
         g.setColor(p.canvas());
-        g.fill(clip);
+        g.fill(frame);
 
-        switch (style) {
-          case PAPER_CUTOUT -> paintPaperPreview(g, w, h, p);
-          case MOTION_3D -> paintMineralPlumPreview(g, w, h, p);
-          case VECTOR -> paintVectorPreview(g, w, h, p);
-          case CLAYMATION -> paintClaymationPreview(g, w, h, p);
+        int sidebarWidth = Math.round(w * 0.24f);
+        g.setColor(p.sidebar());
+        g.fillRect(0, 0, sidebarWidth, h);
+        g.setColor(p.border());
+        g.drawLine(sidebarWidth, 0, sidebarWidth, h);
+        g.setColor(DesignTokens.mix(p.sidebar(), p.accent(), p.dark() ? 0.25 : 0.14));
+        g.fill(new RoundRectangle2D.Double(6, 14, sidebarWidth - 12, 9, 4, 4));
+        g.setColor(DesignTokens.mix(p.sidebar(), p.text(), 0.18));
+        for (int row = 0; row < 3; row++) {
+          g.fill(new RoundRectangle2D.Double(9, 30 + row * 12, sidebarWidth - 22, 5, 3, 3));
         }
+
+        int cx = sidebarWidth + 10;
+        int cw = w - cx - 10;
+        RoundRectangle2D card = new RoundRectangle2D.Double(cx, 14, cw, h - 28, 8, 8);
+        g.setColor(p.surface());
+        g.fill(card);
+        g.setColor(p.border());
+        g.draw(card);
+        g.setColor(p.text());
+        g.fill(new RoundRectangle2D.Double(cx + 10, 24, cw * 0.45, 6, 3, 3));
+        g.setColor(DesignTokens.mix(p.surface(), p.text(), 0.25));
+        g.fill(new RoundRectangle2D.Double(cx + 10, 36, cw * 0.7, 4, 2, 2));
+        g.setColor(DesignTokens.mix(p.surface(), p.text(), 0.08));
+        g.fill(new RoundRectangle2D.Double(cx + 10, h - 32, cw - 20, 5, 3, 3));
+        g.setColor(p.accent());
+        g.fill(new RoundRectangle2D.Double(cx + 10, h - 32, (cw - 20) * 0.6, 5, 3, 3));
 
         g.setClip(null);
         g.setColor(p.border());
-        g.setStroke(new BasicStroke(style == TemplateStyle.VECTOR ? 1.8f : 1.1f));
-        g.draw(new RoundRectangle2D.Double(1, 1, w - 2.5, h - 2.5, r, r));
+        g.draw(frame);
       } finally {
         g.dispose();
       }
-    }
-
-    private void paintPaperPreview(Graphics2D g, int w, int h, AppThemePalette.Palette p) {
-      // Soft sidebar tab
-      g.setColor(p.sidebar());
-      g.fillRect(0, 0, Math.round(w * 0.23f), h);
-      g.setColor(p.accent());
-      g.fill(new RoundRectangle2D.Double(8, 18, Math.round(w * 0.14f), 9, 6, 6));
-      g.setColor(p.border());
-      g.fill(new RoundRectangle2D.Double(8, 34, Math.round(w * 0.12f), 6, 4, 4));
-      g.fill(new RoundRectangle2D.Double(8, 46, Math.round(w * 0.13f), 6, 4, 4));
-
-      // Layered paper card with soft drop shadow
-      int cx = Math.round(w * 0.30f);
-      int cw = Math.round(w * 0.62f);
-      g.setColor(new Color(43, 45, 66, 26));
-      g.fill(new RoundRectangle2D.Double(cx + 3, 24, cw, h - 40, 14, 14));
-      g.setColor(p.surface());
-      g.fill(new RoundRectangle2D.Double(cx, 20, cw, h - 40, 14, 14));
-      g.setColor(p.border());
-      g.draw(new RoundRectangle2D.Double(cx, 20, cw, h - 40, 14, 14));
-
-      // Washi tape strip rotated slightly
-      Graphics2D tape = (Graphics2D) g.create();
-      tape.rotate(Math.toRadians(-7), cx + cw * 0.5, 20);
-      tape.setColor(new Color(242, 204, 143, 210));
-      tape.fill(new RoundRectangle2D.Double(cx + cw * 0.34, 12, 34, 11, 3, 3));
-      tape.dispose();
-
-      // KPI dots & sage progress bar inside card
-      g.setColor(p.accent());
-      g.fill(new RoundRectangle2D.Double(cx + 12, 36, cw * 0.48, 8, 5, 5));
-      g.setColor(p.secondaryAccent());
-      g.fill(new RoundRectangle2D.Double(cx + 12, 52, cw * 0.68, 7, 5, 5));
-      g.setColor(p.border());
-      g.fill(new RoundRectangle2D.Double(cx + 12, 66, cw * 0.36, 6, 4, 4));
-    }
-
-    private void paintMineralPlumPreview(Graphics2D g, int w, int h, AppThemePalette.Palette p) {
-      RadialGradientPaint glow =
-          new RadialGradientPaint(
-              w * 0.72f,
-              h * 0.34f,
-              w * 0.45f,
-              new float[] {0f, 1f},
-              new Color[] {
-                new Color(p.accent().getRed(), p.accent().getGreen(), p.accent().getBlue(), 95),
-                new Color(p.canvas().getRed(), p.canvas().getGreen(), p.canvas().getBlue(), 0)
-              });
-      g.setPaint(glow);
-      g.fillRect(0, 0, w, h);
-
-      g.setColor(p.sidebar());
-      g.fillRect(0, 0, Math.round(w * 0.22f), h);
-      g.setColor(p.accent());
-      g.fill(new RoundRectangle2D.Double(7, 18, Math.round(w * 0.13f), 8, 6, 6));
-
-      int cx = Math.round(w * 0.29f);
-      int cw = Math.round(w * 0.63f);
-      g.setColor(p.surface());
-      g.fill(new RoundRectangle2D.Double(cx, 18, cw, h - 34, 14, 14));
-      g.setColor(p.border());
-      g.draw(new RoundRectangle2D.Double(cx, 18, cw, h - 34, 14, 14));
-
-      Path2D spline = new Path2D.Double();
-      spline.moveTo(cx + 12, h - 34);
-      spline.curveTo(cx + cw * 0.32, h - 62, cx + cw * 0.56, h - 24, cx + cw - 12, 34);
-      g.setColor(p.secondaryAccent());
-      g.setStroke(new BasicStroke(2.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-      g.draw(spline);
-      g.fill(new Ellipse2D.Double(cx + cw - 16, 30, 7, 7));
-    }
-
-    private void paintVectorPreview(Graphics2D g, int w, int h, AppThemePalette.Palette p) {
-      // Swiss dotted grid
-      g.setColor(new Color(20, 20, 24, 34));
-      for (int gx = 10; gx < w; gx += 12) {
-        for (int gy = 10; gy < h; gy += 12) {
-          g.fillOval(gx, gy, 2, 2);
-        }
-      }
-
-      // Hard offset shadow + bold 2px outlined card
-      int cx = Math.round(w * 0.16f);
-      int cw = Math.round(w * 0.68f);
-      g.setColor(p.text());
-      g.fill(new RoundRectangle2D.Double(cx + 4, 22, cw, h - 40, 6, 6));
-      g.setColor(p.surface());
-      g.fill(new RoundRectangle2D.Double(cx, 18, cw, h - 40, 6, 6));
-      g.setColor(p.text());
-      g.setStroke(new BasicStroke(2f));
-      g.draw(new RoundRectangle2D.Double(cx, 18, cw, h - 40, 6, 6));
-
-      // Bold cobalt & coral geometric bars
-      g.setColor(p.accent());
-      g.fillRect(cx + 12, 32, Math.round(cw * 0.44f), 11);
-      g.setColor(p.secondaryAccent());
-      g.fillRect(cx + 12, 50, Math.round(cw * 0.66f), 9);
-      g.setColor(p.text());
-      g.fillRect(cx + 12, 66, Math.round(cw * 0.30f), 6);
-    }
-
-    private void paintClaymationPreview(Graphics2D g, int w, int h, AppThemePalette.Palette p) {
-      // Soft clay sidebar
-      g.setColor(p.sidebar());
-      g.fillRect(0, 0, Math.round(w * 0.22f), h);
-
-      // Plump clay pod with warm ambient shadow + inner top highlight
-      int cx = Math.round(w * 0.28f);
-      int cw = Math.round(w * 0.64f);
-      g.setColor(new Color(108, 92, 186, 40));
-      g.fill(new RoundRectangle2D.Double(cx + 2, 22, cw, h - 36, 22, 22));
-      g.setColor(p.surface());
-      g.fill(new RoundRectangle2D.Double(cx, 18, cw, h - 38, 22, 22));
-      g.setColor(Color.WHITE);
-      g.setStroke(new BasicStroke(2f));
-      g.draw(new RoundRectangle2D.Double(cx + 2, 20, cw - 4, h - 42, 20, 20));
-
-      // Tactile clay pills
-      g.setColor(p.accent());
-      g.fill(new RoundRectangle2D.Double(cx + 12, 32, cw * 0.46, 14, 14, 14));
-      g.setColor(p.secondaryAccent());
-      g.fill(new RoundRectangle2D.Double(cx + 12, 54, cw * 0.64, 14, 14, 14));
-      g.setColor(new Color(255, 255, 255, 110));
-      g.fill(new RoundRectangle2D.Double(cx + 16, 35, cw * 0.26, 4, 4, 4));
     }
   }
 

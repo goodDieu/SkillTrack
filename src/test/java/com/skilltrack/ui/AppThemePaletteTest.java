@@ -29,40 +29,27 @@ class AppThemePaletteTest {
   }
 
   @Test
-  void eachStyleExposesDistinctPaletteAndExpectedCornerRadiusHierarchy() {
+  void eachStyleIsNeutralWithASingleDistinctAccent() {
     Set<Color> accents = new HashSet<>();
     Set<Color> canvases = new HashSet<>();
     for (TemplateStyle style : EnumSet.allOf(TemplateStyle.class)) {
       AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
-      assertThat(palette.accent()).isNotNull();
-      assertThat(palette.canvas()).isNotNull();
-      assertThat(palette.surface()).isNotNull();
-      assertThat(palette.sidebar()).isNotNull();
       accents.add(palette.accent());
       canvases.add(palette.canvas());
+      // neutral surfaces: low chroma on canvas, surface and border
+      for (Color neutral : new Color[] {palette.canvas(), palette.surface(), palette.border()}) {
+        int chroma =
+            Math.max(neutral.getRed(), Math.max(neutral.getGreen(), neutral.getBlue()))
+                - Math.min(neutral.getRed(), Math.min(neutral.getGreen(), neutral.getBlue()));
+        assertThat(chroma).as("%s neutral chroma", style).isLessThanOrEqualTo(16);
+      }
     }
-
     assertThat(accents).hasSize(TemplateStyle.values().length);
     assertThat(canvases).hasSize(TemplateStyle.values().length);
     assertThat(AppThemePalette.forStyle(TemplateStyle.MOTION_3D).dark()).isTrue();
     assertThat(AppThemePalette.forStyle(TemplateStyle.PAPER_CUTOUT).dark()).isFalse();
-    assertThat(AppThemePalette.forStyle(TemplateStyle.PAPER_CUTOUT).accent())
-        .isEqualTo(new Color(24, 134, 107));
-    assertThat(AppThemePalette.forStyle(TemplateStyle.PAPER_CUTOUT).surface())
-        .isEqualTo(new Color(245, 247, 239));
-    assertThat(AppThemePalette.forStyle(TemplateStyle.MOTION_3D).canvas())
-        .isEqualTo(new Color(25, 24, 36));
-    assertThat(AppThemePalette.forStyle(TemplateStyle.MOTION_3D).accent())
-        .isEqualTo(new Color(182, 162, 245));
-    assertThat(AppThemePalette.forStyle(TemplateStyle.MOTION_3D).surface())
-        .isEqualTo(new Color(36, 35, 49));
-    assertThat(AppThemePalette.forStyle(TemplateStyle.VECTOR).hardOffsetShadow()).isTrue();
-
-    int clayRadius = AppThemePalette.forStyle(TemplateStyle.CLAYMATION).cardRadius();
-    int paperRadius = AppThemePalette.forStyle(TemplateStyle.PAPER_CUTOUT).cardRadius();
-    int vectorRadius = AppThemePalette.forStyle(TemplateStyle.VECTOR).cardRadius();
-    assertThat(clayRadius).isGreaterThan(paperRadius);
-    assertThat(paperRadius).isGreaterThan(vectorRadius);
+    assertThat(AppThemePalette.forStyle(TemplateStyle.VECTOR).dark()).isFalse();
+    assertThat(AppThemePalette.forStyle(TemplateStyle.CLAYMATION).dark()).isFalse();
   }
 
   @Test
@@ -111,6 +98,7 @@ class AppThemePaletteTest {
         AppThemePalette.applyToFlatLaf(style);
         AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
         Color inputSurface = palette.dark() ? palette.canvas() : palette.surface();
+        assertThat(UIManager.getInt("Component.arc")).isEqualTo(DesignTokens.RADIUS);
         assertThat(UIManager.getColor("TextField.background")).isEqualTo(inputSurface);
         assertThat(UIManager.getColor("TextArea.background")).isEqualTo(inputSurface);
         assertThat(UIManager.getColor("ComboBox.background")).isEqualTo(inputSurface);

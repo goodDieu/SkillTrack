@@ -27,6 +27,18 @@ import javax.swing.JTextArea;
 import javax.swing.JTree;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.text.JTextComponent;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.SwingConstants;
+import javax.swing.Timer;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.LayoutManager;
 
 public final class UiComponents {
   private static final Set<Container> LISTENING_CONTAINERS =
@@ -96,8 +108,8 @@ public final class UiComponents {
   }
 
   static JButton withIcon(JButton button, AppIcon.Name name, String description) {
-    button.setIcon(new AppIcon(name, 18));
-    button.setIconTextGap(7);
+    button.setIcon(new AppIcon(name, DesignTokens.ICON_SIZE));
+    button.setIconTextGap(DesignTokens.SPACE_S);
     if (description != null && !description.isBlank()) button.setToolTipText(description);
     return button;
   }
@@ -106,5 +118,312 @@ public final class UiComponents {
     JScrollPane scrollPane = new JScrollPane(textArea);
     scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     return scrollPane;
+  }
+
+  // ---- Typography ----
+
+  /** Multi-line paragraph that wraps on word boundaries; follows theme changes. */
+  static JTextArea wrappingText(String text, int columns) {
+    JTextArea area =
+        new JTextArea(text, 0, columns) {
+          @Override
+          public void updateUI() {
+            super.updateUI();
+            setOpaque(false);
+            setBorder(BorderFactory.createEmptyBorder());
+            setForeground(DesignTokens.text());
+            setFont(DesignTokens.bodyFont());
+          }
+        };
+    area.setLineWrap(true);
+    area.setWrapStyleWord(true);
+    area.setEditable(false);
+    area.setFocusable(false);
+    area.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+    return area;
+  }
+
+  /** Muted variant of {@link #wrappingText(String, int)}. */
+  static JTextArea mutedText(String text, int columns) {
+    JTextArea area =
+        new JTextArea(text, 0, columns) {
+          @Override
+          public void updateUI() {
+            super.updateUI();
+            setOpaque(false);
+            setBorder(BorderFactory.createEmptyBorder());
+            setForeground(DesignTokens.muted());
+            setFont(DesignTokens.bodyFont());
+          }
+        };
+    area.setLineWrap(true);
+    area.setWrapStyleWord(true);
+    area.setEditable(false);
+    area.setFocusable(false);
+    area.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+    return area;
+  }
+
+  /** Page title (one per screen). */
+  static JLabel pageTitle(String text) {
+    JLabel label = new JLabel(text);
+    label.setFont(DesignTokens.pageTitleFont());
+    return label;
+  }
+
+  /** Section title inside a page or a card. */
+  static JLabel sectionTitle(String text) {
+    JLabel label = new JLabel(text);
+    label.setFont(DesignTokens.sectionTitleFont());
+    return label;
+  }
+
+  /** Secondary text in the muted color; follows theme changes. */
+  static JLabel caption(String text) {
+    JLabel label = new MutedLabel(text);
+    label.setFont(DesignTokens.captionFont());
+    return label;
+  }
+
+  /** Body text in the muted color; follows theme changes. */
+  static JLabel mutedBody(String text) {
+    JLabel label = new MutedLabel(text);
+    label.setFont(DesignTokens.bodyFont());
+    return label;
+  }
+
+  /**
+   * Standard page header: title, optional subtitle, actions aligned right. Returns the header panel;
+   * the subtitle label is reachable with {@link #headerSubtitle(JPanel)}.
+   */
+  static JPanel pageHeader(String title, String subtitle, java.awt.Component... actions) {
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
+    header.setOpaque(false);
+    JPanel headings = new JPanel();
+    headings.setOpaque(false);
+    headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
+    JLabel titleLabel = pageTitle(title);
+    titleLabel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+    headings.add(titleLabel);
+    if (subtitle != null && !subtitle.isBlank()) {
+      JLabel subtitleLabel = mutedBody(subtitle);
+      subtitleLabel.setName("page.subtitle");
+      subtitleLabel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+      headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
+      headings.add(subtitleLabel);
+    }
+    header.add(headings, BorderLayout.WEST);
+    if (actions != null && actions.length > 0) {
+      JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
+      actionRow.setOpaque(false);
+      for (java.awt.Component action : actions) actionRow.add(action);
+      JPanel actionWrapper = new JPanel(new BorderLayout());
+      actionWrapper.setOpaque(false);
+      actionWrapper.add(actionRow, BorderLayout.NORTH);
+      header.add(actionWrapper, BorderLayout.EAST);
+    }
+    return header;
+  }
+
+  // ---- Buttons ----
+
+  /** Main action of a screen or dialog: filled with the accent color. */
+  static <B extends AbstractButton> B primary(B button) {
+    button.putClientProperty("FlatLaf.styleClass", "primary");
+    return button;
+  }
+
+  /** Borderless secondary action (toolbars, card menus). */
+  static <B extends AbstractButton> B quiet(B button) {
+    button.putClientProperty("FlatLaf.styleClass", "quiet");
+    button.setFocusPainted(false);
+    return button;
+  }
+
+  /** Destructive action: neutral button with danger-colored text. */
+  static <B extends AbstractButton> B danger(B button) {
+    button.putClientProperty("FlatLaf.styleClass", "danger");
+    return button;
+  }
+
+  static JButton iconButton(AppIcon.Name icon, String tooltip) {
+    JButton button = new JButton(new AppIcon(icon, DesignTokens.ICON_SIZE));
+    button.setToolTipText(tooltip);
+    button.getAccessibleContext().setAccessibleName(tooltip);
+    button.setMargin(new java.awt.Insets(4, 4, 4, 4));
+    return quiet(button);
+  }
+
+  // ---- Containers ----
+
+  /** Card with surface background, 1 px neutral outline and uniform padding. */
+  static Card card(LayoutManager layout) {
+    return new Card(layout, DesignTokens.SPACE_M);
+  }
+
+  static Card card(LayoutManager layout, int padding) {
+    return new Card(layout, padding);
+  }
+
+  static Badge badge(String text, Color foreground) {
+    return new Badge(text, foreground);
+  }
+
+  /** Neutral badge (muted text on a light neutral fill). */
+  static Badge neutralBadge(String text) {
+    return new Badge(text, null);
+  }
+
+  /** Label in muted color that refreshes itself when the look and feel changes. */
+  static final class MutedLabel extends JLabel {
+    MutedLabel(String text) {
+      super(text);
+      setForeground(DesignTokens.muted());
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      setForeground(DesignTokens.muted());
+    }
+  }
+
+  /** Theme-aware card panel. */
+  static final class Card extends JPanel {
+    private int padding;
+    private boolean selected;
+
+    Card(LayoutManager layout, int padding) {
+      super(layout);
+      this.padding = padding;
+      applyTheme();
+    }
+
+    void setSelected(boolean selected) {
+      this.selected = selected;
+      applyTheme();
+      repaint();
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      applyTheme();
+    }
+
+    private void applyTheme() {
+      setOpaque(true);
+      setBackground(DesignTokens.surface());
+      setBorder(DesignTokens.card(selected, padding));
+    }
+  }
+
+  /** Small rounded label used for statuses and categories. */
+  static final class Badge extends JLabel {
+    private final Color tone;
+
+    Badge(String text, Color tone) {
+      super(text);
+      this.tone = tone;
+      setOpaque(false);
+      setBorder(BorderFactory.createEmptyBorder(2, DesignTokens.SPACE_S, 2, DesignTokens.SPACE_S));
+      setFont(DesignTokens.captionFont());
+      setHorizontalAlignment(SwingConstants.CENTER);
+      applyTheme();
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      applyTheme();
+    }
+
+    private void applyTheme() {
+      // tone is null while the superclass constructor runs
+      setForeground(tone == null ? DesignTokens.muted() : tone);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+      Graphics2D g = (Graphics2D) graphics.create();
+      try {
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        Color fill =
+            tone == null
+                ? DesignTokens.mix(DesignTokens.surface(), DesignTokens.text(), 0.07)
+                : DesignTokens.badgeBackground(tone);
+        g.setColor(fill);
+        int arc = Math.min(DesignTokens.RADIUS * 2, getHeight());
+        g.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+      } finally {
+        g.dispose();
+      }
+      super.paintComponent(graphics);
+    }
+  }
+
+  /**
+   * Inline status message shown under a form or toolbar instead of a modal dialog. Hidden while
+   * empty; info and success messages clear themselves after a few seconds.
+   */
+  static final class InlineMessage extends JLabel {
+    enum Kind {
+      INFO,
+      SUCCESS,
+      ERROR
+    }
+
+    private final Timer clearTimer = new Timer(6000, event -> clear());
+    private Kind kind = Kind.INFO;
+
+    InlineMessage() {
+      setFont(DesignTokens.bodyFont());
+      setVisible(false);
+      clearTimer.setRepeats(false);
+      setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
+    }
+
+    void info(String text) {
+      show(Kind.INFO, text);
+    }
+
+    void success(String text) {
+      show(Kind.SUCCESS, text);
+    }
+
+    void error(String text) {
+      show(Kind.ERROR, text);
+    }
+
+    void clear() {
+      clearTimer.stop();
+      setText("");
+      setVisible(false);
+    }
+
+    private void show(Kind newKind, String text) {
+      kind = newKind;
+      setText(text);
+      applyColor();
+      setVisible(text != null && !text.isBlank());
+      getAccessibleContext().setAccessibleName(text);
+      clearTimer.stop();
+      if (newKind != Kind.ERROR) clearTimer.restart();
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      if (kind != null) applyColor();
+    }
+
+    private void applyColor() {
+      setForeground(
+          switch (kind) {
+            case INFO -> DesignTokens.muted();
+            case SUCCESS -> DesignTokens.success();
+            case ERROR -> DesignTokens.danger();
+          });
+    }
   }
 }
