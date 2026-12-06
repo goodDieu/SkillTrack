@@ -7,7 +7,6 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Rectangle;
 import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DropTarget;
@@ -51,8 +50,7 @@ final class KanbanColumn extends JPanel {
     header.setOpaque(false);
     JLabel heading = new JLabel(title);
     heading.setFont(DesignTokens.bodyStrongFont());
-    JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    left.setOpaque(false);
+    JPanel left = UiComponents.flowLeft(DesignTokens.SPACE_S);
     left.add(heading);
     left.add(countBadge);
     header.add(left, BorderLayout.WEST);

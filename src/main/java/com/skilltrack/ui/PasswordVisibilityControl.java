@@ -12,16 +12,16 @@ final class PasswordVisibilityControl {
 
   static JButton attach(JPasswordField field, String showKey, String hideKey) {
     char echoChar = field.getEchoChar();
-    JButton button = new JButton(new AppIcon(AppIcon.Name.EYE, 18));
+    JButton button = new JButton(new AppIcon(AppIcon.Name.EYE, DesignTokens.ICON_SIZE));
     button.setToolTipText(Messages.get(showKey));
     button.getAccessibleContext().setAccessibleName(Messages.get(showKey));
     button.setFocusable(true);
-    button.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
-    button.setContentAreaFilled(false);
+    button.putClientProperty("JButton.buttonType", "toolBarButton");
     button.addActionListener(event -> {
       boolean hidden = field.getEchoChar() != 0;
       field.setEchoChar(hidden ? (char) 0 : echoChar);
-      button.setIcon(new AppIcon(hidden ? AppIcon.Name.EYE_OFF : AppIcon.Name.EYE, 18));
+      button.setIcon(
+          new AppIcon(hidden ? AppIcon.Name.EYE_OFF : AppIcon.Name.EYE, DesignTokens.ICON_SIZE));
       String description = Messages.get(hidden ? hideKey : showKey);
       button.setToolTipText(description);
       button.getAccessibleContext().setAccessibleName(description);

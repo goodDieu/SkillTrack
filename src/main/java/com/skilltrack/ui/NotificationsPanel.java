@@ -62,8 +62,7 @@ public final class NotificationsPanel extends JPanel {
     refresh.setMargin(new Insets(4, 8, 4, 8));
     refresh.addActionListener(event -> refresh());
     header.add(headings, BorderLayout.WEST);
-    JPanel refreshAction = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-    refreshAction.setOpaque(false);
+    JPanel refreshAction = UiComponents.flowRight(0);
     refreshAction.add(refresh);
     header.add(refreshAction, BorderLayout.EAST);
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
@@ -98,8 +97,7 @@ public final class NotificationsPanel extends JPanel {
     center.add(emptyState, "empty");
     add(center, BorderLayout.CENTER);
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowLeft(8);
     JButton markRead = new JButton(Messages.get("notification.read"));
     UiComponents.withIcon(markRead, AppIcon.Name.CHECK, Messages.get("notification.read"));
     markRead.addActionListener(event -> markSelectedRead());

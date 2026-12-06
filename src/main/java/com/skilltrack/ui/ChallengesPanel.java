@@ -11,7 +11,6 @@ import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -107,7 +106,6 @@ public final class ChallengesPanel extends JPanel {
     search.putClientProperty(
         "JTextField.leadingIcon",
         new AppIcon(AppIcon.Name.SEARCH, DesignTokens.muted(), DesignTokens.ICON_SIZE));
-    search.putClientProperty("JTextField.showClearButton", true);
     search.getAccessibleContext().setAccessibleName(Messages.get("challenge.search"));
     statusFilter.addItem(Messages.get("common.all.statuses"));
     for (DefiStatut status : DefiStatut.values())
@@ -125,17 +123,14 @@ public final class ChallengesPanel extends JPanel {
     archivesButton.setText(Messages.format("kanban.archives.button", 0));
     archivesButton.addActionListener(event -> showArchivesDialog());
 
-    JPanel leftControls = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    leftControls.setOpaque(false);
+    JPanel leftControls = UiComponents.flowLeft(DesignTokens.SPACE_S);
     leftControls.add(search);
     leftControls.add(statusFilter);
     leftControls.add(focusOnlyToggle);
-    JPanel rightControls = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-    rightControls.setOpaque(false);
+    JPanel rightControls = UiComponents.flowRight(DesignTokens.SPACE_S);
     rightControls.add(archivesButton);
     rightControls.add(refresh);
-    JPanel viewSwitch = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-    viewSwitch.setOpaque(false);
+    JPanel viewSwitch = UiComponents.flowRight(0);
     viewSwitch.add(kanbanViewBtn);
     viewSwitch.add(tableViewBtn);
     rightControls.add(viewSwitch);
@@ -191,8 +186,7 @@ public final class ChallengesPanel extends JPanel {
     tableScroll = new JScrollPane(table);
     tableScroll.setBorder(DesignTokens.outline());
 
-    JPanel tableRowActions = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    tableRowActions.setOpaque(false);
+    JPanel tableRowActions = UiComponents.flowLeft(DesignTokens.SPACE_S);
     tableRowActions.add(tableAction("challenge.details", this::showDetails));
     tableRowActions.add(tableAction("common.edit", defi -> editChallenge(defi)));
     tableRowActions.add(

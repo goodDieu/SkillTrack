@@ -170,8 +170,7 @@ final class ChallengeDialogs {
     heading.setAlignmentX(Component.LEFT_ALIGNMENT);
     summary.add(heading);
     summary.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
-    JPanel meta = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    meta.setOpaque(false);
+    JPanel meta = UiComponents.flowLeft(DesignTokens.SPACE_S);
     meta.setAlignmentX(Component.LEFT_ALIGNMENT);
     meta.add(UiComponents.neutralBadge(ChallengeTexts.status(selected.statut())));
     if (selected.categorie() != null && !selected.categorie().isBlank()) {

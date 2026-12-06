@@ -56,6 +56,7 @@ public final class ProgrammesPanel extends JPanel {
 
     JLabel title = new JLabel(Messages.get("programme.title"));
     title.setFont(DesignTokens.pageTitleFont());
+    title.setAlignmentX(Component.LEFT_ALIGNMENT);
     JTextArea subtitle = new JTextArea(Messages.get("programme.subtitle"));
     styleWrapped(subtitle);
     subtitle.setForeground(DesignTokens.muted());
@@ -132,8 +133,7 @@ public final class ProgrammesPanel extends JPanel {
     UiComponents.withIcon(createButton, AppIcon.Name.PLUS, Messages.get("programme.create.action"));
     UiComponents.primary(createButton);
     createButton.addActionListener(event -> createCustomProgramme());
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowLeft(0);
     actions.add(createButton);
 
     creatorCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
@@ -189,8 +189,7 @@ public final class ProgrammesPanel extends JPanel {
 
     JLabel mine = new JLabel(Messages.get("programme.mine"));
     mine.setFont(DesignTokens.sectionTitleFont());
-    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    top.setOpaque(false);
+    JPanel top = UiComponents.flowLeft(DesignTokens.SPACE_S);
     programmeCombo.getAccessibleContext().setAccessibleName(Messages.get("programme.mine"));
     programmeCombo.addActionListener(event -> {
       if (updatingCombo) return;
@@ -219,8 +218,7 @@ public final class ProgrammesPanel extends JPanel {
     timerLabel.setFont(DesignTokens.sectionTitleFont());
     noteField.putClientProperty("JTextField.placeholderText", Messages.get("programme.note"));
     noteField.getAccessibleContext().setAccessibleName(Messages.get("programme.note"));
-    JPanel timerRow = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    timerRow.setOpaque(false);
+    JPanel timerRow = UiComponents.flowLeft(DesignTokens.SPACE_S);
     timerRow.add(timerLabel);
     timerRow.add(timerButton);
     timerRow.add(noteField);

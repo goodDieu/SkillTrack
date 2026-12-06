@@ -58,8 +58,7 @@ public final class ObjectivesPanel extends JPanel {
     headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowRight(8);
     JButton refresh = new JButton(Messages.get("common.refresh"));
     UiComponents.withIcon(refresh, AppIcon.Name.REFRESH, Messages.get("common.refresh"));
     refresh.addActionListener(event -> refresh());
@@ -72,8 +71,7 @@ public final class ObjectivesPanel extends JPanel {
     header.add(headings, BorderLayout.WEST);
     header.add(actions, BorderLayout.EAST);
 
-    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    controls.setOpaque(false);
+    JPanel controls = UiComponents.flowLeft(DesignTokens.SPACE_S);
     search.putClientProperty("JTextField.placeholderText", Messages.get("objective.search"));
     search.getAccessibleContext().setAccessibleName(Messages.get("objective.search"));
     statusFilter.addItem(Messages.get("common.all.statuses"));
@@ -108,8 +106,7 @@ public final class ObjectivesPanel extends JPanel {
     scroll.setBorder(DesignTokens.outline());
     add(scroll, BorderLayout.CENTER);
 
-    JPanel rowActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-    rowActions.setOpaque(false);
+    JPanel rowActions = UiComponents.flowLeft(8);
     JButton milestones = new JButton(Messages.get("objective.milestones"));
     UiComponents.withIcon(milestones, AppIcon.Name.DETAILS, Messages.get("objective.milestones"));
     milestones.addActionListener(event -> showMilestones());
@@ -333,8 +330,7 @@ public final class ObjectivesPanel extends JPanel {
     addFormRow(form, 0, Messages.get("objective.form.title"), title);
     addFormRow(form, 1, Messages.get("objective.column.type"), type);
     addFormRow(form, 2, Messages.get("objective.form.start"), start);
-    JPanel targetFields = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-    targetFields.setOpaque(false);
+    JPanel targetFields = UiComponents.flowLeft(8);
     targetFields.add(targetDate);
     targetFields.add(targetTime);
     addFormRow(form, 3, Messages.get("objective.form.deadline"), targetFields);

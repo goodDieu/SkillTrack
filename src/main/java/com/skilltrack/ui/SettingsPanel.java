@@ -62,8 +62,7 @@ public final class SettingsPanel extends JPanel {
     themeCopy.add(themeTitle);
     themeCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     themeCopy.add(themeDescription);
-    JPanel themeActions = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    themeActions.setOpaque(false);
+    JPanel themeActions = UiComponents.flowLeft(DesignTokens.SPACE_S);
     JButton light = new JButton(Messages.get("settings.light"));
     UiComponents.withIcon(light, AppIcon.Name.SUN, Messages.get("settings.activate.light"));
     light.addActionListener(event -> setDarkTheme.accept(false));
@@ -99,8 +98,7 @@ public final class SettingsPanel extends JPanel {
       Messages.setLanguage(selected.code());
       onLanguageChanged.accept(selected.code());
     });
-    JPanel languageAction = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-    languageAction.setOpaque(false);
+    JPanel languageAction = UiComponents.flowLeft(0);
     languageAction.add(language);
     languageCard.add(languageCopy, BorderLayout.NORTH);
     languageCard.add(languageAction, BorderLayout.SOUTH);
@@ -141,8 +139,7 @@ public final class SettingsPanel extends JPanel {
     JButton exportJson = new JButton(Messages.get("settings.export"));
     UiComponents.withIcon(exportJson, AppIcon.Name.EXPORT, Messages.get("settings.export"));
     exportJson.addActionListener(event -> exportJson(exportJson));
-    JPanel backupActions = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    backupActions.setOpaque(false);
+    JPanel backupActions = UiComponents.flowLeft(DesignTokens.SPACE_S);
     UiComponents.primary(createBackup);
     backupActions.add(createBackup);
     backupActions.add(restoreBackup);

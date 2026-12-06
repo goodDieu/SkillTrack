@@ -266,6 +266,13 @@ public final class AppThemePalette {
     UIManager.put("Button.default.focusedBackground", p.accent());
     UIManager.put("Button.default.boldText", false);
     UIManager.put("Button.margin", new Insets(6, 14, 6, 14));
+    UIManager.put("ToggleButton.margin", new Insets(6, 14, 6, 14));
+    Insets fieldMargin = new Insets(6, 8, 6, 8);
+    UIManager.put("TextField.margin", fieldMargin);
+    UIManager.put("PasswordField.margin", fieldMargin);
+    UIManager.put("FormattedTextField.margin", fieldMargin);
+    UIManager.put("Spinner.editorBorderPainted", false);
+    UIManager.put("ComboBox.padding", new Insets(5, 8, 5, 8));
     UIManager.put("Button.minimumHeight", DesignTokens.CONTROL_HEIGHT);
     UIManager.put(
         "ToggleButton.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
@@ -302,14 +309,6 @@ public final class AppThemePalette {
     UIManager.put("Slider.trackColor", p.border());
     UIManager.put("[style]Button.primary", primaryButtonStyle(p));
     UIManager.put("[style]ToggleButton.primary", primaryButtonStyle(p));
-    UIManager.put(
-        "[style]Button.quiet",
-        "borderWidth: 0; focusWidth: 0; innerFocusWidth: 0; background: "
-            + hex(p.surface())
-            + "; hoverBackground: "
-            + hex(DesignTokens.mix(p.surface(), p.text(), 0.06))
-            + "; pressedBackground: "
-            + hex(DesignTokens.mix(p.surface(), p.text(), 0.1)));
     UIManager.put(
         "[style]Button.danger",
         "foreground: " + hex(p.danger()) + "; hoverBorderColor: " + hex(p.danger()));

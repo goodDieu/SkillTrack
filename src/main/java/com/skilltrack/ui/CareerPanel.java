@@ -49,8 +49,7 @@ public final class CareerPanel extends JPanel {
       loadCareerGoal();
     });
     header.add(headings, BorderLayout.WEST);
-    JPanel profileAction = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-    profileAction.setOpaque(false);
+    JPanel profileAction = UiComponents.flowRight(0);
     profileAction.add(editProfileButton);
     header.add(profileAction, BorderLayout.EAST);
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
@@ -90,8 +89,7 @@ public final class CareerPanel extends JPanel {
     tableScroll = new JScrollPane(table);
     tableScroll.setBorder(DesignTokens.outline());
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowLeft(8);
     JButton edit = new JButton(Messages.get("career.skill.edit"));
     UiComponents.withIcon(edit, AppIcon.Name.EDIT, Messages.get("career.skill.edit"));
     edit.addActionListener(event -> editSelected());

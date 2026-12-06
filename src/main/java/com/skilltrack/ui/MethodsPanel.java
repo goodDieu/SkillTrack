@@ -52,8 +52,7 @@ public final class MethodsPanel extends JPanel {
     headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowRight(8);
     JButton refresh = new JButton(Messages.get("common.refresh"));
     UiComponents.withIcon(refresh, AppIcon.Name.REFRESH, Messages.get("common.refresh"));
     refresh.addActionListener(event -> refresh());
@@ -66,8 +65,7 @@ public final class MethodsPanel extends JPanel {
     header.add(headings, BorderLayout.WEST);
     header.add(actions, BorderLayout.EAST);
 
-    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    controls.setOpaque(false);
+    JPanel controls = UiComponents.flowLeft(DesignTokens.SPACE_S);
     search.putClientProperty("JTextField.placeholderText", Messages.get("method.search"));
     search.getAccessibleContext().setAccessibleName(Messages.get("method.search"));
     controls.add(search);
@@ -99,8 +97,7 @@ public final class MethodsPanel extends JPanel {
     scroll.setBorder(DesignTokens.outline());
     add(scroll, BorderLayout.CENTER);
 
-    JPanel rowActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-    rowActions.setOpaque(false);
+    JPanel rowActions = UiComponents.flowLeft(8);
     JButton edit = new JButton(Messages.get("common.edit"));
     UiComponents.withIcon(edit, AppIcon.Name.EDIT, Messages.get("common.edit"));
     edit.addActionListener(event -> editSelected());

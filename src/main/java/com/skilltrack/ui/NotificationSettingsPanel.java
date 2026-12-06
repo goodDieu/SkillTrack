@@ -73,8 +73,7 @@ final class NotificationSettingsPanel extends JPanel {
 
     JPanel footer = new JPanel(new BorderLayout(8, 8));
     footer.setOpaque(false);
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-    buttons.setOpaque(false);
+    JPanel buttons = UiComponents.flowRight(8);
     UiComponents.withIcon(
         saveButton, AppIcon.Name.SAVE, Messages.get("notification.settings.save.tooltip"));
     UiComponents.withIcon(

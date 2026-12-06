@@ -268,8 +268,7 @@ public final class StudioPanel extends JPanel {
     meta.add(UiComponents.caption(Messages.get("studio.avatar.subtitle")));
     meta.add(Box.createVerticalGlue());
 
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-    actions.setOpaque(false);
+    JPanel actions = UiComponents.flowRight(DesignTokens.SPACE_S);
     avatarChooseButton.addActionListener(
         event -> chooseImageForSlot(TemplateImageSlot.PROFILE_AVATAR, avatarChooseButton));
     avatarResetButton.setEnabled(false);
@@ -325,8 +324,7 @@ public final class StudioPanel extends JPanel {
     preview.setForeground(DesignTokens.muted());
     slotPreviews.put(slot, preview);
 
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-    buttons.setOpaque(false);
+    JPanel buttons = UiComponents.flowRight(DesignTokens.SPACE_S);
     JButton upload = new JButton(Messages.get("studio.slot.upload"));
     upload.addActionListener(event -> chooseImageForSlot(slot, upload));
     JButton reset = new JButton(Messages.get("studio.slot.reset"));

@@ -106,10 +106,7 @@ public final class MainFrame extends JFrame {
     brand.setOpaque(false);
     brand.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L,
-            DesignTokens.SPACE_M,
-            DesignTokens.SPACE_L,
-            DesignTokens.SPACE_M));
+            DesignTokens.SPACE_L, 10, DesignTokens.SPACE_L, DesignTokens.SPACE_M));
     brand.add(new JLabel(AppLogo.createIcon(28)));
     JLabel brandName = new JLabel(Messages.get("app.name"));
     brandName.setFont(DesignTokens.sectionTitleFont());
@@ -279,8 +276,7 @@ public final class MainFrame extends JFrame {
         new AppIcon(AppIcon.Name.KEY, DesignTokens.muted(), DesignTokens.ICON_SIZE));
     localStatus.setIconTextGap(DesignTokens.SPACE_S);
 
-    JPanel accountArea = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-    accountArea.setOpaque(false);
+    JPanel accountArea = UiComponents.flowRight(DesignTokens.SPACE_S);
     accountButton = buildAccountButton();
     accountArea.add(accountButton);
     topbar.add(localStatus, BorderLayout.WEST);

@@ -108,6 +108,7 @@ public final class DashboardPanel extends JPanel {
     headerIdentity.add(avatarLabel, BorderLayout.WEST);
     headerIdentity.add(greeting, BorderLayout.CENTER);
     focusBanner.setOpaque(false);
+    focusBanner.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, -DesignTokens.SPACE_S));
     header.add(headerIdentity, BorderLayout.WEST);
     header.add(focusBanner, BorderLayout.EAST);
     JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
@@ -158,7 +159,10 @@ public final class DashboardPanel extends JPanel {
   private void buildChallengeDonutCard() {
     challengeDonutCard.add(
         UiComponents.sectionTitle(Messages.get("dashboard.donut.challenges")), BorderLayout.NORTH);
-    challengeDonutCard.add(challengeDonut, BorderLayout.CENTER);
+    JPanel donutHolder = new JPanel(new BorderLayout());
+    donutHolder.setOpaque(false);
+    donutHolder.add(challengeDonut, BorderLayout.NORTH);
+    challengeDonutCard.add(donutHolder, BorderLayout.CENTER);
   }
 
   private void buildObjectiveDonutCard() {
@@ -186,8 +190,7 @@ public final class DashboardPanel extends JPanel {
     titleAndSummary.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     titleAndSummary.add(weekSummaryLabel);
 
-    JPanel nav = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_XS, 0));
-    nav.setOpaque(false);
+    JPanel nav = UiComponents.flowRight(DesignTokens.SPACE_XS);
     JButton prevWeek =
         UiComponents.iconButton(
             AppIcon.Name.CHEVRON_LEFT, Messages.get("dashboard.journal.previous"));
@@ -667,8 +670,7 @@ public final class DashboardPanel extends JPanel {
       JLabel kindPill = UiComponents.neutralBadge(kindLabel(item.kind()));
       JLabel label = new JLabel(item.title());
 
-      JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-      left.setOpaque(false);
+      JPanel left = UiComponents.flowLeft(DesignTokens.SPACE_S);
       left.add(kindPill);
       left.add(label);
       if (item.context() != null && !item.context().isBlank()) {

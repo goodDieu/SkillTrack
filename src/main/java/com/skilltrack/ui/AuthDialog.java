@@ -10,7 +10,6 @@ import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -40,7 +39,7 @@ import org.slf4j.LoggerFactory;
 /** Local account dialog: registration, login, password change and recovery. */
 public final class AuthDialog extends JDialog {
   private static final Logger LOGGER = LoggerFactory.getLogger(AuthDialog.class);
-  private static final int FIELD_WIDTH = 360;
+  private static final int FIELD_WIDTH = 300;
 
   private final AuthService authService;
   private final boolean openPasswordTab;
@@ -157,8 +156,7 @@ public final class AuthDialog extends JDialog {
     brand.setOpaque(false);
     brand.setLayout(new BoxLayout(brand, BoxLayout.Y_AXIS));
 
-    JPanel identity = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    identity.setOpaque(false);
+    JPanel identity = UiComponents.flowLeft(DesignTokens.SPACE_S);
     identity.setAlignmentX(LEFT_ALIGNMENT);
     identity.add(new JLabel(AppLogo.createIcon(32)));
     JLabel name = new JLabel(Messages.get("app.name"));
@@ -168,8 +166,8 @@ public final class AuthDialog extends JDialog {
     brand.add(identity);
     brand.add(Box.createVerticalStrut(DesignTokens.SPACE_XL));
 
-    JLabel title = UiComponents.pageTitle(Messages.get("auth.brand.title"));
-    title.setAlignmentX(LEFT_ALIGNMENT);
+    JTextArea title = UiComponents.wrappingText(Messages.get("auth.brand.title"), 14);
+    title.setFont(DesignTokens.pageTitleFont());
     brand.add(title);
     brand.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
     brand.add(UiComponents.mutedText(Messages.get("auth.brand.subtitle"), 18));
@@ -191,8 +189,7 @@ public final class AuthDialog extends JDialog {
     JPanel heading = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
     heading.setOpaque(false);
     heading.add(UiComponents.pageTitle(Messages.get("auth.heading.title")), BorderLayout.WEST);
-    JPanel settingsArea = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-    settingsArea.setOpaque(false);
+    JPanel settingsArea = UiComponents.flowRight(DesignTokens.SPACE_S);
     settingsArea.add(buildThemeButton());
     settingsArea.add(buildLanguageSelector());
     heading.add(settingsArea, BorderLayout.EAST);
@@ -206,8 +203,7 @@ public final class AuthDialog extends JDialog {
       cardsPanel.add(buildLoginPanel(cards, cardsPanel), "login");
       cardsPanel.add(buildPasswordPanel(), "password");
       cardsPanel.add(buildForgotPasswordPanel(cards, cardsPanel), "forgot");
-      JPanel tabs = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-      tabs.setOpaque(false);
+      JPanel tabs = UiComponents.flowLeft(0);
       tabs.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()));
       JButton loginTab = modeButton("auth.tab.login");
       JButton passwordTab = modeButton("auth.tab.password");
@@ -295,19 +291,15 @@ public final class AuthDialog extends JDialog {
     addField(panel, 0, Messages.get("auth.field.email"), email);
     addField(panel, 1, Messages.get("auth.field.password"), password);
 
-    JPanel options = new JPanel(new BorderLayout());
-    options.setOpaque(false);
     JCheckBox stay = new JCheckBox(Messages.get("auth.remember"));
     stay.setOpaque(false);
-    options.add(stay, BorderLayout.WEST);
+    panel.add(stay, grid(2, 1));
     JButton forgot = linkButton(Messages.get("auth.link.forgot"));
     if (authService.hasRegisteredAccount()) {
       forgot.addActionListener(event -> cards.show(cardsPanel, "forgot"));
     } else {
       forgot.addActionListener(event -> message.info(Messages.get("auth.no.account")));
     }
-    options.add(forgot, BorderLayout.EAST);
-    panel.add(options, grid(2, 1));
 
     JButton login = primaryButton("auth.button.login", "auth.tip.login");
     getRootPane().setDefaultButton(login);
@@ -342,6 +334,7 @@ public final class AuthDialog extends JDialog {
       panel.add(continueSession, buttonGrid(nextRow++));
     }
     panel.add(message, grid(nextRow++, 1));
+    panel.add(forgot, grid(nextRow++, 1));
     if (!authService.hasRegisteredAccount()) {
       JButton register = linkButton(Messages.get("auth.link.create.account"));
       register.addActionListener(event -> cards.show(cardsPanel, "register"));
@@ -653,6 +646,7 @@ public final class AuthDialog extends JDialog {
   private static JTextField textField(String placeholder) {
     JTextField field = new JTextField();
     field.setPreferredSize(new Dimension(FIELD_WIDTH, DesignTokens.CONTROL_HEIGHT + 4));
+    field.setMinimumSize(new Dimension(200, DesignTokens.CONTROL_HEIGHT + 4));
     field.putClientProperty("JTextField.placeholderText", placeholder);
     field.getAccessibleContext().setAccessibleName(placeholder);
     return field;
@@ -661,6 +655,7 @@ public final class AuthDialog extends JDialog {
   private static JPasswordField passwordField() {
     JPasswordField field = new JPasswordField();
     field.setPreferredSize(new Dimension(FIELD_WIDTH, DesignTokens.CONTROL_HEIGHT + 4));
+    field.setMinimumSize(new Dimension(200, DesignTokens.CONTROL_HEIGHT + 4));
     field.putClientProperty("JPasswordField.showCapsLock", Boolean.TRUE);
     field.putClientProperty(
         "JTextField.trailingComponent", PasswordVisibilityControl.attach(field));
@@ -673,6 +668,7 @@ public final class AuthDialog extends JDialog {
     button.setToolTipText(description);
     button.getAccessibleContext().setAccessibleName(description);
     button.setPreferredSize(new Dimension(FIELD_WIDTH, DesignTokens.CONTROL_HEIGHT + 4));
+    button.setMinimumSize(new Dimension(200, DesignTokens.CONTROL_HEIGHT + 4));
     return button;
   }
 

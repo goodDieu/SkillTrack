@@ -214,8 +214,7 @@ public final class UiComponents {
     }
     header.add(headings, BorderLayout.WEST);
     if (actions != null && actions.length > 0) {
-      JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
-      actionRow.setOpaque(false);
+      JPanel actionRow = flowRight(DesignTokens.SPACE_S);
       for (java.awt.Component action : actions) actionRow.add(action);
       JPanel actionWrapper = new JPanel(new BorderLayout());
       actionWrapper.setOpaque(false);
@@ -235,7 +234,7 @@ public final class UiComponents {
 
   /** Borderless secondary action (toolbars, card menus). */
   static <B extends AbstractButton> B quiet(B button) {
-    button.putClientProperty("FlatLaf.styleClass", "quiet");
+    button.putClientProperty("JButton.buttonType", "borderless");
     button.setFocusPainted(false);
     return button;
   }
@@ -255,6 +254,22 @@ public final class UiComponents {
   }
 
   // ---- Containers ----
+
+  /** Transparent left-aligned row whose first child lines up with the container edge. */
+  static JPanel flowLeft(int gap) {
+    JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, gap, 0));
+    panel.setOpaque(false);
+    panel.setBorder(BorderFactory.createEmptyBorder(0, -gap, 0, 0));
+    return panel;
+  }
+
+  /** Transparent right-aligned row whose last child lines up with the container edge. */
+  static JPanel flowRight(int gap) {
+    JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, gap, 0));
+    panel.setOpaque(false);
+    panel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, -gap));
+    return panel;
+  }
 
   /** Card with surface background, 1 px neutral outline and uniform padding. */
   static Card card(LayoutManager layout) {

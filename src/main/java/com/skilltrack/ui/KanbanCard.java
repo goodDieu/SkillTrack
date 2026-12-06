@@ -8,7 +8,6 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -47,8 +46,7 @@ final class KanbanCard extends UiComponents.Card {
     title.setForeground(DesignTokens.text());
     titleRow.add(title, BorderLayout.CENTER);
 
-    JPanel tools = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-    tools.setOpaque(false);
+    JPanel tools = UiComponents.flowRight(0);
     if (defi.statut() != DefiStatut.RÉSOLU) {
       JButton pin =
           UiComponents.iconButton(
@@ -90,24 +88,25 @@ final class KanbanCard extends UiComponents.Card {
       body.add(description);
     }
 
-    // Footer: category, difficulty, time spent, quick moves
-    JPanel footer = new JPanel(new BorderLayout(DesignTokens.SPACE_S, 0));
-    footer.setOpaque(false);
-    JPanel meta = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
-    meta.setOpaque(false);
-    if (defi.categorie() != null && !defi.categorie().isBlank()) {
-      meta.add(UiComponents.neutralBadge(defi.categorie()));
-    }
-    meta.add(UiComponents.caption(Messages.format("kanban.card.difficulty", defi.difficulte())));
     if (totalMinutes > 0) {
       JLabel time = UiComponents.caption(WeeklyJournalAggregator.formatMinutes(totalMinutes));
       time.setIcon(new AppIcon(AppIcon.Name.CLOCK, DesignTokens.muted(), 12));
       time.setIconTextGap(DesignTokens.SPACE_XS);
-      meta.add(time);
+      time.setAlignmentX(LEFT_ALIGNMENT);
+      body.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
+      body.add(time);
     }
 
-    JPanel moves = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-    moves.setOpaque(false);
+    // Footer: category, difficulty, time spent, quick moves
+    JPanel footer = new JPanel(new BorderLayout(DesignTokens.SPACE_S, 0));
+    footer.setOpaque(false);
+    JPanel meta = UiComponents.flowLeft(DesignTokens.SPACE_S);
+    if (defi.categorie() != null && !defi.categorie().isBlank()) {
+      meta.add(UiComponents.neutralBadge(defi.categorie()));
+    }
+    meta.add(UiComponents.caption(Messages.format("kanban.card.difficulty", defi.difficulte())));
+
+    JPanel moves = UiComponents.flowRight(0);
     DefiStatut previous = previousStatus(defi.statut());
     DefiStatut next = nextStatus(defi.statut());
     if (previous != null) {
