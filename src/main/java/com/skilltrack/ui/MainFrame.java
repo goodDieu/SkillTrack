@@ -1,6 +1,5 @@
 package com.skilltrack.ui;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.skilltrack.config.DatabaseManager;
 import com.skilltrack.controller.AppController;
@@ -16,6 +15,7 @@ import java.awt.*;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
+import javax.swing.Icon;
 import java.util.Locale;
 import java.util.Map;
 import javax.swing.*;
@@ -84,107 +84,74 @@ public final class MainFrame extends JFrame {
     return AppThemePalette.forStyle(currentStyle).accent();
   }
 
-  private Color currentSidebarBackground() {
-    return AppThemePalette.forStyle(currentStyle).sidebar();
-  }
+  private static final String[] SCREENS = {
+    "Dashboard",
+    "Défis",
+    "Objectifs",
+    "Méthodes",
+    "Carrière",
+    "Programmes",
+    "Studio",
+    "Notifications",
+    "Paramètres"
+  };
 
   private JPanel buildSidebar() {
     JPanel panel = new JPanel(new BorderLayout());
-    panel.setPreferredSize(new Dimension(252, 700));
-    panel.setBackground(currentSidebarBackground());
-    panel.setBorder(
-        BorderFactory.createMatteBorder(
-            0, 0, 0, 1, AppThemePalette.forStyle(currentStyle).border()));
+    panel.setPreferredSize(new Dimension(DesignTokens.SIDEBAR_WIDTH, 700));
+    panel.setBackground(DesignTokens.sidebar());
+    panel.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, DesignTokens.border()));
 
-    brand = new JPanel(new BorderLayout(12, 0));
+    brand = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S + 4, 0));
     brand.setOpaque(false);
-    brand.setBorder(BorderFactory.createEmptyBorder(24, 22, 24, 18));
-    brand.add(new JLabel(AppLogo.createIcon(44)), BorderLayout.WEST);
-    JPanel brandText = new JPanel();
-    brandText.setOpaque(false);
-    brandText.setLayout(new BoxLayout(brandText, BoxLayout.Y_AXIS));
-    JLabel brandName = new JLabel("SkillTrack");
-    brandName.setFont(brandName.getFont().deriveFont(Font.BOLD, 18f));
-    JLabel brandSubtitle = new JLabel(Messages.get("brand.subtitle"));
-    brandSubtitle.setFont(brandSubtitle.getFont().deriveFont(Font.BOLD, 9f));
-    brandSubtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
-    brandText.add(brandName);
-    brandText.add(Box.createVerticalStrut(3));
-    brandText.add(brandSubtitle);
-    brand.add(brandText, BorderLayout.CENTER);
+    brand.setBorder(
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_L, DesignTokens.SPACE_M, DesignTokens.SPACE_L, DesignTokens.SPACE_M));
+    brand.add(new JLabel(AppLogo.createIcon(28)));
+    JLabel brandName = new JLabel(Messages.get("app.name"));
+    brandName.setFont(DesignTokens.sectionTitleFont());
+    brand.add(brandName);
 
     navigation = new JPanel();
     navigation.setOpaque(false);
     navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
-    navigation.setBorder(BorderFactory.createEmptyBorder(8, 14, 12, 14));
-    JLabel sectionTitle = new JLabel(Messages.get("sidebar.section"));
-    sectionTitle.setFont(sectionTitle.getFont().deriveFont(Font.BOLD, 10f));
-    sectionTitle.setForeground(UIManager.getColor("Label.disabledForeground"));
-    sectionTitle.setBorder(BorderFactory.createEmptyBorder(4, 12, 12, 0));
-    sectionTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
-    navigation.add(sectionTitle);
-    String[] screens = {
-      "Dashboard",
-      "Défis",
-      "Objectifs",
-      "Méthodes",
-      "Carrière",
-      "Programmes",
-      "Studio",
-      "Notifications",
-      "Paramètres"
-    };
-    for (String screen : screens) {
-      JButton button = navigationButton(screen);
+    navigation.setBorder(
+        BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_S + 4, 0, DesignTokens.SPACE_S + 4));
+    for (String screen : SCREENS) {
+      if ("Notifications".equals(screen)) {
+        navigation.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
+        JSeparator separator = new JSeparator();
+        separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+        separator.setAlignmentX(Component.LEFT_ALIGNMENT);
+        navigation.add(separator);
+        navigation.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
+      }
+      NavigationButton button = new NavigationButton(screen);
       button.addActionListener(e -> navigateTo(screen));
       navigation.add(button);
-      navigation.add(Box.createVerticalStrut(4));
+      navigation.add(Box.createVerticalStrut(2));
     }
     selectNavigation(navigation, "Dashboard");
 
     sidebarFooter = new JPanel(new BorderLayout());
     sidebarFooter.setOpaque(false);
     sidebarFooter.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(
-                1, 0, 0, 0, AppThemePalette.forStyle(currentStyle).border()),
-            BorderFactory.createEmptyBorder(14, 14, 18, 14)));
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_S, DesignTokens.SPACE_S + 4, DesignTokens.SPACE_M, DesignTokens.SPACE_S + 4));
     themeButton = new JButton();
-    JButton theme = themeButton;
-    theme.setHorizontalAlignment(SwingConstants.LEFT);
-    theme.setIconTextGap(14);
-    theme.setPreferredSize(new Dimension(220, 44));
-    theme.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
-    theme.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
-    theme.setFocusPainted(false);
-    theme.setContentAreaFilled(true);
-    theme.setOpaque(true);
-    theme.putClientProperty("JButton.buttonType", "borderless");
+    themeButton.setHorizontalAlignment(SwingConstants.LEFT);
+    themeButton.setIconTextGap(DesignTokens.SPACE_S + 4);
+    themeButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+    themeButton.setBorder(
+        BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 10, DesignTokens.SPACE_S, 10));
+    UiComponents.quiet(themeButton);
     updateThemeButton();
-    theme.getAccessibleContext().setAccessibleName(Messages.get("theme.accessible"));
-    theme.addMouseListener(
-        new java.awt.event.MouseAdapter() {
-          @Override
-          public void mouseEntered(java.awt.event.MouseEvent event) {
-            theme.setBackground(mix(currentSidebarBackground(), currentAccent(), 0.10));
-          }
-
-          @Override
-          public void mouseExited(java.awt.event.MouseEvent event) {
-            theme.setBackground(currentSidebarBackground());
-          }
-        });
-    theme.addActionListener(e -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)));
-    JPanel footerContent = new JPanel();
-    footerContent.setOpaque(false);
-    footerContent.setLayout(new BoxLayout(footerContent, BoxLayout.Y_AXIS));
-    footerContent.add(theme);
-    JLabel author = new JLabel(Messages.get("footer.sidebar"));
-    author.setFont(author.getFont().deriveFont(Font.BOLD, 9f));
-    author.setForeground(UIManager.getColor("Label.disabledForeground"));
-    author.setBorder(BorderFactory.createEmptyBorder(14, 12, 0, 0));
-    footerContent.add(author);
-    sidebarFooter.add(footerContent, BorderLayout.CENTER);
+    themeButton.addActionListener(
+        e -> applyAppStyle(AppThemePalette.toggleLightDark(currentStyle)));
+    sidebarFooter.add(themeButton, BorderLayout.CENTER);
+    JLabel author = UiComponents.caption(Messages.get("footer.sidebar"));
+    author.setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 10, 0, 0));
+    sidebarFooter.add(author, BorderLayout.SOUTH);
 
     panel.add(brand, BorderLayout.NORTH);
     panel.add(navigation, BorderLayout.CENTER);
@@ -192,65 +159,16 @@ public final class MainFrame extends JFrame {
     return panel;
   }
 
-  private JButton navigationButton(String label) {
-    String translatedLabel = Messages.get(Messages.navigationKey(label));
-    JButton button = new JButton(translatedLabel);
-    button.putClientProperty("navigation.screen", label);
-    button.putClientProperty("navigation.icon", navigationIcon(label));
-    button.setToolTipText(Messages.format("nav.open", translatedLabel));
-    button.getAccessibleContext().setAccessibleName(button.getToolTipText());
-    button.setAlignmentX(Component.LEFT_ALIGNMENT);
-    button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
-    button.setMinimumSize(new Dimension(0, 46));
-    button.setPreferredSize(new Dimension(220, 46));
-    button.setHorizontalAlignment(SwingConstants.LEFT);
-    button.setIconTextGap(14);
-    button.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
-    button.setContentAreaFilled(true);
-    button.setOpaque(true);
-    button.setFocusPainted(false);
-    button.setBackground(currentSidebarBackground());
-    button.putClientProperty("JButton.buttonType", "borderless");
-    button.addMouseListener(
-        new java.awt.event.MouseAdapter() {
-          @Override
-          public void mouseEntered(java.awt.event.MouseEvent event) {
-            if (!Boolean.TRUE.equals(button.getClientProperty("JButton.selected"))) {
-              button.setBackground(mix(currentSidebarBackground(), currentAccent(), 0.10));
-            }
-          }
-
-          @Override
-          public void mouseExited(java.awt.event.MouseEvent event) {
-            if (!Boolean.TRUE.equals(button.getClientProperty("JButton.selected"))) {
-              button.setBackground(currentSidebarBackground());
-            }
-          }
-        });
-    return button;
-  }
-
   private void selectNavigation(JPanel navigation, String selectedLabel) {
-    Color accent = currentAccent();
-    Color sidebarBg = currentSidebarBackground();
-    for (java.awt.Component component : navigation.getComponents()) {
-      if (component instanceof JButton button) {
-        boolean selected = selectedLabel.equals(button.getClientProperty("navigation.screen"));
-        button.setIcon(
-            new AppIcon(
-                (AppIcon.Name) button.getClientProperty("navigation.icon"),
-                selected ? accent : UIManager.getColor("Label.disabledForeground"),
-                21));
-        button.putClientProperty("JButton.selected", selected);
-        button.setForeground(selected ? accent : UIManager.getColor("Button.foreground"));
-        button.setBackground(selected ? mix(sidebarBg, accent, 0.15) : sidebarBg);
-        button.setFont(button.getFont().deriveFont(selected ? Font.BOLD : Font.PLAIN));
+    for (Component component : navigation.getComponents()) {
+      if (component instanceof NavigationButton button) {
+        button.setSelected(selectedLabel.equals(button.screen));
       }
     }
   }
 
-  private AppIcon.Name navigationIcon(String label) {
-    return switch (label) {
+  private static AppIcon.Name navigationIcon(String screen) {
+    return switch (screen) {
       case "Dashboard" -> AppIcon.Name.DASHBOARD;
       case "Défis" -> AppIcon.Name.CHALLENGE;
       case "Objectifs" -> AppIcon.Name.GOAL;
@@ -263,82 +181,132 @@ public final class MainFrame extends JFrame {
     };
   }
 
-  private Color mix(Color base, Color accent, double ratio) {
-    return new Color(
-        (int) Math.round(base.getRed() * (1 - ratio) + accent.getRed() * ratio),
-        (int) Math.round(base.getGreen() * (1 - ratio) + accent.getGreen() * ratio),
-        (int) Math.round(base.getBlue() * (1 - ratio) + accent.getBlue() * ratio));
+  /** Sidebar entry: icon and label, rounded neutral highlight when hovered or selected. */
+  private static final class NavigationButton extends JButton {
+    private final String screen;
+    private boolean selected;
+    private boolean hovered;
+
+    NavigationButton(String screen) {
+      super(Messages.get(Messages.navigationKey(screen)));
+      this.screen = screen;
+      String label = getText();
+      setToolTipText(Messages.format("nav.open", label));
+      getAccessibleContext().setAccessibleName(getToolTipText());
+      setAlignmentX(Component.LEFT_ALIGNMENT);
+      setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+      setPreferredSize(new Dimension(200, 36));
+      setHorizontalAlignment(SwingConstants.LEFT);
+      setIconTextGap(DesignTokens.SPACE_S + 4);
+      setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+      setContentAreaFilled(false);
+      setOpaque(false);
+      setFocusPainted(false);
+      setRolloverEnabled(true);
+      getModel().addChangeListener(event -> {
+        boolean rollover = getModel().isRollover();
+        if (rollover != hovered) {
+          hovered = rollover;
+          repaint();
+        }
+      });
+      applyState();
+    }
+
+    @Override
+    public boolean isSelected() {
+      return selected;
+    }
+
+    @Override
+    public void setSelected(boolean selected) {
+      this.selected = selected;
+      applyState();
+      repaint();
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      if (screen != null) {
+        setContentAreaFilled(false);
+        setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+        applyState();
+      }
+    }
+
+    private void applyState() {
+      setIcon(
+          new AppIcon(
+              navigationIcon(screen),
+              selected ? DesignTokens.accent() : DesignTokens.muted(),
+              DesignTokens.ICON_SIZE));
+      setForeground(selected ? DesignTokens.text() : DesignTokens.muted());
+      setFont(selected ? DesignTokens.bodyStrongFont() : DesignTokens.bodyFont());
+      putClientProperty("JButton.selected", selected);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+      if (selected || hovered) {
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+          g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+          g.setColor(selected ? DesignTokens.accentSubtle() : DesignTokens.hover());
+          int arc = DesignTokens.RADIUS * 2;
+          g.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+        } finally {
+          g.dispose();
+        }
+      }
+      super.paintComponent(graphics);
+    }
   }
 
   private JPanel buildTopbar() {
-    topbar = new JPanel(new BorderLayout(16, 0));
-    topbar.setBackground(AppThemePalette.forStyle(currentStyle).surface());
-    topbar.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(
-                0, 0, 1, 0, AppThemePalette.forStyle(currentStyle).border()),
-            BorderFactory.createEmptyBorder(14, 28, 14, 28)));
-    JPanel heading = new JPanel();
-    heading.setOpaque(false);
-    heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
-    JLabel title = new JLabel(Messages.get("topbar.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 17f));
-    JLabel subtitle = new JLabel(Messages.get("topbar.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
-    heading.add(title);
-    heading.add(Box.createVerticalStrut(3));
-    heading.add(subtitle);
+    topbar = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
+    topbar.setBackground(DesignTokens.surface());
+    topbar.setBorder(topbarBorder());
+    JLabel localStatus = UiComponents.caption(Messages.get("topbar.local"));
+    localStatus.setIcon(new AppIcon(AppIcon.Name.KEY, DesignTokens.muted(), DesignTokens.ICON_SIZE));
+    localStatus.setIconTextGap(DesignTokens.SPACE_S);
 
-    JPanel accountArea = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
+    JPanel accountArea = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     accountArea.setOpaque(false);
-    JLabel localStatus = new JLabel(Messages.get("topbar.local"));
-    localStatus.setForeground(UIManager.getColor("Label.disabledForeground"));
     accountButton = buildAccountButton();
-    accountArea.add(localStatus);
     accountArea.add(accountButton);
-    topbar.add(heading, BorderLayout.WEST);
+    topbar.add(localStatus, BorderLayout.WEST);
     topbar.add(accountArea, BorderLayout.EAST);
     return topbar;
+  }
+
+  private static javax.swing.border.Border topbarBorder() {
+    return BorderFactory.createCompoundBorder(
+        BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()),
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_S, DesignTokens.SPACE_XL, DesignTokens.SPACE_S, DesignTokens.SPACE_XL));
+  }
+
+  private static javax.swing.border.Border footerBorder() {
+    return BorderFactory.createCompoundBorder(
+        BorderFactory.createMatteBorder(1, 0, 0, 0, DesignTokens.border()),
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_S, DesignTokens.SPACE_XL, DesignTokens.SPACE_S, DesignTokens.SPACE_XL));
   }
 
   private JButton buildAccountButton() {
     String profileName = currentProfileName();
     JButton button =
-        new JButton("") {
+        new JButton(profileName) {
           @Override
-          protected void paintComponent(Graphics graphics) {
-            Graphics2D g = (Graphics2D) graphics.create();
-            try {
-              AvatarHelper.paintCircularAvatar(
-                  g,
-                  accountAvatar,
-                  initials(currentProfileName()),
-                  currentAccent(),
-                  2,
-                  2,
-                  Math.min(getWidth(), getHeight()) - 4);
-              g.setRenderingHint(
-                  RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-              g.setColor(new Color(55, 197, 126));
-              g.fillOval(getWidth() - 14, getHeight() - 14, 11, 11);
-              g.setColor(Color.WHITE);
-              g.setStroke(new BasicStroke(1.5f));
-              g.drawOval(getWidth() - 14, getHeight() - 14, 11, 11);
-            } finally {
-              g.dispose();
-            }
+          public Icon getIcon() {
+            return AvatarHelper.createCircularIcon(
+                accountAvatar, initials(currentProfileName()), currentAccent(), 28);
           }
         };
-    button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
-    button.setForeground(Color.WHITE);
-    button.setBackground(currentAccent());
-    button.setPreferredSize(new Dimension(44, 44));
-    button.setMinimumSize(new Dimension(44, 44));
-    button.setMaximumSize(new Dimension(44, 44));
-    button.setBorder(BorderFactory.createEmptyBorder());
-    button.setOpaque(false);
-    button.setContentAreaFilled(false);
-    button.setFocusPainted(false);
+    UiComponents.quiet(button);
+    button.setIconTextGap(DesignTokens.SPACE_S);
+    button.setHorizontalTextPosition(SwingConstants.LEFT);
     button.setToolTipText(Messages.get("account.menu.tooltip"));
     button
         .getAccessibleContext()
@@ -349,50 +317,49 @@ public final class MainFrame extends JFrame {
       menu.addSeparator();
       menu.add(
           menuItem(
+              AppIcon.Name.PROFILE,
               Messages.get("account.menu.profile"),
               Messages.get("account.menu.profile.tooltip"),
               this::openProfile));
       menu.add(
           menuItem(
+              AppIcon.Name.GOAL,
               Messages.get("account.menu.objectives"),
               Messages.get("account.menu.objectives.tooltip"),
               () -> navigateTo("Objectifs")));
       menu.add(
           menuItem(
+              AppIcon.Name.CAREER,
               Messages.get("account.menu.career"),
               Messages.get("account.menu.career.tooltip"),
               () -> navigateTo("Carrière")));
       menu.addSeparator();
       menu.add(
           menuItem(
+              AppIcon.Name.KEY,
               Messages.get("account.menu.security"),
               Messages.get("account.menu.security.tooltip"),
               this::openSecurity));
       menu.addSeparator();
       menu.add(
           menuItem(
+              AppIcon.Name.LOGOUT,
               Messages.get("account.menu.logout"),
               Messages.get("account.menu.logout.tooltip"),
               this::logout));
-      menu.show(button, 0, button.getHeight());
+      menu.show(button, button.getWidth() - menu.getPreferredSize().width, button.getHeight());
     });
     return button;
   }
 
   private JPanel buildAppFooter() {
     JPanel footer = new JPanel(new BorderLayout());
-    footer.setBackground(AppThemePalette.forStyle(currentStyle).surface());
-    footer.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(
-                1, 0, 0, 0, AppThemePalette.forStyle(currentStyle).border()),
-            BorderFactory.createEmptyBorder(9, 28, 9, 28)));
-    JLabel privacy = new JLabel(Messages.get("footer.privacy"));
-    privacy.setForeground(UIManager.getColor("Label.disabledForeground"));
-    JLabel version = new JLabel(Messages.get("footer.author"));
-    version.setForeground(UIManager.getColor("Label.disabledForeground"));
-    footer.add(privacy, BorderLayout.WEST);
-    footer.add(version, BorderLayout.EAST);
+    footer.setBackground(DesignTokens.surface());
+    footer.setBorder(footerBorder());
+    footer.add(UiComponents.caption(Messages.get("footer.privacy")), BorderLayout.WEST);
+    footer.add(
+        UiComponents.caption(Messages.format("footer.author", AppVersion.current())),
+        BorderLayout.EAST);
     return footer;
   }
 
@@ -460,31 +427,15 @@ public final class MainFrame extends JFrame {
       sidebar.setBackground(palette.sidebar());
       sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, border));
     }
-    if (sidebarFooter != null) {
-      sidebarFooter.setBorder(
-          BorderFactory.createCompoundBorder(
-              BorderFactory.createMatteBorder(1, 0, 0, 0, border),
-              BorderFactory.createEmptyBorder(14, 14, 18, 14)));
-    }
-    if (workspace != null) {
-      workspace.setBackground(palette.canvas());
-    }
-    if (pageArea != null) {
-      pageArea.setBackground(palette.canvas());
-    }
+    if (workspace != null) workspace.setBackground(palette.canvas());
+    if (pageArea != null) pageArea.setBackground(palette.canvas());
     if (topbar != null) {
       topbar.setBackground(surface);
-      topbar.setBorder(
-          BorderFactory.createCompoundBorder(
-              BorderFactory.createMatteBorder(0, 0, 1, 0, border),
-              BorderFactory.createEmptyBorder(14, 28, 14, 28)));
+      topbar.setBorder(topbarBorder());
     }
     if (appFooter != null) {
       appFooter.setBackground(surface);
-      appFooter.setBorder(
-          BorderFactory.createCompoundBorder(
-              BorderFactory.createMatteBorder(1, 0, 0, 0, border),
-              BorderFactory.createEmptyBorder(9, 28, 9, 28)));
+      appFooter.setBorder(footerBorder());
     }
     if (dashboardPanel != null) dashboardPanel.refreshThemeColors();
     if (challengesPanel != null) challengesPanel.refreshThemeColors();
@@ -492,17 +443,8 @@ public final class MainFrame extends JFrame {
     if (programmesPanel != null) programmesPanel.refreshThemeColors();
     if (studioPanel != null) studioPanel.refreshThemeColors();
     if (settingsPanel != null) settingsPanel.refreshThemeColors();
-    if (navigation != null) {
-      selectNavigation(navigation, currentScreen);
-    }
-    if (accountButton != null) {
-      accountButton.setForeground(Color.WHITE);
-      accountButton.setBackground(palette.accent());
-      accountButton.setBorder(BorderFactory.createEmptyBorder());
-      accountButton.setOpaque(false);
-      accountButton.setContentAreaFilled(false);
-      accountButton.repaint();
-    }
+    if (navigation != null) selectNavigation(navigation, currentScreen);
+    if (accountButton != null) accountButton.repaint();
     updateThemeButton();
     revalidate();
     repaint();
@@ -510,17 +452,17 @@ public final class MainFrame extends JFrame {
 
   private void updateThemeButton() {
     if (themeButton == null) return;
-    boolean dark = UIManager.getLookAndFeel() instanceof FlatDarkLaf;
+    boolean dark = AppThemePalette.forStyle(currentStyle).dark();
     themeButton.setIcon(
         new AppIcon(
             dark ? AppIcon.Name.SUN : AppIcon.Name.MOON,
-            UIManager.getColor("Label.disabledForeground"),
-            20));
+            DesignTokens.muted(),
+            DesignTokens.ICON_SIZE));
+    themeButton.setForeground(DesignTokens.muted());
     themeButton.setText(
         Messages.format("theme.change", Messages.get(dark ? "theme.light" : "theme.dark")));
-    themeButton.setBackground(currentSidebarBackground());
-    themeButton.setToolTipText(themeButton.getText());
-    themeButton.getAccessibleContext().setAccessibleName(themeButton.getToolTipText());
+    themeButton.setToolTipText(Messages.get("theme.accessible"));
+    themeButton.getAccessibleContext().setAccessibleName(themeButton.getText());
   }
 
   private void applyThemeColors(Component component, Color surface, Color previousMuted) {
@@ -592,7 +534,9 @@ public final class MainFrame extends JFrame {
     workspace = new JPanel(new BorderLayout(0, 0));
     workspace.add(buildTopbar(), BorderLayout.NORTH);
     pageArea = new JPanel(new BorderLayout());
-    pageArea.setBorder(BorderFactory.createEmptyBorder(24, 28, 20, 28));
+    pageArea.setBorder(
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_L, DesignTokens.SPACE_XL, DesignTokens.SPACE_L, DesignTokens.SPACE_XL));
     pageArea.add(content, BorderLayout.CENTER);
     workspace.add(pageArea, BorderLayout.CENTER);
     appFooter = buildAppFooter();
@@ -670,23 +614,18 @@ public final class MainFrame extends JFrame {
 
   private JLabel menuHeading(String name) {
     JLabel heading = new JLabel(name);
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 13f));
-    heading.setBorder(BorderFactory.createEmptyBorder(9, 14, 8, 20));
-    heading.getAccessibleContext().setAccessibleName("Compte actif : " + name);
+    heading.setFont(DesignTokens.bodyStrongFont());
+    heading.setBorder(
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_S, DesignTokens.SPACE_M, DesignTokens.SPACE_S, DesignTokens.SPACE_L));
+    heading.getAccessibleContext().setAccessibleName(Messages.format("account.menu.active", name));
     return heading;
   }
 
-  private JMenuItem menuItem(String label, String tooltip, Runnable action) {
-    AppIcon.Name icon =
-        switch (label) {
-          case "Mon profil", "My profile" -> AppIcon.Name.PROFILE;
-          case "Mes objectifs", "My objectives" -> AppIcon.Name.GOAL;
-          case "Parcours professionnel", "Career path" -> AppIcon.Name.CAREER;
-          case "Sécurité et mot de passe", "Security and password" -> AppIcon.Name.KEY;
-          default -> AppIcon.Name.LOGOUT;
-        };
+  private JMenuItem menuItem(AppIcon.Name icon, String label, String tooltip, Runnable action) {
     JMenuItem item =
-        new JMenuItem(label, new AppIcon(icon, UIManager.getColor("Label.disabledForeground"), 18));
+        new JMenuItem(label, new AppIcon(icon, DesignTokens.muted(), DesignTokens.ICON_SIZE));
+    item.setIconTextGap(DesignTokens.SPACE_S);
     item.setToolTipText(tooltip);
     item.getAccessibleContext().setAccessibleName(label + " : " + tooltip);
     item.addActionListener(event -> action.run());
@@ -701,8 +640,8 @@ public final class MainFrame extends JFrame {
     int choice =
         JOptionPane.showConfirmDialog(
             this,
-            "Voulez-vous vraiment fermer votre session SkillTrack ?",
-            "Déconnexion",
+            Messages.get("logout.confirm"),
+            Messages.get("logout.title"),
             JOptionPane.YES_NO_OPTION,
             JOptionPane.QUESTION_MESSAGE);
     if (choice != JOptionPane.YES_OPTION) return;
@@ -713,8 +652,8 @@ public final class MainFrame extends JFrame {
     } catch (Exception exception) {
       JOptionPane.showMessageDialog(
           this,
-          "Impossible de fermer la session de manière sécurisée : " + exception.getMessage(),
-          "Erreur de déconnexion",
+          Messages.format("logout.error", exception.getMessage()),
+          Messages.get("logout.error.title"),
           JOptionPane.ERROR_MESSAGE);
       setVisible(true);
       return;
@@ -741,8 +680,8 @@ public final class MainFrame extends JFrame {
         } catch (Exception exception) {
           JOptionPane.showMessageDialog(
               this,
-              "Impossible d’enregistrer la session mémorisée : " + exception.getMessage(),
-              "Erreur de connexion",
+              Messages.format("login.remember.error", exception.getMessage()),
+              Messages.get("login.error.title"),
               JOptionPane.ERROR_MESSAGE);
           dispose();
           return;
