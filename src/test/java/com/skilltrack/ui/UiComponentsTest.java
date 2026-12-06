@@ -50,4 +50,42 @@ class UiComponentsTest {
   private void assertHandCursor(java.awt.Component component) {
     assertThat(component.getCursor().getType()).isEqualTo(Cursor.HAND_CURSOR);
   }
+
+  @Test
+  void wrappingCaptionNeverWidensItsFormAndShowsEveryWordOnSeveralLines() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      javax.swing.JTextArea caption =
+          UiComponents.wrappingCaption(
+              "12 caractères minimum, avec majuscule, minuscule, chiffre et symbole.");
+      assertThat(caption.getPreferredSize().width)
+          .isLessThanOrEqualTo(UiComponents.WrappingCaption.HINT_WIDTH);
+      caption.setSize(1000, 10);
+      int oneLine = caption.getPreferredSize().height;
+      caption.setSize(150, 10);
+      assertThat(caption.getPreferredSize().height).isGreaterThan(oneLine);
+      assertThat(caption.getText()).endsWith("symbole.");
+    });
+  }
+
+  @Test
+  void wrapLeftRowGrowsInsteadOfPushingControlsOutOfTheWindow() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      JPanel row = UiComponents.wrapLeft(8);
+      for (int i = 0; i < 4; i++) {
+        JButton button = new JButton("Bouton assez long " + i);
+        row.add(button);
+      }
+      int buttonHeight = row.getComponent(0).getPreferredSize().height;
+      row.setSize(300, 10);
+      row.doLayout();
+      int height = row.getPreferredSize().height;
+      assertThat(height).isGreaterThanOrEqualTo(buttonHeight * 2);
+      row.setSize(300, height);
+      row.doLayout();
+      for (java.awt.Component button : row.getComponents()) {
+        assertThat(button.getX() + button.getWidth()).isLessThanOrEqualTo(300);
+        assertThat(button.getY() + button.getHeight()).isLessThanOrEqualTo(height);
+      }
+    });
+  }
 }

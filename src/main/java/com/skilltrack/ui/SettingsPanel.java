@@ -153,31 +153,16 @@ public final class SettingsPanel extends JPanel {
     backupListScroll.setBorder(DesignTokens.outline());
     backupCard.add(backupListScroll, BorderLayout.CENTER);
 
-    JPanel body = new SettingsContentPanel();
-    body.setOpaque(false);
-    body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-    themeCard.setAlignmentX(LEFT_ALIGNMENT);
-    setFullWidth(themeCard);
-    languageCard.setAlignmentX(LEFT_ALIGNMENT);
-    setFullWidth(languageCard);
     notificationSettings = new NotificationSettingsPanel();
-    notificationSettings.setAlignmentX(LEFT_ALIGNMENT);
-    setFullWidth(notificationSettings);
-    backupCard.setAlignmentX(LEFT_ALIGNMENT);
-    setFullWidth(backupCard);
+    // Cards take the full width and their own height at that width: a height fixed when the
+    // screen is built would cut wrapped text when the window is narrower.
+    JPanel body = new ViewportWidthPanel(new ColumnLayout(DesignTokens.SPACE_M));
+    body.setOpaque(false);
     body.add(themeCard);
-    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(languageCard);
-    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(notificationSettings);
-    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(backupCard);
-    settingsScroll = new JScrollPane(body);
-    settingsScroll.setBorder(BorderFactory.createEmptyBorder());
-    settingsScroll.setOpaque(false);
-    settingsScroll.getViewport().setOpaque(false);
-    settingsScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-    settingsScroll.getVerticalScrollBar().setUnitIncrement(18);
+    settingsScroll = ViewportWidthPanel.verticalScroll(body);
     add(settingsScroll, BorderLayout.CENTER);
     addComponentListener(
         new ComponentAdapter() {
@@ -266,38 +251,6 @@ public final class SettingsPanel extends JPanel {
 
   private javax.swing.border.Border cardBorder() {
     return DesignTokens.card(DesignTokens.SPACE_L);
-  }
-
-  private void setFullWidth(JComponent component) {
-    Dimension preferred = component.getPreferredSize();
-    component.setMaximumSize(new Dimension(Integer.MAX_VALUE, preferred.height));
-  }
-
-  private static final class SettingsContentPanel extends JPanel implements Scrollable {
-    @Override
-    public Dimension getPreferredScrollableViewportSize() {
-      return getPreferredSize();
-    }
-
-    @Override
-    public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
-      return 18;
-    }
-
-    @Override
-    public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
-      return Math.max(visibleRect.height - 18, 18);
-    }
-
-    @Override
-    public boolean getScrollableTracksViewportWidth() {
-      return true;
-    }
-
-    @Override
-    public boolean getScrollableTracksViewportHeight() {
-      return false;
-    }
   }
 
   private Throwable rootCause(Throwable exception) {

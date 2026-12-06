@@ -141,6 +141,7 @@ public final class UiComponents {
           @Override
           public void updateUI() {
             super.updateUI();
+            neverScrollToCaret(this);
             setOpaque(false);
             setBorder(BorderFactory.createEmptyBorder());
             setForeground(DesignTokens.text());
@@ -151,8 +152,74 @@ public final class UiComponents {
     area.setWrapStyleWord(true);
     area.setEditable(false);
     area.setFocusable(false);
+    neverScrollToCaret(area);
     area.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
     return area;
+  }
+
+  /**
+   * Muted caption that wraps onto several lines inside the width its layout gives it. It never asks
+   * for more than {@value WrappingCaption#HINT_WIDTH} px, so it cannot widen a form or be cut with
+   * an ellipsis as a label would.
+   */
+  static JTextArea wrappingCaption(String text) {
+    return new WrappingCaption(text);
+  }
+
+  static final class WrappingCaption extends JTextArea {
+    static final int HINT_WIDTH = 200;
+    private int lastWidth = -1;
+
+    WrappingCaption(String text) {
+      super(text);
+      setLineWrap(true);
+      setWrapStyleWord(true);
+      setEditable(false);
+      setFocusable(false);
+      neverScrollToCaret(this);
+      setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+      getAccessibleContext().setAccessibleName(text);
+      addComponentListener(
+          new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent event) {
+              if (getWidth() == lastWidth) return;
+              lastWidth = getWidth();
+              revalidate();
+            }
+          });
+    }
+
+    @Override
+    public void updateUI() {
+      super.updateUI();
+      neverScrollToCaret(this);
+      setOpaque(false);
+      setBorder(BorderFactory.createEmptyBorder());
+      setForeground(DesignTokens.muted());
+      setFont(DesignTokens.captionFont());
+    }
+
+    @Override
+    public java.awt.Dimension getPreferredSize() {
+      java.awt.Dimension natural = super.getPreferredSize();
+      return new java.awt.Dimension(Math.min(natural.width, HINT_WIDTH), natural.height);
+    }
+
+    @Override
+    public java.awt.Dimension getMinimumSize() {
+      return new java.awt.Dimension(0, getPreferredSize().height);
+    }
+  }
+
+  /**
+   * Read-only text must not move its caret when its text changes: the caret would scroll the
+   * enclosing screen to show it, so a screen could open scrolled down.
+   */
+  static void neverScrollToCaret(JTextArea area) {
+    if (area.getCaret() instanceof javax.swing.text.DefaultCaret caret) {
+      caret.setUpdatePolicy(javax.swing.text.DefaultCaret.NEVER_UPDATE);
+    }
   }
 
   /** Muted variant of {@link #wrappingText(String, int)}. */
@@ -162,6 +229,7 @@ public final class UiComponents {
           @Override
           public void updateUI() {
             super.updateUI();
+            neverScrollToCaret(this);
             setOpaque(false);
             setBorder(BorderFactory.createEmptyBorder());
             setForeground(DesignTokens.muted());
@@ -172,6 +240,7 @@ public final class UiComponents {
     area.setWrapStyleWord(true);
     area.setEditable(false);
     area.setFocusable(false);
+    neverScrollToCaret(area);
     area.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
     return area;
   }
@@ -276,6 +345,15 @@ public final class UiComponents {
   }
 
   /** Transparent right-aligned row whose last child lines up with the container edge. */
+  /** Left-aligned row of controls that wraps onto new lines when the width runs out. */
+  static JPanel wrapLeft(int gap) {
+    JPanel panel = new JPanel(new WrapLayout(gap));
+    panel.setOpaque(false);
+    // FlowLayout starts each line after one gap; the negative inset puts the first control flush.
+    panel.setBorder(BorderFactory.createEmptyBorder(0, -gap, 0, 0));
+    return panel;
+  }
+
   static JPanel flowRight(int gap) {
     JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, gap, 0));
     panel.setOpaque(false);

@@ -249,7 +249,7 @@ public final class AuthDialog extends JDialog {
     addField(panel, row++, Messages.get("auth.field.career"), career);
     addField(panel, row++, Messages.get("auth.field.password"), password);
     addField(panel, row++, Messages.get("auth.field.confirmation"), confirmation);
-    panel.add(UiComponents.caption(Messages.get("auth.password.policy")), grid(row++, 1));
+    panel.add(UiComponents.wrappingCaption(Messages.get("auth.password.policy")), grid(row++, 1));
 
     message.dismissOn(name, email, career, password, confirmation);
     var fieldFor =
@@ -464,7 +464,7 @@ public final class AuthDialog extends JDialog {
     addField(panel, 1, Messages.get("auth.field.current.password"), current);
     addField(panel, 2, Messages.get("auth.field.new.password"), newPassword);
     addField(panel, 3, Messages.get("auth.field.confirmation"), confirmation);
-    panel.add(UiComponents.caption(Messages.get("auth.password.policy")), grid(4, 1));
+    panel.add(UiComponents.wrappingCaption(Messages.get("auth.password.policy")), grid(4, 1));
 
     message.dismissOn(email, current, newPassword, confirmation);
     var changeFieldFor =

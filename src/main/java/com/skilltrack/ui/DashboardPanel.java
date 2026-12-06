@@ -118,7 +118,7 @@ public final class DashboardPanel extends JPanel {
     add(top, BorderLayout.NORTH);
 
     // Scrollable main body
-    JPanel body = new DashboardContentPanel();
+    JPanel body = new ViewportWidthPanel();
     body.setOpaque(false);
     body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
 
@@ -750,31 +750,4 @@ public final class DashboardPanel extends JPanel {
       Map<Long, List<Jalon>> milestonesByObjective,
       WeeklyJournalAggregator.WeeklySummary weeklySummary,
       BufferedImage avatarImage) {}
-
-  private static final class DashboardContentPanel extends JPanel implements Scrollable {
-    @Override
-    public Dimension getPreferredScrollableViewportSize() {
-      return getPreferredSize();
-    }
-
-    @Override
-    public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
-      return 18;
-    }
-
-    @Override
-    public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
-      return Math.max(visibleRect.height - 18, 18);
-    }
-
-    @Override
-    public boolean getScrollableTracksViewportWidth() {
-      return true;
-    }
-
-    @Override
-    public boolean getScrollableTracksViewportHeight() {
-      return false;
-    }
-  }
 }

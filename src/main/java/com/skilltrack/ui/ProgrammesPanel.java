@@ -30,7 +30,7 @@ public final class ProgrammesPanel extends JPanel {
   private final JLabel statsLabel = new JLabel(" ");
   private final JLabel behindLabel = new JLabel(" ");
   private final JLabel readingTitle = new JLabel(" ");
-  private final JTextArea readingText = new JTextArea(3, 40);
+  private final JTextArea readingText = UiComponents.wrappingText("", 40);
   private final JPanel daysGrid = new JPanel(new GridLayout(0, 10, 6, 6));
   private final JButton markButton = new JButton();
   private final JButton timerButton = new JButton(Messages.get("programme.timer.start"));
@@ -58,9 +58,7 @@ public final class ProgrammesPanel extends JPanel {
     JLabel title = new JLabel(Messages.get("programme.title"));
     title.setFont(DesignTokens.pageTitleFont());
     title.setAlignmentX(Component.LEFT_ALIGNMENT);
-    JTextArea subtitle = new JTextArea(Messages.get("programme.subtitle"));
-    styleWrapped(subtitle);
-    subtitle.setForeground(DesignTokens.muted());
+    JTextArea subtitle = UiComponents.mutedText(Messages.get("programme.subtitle"), 0);
     subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
     JPanel header = new JPanel();
     header.setOpaque(false);
@@ -73,18 +71,13 @@ public final class ProgrammesPanel extends JPanel {
     header.add(statusMessage);
     add(header, BorderLayout.NORTH);
 
-    JPanel body = new JPanel();
+    JPanel body = new ViewportWidthPanel();
     body.setOpaque(false);
     body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
     body.add(buildCreator());
     body.add(Box.createVerticalStrut(DesignTokens.SPACE_L));
     body.add(buildDetail());
-    JScrollPane scroll = new JScrollPane(body);
-    scroll.setBorder(BorderFactory.createEmptyBorder());
-    scroll.setOpaque(false);
-    scroll.getViewport().setOpaque(false);
-    scroll.getVerticalScrollBar().setUnitIncrement(16);
-    add(scroll, BorderLayout.CENTER);
+    add(ViewportWidthPanel.verticalScroll(body), BorderLayout.CENTER);
     InlineMessage.exclusive(statusMessage, formMessage);
     statusMessage.dismissOn(programmeCombo, noteField);
     renderEmpty();
@@ -237,7 +230,7 @@ public final class ProgrammesPanel extends JPanel {
 
     JLabel mine = new JLabel(Messages.get("programme.mine"));
     mine.setFont(DesignTokens.sectionTitleFont());
-    JPanel top = UiComponents.flowLeft(DesignTokens.SPACE_S);
+    JPanel top = UiComponents.wrapLeft(DesignTokens.SPACE_S);
     programmeCombo.getAccessibleContext().setAccessibleName(Messages.get("programme.mine"));
     programmeCombo.addActionListener(event -> {
       if (updatingCombo) return;
@@ -256,8 +249,6 @@ public final class ProgrammesPanel extends JPanel {
     emptyLabel.setForeground(DesignTokens.muted());
     statsLabel.setFont(DesignTokens.bodyStrongFont());
     readingTitle.setFont(DesignTokens.sectionTitleFont());
-    styleWrapped(readingText);
-    readingText.setFont(DesignTokens.bodyFont());
     daysGrid.setOpaque(false);
 
     UiComponents.primary(markButton);
@@ -266,7 +257,7 @@ public final class ProgrammesPanel extends JPanel {
     timerLabel.setFont(DesignTokens.sectionTitleFont());
     noteField.putClientProperty("JTextField.placeholderText", Messages.get("programme.note"));
     noteField.getAccessibleContext().setAccessibleName(Messages.get("programme.note"));
-    JPanel timerRow = UiComponents.flowLeft(DesignTokens.SPACE_S);
+    JPanel timerRow = UiComponents.wrapLeft(DesignTokens.SPACE_S);
     timerRow.add(timerLabel);
     timerRow.add(timerButton);
     timerRow.add(noteField);
@@ -299,15 +290,6 @@ public final class ProgrammesPanel extends JPanel {
     section.add(Box.createVerticalStrut(8));
     section.add(timerRow);
     return section;
-  }
-
-  private static void styleWrapped(JTextArea area) {
-    area.setEditable(false);
-    area.setFocusable(false);
-    area.setLineWrap(true);
-    area.setWrapStyleWord(true);
-    area.setOpaque(false);
-    area.setBorder(null);
   }
 
   /** Reloads the list and the selected programme (called when the screen is shown). */
