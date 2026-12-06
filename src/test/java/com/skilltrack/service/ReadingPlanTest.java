@@ -20,8 +20,8 @@ class ReadingPlanTest {
       sum += chapters;
     }
     assertThat(sum).isEqualTo(260);
-    assertThat(plan.readingForDay(1)).startsWith("Matthieu 1–");
-    assertThat(plan.readingForDay(30)).endsWith("–22");
+    assertThat(plan.readingForDay(1)).startsWith("Matthieu 1-");
+    assertThat(plan.readingForDay(30)).endsWith("-22");
   }
 
   @Test
@@ -31,16 +31,16 @@ class ReadingPlanTest {
     int sum = 0;
     for (int day = 1; day <= 30; day++) sum += plan.chaptersForDay(day);
     assertThat(sum).isEqualTo(1189);
-    assertThat(plan.readingForDay(1)).startsWith("Genèse 1–");
-    assertThat(plan.readingForDay(30)).endsWith("–22");
+    assertThat(plan.readingForDay(1)).startsWith("Genèse 1-");
+    assertThat(plan.readingForDay(30)).endsWith("-22");
   }
 
   @Test
   void quranHasThirtyJuzWithContiguousBounds() {
     ReadingPlan plan = ReadingPlan.load("coran-30");
     assertThat(plan.durationDays()).isEqualTo(30);
-    assertThat(plan.readingForDay(1)).isEqualTo("Juz' 1 (1:1 – 2:141)");
-    assertThat(plan.readingForDay(30)).isEqualTo("Juz' 30 (78:1 – 114:6)");
+    assertThat(plan.readingForDay(1)).isEqualTo("Juz' 1 (1:1 - 2:141)");
+    assertThat(plan.readingForDay(30)).isEqualTo("Juz' 30 (78:1 - 114:6)");
     for (int day = 1; day <= 30; day++) {
       assertThat(plan.readingForDay(day)).startsWith("Juz' " + day + " (");
     }

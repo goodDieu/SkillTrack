@@ -117,7 +117,7 @@ public final class ReadingPlan {
         int first = start - offset + 1;
         int last = end - offset;
         segments.add(
-            first == last ? unit.label() + " " + first : unit.label() + " " + first + "–" + last);
+            first == last ? unit.label() + " " + first : unit.label() + " " + first + "-" + last);
       }
       offset += unit.chapters();
     }

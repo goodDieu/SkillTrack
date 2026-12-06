@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.ResourceBundle;
 import java.util.prefs.Preferences;
 
-final class Messages {
+public final class Messages {
   private static final String LANGUAGE_KEY = "language";
   private static volatile Preferences preferences =
       Preferences.userNodeForPackage(com.skilltrack.Main.class);
@@ -22,7 +22,7 @@ final class Messages {
     preferences = Preferences.userNodeForPackage(com.skilltrack.Main.class);
   }
 
-  static String get(String key) {
+  public static String get(String key) {
     return get(key, locale());
   }
 
@@ -34,7 +34,7 @@ final class Messages {
     }
   }
 
-  static String format(String key, Object... arguments) {
+  public static String format(String key, Object... arguments) {
     return new MessageFormat(get(key), locale()).format(arguments);
   }
 

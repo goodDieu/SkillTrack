@@ -9,6 +9,7 @@ import com.skilltrack.ui.AppThemePalette;
 import com.skilltrack.ui.AuthDialog;
 import com.skilltrack.ui.DatabasePassphraseDialog;
 import com.skilltrack.ui.MainFrame;
+import com.skilltrack.ui.Messages;
 import com.skilltrack.ui.StartupSplash;
 import com.skilltrack.ui.UiComponents;
 import java.awt.EventQueue;
@@ -91,53 +92,7 @@ public final class Main {
         protected void done() {
           try {
             StartupState state = get();
-            AuthService authService = state.authService();
-            boolean continueRememberedSessionAvailable = state.authenticated();
-            while (true) {
-              AuthDialog authDialog =
-                  new AuthDialog(
-                      splash,
-                      authService,
-                      false,
-                      DatabaseManager.getInstance(),
-                      continueRememberedSessionAvailable);
-              authDialog.setVisible(true);
-              if (authDialog.isContinueRememberedSessionRequested()) {
-                var renewedToken = authService.rotateRememberedSession(state.rememberedToken());
-                if (renewedToken.isPresent()) {
-                  state.rememberedSessionStore().save(renewedToken.get());
-                  splash.dispose();
-                  new MainFrame().setVisible(true);
-                  return;
-                }
-                authService.revokeRememberedSession();
-                state.rememberedSessionStore().clear();
-                continueRememberedSessionAvailable = false;
-                continue;
-              }
-              if (authDialog.isRestoreRequested()) {
-                state.rememberedSessionStore().clear();
-                continueRememberedSessionAvailable = false;
-                authService = new AuthService(DatabaseManager.getInstance()::openConnection);
-                continue;
-              }
-              if (!authDialog.isAuthenticated()) {
-                splash.dispose();
-                System.exit(0);
-                return;
-              }
-              if (authDialog.isRememberMeSelected()) {
-                state
-                    .rememberedSessionStore()
-                    .save(authService.createRememberedSession(authDialog.authenticatedEmail()));
-              } else {
-                authService.revokeRememberedSession();
-                state.rememberedSessionStore().clear();
-              }
-              break;
-            }
-            splash.dispose();
-            new MainFrame().setVisible(true);
+            showAuthentication(splash, state, state.authService(), state.authenticated());
           } catch (Exception exception) {
             splash.dispose();
             LOGGER.error("Application startup failed", exception);
@@ -154,8 +109,8 @@ public final class Main {
             }
             JOptionPane.showMessageDialog(
                 null,
-                "SkillTrack ne peut pas démarrer : " + rootCause(exception).getMessage(),
-                "Erreur de démarrage",
+                Messages.format("startup.error", rootCause(exception).getMessage()),
+                Messages.get("startup.error.title"),
                 JOptionPane.ERROR_MESSAGE);
           }
         }
@@ -164,10 +119,109 @@ public final class Main {
       LOGGER.error("Cannot display application logo", exception);
       JOptionPane.showMessageDialog(
           null,
-          "Impossible d’afficher le logo de SkillTrack : " + exception.getMessage(),
-          "Erreur de démarrage",
+          Messages.format("startup.logo.error", exception.getMessage()),
+          Messages.get("startup.error.title"),
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  /**
+   * Shows the account dialog and continues the startup. Session store and database calls run in a
+   * background worker so that the Swing thread is never blocked.
+   */
+  private static void showAuthentication(
+      StartupSplash splash,
+      StartupState state,
+      AuthService authService,
+      boolean continueRememberedSessionAvailable) {
+    AuthDialog authDialog =
+        new AuthDialog(
+            splash,
+            authService,
+            false,
+            DatabaseManager.getInstance(),
+            continueRememberedSessionAvailable);
+    authDialog.setVisible(true);
+    if (authDialog.isContinueRememberedSessionRequested()) {
+      runStartupStep(
+          splash,
+          () -> {
+            var renewedToken = authService.rotateRememberedSession(state.rememberedToken());
+            if (renewedToken.isPresent()) {
+              state.rememberedSessionStore().save(renewedToken.get());
+              return true;
+            }
+            authService.revokeRememberedSession();
+            state.rememberedSessionStore().clear();
+            return false;
+          },
+          renewed -> {
+            if (renewed) openMainFrame(splash);
+            else showAuthentication(splash, state, authService, false);
+          });
+      return;
+    }
+    if (authDialog.isRestoreRequested()) {
+      runStartupStep(
+          splash,
+          () -> {
+            state.rememberedSessionStore().clear();
+            return new AuthService(DatabaseManager.getInstance()::openConnection);
+          },
+          restoredService -> showAuthentication(splash, state, restoredService, false));
+      return;
+    }
+    if (!authDialog.isAuthenticated()) {
+      splash.dispose();
+      System.exit(0);
+      return;
+    }
+    boolean remember = authDialog.isRememberMeSelected();
+    String email = authDialog.authenticatedEmail();
+    runStartupStep(
+        splash,
+        () -> {
+          if (remember) {
+            state.rememberedSessionStore().save(authService.createRememberedSession(email));
+          } else {
+            authService.revokeRememberedSession();
+            state.rememberedSessionStore().clear();
+          }
+          return Boolean.TRUE;
+        },
+        ignored -> openMainFrame(splash));
+  }
+
+  private static void openMainFrame(StartupSplash splash) {
+    splash.dispose();
+    new MainFrame().setVisible(true);
+  }
+
+  private static <T> void runStartupStep(
+      StartupSplash splash,
+      java.util.concurrent.Callable<T> work,
+      java.util.function.Consumer<T> next) {
+    new SwingWorker<T, Void>() {
+      @Override
+      protected T doInBackground() throws Exception {
+        return work.call();
+      }
+
+      @Override
+      protected void done() {
+        try {
+          next.accept(get());
+        } catch (Exception exception) {
+          splash.dispose();
+          LOGGER.error("Application startup failed", exception);
+          JOptionPane.showMessageDialog(
+              null,
+              Messages.format("startup.error", rootCause(exception).getMessage()),
+              Messages.get("startup.error.title"),
+              JOptionPane.ERROR_MESSAGE);
+        }
+      }
+    }.execute();
   }
 
   private static Throwable rootCause(Throwable exception) {
@@ -207,7 +261,7 @@ public final class Main {
       EventQueue.invokeLater(() ->
           JOptionPane.showMessageDialog(
               null,
-              "An unexpected error occurred. It has been recorded in the application log.",
+              Messages.get("startup.unexpected"),
               "SkillTrack",
               JOptionPane.ERROR_MESSAGE));
     }

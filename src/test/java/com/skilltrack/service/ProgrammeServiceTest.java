@@ -96,7 +96,7 @@ class ProgrammeServiceTest {
         new ObjectifService(new ObjectifDaoJdbc(connection))
             .findMilestones(alice, programme.objectifId());
     assertThat(milestones).hasSize(30);
-    assertThat(milestones.get(0).libelle()).isEqualTo("Jour 1 : Juz' 1 (1:1 – 2:141)");
+    assertThat(milestones.get(0).libelle()).isEqualTo("Jour 1 : Juz' 1 (1:1 - 2:141)");
     assertThat(milestones.get(29).ordre()).isEqualTo(30);
 
     ProgrammeService.Overview overview = service.overview(alice, programme.id(), TODAY);

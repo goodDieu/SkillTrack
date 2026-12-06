@@ -309,12 +309,11 @@ public final class ObjectivesPanel extends JPanel {
     competences.setCellRenderer((list, competence, index, selectedValue, focused) -> {
       JLabel label =
           new JLabel(
-              competence.nom()
-                  + " · "
-                  + competence.niveauActuel()
-                  + "/5 → "
-                  + competence.niveauCible()
-                  + "/5");
+              Messages.format(
+                  "objective.form.skill.levels",
+                  competence.nom(),
+                  competence.niveauActuel(),
+                  competence.niveauCible()));
       if (selectedValue) {
         label.setOpaque(true);
         label.setBackground(list.getSelectionBackground());

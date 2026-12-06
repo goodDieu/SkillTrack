@@ -625,7 +625,7 @@ public final class ProgrammesPanel extends JPanel {
   private record ProgrammeItem(Programme programme, String title) {
     @Override
     public String toString() {
-      return title + " \u00B7 " + programme.dateDebut();
+      return Messages.format("programme.item", title, programme.dateDebut());
     }
   }
 }
