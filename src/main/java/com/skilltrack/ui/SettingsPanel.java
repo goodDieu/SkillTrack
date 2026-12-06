@@ -34,7 +34,8 @@ public final class SettingsPanel extends JPanel {
       DatabaseManager databaseManager,
       Consumer<String> onLanguageChanged) {
     this.databaseManager = databaseManager;
-    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
+    // The reserved message line under the header already separates it from the content.
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
     setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
@@ -116,19 +117,14 @@ public final class SettingsPanel extends JPanel {
     backupCopy.setLayout(new BoxLayout(backupCopy, BoxLayout.Y_AXIS));
     JLabel backupTitle = new JLabel(Messages.get("settings.backups"));
     backupTitle.setFont(DesignTokens.sectionTitleFont());
+    // Title and text share the left edge; the text keeps its border and color after a theme
+    // change.
+    backupTitle.setAlignmentX(LEFT_ALIGNMENT);
     JTextArea backupDescription =
-        new JTextArea(
+        UiComponents.mutedText(
             Messages.format(
-                "settings.backups.description", AppPaths.dataDirectory().resolve("backups")));
-    backupDescription.setColumns(52);
-    backupDescription.setRows(2);
-    backupDescription.setEditable(false);
-    backupDescription.setLineWrap(true);
-    backupDescription.setWrapStyleWord(true);
-    backupDescription.setFocusable(false);
-    backupDescription.setOpaque(false);
-    backupDescription.setBorder(BorderFactory.createEmptyBorder());
-    backupDescription.setForeground(DesignTokens.muted());
+                "settings.backups.description", AppPaths.dataDirectory().resolve("backups")),
+            52);
     backupCopy.add(backupTitle);
     backupCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     backupCopy.add(backupDescription);

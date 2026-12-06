@@ -82,7 +82,7 @@ final class NotificationSettingsPanel extends JPanel {
     testButton.addActionListener(event -> saveAndTest());
     buttons.add(saveButton);
     buttons.add(testButton);
-    footer.add(status, BorderLayout.CENTER);
+    footer.add(InlineMessage.reservedLine(status), BorderLayout.CENTER);
     footer.add(buttons, BorderLayout.SOUTH);
     add(footer, BorderLayout.SOUTH);
     loadSettings();
@@ -335,6 +335,20 @@ final class NotificationSettingsPanel extends JPanel {
   private void showError(Exception exception) {
     if (exception instanceof InvalidSettings invalid) {
       status.error(invalid.getMessage(), invalid.fields);
+      // The fields may be scrolled out of view above the buttons: bring the first one back.
+      if (invalid.fields.length > 0 && invalid.fields[0] != null) {
+        JComponent first = invalid.fields[0];
+        // After the message has been laid out, otherwise the viewport ignores the request.
+        javax.swing.SwingUtilities.invokeLater(() ->
+            javax.swing.SwingUtilities.invokeLater(() -> {
+              // JTextField.scrollRectToVisible scrolls its own text, not the screen: ask the
+              // container holding the field.
+              if (first.getParent() instanceof JComponent holder) {
+                holder.scrollRectToVisible(first.getBounds());
+              }
+              first.requestFocusInWindow();
+            }));
+      }
     } else {
       status.error(exception.getMessage());
     }

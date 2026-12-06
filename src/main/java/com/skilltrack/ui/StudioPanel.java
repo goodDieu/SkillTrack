@@ -65,7 +65,8 @@ public final class StudioPanel extends JPanel {
     this.onStyleApplied = onStyleApplied == null ? ignored -> {} : onStyleApplied;
     this.onAvatarChanged = onAvatarChanged == null ? () -> {} : onAvatarChanged;
 
-    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
+    // The reserved message line under the header already separates it from the content.
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
     setOpaque(false);
 
     JButton applyButton = UiComponents.primary(new JButton(Messages.get("studio.apply")));
