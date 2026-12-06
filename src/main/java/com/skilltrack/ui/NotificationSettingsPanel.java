@@ -43,7 +43,7 @@ final class NotificationSettingsPanel extends JPanel {
     this.settingsStore = settingsStore;
     setLayout(new BorderLayout(0, DesignTokens.SPACE_M));
     setOpaque(true);
-    setBackground(AppThemePalette.currentPalette().surface());
+    setBackground(DesignTokens.surface());
     setBorder(DesignTokens.card(DesignTokens.SPACE_L));
 
     JLabel title = new JLabel(Messages.get("notification.settings.title"));
@@ -90,7 +90,7 @@ final class NotificationSettingsPanel extends JPanel {
   }
 
   void refreshThemeColors() {
-    setBackground(AppThemePalette.currentPalette().surface());
+    setBackground(DesignTokens.surface());
     setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     for (JPanel sub : subSections) {
       sub.setBorder(DesignTokens.card(DesignTokens.SPACE_M));

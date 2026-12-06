@@ -86,7 +86,10 @@ public final class AppIcon implements Icon {
     Graphics2D g = (Graphics2D) graphics.create();
     g.translate(x, y);
     g.scale(size / 24.0, size / 24.0);
-    g.setColor(color != null ? color : component == null ? Color.BLACK : component.getForeground());
+    g.setColor(
+        color != null
+            ? ThemeColor.live(color)
+            : component == null ? Color.BLACK : component.getForeground());
     g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     switch (name) {

@@ -148,9 +148,8 @@ public final class ProgrammesPanel extends JPanel {
   }
 
   public void refreshThemeColors() {
-    AppThemePalette.Palette palette = AppThemePalette.currentPalette();
     if (creatorCard != null) {
-      creatorCard.setBackground(palette.surface());
+      creatorCard.setBackground(DesignTokens.surface());
       creatorCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     }
   }

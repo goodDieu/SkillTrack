@@ -664,7 +664,7 @@ public final class DashboardPanel extends JPanel {
       row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
       row.setBorder(
           BorderFactory.createCompoundBorder(
-              BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()),
+              AppThemePalette.matte(0, 0, 1, 0, DesignTokens.border()),
               BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S, 0)));
 
       JLabel kindPill = UiComponents.neutralBadge(kindLabel(item.kind()));

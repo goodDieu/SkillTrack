@@ -75,63 +75,75 @@ public final class DesignTokens {
   }
 
   // ---- Colors ----
+  // Every accessor returns a ThemeColor: a color set on a component from these tokens follows the
+  // theme when it changes at runtime (see ThemeColor.refreshAllWindows).
 
   public static AppThemePalette.Palette palette() {
     return AppThemePalette.currentPalette();
   }
 
   public static Color canvas() {
-    return palette().canvas();
+    return ThemeColor.of(ThemeColor.Role.CANVAS);
   }
 
   public static Color surface() {
-    return palette().surface();
+    return ThemeColor.of(ThemeColor.Role.SURFACE);
   }
 
   public static Color sidebar() {
-    return palette().sidebar();
+    return ThemeColor.of(ThemeColor.Role.SIDEBAR);
   }
 
   public static Color accent() {
-    return palette().accent();
+    return ThemeColor.of(ThemeColor.Role.ACCENT);
   }
 
   public static Color onAccent() {
-    return palette().onAccent();
+    return ThemeColor.of(ThemeColor.Role.ON_ACCENT);
   }
 
   public static Color text() {
-    return palette().text();
+    return ThemeColor.of(ThemeColor.Role.TEXT);
   }
 
   public static Color muted() {
-    return palette().muted();
+    return ThemeColor.of(ThemeColor.Role.MUTED);
   }
 
   public static Color border() {
-    return palette().border();
+    return ThemeColor.of(ThemeColor.Role.BORDER);
   }
 
   public static Color success() {
-    return palette().success();
+    return ThemeColor.of(ThemeColor.Role.SUCCESS);
   }
 
   public static Color warning() {
-    return palette().warning();
+    return ThemeColor.of(ThemeColor.Role.WARNING);
   }
 
   public static Color danger() {
-    return palette().danger();
+    return ThemeColor.of(ThemeColor.Role.DANGER);
   }
 
   /** Very light accent tint for selected rows and navigation items. */
   public static Color accentSubtle() {
-    return mix(surface(), accent(), palette().dark() ? 0.18 : 0.10);
+    return ThemeColor.of(ThemeColor.Role.ACCENT_SUBTLE);
   }
 
   /** Neutral tint used for hover states and secondary fills. */
   public static Color hover() {
-    return mix(surface(), text(), 0.05);
+    return ThemeColor.of(ThemeColor.Role.HOVER);
+  }
+
+  /** Background of text fields, combo boxes and spinners. */
+  public static Color input() {
+    return ThemeColor.of(ThemeColor.Role.INPUT);
+  }
+
+  /** Elevated layer for popup menus, drop-down lists and tooltips. */
+  public static Color raised() {
+    return ThemeColor.of(ThemeColor.Role.RAISED);
   }
 
   /** Background tint for a discreet badge of the given foreground color. */

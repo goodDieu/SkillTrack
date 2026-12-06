@@ -46,11 +46,10 @@ public final class DonutChartPanel extends JPanel {
   }
 
   private void rebuildLegend() {
-    AppThemePalette.Palette palette = AppThemePalette.currentPalette();
     legendPanel.removeAll();
     if (slices.isEmpty()) {
       JLabel empty = new JLabel(Messages.get("dashboard.donut.empty"));
-      empty.setForeground(palette.muted());
+      empty.setForeground(DesignTokens.muted());
       legendPanel.add(empty);
       return;
     }
@@ -65,11 +64,11 @@ public final class DonutChartPanel extends JPanel {
       left.setOpaque(false);
       left.add(new ColorDot(slice.color()));
       JLabel name = new JLabel(slice.label());
-      name.setForeground(palette.text());
+      name.setForeground(DesignTokens.text());
       left.add(name);
 
       JLabel count = new JLabel(String.valueOf(Math.round(slice.value())));
-      count.setForeground(palette.text());
+      count.setForeground(DesignTokens.text());
       count.setFont(DesignTokens.bodyStrongFont());
 
       row.add(left, BorderLayout.WEST);

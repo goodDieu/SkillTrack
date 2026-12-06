@@ -1,6 +1,5 @@
 package com.skilltrack.ui;
 
-import com.formdev.flatlaf.FlatLaf;
 import com.skilltrack.config.DatabaseEncryption;
 import com.skilltrack.config.DatabaseManager;
 import com.skilltrack.service.AuthService;
@@ -145,7 +144,7 @@ public final class AuthDialog extends JDialog {
     panel.setBackground(DesignTokens.sidebar());
     panel.setBorder(
         BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(0, 0, 0, 1, DesignTokens.border()),
+            AppThemePalette.matte(0, 0, 0, 1, DesignTokens.border()),
             BorderFactory.createEmptyBorder(
                 DesignTokens.SPACE_XL,
                 DesignTokens.SPACE_XL,
@@ -204,7 +203,7 @@ public final class AuthDialog extends JDialog {
       cardsPanel.add(buildPasswordPanel(), "password");
       cardsPanel.add(buildForgotPasswordPanel(cards, cardsPanel), "forgot");
       JPanel tabs = UiComponents.flowLeft(0);
-      tabs.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()));
+      tabs.setBorder(AppThemePalette.matte(0, 0, 1, 0, DesignTokens.border()));
       JButton loginTab = modeButton("auth.tab.login");
       JButton passwordTab = modeButton("auth.tab.password");
       loginTab.addActionListener(event -> {
@@ -574,7 +573,7 @@ public final class AuthDialog extends JDialog {
         boolean active = button == selected;
         button.setBorder(
             BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(
+                AppThemePalette.matte(
                     0, 0, 2, 0, active ? DesignTokens.accent() : DesignTokens.surface()),
                 BorderFactory.createEmptyBorder(
                     DesignTokens.SPACE_S, DesignTokens.SPACE_M - 4, 6, DesignTokens.SPACE_M - 4)));
@@ -593,8 +592,7 @@ public final class AuthDialog extends JDialog {
     button.addActionListener(event -> {
       var target = AppThemePalette.toggleLightDark(AppThemePalette.currentStyle());
       AppThemePalette.saveStylePreference(target);
-      AppThemePalette.applyToFlatLaf(target);
-      FlatLaf.updateUI();
+      AppThemePalette.applyLive(target);
       rebuild();
     });
     return button;

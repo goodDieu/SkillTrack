@@ -1,6 +1,5 @@
 package com.skilltrack.ui;
 
-import com.formdev.flatlaf.FlatLaf;
 import com.skilltrack.config.DatabaseManager;
 import com.skilltrack.controller.AppController;
 import com.skilltrack.dao.UtilisateurDaoJdbc;
@@ -100,7 +99,7 @@ public final class MainFrame extends JFrame {
     JPanel panel = new JPanel(new BorderLayout());
     panel.setPreferredSize(new Dimension(DesignTokens.SIDEBAR_WIDTH, 700));
     panel.setBackground(DesignTokens.sidebar());
-    panel.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, DesignTokens.border()));
+    panel.setBorder(AppThemePalette.matte(0, 0, 0, 1, DesignTokens.border()));
 
     brand = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S + 4, 0));
     brand.setOpaque(false);
@@ -286,7 +285,7 @@ public final class MainFrame extends JFrame {
 
   private static javax.swing.border.Border topbarBorder() {
     return BorderFactory.createCompoundBorder(
-        BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()),
+        AppThemePalette.matte(0, 0, 1, 0, DesignTokens.border()),
         BorderFactory.createEmptyBorder(
             DesignTokens.SPACE_S,
             DesignTokens.SPACE_XL,
@@ -296,7 +295,7 @@ public final class MainFrame extends JFrame {
 
   private static javax.swing.border.Border footerBorder() {
     return BorderFactory.createCompoundBorder(
-        BorderFactory.createMatteBorder(1, 0, 0, 0, DesignTokens.border()),
+        AppThemePalette.matte(1, 0, 0, 0, DesignTokens.border()),
         BorderFactory.createEmptyBorder(
             DesignTokens.SPACE_S,
             DesignTokens.SPACE_XL,
@@ -374,12 +373,10 @@ public final class MainFrame extends JFrame {
   }
 
   private void applyAppStyle(TemplateStyle style) {
-    Color previousMuted = UIManager.getColor("Label.disabledForeground");
     currentStyle = style == null ? TemplateStyle.PAPER_CUTOUT : style;
     AppThemePalette.saveStylePreference(currentStyle);
-    AppThemePalette.applyToFlatLaf(currentStyle);
-    FlatLaf.updateUI();
-    applyChromeColors(previousMuted);
+    AppThemePalette.applyLive(currentStyle);
+    applyChromeColors();
   }
 
   private void setTheme(boolean dark) {
@@ -425,20 +422,14 @@ public final class MainFrame extends JFrame {
   }
 
   private void applyChromeColors() {
-    applyChromeColors(null);
-  }
-
-  private void applyChromeColors(Color previousMuted) {
-    AppThemePalette.Palette palette = AppThemePalette.forStyle(currentStyle);
-    Color surface = palette.surface();
-    Color border = palette.border();
-    applyThemeColors(getContentPane(), surface, previousMuted);
+    Color surface = DesignTokens.surface();
+    applyThemeColors(getContentPane(), surface);
     if (sidebar != null) {
-      sidebar.setBackground(palette.sidebar());
-      sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, border));
+      sidebar.setBackground(DesignTokens.sidebar());
+      sidebar.setBorder(AppThemePalette.matte(0, 0, 0, 1, DesignTokens.border()));
     }
-    if (workspace != null) workspace.setBackground(palette.canvas());
-    if (pageArea != null) pageArea.setBackground(palette.canvas());
+    if (workspace != null) workspace.setBackground(DesignTokens.canvas());
+    if (pageArea != null) pageArea.setBackground(DesignTokens.canvas());
     if (topbar != null) {
       topbar.setBackground(surface);
       topbar.setBorder(topbarBorder());
@@ -475,27 +466,15 @@ public final class MainFrame extends JFrame {
     themeButton.getAccessibleContext().setAccessibleName(themeButton.getText());
   }
 
-  private void applyThemeColors(Component component, Color surface, Color previousMuted) {
-    if (component instanceof JPanel panel
-        && panel.isOpaque()
-        && !Boolean.TRUE.equals(panel.getClientProperty(UiComponents.SELF_THEMED))) {
-      panel.setBackground(surface);
-    }
-    if (component instanceof JViewport viewport && viewport.isOpaque()) {
-      viewport.setBackground(surface);
-    }
-    if (component instanceof JScrollPane scrollPane) {
-      if (scrollPane.isOpaque()) {
-        scrollPane.setBackground(surface);
-      }
-      if (!(scrollPane.getBorder() instanceof EmptyBorder)) {
-        scrollPane.setBorder(AppThemePalette.scrollPaneBorder(currentStyle));
-      }
-    }
-    if (component instanceof JComponent swingComponent
-        && previousMuted != null
-        && previousMuted.equals(swingComponent.getForeground())) {
-      swingComponent.setForeground(UIManager.getColor("Label.disabledForeground"));
+  /**
+   * Chrome that the look and feel does not cover: the rounded border of scroll panes and the colors
+   * of JFreeChart charts, which are not Swing properties. Component colors themselves follow the
+   * theme through UIResource defaults and {@link ThemeColor}.
+   */
+  private void applyThemeColors(Component component, Color surface) {
+    if (component instanceof JScrollPane scrollPane
+        && !(scrollPane.getBorder() instanceof EmptyBorder)) {
+      scrollPane.setBorder(AppThemePalette.scrollPaneBorder(currentStyle));
     }
     if (component instanceof org.jfree.chart.ChartPanel chartPanel) {
       var chart = chartPanel.getChart();
@@ -515,7 +494,7 @@ public final class MainFrame extends JFrame {
     }
     if (component instanceof Container container) {
       for (Component child : container.getComponents()) {
-        applyThemeColors(child, surface, previousMuted);
+        applyThemeColors(child, surface);
       }
     }
   }

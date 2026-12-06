@@ -25,6 +25,16 @@
 - `scripts/package-linux.sh` reads the version from `pom.xml`; `docker-compose.yml` uses
   `maven:3.9-eclipse-temurin-25` and installs the Debian packaging tools.
 
+### Fixed
+
+- Switching between light and dark at runtime (Settings, Appearance, header button or Ctrl+D)
+  left text fields, text areas, combo boxes and buttons white in the dark theme and labels in
+  the light text color. Look-and-feel colors, borders and insets are now installed as
+  `UIResource` values, which Swing replaces on `updateUI()`; colors taken from `DesignTokens`
+  carry their role (`ThemeColor`) and are resolved again on every window, including hidden
+  cards; card, outline and separator borders and icons resolve their color when painted.
+  `ThemeSwitchTest` builds the main screens and checks them after light, dark and light again.
+
 ### Removed
 
 - Unused HTML showcase rendering (`ShowcaseHtmlRenderer`, `renderShowcaseHtml`,

@@ -50,7 +50,7 @@ public final class SettingsPanel extends JPanel {
     pageTop.add(statusMessage, BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
-    themeCard.setBackground(AppThemePalette.currentPalette().surface());
+    themeCard.setBackground(DesignTokens.surface());
     themeCard.setBorder(cardBorder());
     JPanel themeCopy = new JPanel();
     themeCopy.setOpaque(false);
@@ -74,7 +74,7 @@ public final class SettingsPanel extends JPanel {
     themeCard.add(themeCopy, BorderLayout.NORTH);
     themeCard.add(themeActions, BorderLayout.SOUTH);
 
-    languageCard.setBackground(AppThemePalette.currentPalette().surface());
+    languageCard.setBackground(DesignTokens.surface());
     languageCard.setBorder(cardBorder());
     JPanel languageCopy = new JPanel();
     languageCopy.setOpaque(false);
@@ -103,7 +103,7 @@ public final class SettingsPanel extends JPanel {
     languageCard.add(languageCopy, BorderLayout.NORTH);
     languageCard.add(languageAction, BorderLayout.SOUTH);
 
-    backupCard.setBackground(AppThemePalette.currentPalette().surface());
+    backupCard.setBackground(DesignTokens.surface());
     backupCard.setBorder(cardBorder());
     JPanel backupHeader = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     backupHeader.setOpaque(false);
@@ -245,7 +245,7 @@ public final class SettingsPanel extends JPanel {
   }
 
   void refreshThemeColors() {
-    Color surface = AppThemePalette.currentPalette().surface();
+    Color surface = DesignTokens.surface();
     themeCard.setBackground(surface);
     themeCard.setBorder(cardBorder());
     languageCard.setBackground(surface);
