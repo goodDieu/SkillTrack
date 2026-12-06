@@ -104,4 +104,17 @@ class UiComponentsTest {
           .isEqualTo(javax.swing.SwingConstants.LEADING);
     });
   }
+
+  @Test
+  void wrappedTextKeepsTheFontChosenByTheCallerAfterAThemeChange() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      javax.swing.JTextArea note = UiComponents.mutedText("Les données restent ici.", 18);
+      note.setFont(DesignTokens.captionFont());
+      javax.swing.JTextArea body = UiComponents.wrappingText("Texte", 18);
+      note.updateUI();
+      body.updateUI();
+      assertThat(note.getFont()).isEqualTo(DesignTokens.captionFont());
+      assertThat(body.getFont()).isEqualTo(DesignTokens.bodyFont());
+    });
+  }
 }

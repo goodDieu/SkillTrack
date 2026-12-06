@@ -104,4 +104,19 @@ class MessagesTest {
     assertThat(NotificationsPanel.channelLabel("TRAY")).isEqualTo("System");
     assertThat(NotificationsPanel.channelLabel("OTHER")).isEqualTo("OTHER");
   }
+
+  @Test
+  void refusedImagesAreExplainedInTheInterfaceLanguage() {
+    Messages.setLanguage("fr");
+    assertThat(
+            StudioPanel.imageErrorReason(
+                new com.skilltrack.util.ValidationException(
+                    "Unsupported image format (use PNG, JPG, or GIF)")))
+        .isEqualTo("le fichier n’est pas une image PNG, JPG ou GIF lisible.");
+    Messages.setLanguage("en");
+    assertThat(
+            StudioPanel.imageErrorReason(
+                new com.skilltrack.util.ValidationException("Image file must not exceed 10 MB")))
+        .isEqualTo("the image is larger than allowed (10 MB).");
+  }
 }

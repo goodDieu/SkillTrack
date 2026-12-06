@@ -223,8 +223,8 @@ public final class StudioPanel extends JPanel {
     radio.addActionListener(event -> applyStyleSelection(style, true));
     group.add(radio);
 
-    JTextArea desc = UiComponents.mutedText(description, 14);
-    desc.setFont(DesignTokens.captionFont());
+    // Caption font kept after a theme change (mutedText would reset it to the body font).
+    JTextArea desc = UiComponents.wrappingCaption(description);
 
     JPanel text = new JPanel(new BorderLayout(0, DesignTokens.SPACE_XS));
     text.setOpaque(false);
@@ -487,10 +487,29 @@ public final class StudioPanel extends JPanel {
             slotResetButtons.get(slot).setEnabled(true);
           }
         } catch (Exception exception) {
-          showError(Messages.get("studio.error.upload"), rootCause(exception));
+          statusMessage.error(
+              Messages.format(
+                  "common.error.details",
+                  Messages.get(
+                      slot == TemplateImageSlot.PROFILE_AVATAR
+                          ? "studio.error.avatar"
+                          : "studio.error.upload"),
+                  imageErrorReason(rootCause(exception))));
         }
       }
     }.execute();
+  }
+
+  /**
+   * Reason shown to the user for a refused image, in the interface language. The service reports
+   * technical messages in English; they are not shown as such.
+   */
+  static String imageErrorReason(Throwable cause) {
+    String text = cause.getMessage() == null ? "" : cause.getMessage();
+    if (!(cause instanceof com.skilltrack.util.ValidationException)) return text;
+    if (text.contains("MB")) return Messages.get("studio.error.image.size");
+    if (text.contains("dimensions")) return Messages.get("studio.error.image.dimensions");
+    return Messages.get("studio.error.image.format");
   }
 
   private void resetImageForSlot(TemplateImageSlot slot, JButton button) {

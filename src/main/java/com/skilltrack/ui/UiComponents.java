@@ -145,7 +145,10 @@ public final class UiComponents {
             setOpaque(false);
             setBorder(BorderFactory.createEmptyBorder());
             setForeground(DesignTokens.text());
-            setFont(DesignTokens.bodyFont());
+            // A font chosen by the caller (title, caption) survives a theme change.
+            if (getFont() == null || getFont() instanceof javax.swing.plaf.UIResource) {
+              setFont(DesignTokens.bodyFont());
+            }
           }
         };
     area.setLineWrap(true);
@@ -233,7 +236,10 @@ public final class UiComponents {
             setOpaque(false);
             setBorder(BorderFactory.createEmptyBorder());
             setForeground(DesignTokens.muted());
-            setFont(DesignTokens.bodyFont());
+            // A font chosen by the caller (title, caption) survives a theme change.
+            if (getFont() == null || getFont() instanceof javax.swing.plaf.UIResource) {
+              setFont(DesignTokens.bodyFont());
+            }
           }
         };
     area.setLineWrap(true);
