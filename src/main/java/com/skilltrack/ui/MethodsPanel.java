@@ -5,6 +5,7 @@ import com.skilltrack.model.Defi;
 import com.skilltrack.model.Methode;
 import com.skilltrack.service.MarkdownExporter;
 import com.skilltrack.service.UtilisateurService;
+import com.skilltrack.util.ValidationException;
 import java.awt.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,7 +24,7 @@ import javax.swing.table.TableRowSorter;
 public final class MethodsPanel extends JPanel {
   private static final DateTimeFormatter UPDATED_DATE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy");
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final MethodTableModel tableModel = new MethodTableModel();
@@ -129,6 +130,7 @@ public final class MethodsPanel extends JPanel {
                 applyFilter();
               }
             });
+    statusMessage.dismissOn(table, search);
     refresh();
   }
 
@@ -179,6 +181,7 @@ public final class MethodsPanel extends JPanel {
               challenges = loaded.challenges();
               tableModel.setValues(loaded.methods(), loaded.challengeTitles());
               applyFilter();
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("method.error.load"), rootCause(exception));
             }
@@ -245,38 +248,50 @@ public final class MethodsPanel extends JPanel {
     addFormRow(
         form, 4, Messages.get("method.form.sources"), UiComponents.wrappingScrollPane(sources));
     addFormRow(form, 5, Messages.get("method.form.validation"), validated);
-    int choice =
-        JOptionPane.showConfirmDialog(
-            this,
-            form,
-            Messages.get(existing == null ? "method.form.create" : "method.form.edit"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return;
     try {
-      Defi selectedChallenge = (Defi) challenge.getSelectedItem();
-      if (selectedChallenge == null)
-        throw new IllegalStateException(Messages.get("method.challenge.select"));
-      java.util.Optional<Long> stepId =
-          existing == null || existing.defiId() != selectedChallenge.id()
-              ? java.util.Optional.empty()
-              : existing.demarcheId();
-      LocalDateTime now = LocalDateTime.now();
-      Methode value =
-          new Methode(
-              existing == null ? 0 : existing.id(),
-              selectedChallenge.id(),
-              stepId,
-              name.getText().trim(),
-              description.getText().trim(),
-              snippet.getText().trim(),
-              sources.getText().trim(),
-              validated.isSelected(),
-              existing == null ? now : existing.dateCreation(),
-              now);
-      long userId = activeUserId();
-      if (existing == null) controller.methodeService().create(userId, value);
-      else controller.methodeService().update(userId, value);
+      boolean saved =
+          InlineMessage.showForm(
+              this,
+              form,
+              Messages.get(existing == null ? "method.form.create" : "method.form.edit"),
+              InlineMessage.byKeyword(
+                  "défi",
+                  challenge,
+                  "nom",
+                  name,
+                  "extrait",
+                  snippet,
+                  "sources",
+                  sources,
+                  "description",
+                  description),
+              () -> {
+                Defi selectedChallenge = (Defi) challenge.getSelectedItem();
+                if (selectedChallenge == null)
+                  throw new ValidationException(Messages.get("method.challenge.select"));
+                java.util.Optional<Long> stepId =
+                    existing == null || existing.defiId() != selectedChallenge.id()
+                        ? java.util.Optional.empty()
+                        : existing.demarcheId();
+                LocalDateTime now = LocalDateTime.now();
+                Methode value =
+                    new Methode(
+                        existing == null ? 0 : existing.id(),
+                        selectedChallenge.id(),
+                        stepId,
+                        name.getText().trim(),
+                        description.getText().trim(),
+                        snippet.getText().trim(),
+                        sources.getText().trim(),
+                        validated.isSelected(),
+                        existing == null ? now : existing.dateCreation(),
+                        now);
+                long userId = activeUserId();
+                if (existing == null) controller.methodeService().create(userId, value);
+                else controller.methodeService().update(userId, value);
+              });
+      if (!saved) return;
+      statusMessage.success(Messages.get("method.saved"));
       refresh();
     } catch (RuntimeException exception) {
       showError(Messages.get("method.error.save"), exception);
@@ -348,6 +363,7 @@ public final class MethodsPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
+          statusMessage.success(Messages.get("method.deleted"));
           refresh();
         } catch (Exception exception) {
           showError(Messages.get("method.error.delete"), rootCause(exception));

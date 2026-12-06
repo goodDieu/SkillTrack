@@ -235,7 +235,7 @@ public final class AuthDialog extends JDialog {
 
   private JPanel buildRegistrationPanel(CardLayout cards, JPanel cardsPanel) {
     JPanel panel = formPanel();
-    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
+    InlineMessage message = new InlineMessage();
     JTextField name = textField(Messages.get("auth.placeholder.name"));
     JTextField email = textField(Messages.get("auth.placeholder.email"));
     JTextField career = textField(Messages.get("auth.career.hint"));
@@ -251,13 +251,26 @@ public final class AuthDialog extends JDialog {
     addField(panel, row++, Messages.get("auth.field.confirmation"), confirmation);
     panel.add(UiComponents.caption(Messages.get("auth.password.policy")), grid(row++, 1));
 
+    message.dismissOn(name, email, career, password, confirmation);
+    var fieldFor =
+        InlineMessage.byKeyword(
+            "nom",
+            name,
+            "électronique",
+            email,
+            "compte existe",
+            email,
+            "objectif",
+            career,
+            "mot de passe",
+            password);
     JButton create = primaryButton("auth.button.create", "auth.tip.create");
     create.addActionListener(event -> {
       char[] pwd = password.getPassword();
       char[] confirm = confirmation.getPassword();
       try {
         if (!Arrays.equals(pwd, confirm)) {
-          message.error(Messages.get("auth.password.mismatch"));
+          message.error(Messages.get("auth.password.mismatch"), confirmation);
           return;
         }
         String recoveryCode =
@@ -267,7 +280,7 @@ public final class AuthDialog extends JDialog {
         RecoveryCodeDialog.show(this, recoveryCode);
         dispose();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage());
+        message.error(exception.getMessage(), fieldFor.apply(exception.getMessage()));
       } finally {
         Arrays.fill(pwd, '\0');
         Arrays.fill(confirm, '\0');
@@ -283,12 +296,13 @@ public final class AuthDialog extends JDialog {
 
   private JPanel buildLoginPanel(CardLayout cards, JPanel cardsPanel) {
     JPanel panel = formPanel();
-    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
+    InlineMessage message = new InlineMessage();
     JTextField email = textField(Messages.get("auth.placeholder.email"));
     JPasswordField password = passwordField();
 
     addField(panel, 0, Messages.get("auth.field.email"), email);
     addField(panel, 1, Messages.get("auth.field.password"), password);
+    message.dismissOn(email, password);
 
     JCheckBox stay = new JCheckBox(Messages.get("auth.remember"));
     stay.setOpaque(false);
@@ -311,10 +325,11 @@ public final class AuthDialog extends JDialog {
           authenticated = true;
           dispose();
         } else {
-          message.error(Messages.get("auth.login.failed"));
+          message.error(Messages.get("auth.login.failed"), password);
+          password.selectAll();
         }
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage());
+        message.error(exception.getMessage(), email);
       } finally {
         Arrays.fill(pwd, '\0');
       }
@@ -347,7 +362,7 @@ public final class AuthDialog extends JDialog {
     return wrapTop(panel);
   }
 
-  private void restoreBackup(JButton button, UiComponents.InlineMessage message) {
+  private void restoreBackup(JButton button, InlineMessage message) {
     if (authService.hasRegisteredAccount()) {
       return;
     }
@@ -439,7 +454,7 @@ public final class AuthDialog extends JDialog {
 
   private JPanel buildPasswordPanel() {
     JPanel panel = formPanel();
-    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
+    InlineMessage message = new InlineMessage();
     JTextField email = textField(Messages.get("auth.placeholder.email"));
     JPasswordField current = passwordField();
     JPasswordField newPassword = passwordField();
@@ -451,6 +466,10 @@ public final class AuthDialog extends JDialog {
     addField(panel, 3, Messages.get("auth.field.confirmation"), confirmation);
     panel.add(UiComponents.caption(Messages.get("auth.password.policy")), grid(4, 1));
 
+    message.dismissOn(email, current, newPassword, confirmation);
+    var changeFieldFor =
+        InlineMessage.byKeyword(
+            "actuel", current, "mot de passe", newPassword, "électronique", email);
     JButton change = primaryButton("auth.button.update", "auth.tip.update");
     change.addActionListener(event -> {
       char[] cur = current.getPassword();
@@ -458,7 +477,7 @@ public final class AuthDialog extends JDialog {
       char[] confirm = confirmation.getPassword();
       try {
         if (!Arrays.equals(next, confirm)) {
-          message.error(Messages.get("auth.password.mismatch"));
+          message.error(Messages.get("auth.password.mismatch"), confirmation);
           return;
         }
         authService.changePassword(email.getText(), cur, next);
@@ -467,7 +486,7 @@ public final class AuthDialog extends JDialog {
         confirmation.setText("");
         message.success(Messages.get("auth.password.changed"));
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage());
+        message.error(exception.getMessage(), changeFieldFor.apply(exception.getMessage()));
       } finally {
         Arrays.fill(cur, '\0');
         Arrays.fill(next, '\0');
@@ -482,8 +501,9 @@ public final class AuthDialog extends JDialog {
       char[] cur = current.getPassword();
       try {
         RecoveryCodeDialog.show(this, authService.regenerateRecoveryCode(email.getText(), cur));
+        message.clearError();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage());
+        message.error(exception.getMessage(), changeFieldFor.apply(exception.getMessage()));
       } finally {
         Arrays.fill(cur, '\0');
       }
@@ -494,7 +514,7 @@ public final class AuthDialog extends JDialog {
 
   private JPanel buildForgotPasswordPanel(CardLayout cards, JPanel cardsPanel) {
     JPanel panel = formPanel();
-    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
+    InlineMessage message = new InlineMessage();
     JTextArea explanation = UiComponents.mutedText(Messages.get("auth.recovery.explanation"), 30);
     panel.add(explanation, grid(0, 1));
 
@@ -507,13 +527,17 @@ public final class AuthDialog extends JDialog {
     addField(panel, 3, Messages.get("auth.field.new.password"), newPassword);
     addField(panel, 4, Messages.get("auth.field.confirmation"), confirmation);
 
+    message.dismissOn(email, recoveryCode, newPassword, confirmation);
+    var resetFieldFor =
+        InlineMessage.byKeyword(
+            "récupération", recoveryCode, "mot de passe", newPassword, "électronique", email);
     JButton reset = primaryButton("auth.button.reset", "auth.tip.reset");
     reset.addActionListener(event -> {
       char[] next = newPassword.getPassword();
       char[] confirm = confirmation.getPassword();
       try {
         if (!Arrays.equals(next, confirm)) {
-          message.error(Messages.get("auth.password.mismatch"));
+          message.error(Messages.get("auth.password.mismatch"), confirmation);
           return;
         }
         int confirmationChoice =
@@ -532,7 +556,7 @@ public final class AuthDialog extends JDialog {
         cards.show(cardsPanel, "login");
         message.clear();
       } catch (ValidationException | IllegalStateException exception) {
-        message.error(exception.getMessage());
+        message.error(exception.getMessage(), resetFieldFor.apply(exception.getMessage()));
       } finally {
         Arrays.fill(next, '\0');
         Arrays.fill(confirm, '\0');

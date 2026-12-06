@@ -5,11 +5,15 @@ import com.skilltrack.model.Jalon;
 import com.skilltrack.model.Objectif;
 import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.util.ValidationException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 public final class ObjectifService {
   public static final int MAX_TITLE_LENGTH = 300;
+  public static final int MAX_MILESTONE_LENGTH = 300;
+  public static final String PROGRAMME_MILESTONE_MESSAGE =
+      "Ce jalon est un jour de programme : modifiez-le depuis l’écran Programmes";
   public static final int MAX_DESCRIPTION_LENGTH = 10_000;
   public static final int MAX_ABANDON_REASON_LENGTH = 500;
   private static final int MIN_PRIORITY = 1;
@@ -67,10 +71,10 @@ public final class ObjectifService {
 
   public Jalon addMilestone(long userId, long id, String label) {
     requireUserId(userId);
-    if (label == null || label.isBlank()) throw new ValidationException("Le jalon est obligatoire");
-    if (label.trim().length() > 300)
-      throw new ValidationException("Le jalon ne doit pas dépasser 300 caractères");
-    return dao.addMilestone(userId, id, label.trim());
+    String clean = validMilestoneLabel(label);
+    if (dao.isProgrammeObjective(userId, id))
+      throw new ValidationException(PROGRAMME_MILESTONE_MESSAGE);
+    return dao.addMilestone(userId, id, clean);
   }
 
   public Jalon setMilestoneDone(long userId, long id, boolean done) {
@@ -78,10 +82,51 @@ public final class ObjectifService {
     return dao.setMilestoneDone(userId, id, done);
   }
 
+  /**
+   * Renames a milestone and, when it is done, corrects its completion date. Programme days are
+   * edited from their programme so that the plan and its milestones stay identical.
+   */
+  public Jalon updateMilestone(long userId, long id, String label, LocalDate doneDate) {
+    requireUserId(userId);
+    String clean = validMilestoneLabel(label);
+    Jalon existing = requireEditableMilestone(userId, id);
+    if (existing.fait() && doneDate != null && doneDate.isAfter(LocalDate.now()))
+      throw new ValidationException("La date de réalisation ne peut pas être dans le futur");
+    return dao.updateMilestone(userId, id, clean, existing.fait() ? doneDate : null);
+  }
+
+  /**
+   * Deletes a milestone; the following ones move up so that the order stays continuous and the
+   * objective progress is computed on the remaining milestones.
+   */
   public boolean deleteMilestone(long userId, long id) {
     requireUserId(userId);
-    if (id <= 0) throw new ValidationException("Le jalon est invalide");
+    requireEditableMilestone(userId, id);
     return dao.deleteMilestone(userId, id);
+  }
+
+  /** True when the objective is driven by a programme and its milestones are read-only here. */
+  public boolean isProgrammeObjective(long userId, long objectifId) {
+    requireUserId(userId);
+    return dao.isProgrammeObjective(userId, objectifId);
+  }
+
+  private Jalon requireEditableMilestone(long userId, long id) {
+    if (id <= 0) throw new ValidationException("Le jalon est invalide");
+    Jalon existing =
+        dao.findMilestone(userId, id)
+            .orElseThrow(() -> new ValidationException("Ce jalon n’existe plus"));
+    if (dao.isProgrammeObjective(userId, existing.objectifId()))
+      throw new ValidationException(PROGRAMME_MILESTONE_MESSAGE);
+    return existing;
+  }
+
+  private static String validMilestoneLabel(String label) {
+    if (label == null || label.isBlank()) throw new ValidationException("Le jalon est obligatoire");
+    String clean = label.trim();
+    if (clean.length() > MAX_MILESTONE_LENGTH)
+      throw new ValidationException("Le jalon ne doit pas dépasser 300 caractères");
+    return clean;
   }
 
   public List<Long> findCompetenceIds(long userId, long objectifId) {

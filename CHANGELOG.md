@@ -2,6 +2,27 @@
 
 ## 1.1.0 - 2026-12-06
 
+### Added
+
+- Milestones can be edited (label, and completion date when done) and deleted from the
+  Objectives screen, with confirmation; following milestones are renumbered and the objective
+  progress is recomputed. Milestones that are days of a programme are read-only there and the
+  dialog explains they are edited from the Programmes screen; the service refuses adding, editing
+  or deleting them.
+- `ui/InlineMessage`: one inline message component for every screen and dialog. An error stays
+  until the next successful action, an edit of the field concerned, a selection change or a
+  screen change; a success clears itself after 4 s; messages of a group never show together.
+  The faulty field gets the FlatLaf error outline and the message as accessible description.
+  Long messages wrap instead of being cut.
+- Forms (objective, milestone, challenge, step, method, skill, programme edit) stay open after a
+  validation error, keep what was typed and focus the faulty field.
+
+### Fixed
+
+- Programmes: an error message no longer stays displayed after the programme is created.
+- The text area of the programme form has the same border as the text fields.
+- The Objectives list is reloaded when the screen is shown (programmes created elsewhere appear).
+
 ### Changed
 
 - Visual redesign: neutral palette with a single accent color per theme, desaturated status

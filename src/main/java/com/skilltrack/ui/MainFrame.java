@@ -42,6 +42,7 @@ public final class MainFrame extends JFrame {
   private ChallengesPanel challengesPanel;
   private CareerPanel careerPanel;
   private StudioPanel studioPanel;
+  private ObjectivesPanel objectivesPanel;
   private ProgrammesPanel programmesPanel;
   private SettingsPanel settingsPanel;
   private NotificationsPanel notificationsPanel;
@@ -474,7 +475,14 @@ public final class MainFrame extends JFrame {
   private void applyThemeColors(Component component, Color surface) {
     if (component instanceof JScrollPane scrollPane
         && !(scrollPane.getBorder() instanceof EmptyBorder)) {
-      scrollPane.setBorder(AppThemePalette.scrollPaneBorder(currentStyle));
+      if (UiComponents.isTextInputScrollPane(scrollPane)) {
+        // An editable text area is an input: it keeps the field border of the look and feel
+        // (focus ring, error outline) instead of the card border, whose rounded corners the
+        // opaque text area would paint over.
+        scrollPane.setBorder(UIManager.getBorder("ScrollPane.border"));
+      } else {
+        scrollPane.setBorder(AppThemePalette.scrollPaneBorder(currentStyle));
+      }
     }
     if (component instanceof org.jfree.chart.ChartPanel chartPanel) {
       var chart = chartPanel.getChart();
@@ -506,7 +514,8 @@ public final class MainFrame extends JFrame {
     content.add(dashboardPanel, "Dashboard");
     challengesPanel = new ChallengesPanel(controller, utilisateurService);
     content.add(challengesPanel, "Défis");
-    content.add(new ObjectivesPanel(controller, utilisateurService), "Objectifs");
+    objectivesPanel = new ObjectivesPanel(controller, utilisateurService);
+    content.add(objectivesPanel, "Objectifs");
     content.add(new MethodsPanel(controller, utilisateurService), "Méthodes");
     careerPanel = createCareerPanel();
     content.add(careerPanel, "Carrière");
@@ -564,6 +573,8 @@ public final class MainFrame extends JFrame {
     currentScreen = screen;
     if ("Studio".equals(screen) && studioPanel != null) studioPanel.refreshData();
     if ("Programmes".equals(screen) && programmesPanel != null) programmesPanel.refresh();
+    // Programmes create and edit objectives: the list must not show stale rows.
+    if ("Objectifs".equals(screen) && objectivesPanel != null) objectivesPanel.refresh();
     if ("Notifications".equals(screen)) notificationsPanel.loadIfNeeded();
     selectNavigation(navigation, screen);
     content.revalidate();

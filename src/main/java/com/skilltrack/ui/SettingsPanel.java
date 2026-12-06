@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 import javax.swing.*;
 
 public final class SettingsPanel extends JPanel {
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final BackupService backupService = new BackupService(AppPaths.databaseFile());
   private final DatabaseManager databaseManager;
   private final DefaultListModel<BackupEntry> backups = new DefaultListModel<>();
@@ -190,6 +190,7 @@ public final class SettingsPanel extends JPanel {
             });
           }
         });
+    statusMessage.dismissOn(backupList);
     refreshBackups();
   }
 
@@ -236,6 +237,7 @@ public final class SettingsPanel extends JPanel {
               for (BackupEntry backup : get()) {
                 backups.addElement(backup);
               }
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("settings.backups.load.error"), rootCause(exception));
             }

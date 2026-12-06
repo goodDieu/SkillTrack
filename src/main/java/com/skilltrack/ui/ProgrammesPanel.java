@@ -42,7 +42,8 @@ public final class ProgrammesPanel extends JPanel {
   private final Timer ticker = new Timer(1000, event -> tick());
   private ProgrammeService.Overview overview;
   private JPanel creatorCard;
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
+  private final InlineMessage formMessage = new InlineMessage();
   private int selectedDay = 1;
   private int elapsedSeconds;
   private boolean updatingCombo;
@@ -84,6 +85,8 @@ public final class ProgrammesPanel extends JPanel {
     scroll.getViewport().setOpaque(false);
     scroll.getVerticalScrollBar().setUnitIncrement(16);
     add(scroll, BorderLayout.CENTER);
+    InlineMessage.exclusive(statusMessage, formMessage);
+    statusMessage.dismissOn(programmeCombo, noteField);
     renderEmpty();
   }
 
@@ -136,12 +139,23 @@ public final class ProgrammesPanel extends JPanel {
     createButton.addActionListener(event -> createCustomProgramme());
     JPanel actions = UiComponents.flowLeft(0);
     actions.add(createButton);
+    JPanel footer = new JPanel(new BorderLayout(0, DesignTokens.SPACE_XS));
+    footer.setOpaque(false);
+    footer.add(formMessage, BorderLayout.NORTH);
+    footer.add(actions, BorderLayout.SOUTH);
+    programmeTitleField
+        .getAccessibleContext()
+        .setAccessibleName(Messages.get("programme.create.name"));
+    programmeDurationField
+        .getAccessibleContext()
+        .setAccessibleName(Messages.get("programme.create.duration"));
+    formMessage.dismissOn(programmeTitleField, programmeDurationField, programmePlanField);
 
     creatorCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     creatorCard.setOpaque(true);
     creatorCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     creatorCard.add(form, BorderLayout.CENTER);
-    creatorCard.add(actions, BorderLayout.SOUTH);
+    creatorCard.add(footer, BorderLayout.SOUTH);
     section.add(creatorCard, BorderLayout.CENTER);
     refreshThemeColors();
     return section;
@@ -155,30 +169,64 @@ public final class ProgrammesPanel extends JPanel {
   }
 
   private void createCustomProgramme() {
+    String title = programmeTitleField.getText();
+    if (title.isBlank()) {
+      formMessage.error(Messages.get("programme.create.title.required"), programmeTitleField);
+      programmeTitleField.requestFocusInWindow();
+      return;
+    }
     int duration;
     try {
       duration = Integer.parseInt(programmeDurationField.getText().trim());
     } catch (NumberFormatException exception) {
-      showError(
-          Messages.get("programme.error.start"),
-          new IllegalArgumentException(Messages.get("programme.create.duration.invalid")));
+      duration = 0;
+    }
+    if (duration < 1 || duration > 366) {
+      formMessage.error(Messages.get("programme.create.duration.invalid"), programmeDurationField);
+      programmeDurationField.requestFocusInWindow();
       return;
     }
-    String rawPlan = programmePlanField.getText().stripTrailing();
-    List<String> dailyPlan =
-        rawPlan.isEmpty() ? List.of() : Arrays.asList(rawPlan.split("\\R", -1));
-    runUpdate(
-        () ->
-            controller
-                .programmeService()
-                .startCustom(
-                    currentUserId(),
-                    programmeTitleField.getText(),
-                    duration,
-                    dailyPlan,
-                    LocalDate.now()),
-        null,
-        "programme.error.start");
+    List<String> dailyPlan = planLines(programmePlanField.getText());
+    if (dailyPlan.size() != duration) {
+      formMessage.error(
+          Messages.format("programme.create.plan.count", dailyPlan.size(), duration),
+          programmePlanField);
+      programmePlanField.requestFocusInWindow();
+      return;
+    }
+    int days = duration;
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    createButton.setEnabled(false);
+    new SwingWorker<Programme, Void>() {
+      @Override
+      protected Programme doInBackground() {
+        return controller
+            .programmeService()
+            .startCustom(currentUserId(), title, days, dailyPlan, LocalDate.now());
+      }
+
+      @Override
+      protected void done() {
+        setCursor(Cursor.getDefaultCursor());
+        createButton.setEnabled(true);
+        try {
+          Programme created = get();
+          programmeTitleField.setText("");
+          programmeDurationField.setText("");
+          programmePlanField.setText("");
+          formMessage.success(Messages.format("programme.create.success", title.trim()));
+          load(created.id());
+        } catch (Exception exception) {
+          formMessage.error(details(Messages.get("programme.error.start"), exception));
+        }
+      }
+    }.execute();
+  }
+
+  /** One step per non-empty line; trailing blank lines are ignored. */
+  static List<String> planLines(String text) {
+    String raw = text == null ? "" : text.stripTrailing();
+    return raw.isEmpty() ? List.of() : Arrays.asList(raw.split("\\R", -1));
   }
 
   private JPanel buildDetail() {
@@ -298,6 +346,7 @@ public final class ProgrammesPanel extends JPanel {
             if (isCancelled() || activeLoad != this) return;
             try {
               apply(get());
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("programme.error.load"), exception);
             }
@@ -509,7 +558,8 @@ public final class ProgrammesPanel extends JPanel {
     runUpdate(
         () -> controller.programmeService().delete(currentUserId(), programmeId),
         null,
-        "programme.error.update");
+        "programme.error.update",
+        Messages.get("programme.deleted"));
   }
 
   private void editSelected() {
@@ -550,19 +600,36 @@ public final class ProgrammesPanel extends JPanel {
     JScrollPane planScroll = new JScrollPane(plan);
     planScroll.setPreferredSize(new Dimension(480, 190));
     form.add(planScroll, constraints);
-    int choice =
-        JOptionPane.showConfirmDialog(
-            this,
-            form,
-            Messages.get("programme.edit"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return;
-
-    int newDuration = (Integer) duration.getValue();
-    String rawPlan = plan.getText().stripTrailing();
-    List<String> dailyPlan =
-        rawPlan.isEmpty() ? List.of() : Arrays.asList(rawPlan.split("\\R", -1));
+    InlineMessage editMessage = new InlineMessage();
+    constraints.gridy++;
+    constraints.weighty = 0;
+    constraints.fill = GridBagConstraints.HORIZONTAL;
+    form.add(editMessage, constraints);
+    editMessage.dismissOn(title, duration, plan);
+    DialogFocus.focusWhenShown(
+        form, () -> editMessage.firstFlagged() != null ? editMessage.firstFlagged() : title);
+    int newDuration;
+    List<String> dailyPlan;
+    while (true) {
+      int choice =
+          JOptionPane.showConfirmDialog(
+              this,
+              form,
+              Messages.get("programme.edit"),
+              JOptionPane.OK_CANCEL_OPTION,
+              JOptionPane.PLAIN_MESSAGE);
+      if (choice != JOptionPane.OK_OPTION) return;
+      newDuration = (Integer) duration.getValue();
+      dailyPlan = planLines(plan.getText());
+      if (title.getText().isBlank()) {
+        editMessage.error(Messages.get("programme.create.title.required"), title);
+      } else if (dailyPlan.size() != newDuration) {
+        editMessage.error(
+            Messages.format("programme.create.plan.count", dailyPlan.size(), newDuration), plan);
+      } else {
+        break;
+      }
+    }
     if (newDuration < selected.totalDays()
         && JOptionPane.showConfirmDialog(
                 this,
@@ -572,18 +639,23 @@ public final class ProgrammesPanel extends JPanel {
                 JOptionPane.WARNING_MESSAGE)
             != JOptionPane.YES_OPTION) return;
     long programmeId = selected.programme().id();
+    int days = newDuration;
+    List<String> steps = dailyPlan;
     runUpdate(
         () ->
             controller
                 .programmeService()
-                .updateCustom(
-                    currentUserId(), programmeId, title.getText(), newDuration, dailyPlan),
+                .updateCustom(currentUserId(), programmeId, title.getText(), days, steps),
         programmeId,
         "programme.error.update");
   }
 
   /** Runs a write off the EDT, then reloads. {@code reloadId} null reloads the default pick. */
   private void runUpdate(Runnable action, Long reloadId, String errorKey) {
+    runUpdate(action, reloadId, errorKey, null);
+  }
+
+  private void runUpdate(Runnable action, Long reloadId, String errorKey, String successText) {
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {
       @Override
@@ -597,6 +669,8 @@ public final class ProgrammesPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
+          statusMessage.clearError();
+          if (successText != null) statusMessage.success(successText);
           load(reloadId);
         } catch (Exception exception) {
           showError(Messages.get(errorKey), exception);
@@ -613,9 +687,13 @@ public final class ProgrammesPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
+    statusMessage.error(details(title, exception));
+  }
+
+  private static String details(String title, Throwable exception) {
     Throwable cause = exception;
     while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
-    statusMessage.error(Messages.format("common.error.details", title, cause.getMessage()));
+    return Messages.format("common.error.details", title, cause.getMessage());
   }
 
   private record ProgrammeItem(Programme programme, String title) {

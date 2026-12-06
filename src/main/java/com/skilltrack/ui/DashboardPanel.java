@@ -55,7 +55,7 @@ public final class DashboardPanel extends JPanel {
   private final JPanel weekStripPanel =
       new JPanel(new GridLayout(1, 7, DesignTokens.SPACE_S, DesignTokens.SPACE_S));
   private final JLabel selectedDayHeading = new JLabel();
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final JPanel selectedDayTimeline = new JPanel();
 
   private BufferedImage avatarImage;

@@ -185,6 +185,7 @@ public final class AppThemePalette {
     putResource("Component.arc", arc);
     putResource("CheckBox.arc", 4);
     putResource("TextComponent.arc", arc);
+    putResource("ScrollPane.TextComponent.arc", arc);
     putResource("ProgressBar.arc", arc);
     putResource("TabbedPane.tabArc", arc);
     putResource("ScrollBar.thumbArc", 999);

@@ -307,6 +307,76 @@ public final class ObjectifDaoJdbc implements ObjectifDao {
   }
 
   @Override
+  public Optional<Jalon> findMilestone(long userId, long milestoneId) {
+    return connections.read(
+        "Unable to read objective milestone",
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT j.* FROM jalon j JOIN objectif o ON o.id=j.objectif_id "
+                      + "WHERE j.id=? AND o.user_id=?")) {
+            statement.setLong(1, milestoneId);
+            statement.setLong(2, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              return result.next() ? Optional.of(mapMilestone(result)) : Optional.empty();
+            }
+          }
+        });
+  }
+
+  @Override
+  public Jalon updateMilestone(long userId, long milestoneId, String label, LocalDate doneDate) {
+    return connections.transaction(
+        "Unable to edit objective milestone",
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "UPDATE jalon SET libelle=?,"
+                      + "date_fait=CASE WHEN fait=1 AND ? IS NOT NULL THEN ? ELSE date_fait END "
+                      + "WHERE id=? AND EXISTS (SELECT 1 FROM objectif WHERE id=jalon.objectif_id "
+                      + "AND user_id=?)")) {
+            statement.setString(1, label);
+            if (doneDate == null) {
+              statement.setNull(2, Types.VARCHAR);
+              statement.setNull(3, Types.VARCHAR);
+            } else {
+              statement.setString(2, doneDate.toString());
+              statement.setString(3, doneDate.toString());
+            }
+            statement.setLong(4, milestoneId);
+            statement.setLong(5, userId);
+            if (statement.executeUpdate() != 1) throw new SQLException("Milestone does not exist");
+          }
+          try (PreparedStatement statement =
+              connection.prepareStatement("SELECT * FROM jalon WHERE id=?")) {
+            statement.setLong(1, milestoneId);
+            try (ResultSet result = statement.executeQuery()) {
+              if (!result.next()) throw new SQLException("Milestone disappeared after update");
+              return mapMilestone(result);
+            }
+          }
+        });
+  }
+
+  @Override
+  public boolean isProgrammeObjective(long userId, long objectifId) {
+    return connections.read(
+        "Unable to read objective programme link",
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT 1 FROM programme p JOIN objectif o ON o.id=p.objectif_id "
+                      + "WHERE o.id=? AND o.user_id=?")) {
+            statement.setLong(1, objectifId);
+            statement.setLong(2, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              return result.next();
+            }
+          }
+        });
+  }
+
+  @Override
   public List<Long> findCompetenceIds(long userId, long objectifId) {
     return connections.read(
         "Unable to read objective skills",

@@ -30,7 +30,7 @@ final class NotificationSettingsPanel extends JPanel {
   private final JCheckBox journalEnabled =
       new JCheckBox(Messages.get("notification.settings.file"));
   private final JTextField journalPath = new JTextField(32);
-  private final JLabel status = new JLabel(" ");
+  private final InlineMessage status = new InlineMessage();
   private final JButton saveButton = new JButton(Messages.get("notification.settings.save"));
   private final JButton testButton = new JButton(Messages.get("notification.settings.test"));
   private final java.util.List<JPanel> subSections = new java.util.ArrayList<>();
@@ -82,11 +82,11 @@ final class NotificationSettingsPanel extends JPanel {
     testButton.addActionListener(event -> saveAndTest());
     buttons.add(saveButton);
     buttons.add(testButton);
-    status.setForeground(DesignTokens.muted());
     footer.add(status, BorderLayout.CENTER);
     footer.add(buttons, BorderLayout.SOUTH);
     add(footer, BorderLayout.SOUTH);
     loadSettings();
+    status.dismissOn(InlineMessage.inputsOf(sections).toArray(Component[]::new));
   }
 
   void refreshThemeColors() {
@@ -206,8 +206,7 @@ final class NotificationSettingsPanel extends JPanel {
       LOGGER.error("Unable to load local notification settings", exception);
       saveButton.setEnabled(false);
       testButton.setEnabled(false);
-      status.setText(Messages.format("notification.settings.load.error", exception.getMessage()));
-      status.setForeground(DesignTokens.muted());
+      status.error(Messages.format("notification.settings.load.error", exception.getMessage()));
     }
   }
 
@@ -233,10 +232,9 @@ final class NotificationSettingsPanel extends JPanel {
     try {
       validateSettings();
       settingsStore.save(currentSettings());
-      status.setText(Messages.get("notification.settings.saved"));
-      status.setForeground(DesignTokens.muted());
+      status.success(Messages.get("notification.settings.saved"));
     } catch (Exception exception) {
-      showError(exception.getMessage());
+      showError(exception);
     }
   }
 
@@ -247,7 +245,7 @@ final class NotificationSettingsPanel extends JPanel {
       settings = currentSettings();
       settingsStore.save(settings);
     } catch (Exception exception) {
-      showError(exception.getMessage());
+      showError(exception);
       return;
     }
 
@@ -259,12 +257,10 @@ final class NotificationSettingsPanel extends JPanel {
         && !settings.journalEnabled()) {
       saveButton.setEnabled(true);
       testButton.setEnabled(true);
-      status.setText(Messages.get("notification.settings.none"));
-      status.setForeground(DesignTokens.muted());
+      status.info(Messages.get("notification.settings.none"));
       return;
     }
-    status.setText(Messages.get("notification.settings.sending"));
-    status.setForeground(DesignTokens.muted());
+    status.info(Messages.get("notification.settings.sending"));
     SwingWorker<List<NotificationDeliveryService.DeliveryFailure>, Void> worker =
         new SwingWorker<>() {
           @Override
@@ -280,12 +276,9 @@ final class NotificationSettingsPanel extends JPanel {
             try {
               List<NotificationDeliveryService.DeliveryFailure> failures = get();
               if (failures.isEmpty()) {
-                status.setText(Messages.get("notification.settings.test.ok"));
-                status.setForeground(DesignTokens.muted());
+                status.success(Messages.get("notification.settings.test.ok"));
               } else {
-                status.setText(Messages.get("notification.settings.test.failed"));
-                status.setForeground(DesignTokens.muted());
-                showError(
+                status.error(
                     Messages.format(
                         "notification.settings.test.error",
                         failures.stream()
@@ -293,9 +286,7 @@ final class NotificationSettingsPanel extends JPanel {
                             .collect(java.util.stream.Collectors.joining("\n"))));
               }
             } catch (Exception exception) {
-              status.setText(Messages.get("notification.settings.test.failed"));
-              status.setForeground(DesignTokens.muted());
-              showError(
+              status.error(
                   Messages.format("notification.settings.test.exception", exception.getMessage()));
             }
           }
@@ -305,24 +296,35 @@ final class NotificationSettingsPanel extends JPanel {
 
   private void validateSettings() {
     if (journalPath.getText().isBlank()) {
-      throw new IllegalArgumentException(Messages.get("notification.settings.choose.path"));
+      throw new InvalidSettings(Messages.get("notification.settings.choose.path"), journalPath);
     }
     if (emailEnabled.isSelected()) {
       if (smtpHost.getText().isBlank()
           || emailSender.getText().isBlank()
           || emailRecipient.getText().isBlank()) {
-        throw new IllegalArgumentException(Messages.get("notification.settings.smtp.required"));
+        throw new InvalidSettings(
+            Messages.get("notification.settings.smtp.required"),
+            blank(smtpHost),
+            blank(emailSender),
+            blank(emailRecipient));
       }
       if (!validEmail(emailSender.getText()) || !validEmail(emailRecipient.getText())) {
-        throw new IllegalArgumentException(Messages.get("notification.settings.email.invalid"));
+        throw new InvalidSettings(
+            Messages.get("notification.settings.email.invalid"),
+            validEmail(emailSender.getText()) ? null : emailSender,
+            validEmail(emailRecipient.getText()) ? null : emailRecipient);
       }
       if (smtpUsername.getText().isBlank() != (smtpPassword.getPassword().length == 0)) {
-        throw new IllegalArgumentException(Messages.get("notification.settings.smtp.credentials"));
+        throw new InvalidSettings(
+            Messages.get("notification.settings.smtp.credentials"), smtpUsername, smtpPassword);
       }
     }
     if (telegramEnabled.isSelected()
         && (telegramToken.getPassword().length == 0 || telegramChatId.getText().isBlank())) {
-      throw new IllegalArgumentException(Messages.get("notification.settings.telegram.required"));
+      throw new InvalidSettings(
+          Messages.get("notification.settings.telegram.required"),
+          telegramToken.getPassword().length == 0 ? telegramToken : null,
+          blank(telegramChatId));
     }
   }
 
@@ -330,8 +332,25 @@ final class NotificationSettingsPanel extends JPanel {
     return value.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
   }
 
-  private void showError(String message) {
-    status.setText(message);
-    status.setForeground(DesignTokens.danger());
+  private void showError(Exception exception) {
+    if (exception instanceof InvalidSettings invalid) {
+      status.error(invalid.getMessage(), invalid.fields);
+    } else {
+      status.error(exception.getMessage());
+    }
+  }
+
+  private static JComponent blank(JTextField field) {
+    return field.getText().isBlank() ? field : null;
+  }
+
+  /** A settings error that knows which fields to outline. */
+  private static final class InvalidSettings extends IllegalArgumentException {
+    private final transient JComponent[] fields;
+
+    InvalidSettings(String message, JComponent... fields) {
+      super(message);
+      this.fields = fields;
+    }
   }
 }

@@ -8,6 +8,7 @@ import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.model.ObjectifType;
 import com.skilltrack.service.ProgressionCalculator;
 import com.skilltrack.service.UtilisateurService;
+import com.skilltrack.util.ValidationException;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -18,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.function.BooleanSupplier;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -29,7 +29,7 @@ import javax.swing.table.TableRowSorter;
 public final class ObjectivesPanel extends JPanel {
   private static final DateTimeFormatter DEADLINE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final ObjectiveTableModel tableModel = new ObjectiveTableModel();
@@ -139,6 +139,7 @@ public final class ObjectivesPanel extends JPanel {
               }
             });
     statusFilter.addActionListener(event -> applyFilters());
+    statusMessage.dismissOn(table, search, statusFilter);
     refresh();
   }
 
@@ -178,7 +179,7 @@ public final class ObjectivesPanel extends JPanel {
             });
   }
 
-  private void refresh() {
+  void refresh() {
     if (activeRefresh != null && !activeRefresh.isDone()) {
       activeRefresh.cancel(true);
     }
@@ -213,6 +214,7 @@ public final class ObjectivesPanel extends JPanel {
             try {
               tableModel.setValues(get());
               applyFilters();
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("objective.error.load"), rootCause(exception));
             }
@@ -343,52 +345,99 @@ public final class ObjectivesPanel extends JPanel {
         8,
         Messages.get("objective.form.description"),
         UiComponents.wrappingScrollPane(description));
-    int choice =
-        JOptionPane.showConfirmDialog(
-            this,
-            form,
-            Messages.get(existing == null ? "objective.form.create" : "objective.form.edit"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return;
-    try {
-      LocalDate startDate = LocalDate.parse(start.getText().trim());
-      LocalDate targetDateLocal = dateValue(targetDate);
-      LocalTime targetHour = timeValue(targetTime);
-      LocalDateTime targetDateTime = targetDateLocal.atTime(targetHour);
-      Objectif value =
-          new Objectif(
-              existing == null ? 0 : existing.id(),
-              existing == null
-                  ? utilisateurService
-                      .findActive()
-                      .orElseThrow(
-                          () -> new IllegalStateException(Messages.get("common.profile.missing")))
-                      .id()
-                  : existing.userId(),
-              title.getText().trim(),
-              description.getText().trim(),
-              (ObjectifType) type.getSelectedItem(),
-              startDate,
-              targetDateTime,
-              (ObjectifStatut) status.getSelectedItem(),
-              (Integer) priority.getSelectedItem(),
-              reason.getText().trim(),
-              existing == null ? java.time.LocalDateTime.now() : existing.dateCreation(),
-              java.time.LocalDateTime.now());
-      Objectif saved =
-          existing == null
-              ? controller.objectifService().create(value)
-              : controller.objectifService().update(value);
-      controller
-          .objectifService()
-          .setCompetences(
-              saved.userId(),
-              saved.id(),
-              competences.getSelectedValuesList().stream().map(Competence::id).toList());
+    InlineMessage formMessage = new InlineMessage();
+    GridBagConstraints messageConstraints = new GridBagConstraints();
+    messageConstraints.gridx = 0;
+    messageConstraints.gridy = 9;
+    messageConstraints.gridwidth = 2;
+    messageConstraints.anchor = GridBagConstraints.WEST;
+    messageConstraints.fill = GridBagConstraints.HORIZONTAL;
+    form.add(formMessage, messageConstraints);
+    formMessage.dismissOn(
+        title, type, start, targetDate, targetTime, priority, status, reason, description);
+    DialogFocus.focusWhenShown(
+        form, () -> formMessage.firstFlagged() != null ? formMessage.firstFlagged() : title);
+    // The form is shown again after a validation error, with the message next to the fields and
+    // the faulty field outlined, so that nothing typed is lost.
+    while (true) {
+      int choice =
+          JOptionPane.showConfirmDialog(
+              this,
+              form,
+              Messages.get(existing == null ? "objective.form.create" : "objective.form.edit"),
+              JOptionPane.OK_CANCEL_OPTION,
+              JOptionPane.PLAIN_MESSAGE);
+      if (choice != JOptionPane.OK_OPTION) return;
+      LocalDate startDate;
+      try {
+        startDate = LocalDate.parse(start.getText().trim());
+      } catch (java.time.format.DateTimeParseException exception) {
+        formMessage.error(Messages.get("objective.form.start.invalid"), start);
+        continue;
+      }
+      Objectif saved;
+      try {
+        LocalDateTime targetDateTime = dateValue(targetDate).atTime(timeValue(targetTime));
+        Objectif value =
+            new Objectif(
+                existing == null ? 0 : existing.id(),
+                existing == null
+                    ? utilisateurService
+                        .findActive()
+                        .orElseThrow(
+                            () -> new IllegalStateException(Messages.get("common.profile.missing")))
+                        .id()
+                    : existing.userId(),
+                title.getText().trim(),
+                description.getText().trim(),
+                (ObjectifType) type.getSelectedItem(),
+                startDate,
+                targetDateTime,
+                (ObjectifStatut) status.getSelectedItem(),
+                (Integer) priority.getSelectedItem(),
+                reason.getText().trim(),
+                existing == null ? java.time.LocalDateTime.now() : existing.dateCreation(),
+                java.time.LocalDateTime.now());
+        saved =
+            existing == null
+                ? controller.objectifService().create(value)
+                : controller.objectifService().update(value);
+      } catch (ValidationException | IllegalArgumentException exception) {
+        // The service and the Objectif record both reject invalid input.
+        String text = exception.getMessage();
+        String lower = text.toLowerCase(java.util.Locale.ROOT);
+        JComponent field =
+            lower.contains("titre")
+                ? title
+                : lower.contains("échéance")
+                        || lower.contains("dates")
+                        || lower.contains("date cible")
+                    ? targetDate
+                    : lower.contains("motif")
+                        ? reason
+                        : lower.contains("description")
+                            ? description
+                            : lower.contains("priorité") ? priority : null;
+        formMessage.error(text, field);
+        continue;
+      } catch (RuntimeException exception) {
+        showError(Messages.get("objective.error.save"), exception);
+        return;
+      }
+      try {
+        controller
+            .objectifService()
+            .setCompetences(
+                saved.userId(),
+                saved.id(),
+                competences.getSelectedValuesList().stream().map(Competence::id).toList());
+        statusMessage.success(
+            Messages.get(existing == null ? "objective.created" : "objective.saved"));
+      } catch (RuntimeException exception) {
+        showError(Messages.get("objective.error.save"), exception);
+      }
       refresh();
-    } catch (RuntimeException exception) {
-      showError(Messages.get("objective.error.save"), exception);
+      return;
     }
   }
 
@@ -437,142 +486,11 @@ public final class ObjectivesPanel extends JPanel {
   private void showMilestones() {
     Objectif selected = selectedObjective();
     if (selected == null) return;
-    JDialog dialog =
-        new JDialog(
-            SwingUtilities.getWindowAncestor(this),
-            Messages.format("objective.milestones.title", selected.titre()),
-            Dialog.ModalityType.APPLICATION_MODAL);
-    dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    DefaultListModel<Jalon> model = new DefaultListModel<>();
-    JList<Jalon> list = new JList<>(model);
-    list.setCellRenderer((items, milestone, index, selectedValue, focused) -> {
-      JCheckBox check = new JCheckBox(milestone.libelle(), milestone.fait());
-      check.setOpaque(true);
-      check.setBackground(selectedValue ? items.getSelectionBackground() : items.getBackground());
-      check.setForeground(selectedValue ? items.getSelectionForeground() : items.getForeground());
-      check.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
-      return check;
-    });
-    BooleanSupplier reload =
-        () -> {
-          model.clear();
-          try {
-            controller
-                .objectifService()
-                .findMilestones(selected.userId(), selected.id())
-                .forEach(model::addElement);
-            return true;
-          } catch (RuntimeException exception) {
-            dialog.dispose();
-            showError(Messages.get("objective.error.load.milestones"), exception);
-            return false;
-          }
-        };
-    if (!reload.getAsBoolean()) return;
-    JLabel progress = new JLabel();
-    Runnable updateProgress =
-        () -> {
-          List<Jalon> current = new ArrayList<>(model.size());
-          for (int i = 0; i < model.size(); i++) current.add(model.get(i));
-          double pct =
-              selected.statut() == ObjectifStatut.ATTEINT
-                  ? 100.0
-                  : ProgressionCalculator.milestoneProgress(current);
-          progress.setText(
-              Messages.format(
-                  model.size() == 1
-                      ? "objective.milestones.progress.one"
-                      : "objective.milestones.progress.many",
-                  Math.round(pct),
-                  model.size()));
-        };
-    updateProgress.run();
-    JPanel content = new JPanel(new BorderLayout(8, 12));
-    content.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
-    content.add(progress, BorderLayout.NORTH);
-    content.add(new JScrollPane(list), BorderLayout.CENTER);
-    JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-    JButton toggle = new JButton(Messages.get("objective.milestones.toggle"));
-    UiComponents.withIcon(
-        toggle, AppIcon.Name.CHECK, Messages.get("objective.milestones.toggle.tooltip"));
-    toggle.addActionListener(event -> {
-      Jalon milestone = list.getSelectedValue();
-      if (milestone == null) {
-        JOptionPane.showMessageDialog(
-            dialog,
-            Messages.get("objective.milestones.select"),
-            Messages.get("objective.milestones.none.selected"),
-            JOptionPane.INFORMATION_MESSAGE);
-        return;
-      }
-      try {
-        controller
-            .objectifService()
-            .setMilestoneDone(selected.userId(), milestone.id(), !milestone.fait());
-        if (reload.getAsBoolean()) updateProgress.run();
-      } catch (RuntimeException exception) {
-        showError(Messages.get("objective.error.toggle.milestone"), exception);
-      }
-    });
-    JButton add = new JButton(Messages.get("objective.milestones.add"));
-    UiComponents.withIcon(add, AppIcon.Name.PLUS, Messages.get("objective.milestones.add.tooltip"));
-    add.addActionListener(event -> {
-      String label = JOptionPane.showInputDialog(dialog, Messages.get("objective.milestones.name"));
-      if (label == null) return;
-      try {
-        controller.objectifService().addMilestone(selected.userId(), selected.id(), label);
-        if (reload.getAsBoolean()) updateProgress.run();
-      } catch (RuntimeException exception) {
-        showError(Messages.get("objective.error.add.milestone"), exception);
-      }
-    });
-    JButton deleteMilestone = new JButton(Messages.get("objective.milestones.delete"));
-    UiComponents.danger(deleteMilestone);
-    UiComponents.withIcon(
-        deleteMilestone, AppIcon.Name.DELETE, Messages.get("objective.milestones.delete"));
-    deleteMilestone.addActionListener(event -> {
-      Jalon milestone = list.getSelectedValue();
-      if (milestone == null) {
-        JOptionPane.showMessageDialog(
-            dialog,
-            Messages.get("objective.milestones.select"),
-            Messages.get("objective.milestones.none.selected"),
-            JOptionPane.INFORMATION_MESSAGE);
-        return;
-      }
-      if (JOptionPane.showConfirmDialog(
-              dialog,
-              Messages.format("objective.milestones.delete.confirm", milestone.libelle()),
-              Messages.get("objective.milestones.delete"),
-              JOptionPane.YES_NO_OPTION,
-              JOptionPane.WARNING_MESSAGE)
-          != JOptionPane.YES_OPTION) return;
-      try {
-        if (controller.objectifService().deleteMilestone(selected.userId(), milestone.id())) {
-          if (reload.getAsBoolean()) updateProgress.run();
-        } else {
-          JOptionPane.showMessageDialog(
-              dialog,
-              Messages.get("objective.milestones.delete.program"),
-              Messages.get("objective.milestones.delete"),
-              JOptionPane.INFORMATION_MESSAGE);
-        }
-      } catch (RuntimeException exception) {
-        showError(Messages.get("objective.error.delete.milestone"), exception);
-      }
-    });
-    JButton close = new JButton(Messages.get("common.close"));
-    UiComponents.withIcon(close, AppIcon.Name.CLOSE, Messages.get("common.close.window"));
-    close.addActionListener(event -> dialog.dispose());
-    actions.add(toggle);
-    actions.add(add);
-    actions.add(deleteMilestone);
-    actions.add(close);
-    content.add(actions, BorderLayout.SOUTH);
-    dialog.setContentPane(content);
-    dialog.setSize(520, 440);
-    dialog.setLocationRelativeTo(this);
-    dialog.setVisible(true);
+    try {
+      MilestonesDialog.show(this, controller.objectifService(), selected);
+    } catch (RuntimeException exception) {
+      showError(Messages.get("objective.error.load.milestones"), rootCause(exception));
+    }
     refresh();
   }
 
@@ -600,6 +518,7 @@ public final class ObjectivesPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
+          statusMessage.success(Messages.get("objective.deleted"));
           refresh();
         } catch (Exception exception) {
           showError(Messages.get("objective.error.delete"), rootCause(exception));

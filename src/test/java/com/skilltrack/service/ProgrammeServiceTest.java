@@ -182,11 +182,20 @@ class ProgrammeServiceTest {
             .findMilestones(alice, programme.objectifId())
             .get(0);
 
-    assertThat(
-            new ObjectifService(new ObjectifDaoJdbc(connection))
-                .deleteMilestone(alice, milestone.id()))
-        .isFalse();
+    ObjectifService objectifs = new ObjectifService(new ObjectifDaoJdbc(connection));
+
+    assertThat(objectifs.isProgrammeObjective(alice, programme.objectifId())).isTrue();
+    assertThatThrownBy(() -> objectifs.deleteMilestone(alice, milestone.id()))
+        .isInstanceOf(ValidationException.class)
+        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
+    assertThatThrownBy(() -> objectifs.updateMilestone(alice, milestone.id(), "Autre", null))
+        .isInstanceOf(ValidationException.class)
+        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
+    assertThatThrownBy(() -> objectifs.addMilestone(alice, programme.objectifId(), "Jour 2"))
+        .isInstanceOf(ValidationException.class)
+        .hasMessage(ObjectifService.PROGRAMME_MILESTONE_MESSAGE);
     assertThat(count("jalon")).isEqualTo(1);
+    assertThat(service.overview(alice, programme.id(), TODAY).dailyPlan()).containsExactly("Étape");
   }
 
   @Test

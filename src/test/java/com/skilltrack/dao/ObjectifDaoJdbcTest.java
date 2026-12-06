@@ -93,6 +93,21 @@ class ObjectifDaoJdbcTest {
       assertThat(milestones).hasSize(2).allMatch(Jalon::fait);
       assertThat(milestones.get(0).dateFait()).contains(pastDate);
       assertThat(milestones.get(1).dateFait()).contains(today);
+      assertThat(dao.findMilestone(5, milestones.get(0).id())).isEmpty();
+      assertThat(dao.findMilestone(4, milestones.get(0).id())).contains(milestones.get(0));
+      Jalon renamed = dao.updateMilestone(4, milestones.get(0).id(), "Module renomme", today);
+      assertThat(renamed.libelle()).isEqualTo("Module renomme");
+      assertThat(renamed.dateFait()).contains(today);
+      assertThat(dao.updateMilestone(4, milestones.get(0).id(), "Module renomme", null).dateFait())
+          .contains(today);
+      assertThatThrownBy(() -> dao.updateMilestone(5, milestones.get(0).id(), "Pirate", null))
+          .isInstanceOf(DaoException.class);
+      assertThat(dao.isProgrammeObjective(4, goal.id())).isFalse();
+      statement.execute("INSERT INTO programme(id,objectif_id) VALUES(1," + goal.id() + ")");
+      assertThat(dao.isProgrammeObjective(4, goal.id())).isTrue();
+      assertThat(dao.isProgrammeObjective(5, goal.id())).isFalse();
+      assertThat(dao.deleteMilestone(4, milestones.get(1).id())).isFalse();
+      statement.execute("DELETE FROM programme");
       assertThat(dao.deleteMilestone(5, milestones.get(1).id())).isFalse();
       assertThat(dao.deleteMilestone(4, milestones.get(1).id())).isTrue();
       assertThat(dao.findMilestones(4, goal.id()))

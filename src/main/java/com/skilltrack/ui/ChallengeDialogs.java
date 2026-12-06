@@ -96,51 +96,59 @@ final class ChallengeDialogs {
         row,
         Messages.get("challenge.form.description"),
         UiComponents.wrappingScrollPane(description));
-    int choice =
-        JOptionPane.showConfirmDialog(
-            parent,
-            form,
-            Messages.get(existing == null ? "challenge.form.create" : "challenge.form.edit"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return false;
     try {
-      String challengeTitle = title.getText().trim();
-      if (challengeTitle.isEmpty())
-        throw new ValidationException(Messages.get("challenge.form.title.required"));
-      DefiStatut newStatus = (DefiStatut) status.getSelectedItem();
-      LocalDateTime now = LocalDateTime.now();
-      Defi challenge =
-          Defi.builder()
-              .id(existing == null ? 0 : existing.id())
-              .userId(
-                  existing == null
-                      ? utilisateurService
-                          .findActive()
-                          .orElseThrow(
-                              () -> new ValidationException(Messages.get("common.profile.missing")))
-                          .id()
-                      : existing.userId())
-              .objectifId(existing == null ? null : existing.objectifId().orElse(null))
-              .titre(challengeTitle)
-              .description(description.getText().trim())
-              .categorie(
-                  category.getText().trim().isEmpty()
-                      ? Messages.get("challenge.category.default")
-                      : category.getText().trim())
-              .motifAbandon(abandonReason.getText().trim())
-              .statut(newStatus)
-              .difficulte((Integer) difficulty.getSelectedItem())
-              .dateCreation(existing == null ? now : existing.dateCreation())
-              .dateResolution(
-                  newStatus == DefiStatut.RÉSOLU
-                      ? existing == null ? now : existing.dateResolution().orElse(now)
-                      : null)
-              .dateMaj(now)
-              .build();
-      if (existing == null) controller.defiService().create(challenge);
-      else controller.defiService().update(challenge);
-      return true;
+      return InlineMessage.showForm(
+          parent,
+          form,
+          Messages.get(existing == null ? "challenge.form.create" : "challenge.form.edit"),
+          InlineMessage.byKeyword(
+              "titre",
+              title,
+              "motif",
+              abandonReason,
+              "description",
+              description,
+              "difficulté",
+              difficulty,
+              "démarche",
+              status),
+          () -> {
+            String challengeTitle = title.getText().trim();
+            if (challengeTitle.isEmpty())
+              throw new ValidationException(Messages.get("challenge.form.title.required"));
+            DefiStatut newStatus = (DefiStatut) status.getSelectedItem();
+            LocalDateTime now = LocalDateTime.now();
+            Defi challenge =
+                Defi.builder()
+                    .id(existing == null ? 0 : existing.id())
+                    .userId(
+                        existing == null
+                            ? utilisateurService
+                                .findActive()
+                                .orElseThrow(() ->
+                                    new ValidationException(Messages.get("common.profile.missing")))
+                                .id()
+                            : existing.userId())
+                    .objectifId(existing == null ? null : existing.objectifId().orElse(null))
+                    .titre(challengeTitle)
+                    .description(description.getText().trim())
+                    .categorie(
+                        category.getText().trim().isEmpty()
+                            ? Messages.get("challenge.category.default")
+                            : category.getText().trim())
+                    .motifAbandon(abandonReason.getText().trim())
+                    .statut(newStatus)
+                    .difficulte((Integer) difficulty.getSelectedItem())
+                    .dateCreation(existing == null ? now : existing.dateCreation())
+                    .dateResolution(
+                        newStatus == DefiStatut.RÉSOLU
+                            ? existing == null ? now : existing.dateResolution().orElse(now)
+                            : null)
+                    .dateMaj(now)
+                    .build();
+            if (existing == null) controller.defiService().create(challenge);
+            else controller.defiService().update(challenge);
+          });
     } catch (RuntimeException exception) {
       errorSink.accept(Messages.get("challenge.error.save"), exception);
       return false;
@@ -298,28 +306,26 @@ final class ChallengeDialogs {
     time.add(trackTime);
     time.add(minutes);
     addFormRow(form, 3, Messages.get("challenge.steps.form.time"), time);
-    int choice =
-        JOptionPane.showConfirmDialog(
-            parent,
-            form,
-            Messages.get("challenge.steps.document"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return false;
     try {
-      controller
-          .demarcheService()
-          .create(
-              userId,
-              new Demarche(
-                  0,
-                  challenge.id(),
-                  title.getText().trim(),
-                  LocalDateTime.now(),
-                  (DemarcheResultat) result.getSelectedItem(),
-                  notes.getText().trim(),
-                  trackTime.isSelected() ? (Integer) minutes.getValue() : null));
-      return true;
+      return InlineMessage.showForm(
+          parent,
+          form,
+          Messages.get("challenge.steps.document"),
+          InlineMessage.byKeyword(
+              "description", title, "résultat", result, "temps", minutes, "notes", notes),
+          () ->
+              controller
+                  .demarcheService()
+                  .create(
+                      userId,
+                      new Demarche(
+                          0,
+                          challenge.id(),
+                          title.getText().trim(),
+                          LocalDateTime.now(),
+                          (DemarcheResultat) result.getSelectedItem(),
+                          notes.getText().trim(),
+                          trackTime.isSelected() ? (Integer) minutes.getValue() : null)));
     } catch (RuntimeException exception) {
       errorSink.accept(Messages.get("challenge.error.save.step"), exception);
       return false;

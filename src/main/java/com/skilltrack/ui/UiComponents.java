@@ -37,7 +37,6 @@ import javax.swing.JTextArea;
 import javax.swing.JTree;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
-import javax.swing.Timer;
 import javax.swing.text.JTextComponent;
 
 public final class UiComponents {
@@ -118,6 +117,13 @@ public final class UiComponents {
     button.setIconTextGap(DesignTokens.SPACE_S);
     if (description != null && !description.isBlank()) button.setToolTipText(description);
     return button;
+  }
+
+  /** True for a scroll pane around an editable text area, which must look like a text field. */
+  static boolean isTextInputScrollPane(JScrollPane scrollPane) {
+    return scrollPane.getViewport() != null
+        && scrollPane.getViewport().getView() instanceof javax.swing.text.JTextComponent text
+        && text.isEditable();
   }
 
   static JScrollPane wrappingScrollPane(JTextArea textArea) {
@@ -380,72 +386,6 @@ public final class UiComponents {
         g.dispose();
       }
       super.paintComponent(graphics);
-    }
-  }
-
-  /**
-   * Inline status message shown under a form or toolbar instead of a modal dialog. Hidden while
-   * empty; info and success messages clear themselves after a few seconds.
-   */
-  static final class InlineMessage extends JLabel {
-    enum Kind {
-      INFO,
-      SUCCESS,
-      ERROR
-    }
-
-    private final Timer clearTimer = new Timer(6000, event -> clear());
-    private Kind kind = Kind.INFO;
-
-    InlineMessage() {
-      setFont(DesignTokens.bodyFont());
-      setVisible(false);
-      clearTimer.setRepeats(false);
-      setBorder(
-          BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
-    }
-
-    void info(String text) {
-      show(Kind.INFO, text);
-    }
-
-    void success(String text) {
-      show(Kind.SUCCESS, text);
-    }
-
-    void error(String text) {
-      show(Kind.ERROR, text);
-    }
-
-    void clear() {
-      clearTimer.stop();
-      setText("");
-      setVisible(false);
-    }
-
-    private void show(Kind newKind, String text) {
-      kind = newKind;
-      setText(text);
-      applyColor();
-      setVisible(text != null && !text.isBlank());
-      getAccessibleContext().setAccessibleName(text);
-      clearTimer.stop();
-      if (newKind != Kind.ERROR) clearTimer.restart();
-    }
-
-    @Override
-    public void updateUI() {
-      super.updateUI();
-      if (kind != null) applyColor();
-    }
-
-    private void applyColor() {
-      setForeground(
-          switch (kind) {
-            case INFO -> DesignTokens.muted();
-            case SUCCESS -> DesignTokens.success();
-            case ERROR -> DesignTokens.danger();
-          });
     }
   }
 }

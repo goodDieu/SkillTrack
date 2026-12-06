@@ -66,7 +66,7 @@ public final class ChallengesPanel extends JPanel {
   private final CardLayout viewCards = new CardLayout();
   private final JPanel viewContainer = new JPanel(viewCards);
   private final JScrollPane tableScroll;
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final Map<DefiStatut, KanbanColumn> kanbanColumns = new EnumMap<>(DefiStatut.class);
   private final KanbanActions kanbanActions = new BoardActions();
 
@@ -228,6 +228,7 @@ public final class ChallengesPanel extends JPanel {
               }
             });
     statusFilter.addActionListener(event -> applyTableFilters());
+    statusMessage.dismissOn(table, search, statusFilter);
     refresh();
   }
 
@@ -289,6 +290,7 @@ public final class ChallengesPanel extends JPanel {
               minutesByDefi = loaded.minutesByDefi();
               tableModel.setValues(allChallenges);
               rebuildBoardAndFilters();
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("challenge.error.load"), rootCause(exception));
             }
@@ -543,6 +545,7 @@ public final class ChallengesPanel extends JPanel {
     try {
       if (!controller.defiService().delete(activeUserId(), selected.id()))
         throw new IllegalStateException(Messages.get("challenge.error.missing"));
+      statusMessage.success(Messages.get("challenge.deleted"));
       refresh();
     } catch (RuntimeException exception) {
       showError(Messages.get("challenge.error.delete"), exception);

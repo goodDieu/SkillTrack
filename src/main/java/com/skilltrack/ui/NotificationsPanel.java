@@ -17,7 +17,7 @@ import javax.swing.table.TableRowSorter;
 public final class NotificationsPanel extends JPanel {
   private static final DateTimeFormatter CREATED_DATE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final NotificationTableModel tableModel = new NotificationTableModel();
@@ -112,6 +112,7 @@ public final class NotificationsPanel extends JPanel {
     actions.add(markAll);
     actions.add(delete);
     add(actions, BorderLayout.SOUTH);
+    statusMessage.dismissOn(table);
     if (loadOnCreate) refresh();
   }
 
@@ -165,6 +166,7 @@ public final class NotificationsPanel extends JPanel {
               tableModel.setValues(notifications);
               ((CardLayout) center.getLayout())
                   .show(center, notifications.isEmpty() ? "empty" : "list");
+              statusMessage.clearError();
               if (!result.failures().isEmpty()) showDeliveryFailures(result.failures());
             } catch (Exception exception) {
               showError(Messages.get("notification.error.load"), rootCause(exception));

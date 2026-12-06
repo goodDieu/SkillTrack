@@ -43,7 +43,7 @@ public final class StudioPanel extends JPanel {
   private final JCheckBox motionCheck = new JCheckBox(Messages.get("studio.motion.enabled"), true);
   private final JLabel avatarPreviewLabel = new JLabel();
   private final JLabel avatarUserNameLabel = new JLabel();
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final JButton avatarChooseButton = new JButton(Messages.get("studio.avatar.choose"));
   private final JButton avatarResetButton = new JButton(Messages.get("studio.slot.reset"));
   private BufferedImage currentAvatarImage;
@@ -147,6 +147,7 @@ public final class StudioPanel extends JPanel {
             setCursor(Cursor.getDefaultCursor());
             try {
               applyLoaded(get());
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("studio.error.load"), rootCause(exception));
             }
@@ -471,6 +472,7 @@ public final class StudioPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           ImportedImage imported = get();
+          statusMessage.clearError();
           if (slot == TemplateImageSlot.PROFILE_AVATAR) {
             currentAvatarImage = imported.avatarImage();
             avatarResetButton.setEnabled(currentAvatarImage != null);
@@ -505,6 +507,7 @@ public final class StudioPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
+          statusMessage.clearError();
           if (slot == TemplateImageSlot.PROFILE_AVATAR) {
             currentAvatarImage = null;
             avatarResetButton.setEnabled(false);

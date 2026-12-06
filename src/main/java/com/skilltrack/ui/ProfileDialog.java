@@ -39,7 +39,7 @@ public final class ProfileDialog extends JDialog {
             DesignTokens.SPACE_L,
             DesignTokens.SPACE_L,
             DesignTokens.SPACE_L));
-    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
+    InlineMessage message = new InlineMessage();
 
     JPanel header = new JPanel();
     header.setLayout(new javax.swing.BoxLayout(header, javax.swing.BoxLayout.Y_AXIS));
@@ -72,6 +72,7 @@ public final class ProfileDialog extends JDialog {
     careerScroll.setPreferredSize(new Dimension(300, 110));
     addField(form, 2, Messages.get("career.goal"), careerScroll);
 
+    message.dismissOn(name, email, career);
     JPanel actions =
         new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     JButton cancel = new JButton(Messages.get("profile.later"));
@@ -85,7 +86,10 @@ public final class ProfileDialog extends JDialog {
         service.save(name.getText(), email.getText(), career.getText());
         dispose();
       } catch (ValidationException exception) {
-        message.error(exception.getMessage());
+        message.error(
+            exception.getMessage(),
+            InlineMessage.byKeyword("nom", name, "électronique", email, "objectif", career)
+                .apply(exception.getMessage()));
       }
     });
     actions.add(cancel);

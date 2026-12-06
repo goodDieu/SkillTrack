@@ -10,7 +10,7 @@ import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
 
 public final class CareerPanel extends JPanel {
-  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
+  private final InlineMessage statusMessage = new InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final Runnable editProfile;
@@ -110,6 +110,7 @@ public final class CareerPanel extends JPanel {
     body.add(goalCard, BorderLayout.NORTH);
     body.add(skills, BorderLayout.CENTER);
     add(body, BorderLayout.CENTER);
+    statusMessage.dismissOn(table);
     loadCareerGoal();
     refreshSkills();
   }
@@ -149,6 +150,7 @@ public final class CareerPanel extends JPanel {
           protected void done() {
             try {
               tableModel.setValues(get());
+              statusMessage.clearError();
             } catch (Exception exception) {
               showError(Messages.get("career.error.skills.load"), rootCause(exception));
             }
@@ -174,24 +176,27 @@ public final class CareerPanel extends JPanel {
     addFormRow(form, 1, Messages.get("career.form.category"), category);
     addFormRow(form, 2, Messages.get("career.form.current.level"), current);
     addFormRow(form, 3, Messages.get("career.form.target.level"), target);
-    int choice =
-        JOptionPane.showConfirmDialog(
-            this,
-            form,
-            Messages.get(existing == null ? "career.form.add.skill" : "career.form.edit.skill"),
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE);
-    if (choice != JOptionPane.OK_OPTION) return;
     try {
-      Competence value =
-          new Competence(
-              existing == null ? 0 : existing.id(),
-              name.getText().trim(),
-              (Integer) current.getSelectedItem(),
-              (Integer) target.getSelectedItem(),
-              category.getText().trim());
-      if (existing == null) controller.competenceService().create(value);
-      else controller.competenceService().update(value);
+      boolean saved =
+          InlineMessage.showForm(
+              this,
+              form,
+              Messages.get(existing == null ? "career.form.add.skill" : "career.form.edit.skill"),
+              InlineMessage.byKeyword(
+                  "nom", name, "compétence", name, "actuel", current, "cible", target),
+              () -> {
+                Competence value =
+                    new Competence(
+                        existing == null ? 0 : existing.id(),
+                        name.getText().trim(),
+                        (Integer) current.getSelectedItem(),
+                        (Integer) target.getSelectedItem(),
+                        category.getText().trim());
+                if (existing == null) controller.competenceService().create(value);
+                else controller.competenceService().update(value);
+              });
+      if (!saved) return;
+      statusMessage.success(Messages.get("career.skill.saved"));
       refreshSkills();
     } catch (RuntimeException exception) {
       showError(Messages.get("career.error.skill.save"), exception);
@@ -211,6 +216,7 @@ public final class CareerPanel extends JPanel {
     try {
       if (!controller.competenceService().delete(selected.id()))
         throw new IllegalStateException(Messages.get("career.error.skill.missing"));
+      statusMessage.success(Messages.get("career.skill.deleted"));
       refreshSkills();
     } catch (RuntimeException exception) {
       showError(Messages.get("career.error.skill.delete"), exception);
