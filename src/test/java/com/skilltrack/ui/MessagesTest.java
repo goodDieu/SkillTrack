@@ -93,4 +93,15 @@ class MessagesTest {
           });
     }
   }
+
+  @Test
+  void notificationChannelsAreShownWithAReadableName() {
+    Messages.setLanguage("fr");
+    assertThat(NotificationsPanel.channelLabel("IN_APP")).isEqualTo("Dans l’application");
+    assertThat(NotificationsPanel.channelLabel("JOURNAL")).isEqualTo("Fichier");
+    Messages.setLanguage("en");
+    assertThat(NotificationsPanel.channelLabel("IN_APP")).isEqualTo("In the app");
+    assertThat(NotificationsPanel.channelLabel("TRAY")).isEqualTo("System");
+    assertThat(NotificationsPanel.channelLabel("OTHER")).isEqualTo("OTHER");
+  }
 }

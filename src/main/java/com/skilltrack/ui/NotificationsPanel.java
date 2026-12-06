@@ -74,6 +74,7 @@ public final class NotificationsPanel extends JPanel {
     table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
+    UiComponents.leftAlignedHeader(table);
     table.setAutoCreateRowSorter(false);
     table.setRowSorter(sorter);
     table
@@ -337,9 +338,22 @@ public final class NotificationsPanel extends JPanel {
                 : Messages.get("notification.state.new");
         case 1 -> value.message();
         case 2 -> value.dateCreation();
-        default -> value.canal();
+        default -> channelLabel(value.canal());
       };
     }
+  }
+
+  /** Readable name of a delivery channel code stored with the notification. */
+  static String channelLabel(String code) {
+    if (code == null || code.isBlank()) return "";
+    return switch (code) {
+      case "IN_APP" -> Messages.get("notification.channel.in_app");
+      case "EMAIL" -> Messages.get("notification.channel.email");
+      case "TELEGRAM" -> Messages.get("notification.channel.telegram");
+      case "TRAY" -> Messages.get("notification.channel.system");
+      case "JOURNAL" -> Messages.get("notification.channel.file");
+      default -> code;
+    };
   }
 
   private record RefreshResult(
