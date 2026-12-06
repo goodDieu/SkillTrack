@@ -239,7 +239,7 @@ final class InlineMessage extends JLabel {
     InlineMessage message = new InlineMessage();
     JPanel wrapper = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     wrapper.add(form, BorderLayout.CENTER);
-    wrapper.add(message, BorderLayout.SOUTH);
+    wrapper.add(reservedLine(message), BorderLayout.SOUTH);
     List<Component> inputs = inputsOf(form);
     message.dismissOn(inputs.toArray(Component[]::new));
     DialogFocus.focusWhenShown(
@@ -263,6 +263,27 @@ final class InlineMessage extends JLabel {
         message.error(exception.getMessage(), field);
       }
     }
+  }
+
+  /**
+   * Holds {@code message} in a slot at least one line high, even while the message is hidden. A
+   * dialog that opens again with a one-line error then keeps its size and position: the fields do
+   * not move under the pointer.
+   */
+  static JPanel reservedLine(InlineMessage message) {
+    JPanel slot =
+        new JPanel(new BorderLayout()) {
+          @Override
+          public Dimension getPreferredSize() {
+            Dimension size = super.getPreferredSize();
+            Insets insets = message.getInsets();
+            int line = getFontMetrics(message.getFont()).getHeight() + insets.top + insets.bottom;
+            return new Dimension(size.width, Math.max(size.height, line));
+          }
+        };
+    slot.setOpaque(false);
+    slot.add(message, BorderLayout.CENTER);
+    return slot;
   }
 
   /**

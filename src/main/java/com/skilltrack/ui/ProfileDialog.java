@@ -25,7 +25,9 @@ public final class ProfileDialog extends JDialog {
   public ProfileDialog(JFrame owner, UtilisateurService service) {
     super(owner, Messages.get("profile.local"), true);
     this.service = service;
-    setSize(520, 430);
+    // Room for a two-line message: it appears in the free space under the fields, which do not
+    // move or shrink.
+    setSize(520, 470);
     setResizable(false);
     setLocationRelativeTo(owner);
     setContentPane(buildContent());
@@ -71,6 +73,10 @@ public final class ProfileDialog extends JDialog {
     JScrollPane careerScroll = UiComponents.wrappingScrollPane(career);
     careerScroll.setPreferredSize(new Dimension(300, 110));
     addField(form, 2, Messages.get("career.goal"), careerScroll);
+    GridBagConstraints filler = new GridBagConstraints();
+    filler.gridy = 3;
+    filler.weighty = 1;
+    form.add(javax.swing.Box.createGlue(), filler);
 
     message.dismissOn(name, email, career);
     JPanel actions =
@@ -116,9 +122,8 @@ public final class ProfileDialog extends JDialog {
     fieldConstraints.gridx = 1;
     fieldConstraints.gridy = row;
     fieldConstraints.weightx = 1;
-    fieldConstraints.weighty = row == 2 ? 1 : 0;
     fieldConstraints.anchor = GridBagConstraints.NORTHWEST;
-    fieldConstraints.fill = row == 2 ? GridBagConstraints.BOTH : GridBagConstraints.HORIZONTAL;
+    fieldConstraints.fill = GridBagConstraints.HORIZONTAL;
     fieldConstraints.insets = new Insets(0, 0, DesignTokens.SPACE_S, 0);
     form.add(field, fieldConstraints);
   }
