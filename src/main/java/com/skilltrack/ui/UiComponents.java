@@ -289,7 +289,7 @@ public final class UiComponents {
   }
 
   /** Theme-aware card panel. */
-  static final class Card extends JPanel {
+  static class Card extends JPanel {
     private int padding;
     private boolean selected;
 
