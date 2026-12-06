@@ -1,21 +1,170 @@
-@startuml
+@startuml architecture
+' SkillTrack 1.1.0: packages, main classes and dependencies between packages.
+' Generated from the imports of src/main/java/com/skilltrack.
 skinparam packageStyle rectangle
-package ui
-package controller
-package service
-package dao
-package model
-package notification
-package config
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+left to right direction
 
-ui --> controller
-ui --> model
-controller --> service
-controller --> model
-service --> dao
-service --> model
-dao --> model
-service --> notification
-notification --> model
-controller --> config
+class Main
+
+package ui {
+  package "Shell" as shell {
+    class MainFrame
+    class Sidebar
+    class AuthDialog
+    class DatabasePassphraseDialog
+    class StartupSplash
+  }
+  package "Screens" as screens {
+    class DashboardPanel
+    class ChallengesPanel
+    class ObjectivesPanel
+    class MilestonesDialog
+    class MethodsPanel
+    class CareerPanel
+    class ProgrammesPanel
+    class StudioPanel <<Appearance>>
+    class NotificationsPanel
+    class SettingsPanel
+    class NotificationSettingsPanel
+    class ProfileDialog
+  }
+  package "Challenges board" as board {
+    class KanbanColumn
+    class KanbanCard
+    class KanbanActions
+    class DefiTransferHandler
+    class ChallengeDialogs
+    class ChallengeTableModel
+    class ChallengeTexts
+  }
+  package "Design system" as design {
+    class DesignTokens
+    class ThemeColor
+    class AppThemePalette
+    class UiComponents
+    class InlineMessage
+    class AppIcon
+    class Messages
+    class SwingTexts
+  }
+  package "Layout" as layout {
+    class ViewportWidthPanel
+    class WrapLayout
+    class ColumnLayout
+  }
+}
+
+package controller {
+  class AppController
+}
+
+package service {
+  class AuthService
+  class DefiService
+  class DemarcheService
+  class ObjectifService
+  class MethodeService
+  class CompetenceService
+  class ProgrammeService
+  class NotificationService
+  class BackupService
+  class DatabaseExportService
+  class TemplateStudioService
+  class UtilisateurService
+  class WeeklyJournalAggregator
+  class StreakCalculator
+  class ReadingPlan
+}
+
+package dao {
+  interface Repository
+  class "*DaoJdbc" as DaoJdbc
+  class AuthDaoJdbc
+  class ProgrammeDaoJdbc
+  class JdbcConnectionAccess
+}
+
+package model {
+  class Defi
+  class Demarche
+  class Objectif
+  class Jalon
+  class Methode
+  class Competence
+  class Programme
+  class ProgrammeSession
+  class Notification
+  class Utilisateur
+}
+
+package notification {
+  class NotificationDeliveryService
+  interface NotificationChannel
+  class EmailChannel
+  class TelegramChannel
+  class SystemTrayChannel
+  class FileJournalChannel
+  class NotificationSettingsStore
+}
+
+package config {
+  class DatabaseManager
+  class DatabaseEncryption
+  class ConnectionProvider
+  class AppPaths
+}
+
+package util {
+  class ValidationException
+  class PasswordHasher
+  class SecretCipher
+  class RecoveryCode
+}
+
+Main ..> ui
+Main ..> config
+Main ..> service
+ui ..> controller
+ui ..> service
+ui ..> model
+ui ..> notification
+ui ..> config
+ui ..> util
+ui ..> dao : MainFrame wiring
+controller ..> service
+controller ..> dao
+controller ..> config
+service ..> dao
+service ..> model
+service ..> config
+service ..> util
+dao ..> model
+dao ..> config
+model ..> util
+notification ..> config
+notification ..> util
+notification ..> ui : AppLogo
+config ..> util
+
+ChallengesPanel *-- KanbanColumn
+KanbanColumn *-- KanbanCard
+ChallengesPanel ..> DefiTransferHandler
+MainFrame *-- Sidebar
+NotificationChannel <|.. EmailChannel
+NotificationChannel <|.. TelegramChannel
+NotificationChannel <|.. SystemTrayChannel
+NotificationChannel <|.. FileJournalChannel
+DesignTokens ..> ThemeColor
+DesignTokens ..> AppThemePalette
+
+note bottom of design
+  Every screen takes its colors, spacing and fonts from DesignTokens,
+  its common widgets from UiComponents and shows feedback with InlineMessage.
+  Texts come from messages_fr.properties and messages_en.properties.
+end note
 @enduml

@@ -1,18 +1,233 @@
-@startuml
-entity utilisateur
-entity defi
-entity demarche
-entity methode
-entity objectif
-entity jalon
-entity competence
-entity notification
-utilisateur ||--o{ defi
+@startuml database
+' SkillTrack 1.1.0 database schema after Flyway migrations V1 to V10.
+' The bracket after each table name gives the migration that created it.
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+hide empty members
+left to right direction
+
+entity "utilisateur [V1]" as utilisateur {
+  * id : INTEGER <<PK>>
+  --
+  * nom : TEXT
+  email : TEXT <<unique when not empty, V2>>
+  objectif_carriere : TEXT
+  * date_creation : TEXT
+  preferences_json : TEXT
+  mot_de_passe_hash, mot_de_passe_sel : TEXT <<V2>>
+  mot_de_passe_iterations : INTEGER <<V2>>
+  compte_verrouille_jusqua, derniere_connexion : TEXT <<V2>>
+  * tentatives_echouees : INTEGER <<V6>>
+  code_recuperation_hash, code_recuperation_sel : TEXT <<V6>>
+}
+
+entity "remembered_session [V5]" as remembered_session {
+  * id : INTEGER <<PK, always 1>>
+  --
+  * user_id : INTEGER <<FK, cascade>>
+  * token_hash : TEXT
+  * expires_at : TEXT
+}
+
+entity "objectif [V1]" as objectif {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * titre : TEXT
+  description : TEXT
+  * type : COURT_TERME | MOYEN_TERME | LONG_TERME
+  * date_debut : TEXT
+  * date_cible : TEXT <<date and time since V4>>
+  * statut : PLANIFIÉ | EN_COURS | ATTEINT | ABANDONNÉ
+  * priorite : INTEGER 1..5
+  motif_abandon : TEXT
+  * date_creation, date_maj : TEXT
+}
+
+entity "jalon [V1]" as jalon {
+  * id : INTEGER <<PK>>
+  --
+  * objectif_id : INTEGER <<FK>>
+  * libelle : TEXT
+  * fait : INTEGER 0..1
+  date_fait : TEXT
+  * ordre : INTEGER
+}
+
+entity "competence [V1]" as competence {
+  * id : INTEGER <<PK>>
+  --
+  * nom : TEXT <<unique>>
+  * niveau_actuel, niveau_cible : INTEGER 1..5
+  categorie : TEXT
+}
+
+entity "objectif_competence [V1]" as objectif_competence {
+  * objectif_id : INTEGER <<PK, FK>>
+  * competence_id : INTEGER <<PK, FK>>
+}
+
+entity "defi [V1]" as defi {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  objectif_id : INTEGER <<FK>>
+  * titre : TEXT
+  description, categorie : TEXT
+  * statut : OUVERT | EN_COURS | RÉSOLU | ABANDONNÉ
+  * difficulte : INTEGER 1..5
+  * date_creation, date_maj : TEXT
+  date_resolution : TEXT
+  motif_abandon : TEXT <<V3>>
+  * prioritaire : INTEGER 0..1 <<V9>>
+}
+
+entity "demarche [V1]" as demarche {
+  * id : INTEGER <<PK>>
+  --
+  * defi_id : INTEGER <<FK>>
+  * description : TEXT
+  * date : TEXT
+  * resultat : ÉCHEC | PARTIEL | SUCCÈS
+  notes : TEXT
+  temps_passe_min : INTEGER
+}
+
+entity "methode [V1]" as methode {
+  * id : INTEGER <<PK>>
+  --
+  * defi_id : INTEGER <<FK>>
+  demarche_id : INTEGER <<FK>>
+  * nom : TEXT
+  description, snippet, sources : TEXT
+  * validee : INTEGER 0..1
+  * date_creation, date_maj : TEXT
+}
+
+entity "tag [V1]" as tag {
+  * id : INTEGER <<PK>>
+  --
+  * libelle : TEXT <<unique>>
+}
+
+entity "defi_tag [V1]" as defi_tag {
+  * defi_id : INTEGER <<PK, FK>>
+  * tag_id : INTEGER <<PK, FK>>
+}
+
+entity "methode_tag [V1]" as methode_tag {
+  * methode_id : INTEGER <<PK, FK>>
+  * tag_id : INTEGER <<PK, FK>>
+}
+
+entity "notification [V1]" as notification {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * type : TEXT
+  * message : TEXT
+  * date_creation : TEXT
+  * lu : INTEGER 0..1
+  ref_type : TEXT
+  ref_id : INTEGER
+  * canal : TEXT
+}
+
+entity "activite [V1]" as activite {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * type_action, entite : TEXT
+  entite_id : INTEGER
+  * date : TEXT
+  details_json : TEXT
+}
+
+entity "template_settings [V8]" as template_settings {
+  * user_id : INTEGER <<PK, FK, cascade>>
+  --
+  * template_id : TEXT
+  headline, tagline : TEXT
+  * motion_enabled, show_* : INTEGER 0..1
+  * date_maj : TEXT
+}
+
+entity "template_asset [V8]" as template_asset {
+  * user_id : INTEGER <<PK, FK, cascade>>
+  * slot : HERO_BANNER | PROFILE_AVATAR | CARD_TEXTURE <<PK>>
+  --
+  * mime_type : TEXT
+  * image_data : BLOB
+  * date_maj : TEXT
+}
+
+entity "programme [V10]" as programme {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * objectif_id : INTEGER <<FK, unique>>
+  * type : LECTURE | LANGUE | FINANCE
+  * pack_id : TEXT
+  * date_debut : TEXT
+  * duree_jours : INTEGER 1..366
+  * date_maj : TEXT
+}
+
+entity "programme_session [V10]" as programme_session {
+  * id : INTEGER <<PK>>
+  --
+  * programme_id : INTEGER <<FK>>
+  * jour : INTEGER >= 1
+  * date : TEXT
+  * minutes : INTEGER 1..1440
+  note : TEXT
+}
+
+entity "parametre [V1, legacy]" as parametre {
+  * cle : TEXT <<PK>>
+  --
+  * valeur : TEXT
+}
+
+entity "corbeille [V1, legacy]" as corbeille {
+  * id : INTEGER <<PK>>
+  --
+  * table_source : TEXT
+  * entite_id : INTEGER
+  * data_json : TEXT
+  * date_suppression : TEXT
+}
+
+utilisateur ||--o| remembered_session
 utilisateur ||--o{ objectif
+utilisateur ||--o{ defi
+utilisateur ||--o{ notification
+utilisateur ||--o{ activite
+utilisateur ||--o| template_settings
+utilisateur ||--o{ template_asset
+utilisateur ||--o{ programme
 objectif ||--o{ jalon
-objectif }o--o{ competence
-objectif ||--o{ defi
+objectif ||--o{ objectif_competence
+competence ||--o{ objectif_competence
+objectif |o--o{ defi
+objectif ||--o| programme : one milestone per day
+programme ||--o{ programme_session
 defi ||--o{ demarche
 defi ||--o{ methode
-demarche ||--o{ methode
+demarche |o--o{ methode
+defi ||--o{ defi_tag
+tag ||--o{ defi_tag
+methode ||--o{ methode_tag
+tag ||--o{ methode_tag
+
+note bottom of notification
+  Unique index on (user_id, ref_id) for type RECAP_HEBDO
+  and ref_type SEMAINE (V7): one weekly recap per week.
+end note
+
+note bottom of corbeille
+  parametre and corbeille are no longer used; they are kept
+  so that existing installations lose no data.
+end note
 @enduml
