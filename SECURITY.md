@@ -1,6 +1,15 @@
 # Security policy
 
-Report suspected vulnerabilities privately to the repository maintainer. Do not publish credentials or private learning data in issue reports.
+## Supported versions
+
+| Version | Supported |
+|---|---|
+| 1.1.0 | Yes |
+| 1.0.0 | No: upgrade to 1.1.0, which encrypts the database and its backups |
+
+## Reporting a vulnerability
+
+Report suspected vulnerabilities privately to the repository maintainer. Do not publish credentials or private learning data in issue reports, and use a test profile for screenshots.
 
 ## Data protection
 
@@ -14,8 +23,12 @@ Report suspected vulnerabilities privately to the repository maintainer. Do not 
 - One-time recovery code (hashed, rotated on use) required to reset a forgotten password
 - Progressive login lockout (5 free attempts, then 5 to 60 minutes)
 - Remembered-session tokens are random, rotated on use, and stored as hashes
-- Telegram requests use HTTPS; SMTP uses STARTTLS and validates certificates
-- No telemetry
+- Telegram requests use HTTPS; SMTP uses STARTTLS or implicit SSL/TLS and validates certificates
+- The recovery code is shown once, with a Copy button; it is never stored in clear text
+- JSON exports exclude password hashes, salts, recovery code columns and remembered sessions
+- Imported images (profile photo, banner, texture) are decoded and re-encoded before storage; files over 10 MB or with excessive dimensions are refused
+- Every query uses prepared statements and is scoped to the active profile
+- No telemetry and no network access except the notification channels the user enables
 
 ## Known limitations
 
