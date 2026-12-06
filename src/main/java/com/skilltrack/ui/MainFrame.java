@@ -41,6 +41,7 @@ public final class MainFrame extends JFrame {
   private DashboardPanel dashboardPanel;
   private ChallengesPanel challengesPanel;
   private CareerPanel careerPanel;
+  private MethodsPanel methodsPanel;
   private StudioPanel studioPanel;
   private ObjectivesPanel objectivesPanel;
   private ProgrammesPanel programmesPanel;
@@ -516,7 +517,8 @@ public final class MainFrame extends JFrame {
     content.add(challengesPanel, "Défis");
     objectivesPanel = new ObjectivesPanel(controller, utilisateurService);
     content.add(objectivesPanel, "Objectifs");
-    content.add(new MethodsPanel(controller, utilisateurService), "Méthodes");
+    methodsPanel = new MethodsPanel(controller, utilisateurService);
+    content.add(methodsPanel, "Méthodes");
     careerPanel = createCareerPanel();
     content.add(careerPanel, "Carrière");
     programmesPanel = new ProgrammesPanel(controller, utilisateurService);
@@ -575,6 +577,8 @@ public final class MainFrame extends JFrame {
     if ("Programmes".equals(screen) && programmesPanel != null) programmesPanel.refresh();
     // Programmes create and edit objectives: the list must not show stale rows.
     if ("Objectifs".equals(screen) && objectivesPanel != null) objectivesPanel.refresh();
+    // Challenges created since the last visit must be offered when attaching a method.
+    if ("Méthodes".equals(screen) && methodsPanel != null) methodsPanel.refresh();
     if ("Notifications".equals(screen)) notificationsPanel.loadIfNeeded();
     selectNavigation(navigation, screen);
     content.revalidate();

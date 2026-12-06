@@ -77,7 +77,7 @@ public final class MethodsPanel extends JPanel {
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     pageTop.setOpaque(false);
     pageTop.add(top, BorderLayout.NORTH);
-    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    pageTop.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
     table.setRowHeight(40);
@@ -151,7 +151,7 @@ public final class MethodsPanel extends JPanel {
             });
   }
 
-  private void refresh() {
+  void refresh() {
     if (activeRefresh != null && !activeRefresh.isDone()) {
       activeRefresh.cancel(true);
     }

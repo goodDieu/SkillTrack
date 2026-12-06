@@ -85,7 +85,7 @@ public final class ObjectivesPanel extends JPanel {
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     pageTop.setOpaque(false);
     pageTop.add(top, BorderLayout.NORTH);
-    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    pageTop.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
     table.setRowHeight(40);

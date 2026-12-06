@@ -272,14 +272,20 @@ public final class AppThemePalette {
     putResource("Table.selectionInactiveForeground", p.text());
     putResource("Table.focusCellBackground", selection);
     putResource("Table.focusCellForeground", p.text());
-    putResource("Table.focusCellHighlightBorder", BorderFactory.createEmptyBorder(1, 1, 1, 1));
+    // Same insets as Table.cellMargins: the focused cell must not shift its text.
     putResource(
-        "Table.focusSelectedCellHighlightBorder", BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        "Table.focusCellHighlightBorder",
+        BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
+    putResource(
+        "Table.focusSelectedCellHighlightBorder",
+        BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
     putResource("Table.gridColor", p.border());
     putResource("Table.showHorizontalLines", true);
     putResource("Table.showVerticalLines", false);
     putResource("Table.rowHeight", 36);
     putResource("Table.cellMargins", new Insets(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
+    putResource(
+        "TableHeader.cellMargins", new Insets(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
     putResource("TableHeader.background", p.surface());
     putResource("TableHeader.foreground", p.muted());
     putResource("TableHeader.hoverBackground", p.hoverOn(p.surface()));

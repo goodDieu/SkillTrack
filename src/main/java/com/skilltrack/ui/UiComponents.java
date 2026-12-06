@@ -112,7 +112,7 @@ public final class UiComponents {
             && (component instanceof JLabel || component instanceof JPanel));
   }
 
-  static JButton withIcon(JButton button, AppIcon.Name name, String description) {
+  static <B extends AbstractButton> B withIcon(B button, AppIcon.Name name, String description) {
     button.setIcon(new AppIcon(name, DesignTokens.ICON_SIZE));
     button.setIconTextGap(DesignTokens.SPACE_S);
     if (description != null && !description.isBlank()) button.setToolTipText(description);

@@ -99,6 +99,37 @@ class ThemeSwitchTest {
   }
 
   @Test
+  void settingsMarkTheButtonOfTheThemeInUse() throws Exception {
+    database = DatabaseManager.forPath(tempDirectory.resolve("skilltrack.db"));
+    database.initialize();
+    EventQueue.invokeAndWait(() -> {
+      AppThemePalette.applyToFlatLaf(TemplateStyle.PAPER_CUTOUT);
+      SettingsPanel settings = new SettingsPanel(ignored -> {}, database, ignored -> {});
+      javax.swing.JToggleButton light = toggle(settings, Messages.get("settings.light"));
+      javax.swing.JToggleButton dark = toggle(settings, Messages.get("settings.dark"));
+      assertThat(light.isSelected()).isTrue();
+      assertThat(dark.isSelected()).isFalse();
+      AppThemePalette.applyToFlatLaf(TemplateStyle.MOTION_3D);
+      settings.refreshThemeColors();
+      assertThat(dark.isSelected()).isTrue();
+      assertThat(light.isSelected()).isFalse();
+    });
+  }
+
+  private static javax.swing.JToggleButton toggle(Container root, String text) {
+    for (Component child : root.getComponents()) {
+      if (child instanceof javax.swing.JToggleButton button && text.equals(button.getText())) {
+        return button;
+      }
+      if (child instanceof Container container) {
+        javax.swing.JToggleButton found = toggle(container, text);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  @Test
   void lookAndFeelColorsAreReplaceableResources() throws Exception {
     EventQueue.invokeAndWait(() -> {
       AppThemePalette.applyToFlatLaf(TemplateStyle.PAPER_CUTOUT);

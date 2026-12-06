@@ -76,7 +76,7 @@ public final class StudioPanel extends JPanel {
     JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     top.setOpaque(false);
     top.add(header, BorderLayout.NORTH);
-    top.add(statusMessage, BorderLayout.SOUTH);
+    top.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(top, BorderLayout.NORTH);
 
     JPanel body = new ViewportWidthPanel();

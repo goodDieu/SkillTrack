@@ -143,7 +143,7 @@ public final class ChallengesPanel extends JPanel {
     top.setOpaque(false);
     top.add(header, BorderLayout.NORTH);
     top.add(controls, BorderLayout.CENTER);
-    top.add(statusMessage, BorderLayout.SOUTH);
+    top.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(top, BorderLayout.NORTH);
 
     // Kanban view (default)

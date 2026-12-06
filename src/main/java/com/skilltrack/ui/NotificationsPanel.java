@@ -68,7 +68,7 @@ public final class NotificationsPanel extends JPanel {
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     pageTop.setOpaque(false);
     pageTop.add(header, BorderLayout.NORTH);
-    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    pageTop.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
     table.setRowHeight(40);
@@ -90,6 +90,11 @@ public final class NotificationsPanel extends JPanel {
                         : "");
               }
             });
+    // The message is the content: it gets most of the width, the other columns stay compact.
+    int[] widths = {110, 520, 150, 150};
+    for (int column = 0; column < widths.length; column++) {
+      table.getColumnModel().getColumn(column).setPreferredWidth(widths[column]);
+    }
     table.getAccessibleContext().setAccessibleName(Messages.get("notification.list"));
     JScrollPane scroll = new JScrollPane(table);
     scroll.setBorder(DesignTokens.outline());

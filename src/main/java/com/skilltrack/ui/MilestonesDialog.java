@@ -112,8 +112,10 @@ final class MilestonesDialog {
       top.add(javax.swing.Box.createVerticalStrut(DesignTokens.SPACE_S));
       top.add(note);
     }
-    message.setAlignmentX(Component.LEFT_ALIGNMENT);
-    top.add(message);
+    // The line is reserved: a message does not push the list down.
+    JPanel messageLine = InlineMessage.reservedLine(message);
+    messageLine.setAlignmentX(Component.LEFT_ALIGNMENT);
+    top.add(messageLine);
 
     JPanel content = new JPanel(new BorderLayout(8, 12));
     content.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
@@ -273,7 +275,7 @@ final class MilestonesDialog {
     messageConstraints.gridwidth = 2;
     messageConstraints.anchor = GridBagConstraints.WEST;
     messageConstraints.fill = GridBagConstraints.HORIZONTAL;
-    form.add(formMessage, messageConstraints);
+    form.add(InlineMessage.reservedLine(formMessage), messageConstraints);
     formMessage.dismissOn(label, doneDate);
     DialogFocus.focusWhenShown(
         form, () -> formMessage.firstFlagged() != null ? formMessage.firstFlagged() : label);

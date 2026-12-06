@@ -55,7 +55,7 @@ public final class CareerPanel extends JPanel {
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     pageTop.setOpaque(false);
     pageTop.add(header, BorderLayout.NORTH);
-    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    pageTop.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
     goalCard.setBackground(DesignTokens.surface());

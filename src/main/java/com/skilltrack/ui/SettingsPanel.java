@@ -16,6 +16,8 @@ import javax.swing.*;
 
 public final class SettingsPanel extends JPanel {
   private final InlineMessage statusMessage = new InlineMessage();
+  private final JToggleButton lightTheme = new JToggleButton(Messages.get("settings.light"));
+  private final JToggleButton darkTheme = new JToggleButton(Messages.get("settings.dark"));
   private final BackupService backupService = new BackupService(AppPaths.databaseFile());
   private final DatabaseManager databaseManager;
   private final DefaultListModel<BackupEntry> backups = new DefaultListModel<>();
@@ -47,7 +49,7 @@ public final class SettingsPanel extends JPanel {
     JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     pageTop.setOpaque(false);
     pageTop.add(headings, BorderLayout.NORTH);
-    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    pageTop.add(InlineMessage.reservedLine(statusMessage), BorderLayout.SOUTH);
     add(pageTop, BorderLayout.NORTH);
 
     themeCard.setBackground(DesignTokens.surface());
@@ -63,14 +65,16 @@ public final class SettingsPanel extends JPanel {
     themeCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     themeCopy.add(themeDescription);
     JPanel themeActions = UiComponents.flowLeft(DesignTokens.SPACE_S);
-    JButton light = new JButton(Messages.get("settings.light"));
-    UiComponents.withIcon(light, AppIcon.Name.SUN, Messages.get("settings.activate.light"));
-    light.addActionListener(event -> setDarkTheme.accept(false));
-    JButton dark = new JButton(Messages.get("settings.dark"));
-    UiComponents.withIcon(dark, AppIcon.Name.MOON, Messages.get("settings.activate.dark"));
-    dark.addActionListener(event -> setDarkTheme.accept(true));
-    themeActions.add(light);
-    themeActions.add(dark);
+    UiComponents.withIcon(lightTheme, AppIcon.Name.SUN, Messages.get("settings.activate.light"));
+    lightTheme.addActionListener(event -> setDarkTheme.accept(false));
+    UiComponents.withIcon(darkTheme, AppIcon.Name.MOON, Messages.get("settings.activate.dark"));
+    darkTheme.addActionListener(event -> setDarkTheme.accept(true));
+    ButtonGroup themeGroup = new ButtonGroup();
+    themeGroup.add(lightTheme);
+    themeGroup.add(darkTheme);
+    showActiveTheme();
+    themeActions.add(lightTheme);
+    themeActions.add(darkTheme);
     themeCard.add(themeCopy, BorderLayout.NORTH);
     themeCard.add(themeActions, BorderLayout.SOUTH);
 
@@ -231,7 +235,21 @@ public final class SettingsPanel extends JPanel {
     worker.execute();
   }
 
+  /** The button of the theme in use looks pressed, whichever control changed the theme. */
+  private void showActiveTheme() {
+    boolean dark = AppThemePalette.currentPalette().dark();
+    darkTheme.setSelected(dark);
+    lightTheme.setSelected(!dark);
+    darkTheme
+        .getAccessibleContext()
+        .setAccessibleDescription(dark ? Messages.get("settings.theme.active") : null);
+    lightTheme
+        .getAccessibleContext()
+        .setAccessibleDescription(dark ? null : Messages.get("settings.theme.active"));
+  }
+
   void refreshThemeColors() {
+    showActiveTheme();
     Color surface = DesignTokens.surface();
     themeCard.setBackground(surface);
     themeCard.setBorder(cardBorder());
