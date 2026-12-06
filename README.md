@@ -10,9 +10,9 @@ SkillTrack is a local desktop learning journal built with Java 25 (LTS) and Swin
 - SQLite persistence with automatic Flyway migrations and SQLCipher-compatible AES-256 encryption
 - SQLite WAL mode with foreign-key enforcement and a 5-second busy timeout
 - Short-lived SQLite connections for profile and business DAO operations, with objective milestone and skill updates kept transactional
-- FlatLaf light and dark themes, with the selection remembered locally
+- Neutral FlatLaf themes (Light, Dark, Slate, Sand) with one accent color each, defined in a single `DesignTokens` class and remembered locally
 - French and English interface text across the dashboard, account flows, settings, challenges, objectives, career skills, methods, and notifications (language changes apply immediately; some service-level validation messages may remain French)
-- JFreeChart dashboard support
+- Dashboard with key figures, status donuts, priority objectives and a weekly activity journal
 - In-app objective deadline reminders, a weekly challenge recap and a persistent notification inbox
 - Optional SMTP email, Telegram bot, desktop tray and file journal outputs for newly generated objective deadline reminders
 - SMTP and Telegram credentials are encrypted in the local notification settings; local OS account access remains the security boundary
@@ -58,25 +58,16 @@ Test reports are in `target/surefire-reports`; coverage is in `target/site/jacoc
 
 ## Screenshots
 
-Sign-in:
+Version 1.1 uses a neutral palette with a single accent color, 1 px borders, an 8 px spacing
+grid and one type scale. All screens are available in light and dark themes in
+[`docs/screenshots/refonte/`](docs/screenshots/refonte/).
 
 | Light theme | Dark theme |
 |---|---|
-| ![SkillTrack sign-in screen in the light theme](docs/screenshots/skilltrack-auth-light.png) | ![SkillTrack sign-in screen in the dark theme](docs/screenshots/skilltrack-auth-dark.png) |
-
-Account creation:
-
-![SkillTrack account creation screen in the dark theme](docs/screenshots/skilltrack-register-dark.png)
-
-Dashboard:
-
-| Light theme | Dark theme |
-|---|---|
-| ![SkillTrack dashboard in the light theme](docs/screenshots/skilltrack-dashboard-light.png) | ![SkillTrack dashboard in the dark theme](docs/screenshots/skilltrack-dashboard-dark.png) |
-
-Settings:
-
-![SkillTrack settings showing appearance and language options](docs/screenshots/skilltrack-settings-light.png)
+| ![Dashboard, light theme](docs/screenshots/refonte/accueil-clair.png) | ![Dashboard, dark theme](docs/screenshots/refonte/accueil-sombre.png) |
+| ![Challenges board, light theme](docs/screenshots/refonte/defis-clair.png) | ![Challenges board, dark theme](docs/screenshots/refonte/defis-sombre.png) |
+| ![Sign-in, light theme](docs/screenshots/refonte/connexion-clair.png) | ![Sign-in, dark theme](docs/screenshots/refonte/connexion-sombre.png) |
+| ![Appearance, light theme](docs/screenshots/refonte/apparence-clair.png) | ![Settings, dark theme](docs/screenshots/refonte/parametres-sombre.png) |
 
 ## Packaging
 
@@ -84,7 +75,7 @@ Linux:
 
 ```sh
 scripts/package-linux.sh
-sudo apt install ./dist/skilltrack_1.0.0_amd64.deb
+sudo apt install ./dist/skilltrack_1.1.0_amd64.deb   # version read from pom.xml
 skilltrack
 ```
 
@@ -99,7 +90,7 @@ scripts/package-windows.ps1
 ```
 
 The Windows packaging script runs the full Maven test suite, stages only the application JAR,
-and creates both `dist/SkillTrack-1.0.0.msi` and `dist/SkillTrack-1.0.0.exe` with the SkillTrack
+and creates both `dist/SkillTrack-<version>.msi` and `dist/SkillTrack-<version>.exe` (version read from `pom.xml`) with the SkillTrack
 icon. It requires JDK 25, Maven 3.9+, and WiX Toolset v3 (`candle.exe` and `light.exe`) on
 `PATH`.
 

@@ -1,6 +1,36 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-06
+
+### Changed
+
+- Visual redesign: neutral palette with a single accent color per theme, desaturated status
+  colors, 1 px neutral borders, uniform 8 px corner radius, 8 px spacing grid and a four-level
+  type scale (page title, section title, body, caption). No gradients or heavy shadows.
+- Design tokens (colors, spacing, radius, fonts) are centralized in `ui/DesignTokens` and
+  `ui/AppThemePalette`; screens use them instead of hard-coded values. Light and dark themes are
+  tested for WCAG AA contrast.
+- The four Studio styles become Light, Dark, Slate and Sand; the Studio screen is renamed
+  Appearance.
+- Every screen was reviewed: sidebar and header, sign-in, dashboard, challenges board,
+  objectives, methods, career, programmes, notifications, settings, profile and passphrase
+  dialogs. Simple confirmations and errors are shown inline instead of in modal dialogs.
+- Interface texts are shorter and neutral; statuses use normal case; decorative symbols, dashes
+  and HTML labels were removed. Remaining hard-coded French strings in the main window and
+  startup moved to the message bundles.
+- `ChallengesPanel` is split into `KanbanColumn`, `KanbanCard`, `ChallengeDialogs`,
+  `ChallengeTableModel`, `ChallengeTexts` and `DefiTransferHandler`.
+- The remembered-session rotation and the related session store calls at startup run in a
+  background worker instead of the Swing thread.
+- `scripts/package-linux.sh` reads the version from `pom.xml`; `docker-compose.yml` uses
+  `maven:3.9-eclipse-temurin-25` and installs the Debian packaging tools.
+
+### Removed
+
+- Unused HTML showcase rendering (`ShowcaseHtmlRenderer`, `renderShowcaseHtml`,
+  `exportShowcaseHtml`) and its message keys.
+
+## 1.0.x (previous unreleased changes)
 
 ### Changed
 
