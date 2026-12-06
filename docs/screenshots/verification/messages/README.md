@@ -32,6 +32,7 @@ Thème sombre :
 - `sombre-objectif-date-invalide.png`
 - `sombre-jalon-modifier-erreur-puis-succes.png`, `sombre-jalon-supprime.png`
 - `sombre-parametres-erreur-correction-succes.png` : le premier champ en erreur revient à l'écran.
+  Le chemin du fichier de journal, qui pointait vers le profil de test temporaire, est masqué.
 - `sombre-apparence-erreur-photo-puis-succes.png` : image refusée expliquée en français, puis photo
   acceptée ; `sombre-apparence-enregistrement.png` : succès après l'enregistrement.
 - `sombre-historique-demarches-vide.png`, `sombre-phrase-secrete-oeil-dans-champ.png`

@@ -8,4 +8,4 @@ Captures prises sans redémarrer l'application :
 - `avant-correction-programmes-sombre.png` : le même écran Programmes avant la correction
   (champs et boutons blancs, libellés illisibles).
 
-Les captures du dossier parent sont prises au démarrage dans chaque thème.
+Les captures de `docs/screenshots/reference/` sont prises au démarrage dans chaque thème.

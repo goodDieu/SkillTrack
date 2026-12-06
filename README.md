@@ -1,30 +1,46 @@
 # SkillTrack
 
-SkillTrack is a local desktop learning journal built with Java 25 (LTS) and Swing. It tracks challenges, approaches, reusable methods, objectives, skills and notifications while keeping the learning data on the user's computer.
+SkillTrack is a local desktop learning journal built with Java 25 (LTS) and Swing. It tracks challenges, approaches, reusable methods, objectives, programmes, skills and notifications while keeping the learning data encrypted on the user's computer. Current version: 1.1.0.
 
 **Author:** NIKIEMA ARSEN
 
 ## Features
 
-- Challenge, objective, method and career management
-- SQLite persistence with automatic Flyway migrations and SQLCipher-compatible AES-256 encryption
-- SQLite WAL mode with foreign-key enforcement and a 5-second busy timeout
-- Short-lived SQLite connections for profile and business DAO operations, with objective milestone and skill updates kept transactional
-- Neutral FlatLaf themes (Light, Dark, Slate, Sand) with one accent color each, defined in a single `DesignTokens` class and remembered locally
-- French and English interface text across the dashboard, account flows, settings, challenges, objectives, career skills, methods, and notifications (language changes apply immediately; some service-level validation messages may remain French)
-- Dashboard with key figures, status donuts, priority objectives and a weekly activity journal
-- In-app objective deadline reminders, a weekly challenge recap and a persistent notification inbox
-- Optional SMTP email, Telegram bot, desktop tray and file journal outputs for newly generated objective deadline reminders
-- SMTP and Telegram credentials are encrypted in the local notification settings; local OS account access remains the security boundary
-- AES-GCM encrypted secret storage utility
-- Consistent encrypted SQLite snapshot backups with 30-day retention, portable restore from sign-in, and local safety backups
-- JSON data export without password hashes or salts; Markdown method export
-- Dedicated database passphrase requested at startup, with show/hide control and no application-side storage
-- Local account registration, login and password change with PBKDF2-HMAC-SHA256
-- Progressive login lockout and one-time recovery code for password reset
-- Optional 30-day remembered-device sessions with one-time rotating tokens
-- Accessible show/hide password controls and icon-led navigation with hover descriptions
-- Dashboard metrics and weekly activity derived from actual challenge data
+- Challenges board: three-column Kanban (To do, In Progress, Completed) with drag and drop, quick add
+  per column, up to three priority challenges, archives for abandoned challenges, and a table
+  view with search and status filter
+- Challenge steps (approaches) with result, notes and time spent; a challenge is resolved only
+  after a successful step, which can be recorded in one gesture when a card is dropped on Completed
+- Objectives with deadline date and time, priority, linked skills and milestones that can be
+  added, ticked, renamed, re-dated and deleted, with progress recomputed
+- Programmes: user-defined plans of 1 to 366 days, one step per day, backed by an objective,
+  with a stopwatch, a streak and carry-over of missed days (see [docs/programmes.md](docs/programmes.md))
+- Reusable methods with snippet, sources and Markdown export; career skills with current and
+  target levels
+- Dashboard with key figures, status donuts, priority objectives and a weekly journal that can be
+  browsed week by week
+- In-app deadline reminders, a weekly recap and a notification inbox; optional SMTP e-mail,
+  Telegram, desktop tray and file journal outputs
+- Four neutral themes (Light, Dark, Slate, Sand) with one accent color each, switched at runtime
+  and remembered; profile photo shown in the header and on the dashboard
+- Collapsible sidebar, inline messages next to the field concerned, no horizontal scrolling at
+  the minimum window size
+- French and English interface, including service validation messages and the file chooser;
+  language changes apply immediately
+- SQLite storage with Flyway migrations, SQLCipher-compatible AES-256 encryption, WAL mode,
+  foreign keys and a 5-second busy timeout
+- Encrypted snapshot backups kept 30 days, portable restore from the sign-in screen, JSON export
+  without password hashes or salts
+- Local accounts with PBKDF2-HMAC-SHA256, progressive login lockout, one-time recovery code and
+  optional 30-day remembered-device sessions
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+B | Collapse or expand the sidebar |
+| Ctrl+D | Switch between the light and dark themes |
+| Ctrl+F | Open the Challenges screen |
 
 ## Requirements
 
@@ -50,24 +66,29 @@ The database is stored at:
 ## Build
 
 ```sh
-mvn clean verify
-mvn clean package
+mvn spotless:apply     # format the sources
+mvn -B clean verify    # compile, run the tests, coverage report
+mvn -B clean package   # build target/skilltrack-1.1.0.jar
 ```
 
-Test reports are in `target/surefire-reports`; coverage is in `target/site/jacoco`.
+Test reports are in `target/surefire-reports`; coverage is in `target/site/jacoco`. Tests use their
+own Java preferences directory (`target/test-preferences`) and never read the language or theme
+stored on the build machine.
 
 ## Screenshots
 
-Version 1.1 uses a neutral palette with a single accent color, 1 px borders, an 8 px spacing
-grid and one type scale. All screens are available in light and dark themes in
-[`docs/screenshots/refonte/`](docs/screenshots/refonte/).
+Version 1.1.0 uses a neutral palette with a single accent color, 1 px borders, an 8 px spacing
+grid and one type scale. Every screen is available in light and dark themes in
+[`docs/screenshots/reference/`](docs/screenshots/reference/); see
+[`docs/screenshots/README.md`](docs/screenshots/README.md) for the index.
 
 | Light theme | Dark theme |
 |---|---|
-| ![Dashboard, light theme](docs/screenshots/refonte/accueil-clair.png) | ![Dashboard, dark theme](docs/screenshots/refonte/accueil-sombre.png) |
-| ![Challenges board, light theme](docs/screenshots/refonte/defis-clair.png) | ![Challenges board, dark theme](docs/screenshots/refonte/defis-sombre.png) |
-| ![Sign-in, light theme](docs/screenshots/refonte/connexion-clair.png) | ![Sign-in, dark theme](docs/screenshots/refonte/connexion-sombre.png) |
-| ![Appearance, light theme](docs/screenshots/refonte/apparence-clair.png) | ![Settings, dark theme](docs/screenshots/refonte/parametres-sombre.png) |
+| ![Dashboard, light theme](docs/screenshots/reference/accueil-clair.png) | ![Dashboard, dark theme](docs/screenshots/reference/accueil-sombre.png) |
+| ![Challenges board, light theme](docs/screenshots/reference/defis-clair.png) | ![Challenges board, dark theme](docs/screenshots/reference/defis-sombre.png) |
+| ![Programmes, light theme](docs/screenshots/reference/programmes-clair.png) | ![Programmes, dark theme](docs/screenshots/reference/programmes-sombre.png) |
+| ![Appearance, light theme](docs/screenshots/reference/apparence-clair.png) | ![Appearance, dark theme](docs/screenshots/reference/apparence-sombre.png) |
+| ![Sign-in, light theme](docs/screenshots/reference/connexion-clair.png) | ![Sign-in, dark theme](docs/screenshots/reference/connexion-sombre.png) |
 
 ## Packaging
 
@@ -75,9 +96,13 @@ Linux:
 
 ```sh
 scripts/package-linux.sh
-sudo apt install ./dist/skilltrack_1.1.0_amd64.deb   # version read from pom.xml
+sudo apt install ./dist/skilltrack_1.1.0_amd64.deb
 skilltrack
 ```
+
+The script reads the version from `pom.xml`, runs the full test suite and calls `jpackage`, which
+needs `fakeroot` and `dpkg-deb`. The same build runs in a container with
+`docker compose run --rm skilltrack-builder`.
 
 The Debian package provides the `skilltrack` command in `/usr/bin` as well as a desktop
 application launcher. If a previous package with the same version is already installed,
@@ -89,10 +114,16 @@ Windows from PowerShell:
 scripts/package-windows.ps1
 ```
 
-The Windows packaging script runs the full Maven test suite, stages only the application JAR,
-and creates both `dist/SkillTrack-<version>.msi` and `dist/SkillTrack-<version>.exe` (version read from `pom.xml`) with the SkillTrack
-icon. It requires JDK 25, Maven 3.9+, and WiX Toolset v3 (`candle.exe` and `light.exe`) on
-`PATH`.
+The Windows packaging script runs the full Maven test suite (`-SkipTests` skips it), builds a
+minimal runtime with `jlink`, and creates in `dist/` (version read from `pom.xml`):
+
+- `SkillTrack-<version>.msi` and `SkillTrack-<version>.exe`: per-user installers, no
+  administrator rights needed;
+- `SkillTrack-<version>-windows-portable.zip` and the `SkillTrack/` folder: portable version,
+  started with `SkillTrack.exe` without installation.
+
+It requires JDK 25 (`jpackage`, `jlink`), Maven 3.9+, and WiX Toolset v3 (`candle.exe` and
+`light.exe`) on `PATH`.
 
 The Windows installers are currently unsigned. Windows may display **Unknown publisher** or a
 SmartScreen warning during installation; the vendor name embedded in the package is descriptive
@@ -102,7 +133,8 @@ an Authenticode code-signing certificate. The release workflow creates GitHub ar
 
 ## Architecture decisions
 
-- Swing remains the UI layer; JDBC access is isolated in `dao/` and transaction coordination is expected in `service/`.
+- Swing remains the UI layer. Screens use `ui/DesignTokens` and `ui/UiComponents` for colors, spacing and fonts, and `ui/InlineMessage` for feedback.
+- JDBC access is isolated in `dao/` and transaction coordination is expected in `service/`.
 - SQLite is selected for a single-user offline application and access uses prepared statements.
 - Flyway upgrades the database automatically during startup.
 - The database uses the SQLCipher v4-compatible cipher supplied by SQLite3 Multiple Ciphers through a cross-platform JDBC driver. Native libraries for Linux, Windows, and macOS are bundled with the driver.
