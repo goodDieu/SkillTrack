@@ -1,7 +1,15 @@
 services:
   skilltrack-builder:
-    image: eclipse-temurin:25-jdk
+    # Maven 3.9 with JDK 25; jpackage --type deb also needs fakeroot and dpkg-dev.
+    image: maven:3.9-eclipse-temurin-25
     working_dir: /workspace
     volumes:
       - .:/workspace
-    command: bash -lc "./scripts/package-linux.sh"
+      - maven-cache:/root/.m2
+    command: >
+      bash -lc "apt-get update
+      && apt-get install -y --no-install-recommends fakeroot dpkg-dev binutils
+      && ./scripts/package-linux.sh"
+
+volumes:
+  maven-cache:
