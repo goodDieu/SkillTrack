@@ -80,6 +80,7 @@ final class KanbanColumn extends JPanel {
   }
 
   private void applyTheme() {
+    putClientProperty(UiComponents.SELF_THEMED, Boolean.TRUE);
     Color background = DesignTokens.mix(DesignTokens.canvas(), DesignTokens.surface(), 0.4);
     setBackground(dragOver ? DesignTokens.accentSubtle() : background);
     setBorder(DesignTokens.card(dragOver, DesignTokens.SPACE_S + 4));

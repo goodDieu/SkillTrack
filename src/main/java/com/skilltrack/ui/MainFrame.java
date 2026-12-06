@@ -476,7 +476,11 @@ public final class MainFrame extends JFrame {
   }
 
   private void applyThemeColors(Component component, Color surface, Color previousMuted) {
-    if (component instanceof JPanel panel && panel.isOpaque()) panel.setBackground(surface);
+    if (component instanceof JPanel panel
+        && panel.isOpaque()
+        && !Boolean.TRUE.equals(panel.getClientProperty(UiComponents.SELF_THEMED))) {
+      panel.setBackground(surface);
+    }
     if (component instanceof JViewport viewport && viewport.isOpaque()) {
       viewport.setBackground(surface);
     }

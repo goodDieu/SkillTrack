@@ -60,6 +60,7 @@ public final class ProgrammesPanel extends JPanel {
     JTextArea subtitle = new JTextArea(Messages.get("programme.subtitle"));
     styleWrapped(subtitle);
     subtitle.setForeground(DesignTokens.muted());
+    subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
     JPanel header = new JPanel();
     header.setOpaque(false);
     header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));

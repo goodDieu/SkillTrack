@@ -41,6 +41,12 @@ import javax.swing.Timer;
 import javax.swing.text.JTextComponent;
 
 public final class UiComponents {
+  /**
+   * Client property for opaque panels that manage their own background (for example Kanban
+   * columns), so that the theme refresh does not flatten them to the card surface.
+   */
+  public static final String SELF_THEMED = "skilltrack.selfThemed";
+
   private static final Set<Container> LISTENING_CONTAINERS =
       Collections.newSetFromMap(new WeakHashMap<>());
   private static boolean cursorListenerInstalled;
