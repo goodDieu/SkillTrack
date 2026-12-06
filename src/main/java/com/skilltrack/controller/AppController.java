@@ -67,11 +67,7 @@ public final class AppController {
         new TemplateStudioService(
             connectionProvider == null
                 ? new TemplateDaoJdbc(connection)
-                : new TemplateDaoJdbc(connectionProvider),
-            defiService,
-            objectifService,
-            competenceService,
-            methodeService);
+                : new TemplateDaoJdbc(connectionProvider));
     this.programmeService =
         new ProgrammeService(
             connectionProvider == null
