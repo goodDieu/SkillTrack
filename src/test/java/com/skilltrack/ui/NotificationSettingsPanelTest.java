@@ -61,6 +61,42 @@ class NotificationSettingsPanelTest {
     assertThat(countScrollPanes(panel.get())).isZero();
   }
 
+  @Test
+  void emailTelegramAndJournalFieldsStartAtTheSameX() throws Exception {
+    for (String language : List.of("fr", "en")) {
+      Messages.setLanguage(language);
+      AtomicReference<java.util.Set<Integer>> starts = new AtomicReference<>();
+      EventQueue.invokeAndWait(() -> {
+        NotificationSettingsPanel panel =
+            new NotificationSettingsPanel(
+                new com.skilltrack.notification.NotificationSettingsStore(
+                    tempDirectory.resolve("settings-" + language)));
+        panel.setSize(900, 1400);
+        layoutTree(panel);
+        java.util.Set<Integer> xs = new java.util.TreeSet<>();
+        collectFieldStarts(panel, panel, xs);
+        starts.set(xs);
+      });
+      assertThat(starts.get()).as(language).hasSize(1);
+    }
+  }
+
+  private void layoutTree(Component component) {
+    component.doLayout();
+    if (component instanceof Container container) {
+      for (Component child : container.getComponents()) layoutTree(child);
+    }
+  }
+
+  private void collectFieldStarts(Component root, Component component, java.util.Set<Integer> xs) {
+    if (component instanceof javax.swing.JLabel label && label.getLabelFor() != null) {
+      xs.add(javax.swing.SwingUtilities.convertPoint(label.getLabelFor(), 0, 0, root).x);
+    }
+    if (component instanceof Container container) {
+      for (Component child : container.getComponents()) collectFieldStarts(root, child, xs);
+    }
+  }
+
   private int countScrollPanes(Component component) {
     int count = component instanceof JScrollPane ? 1 : 0;
     if (component instanceof Container container) {

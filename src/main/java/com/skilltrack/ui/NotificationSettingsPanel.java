@@ -35,6 +35,9 @@ final class NotificationSettingsPanel extends JPanel {
   private final JButton testButton = new JButton(Messages.get("notification.settings.test"));
   private final java.util.List<JPanel> subSections = new java.util.ArrayList<>();
 
+  /** Field labels of every section: they share one column width so the fields line up. */
+  private final java.util.List<ColumnLabel> columnLabels = new java.util.ArrayList<>();
+
   NotificationSettingsPanel() {
     this(new NotificationSettingsStore());
   }
@@ -161,7 +164,7 @@ final class NotificationSettingsPanel extends JPanel {
     labelConstraints.anchor = GridBagConstraints.LINE_START;
     labelConstraints.insets = new Insets(3, 0, 3, 12);
     if (!label.isBlank()) {
-      JLabel fieldLabel = new JLabel(label);
+      JLabel fieldLabel = new ColumnLabel(label);
       fieldLabel.setLabelFor(input);
       panel.add(fieldLabel, labelConstraints);
     }
@@ -365,6 +368,36 @@ final class NotificationSettingsPanel extends JPanel {
     InvalidSettings(String message, JComponent... fields) {
       super(message);
       this.fields = fields;
+    }
+  }
+
+  /** Widest label of all sections, so e-mail, Telegram and journal fields start at one x. */
+  int labelColumnWidth() {
+    int width = 0;
+    for (ColumnLabel label : columnLabels) width = Math.max(width, label.naturalWidth());
+    return width;
+  }
+
+  /** A field label as wide as the widest label of the panel. */
+  private final class ColumnLabel extends JLabel {
+    ColumnLabel(String text) {
+      super(text);
+      columnLabels.add(this);
+    }
+
+    int naturalWidth() {
+      return super.getPreferredSize().width;
+    }
+
+    @Override
+    public Dimension getPreferredSize() {
+      Dimension size = super.getPreferredSize();
+      return new Dimension(Math.max(size.width, labelColumnWidth()), size.height);
+    }
+
+    @Override
+    public Dimension getMinimumSize() {
+      return getPreferredSize();
     }
   }
 }
