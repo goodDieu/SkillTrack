@@ -1,5 +1,19 @@
 # 04 — Page Objectifs : Modèles Personnalisés avec Temps Accumulé (`ObjectivesPanel`)
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| Socle commun (temps accumulé, jalons quotidiens, série, progression) | **Fait** | Écran Programmes (migration V10). |
+| Modèle 1. Nouvelle langue, 60 mots | **Écarté** | Les programmes sont définis par l'utilisateur, sans contenu prérempli. |
+| Modèle 2. Sécuriser ses finances | **Écarté** | Module Finances jugé non prioritaire (voir 05 et 06). |
+| Modèle 3. Lire la Bible ou le Coran en 30 jours | **Écarté** | Remplacé par les programmes personnalisés ; les anciens packs de lecture restent lisibles pour les programmes déjà créés. |
+| Rappel quotidien d'un programme | **Non fait** | Prévu via `NotificationService`. |
+
+---
+
 ## Complainte recueillie
 
 Créer des modèles d'objectifs/défis prêts à l'emploi avec suivi du **temps accumulé** :

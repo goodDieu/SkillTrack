@@ -1,5 +1,17 @@
 # 02 — Page d'Accueil (`DashboardPanel`)
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| 1. Diagrammes circulaires | **Fait** | Anneaux Défis par statut et Objectifs par statut, couleurs du thème actif. |
+| 2. Journal des semaines | **Fait** | Navigation semaine par semaine, sept jours avec activité et temps, détail du jour au clic. |
+| Bloc Objectifs de la semaine | **Fait** | Objectifs prioritaires avec progression et jours restants. |
+
+---
+
 ## Complaintes recueillies
 
 1. **Pas de diagrammes circulaires (Pie / Donut charts)** pour visualiser d'un coup d'œil la répartition et la progression des tâches, défis et objectifs.

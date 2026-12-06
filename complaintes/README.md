@@ -23,3 +23,20 @@ Ce dossier centralise, trie et analyse les retours bruts recueillis auprès des 
 - **Chantiers structurants (1–2 semaines) :**
   1. **Kanban 3 colonnes avec Drag & Drop** sur `ChallengesPanel` (avec bascule Tableau ↔ Kanban).
   2. **Moteur de Parcours/Templates** (Langue 30/60/90j + 60 mots, Lecture 30j Bible/Coran, et module Défi Budget/Épargne 10-20-30%).
+
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Chaque fichier commence par le détail de ses points. Synthèse :
+
+| Fichier | Fait | Partiel | Non fait | Écarté |
+|---|---|---|---|---|
+| [01-ux-general-et-auth.md](01-ux-general-et-auth.md) | 3 | 3 | 2 | 0 |
+| [02-page-accueil.md](02-page-accueil.md) | 3 | 0 | 0 | 0 |
+| [03-page-defis-kanban.md](03-page-defis-kanban.md) | 7 | 0 | 0 | 0 |
+| [04-page-objectifs-templates.md](04-page-objectifs-templates.md) | 1 | 0 | 1 | 3 |
+| [05-studio-avatar-et-faisabilite.md](05-studio-avatar-et-faisabilite.md) | 5 | 0 | 0 | 1 |
+| [06-brainstorming-produit-et-vente.md](06-brainstorming-produit-et-vente.md) | 0 | 3 | 2 | 2 |
+
+Points écartés : module Finances (non prioritaire), modèles préremplis de langue et de lecture
+(remplacés par les programmes personnalisés), animations 3D (hors de portée de Swing). L'export
+HTML a été retiré comme demandé : ce point est donc noté Fait dans le fichier 05.

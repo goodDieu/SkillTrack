@@ -1,5 +1,22 @@
 # 01 — UX Général, Authentification & Interactivité
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| 1. Bouton Copier du code de récupération | **Fait** | `RecoveryCodeDialog` : bouton Copier, libellé Copié pendant 2 s. |
+| 1. Téléchargement en .txt et case de confirmation avant Fermer | **Non fait** | Non retenu pour cette version. |
+| 2. Contours carrés jugés austères | **Partiel** | Rayon uniforme de 8 px, cartes et badges arrondis. La refonte a choisi une palette neutre à un seul accent plutôt qu'un style plus chaleureux à 14 à 18 px. |
+| Interactivité 1. Saisie rapide | **Fait** | Ajouter une tâche sous chaque colonne du Kanban : titre puis Entrée. |
+| Interactivité 2. Micro-célébrations et retour immédiat | **Partiel** | Messages de réussite en ligne qui s'effacent seuls, progression recalculée aussitôt, série dans Programmes. Pas d'animation ni de notification flottante. |
+| Interactivité 3. Chronomètre de session | **Partiel** | Chronomètre dans Programmes ; le temps d'un défi se saisit dans ses démarches. |
+| Interactivité 4. Focus 3 du jour | **Fait** | Trois priorités au maximum, épinglées sur les cartes et affichées sur l'accueil. |
+| Interactivité 5. Palette de commandes Ctrl+K et filtres en pastilles | **Non fait** | Recherche et filtre de statut ; raccourcis Ctrl+B, Ctrl+D et Ctrl+F seulement. |
+
+---
+
 ## Complaintes recueillies
 
 1. **Absence de bouton « Copier » pour l'identifiant unique / code de récupération**

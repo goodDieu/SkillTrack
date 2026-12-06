@@ -1,5 +1,20 @@
 # 05 — Studio, Personnalisation d'Avatar & Étude de Faisabilité
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| 1. Les modèles ne changent pas l'application | **Fait** | Quatre thèmes appliqués en direct : Clair, Sombre, Ardoise, Sable. |
+| 2. Pas d'aperçu des styles | **Fait** | Miniature de chaque thème dans l'écran Apparence. |
+| 3. Retirer Exporter HTML | **Fait** | Export HTML supprimé du code et des traductions. |
+| 4. Avatar réellement utilisé | **Fait** | Photo de profil dans l'en-tête et sur l'accueil, Réinitialiser revient aux initiales. |
+| Studio renommé | **Fait** | L'écran s'appelle désormais Apparence. |
+| Animations 3D ou pâte à modeler | **Écarté** | Hors de portée de Swing, comme l'indique l'étude de faisabilité. |
+
+---
+
 ## Complaintes recueillies sur le Studio
 
 1. **« Les templates ne changent pas le design de l'application elle-même »**

@@ -1,5 +1,21 @@
 # 03 — Page Défis : Tableau Kanban façon Notion (`ChallengesPanel`)
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| 1. Double vue Kanban et Tableau | **Fait** | Boutons Kanban et Tableau ; le Kanban est la vue par défaut. |
+| 2. Trois colonnes liées aux statuts | **Fait** | À faire, En cours, Terminé ; couleurs d'en-tête neutres plutôt que colorées. |
+| 2. Défis abandonnés dans un tiroir Archives | **Fait** | Bouton Archives, avec Remettre à faire. |
+| 3. Ajout rapide en bas de colonne | **Fait** | Ajouter une tâche. |
+| 3. Badge Focus, 3 au maximum | **Fait** | Épingle sur chaque carte, compteur Priorités n/3, filtre des priorités. |
+| 4. Glisser-déposer | **Fait** | `DefiTransferHandler`, plus les flèches Déplacer à gauche et à droite. |
+| 4. Clôture rapide au dépôt dans Terminé | **Fait** | Fenêtre Clôturer : résultat et temps, démarche Succès créée en un geste. |
+
+---
+
 ## Complainte recueillie
 
 > Permettre aux utilisateurs de saisir des tâches et de les organiser comme sur Notion avec un **drag & drop entre 3 colonnes** (*Pas encore*, *En cours*, *Terminé*), avec la possibilité de choisir/gérer 3 priorités ou 3 statuts clairs.

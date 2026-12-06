@@ -1,5 +1,21 @@
 # 06 — Brainstorming Produit, Stress-Test & Stratégie de Vente
 
+## Statut au 6 décembre 2026 (version 1.1.0)
+
+Statuts : **Fait**, **Partiel**, **Non fait**, **Écarté**. Les retours d'origine ci-dessous ne sont pas modifiés.
+
+| Point | Statut | Détail |
+|---|---|---|
+| Parcours guidés en packs JSON | **Écarté** | Remplacés par des programmes définis par l'utilisateur. |
+| Bilan du dimanche | **Partiel** | Récapitulatif hebdomadaire dans les notifications et journal des semaines ; pas d'écran rituel. |
+| Reste à vivre par jour | **Écarté** | Dépend du module Finances, non prioritaire. |
+| Mode anti-procrastination | **Partiel** | Chronomètre de Programmes ; pas de session de 25 min sur une carte. |
+| Version mobile | **Non fait** | Horizon V2. |
+| Monétisation et plan commercial | **Non fait** | Hors du périmètre du code. |
+| Corriger les blocages de confiance | **Partiel** | Sécurité P0, bouton Copier et installeurs faits ; signature Authenticode non faite. |
+
+---
+
 ## 1. Stress-Test Impitoyable (Ce qu'il faut corriger dans ta vision)
 
 Regarde objectivement les retours que tu viens de récolter :
