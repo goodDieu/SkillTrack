@@ -23,6 +23,7 @@ import javax.swing.table.TableRowSorter;
 public final class MethodsPanel extends JPanel {
   private static final DateTimeFormatter UPDATED_DATE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy");
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final MethodTableModel tableModel = new MethodTableModel();
@@ -35,20 +36,20 @@ public final class MethodsPanel extends JPanel {
   public MethodsPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
-    JPanel header = new JPanel(new BorderLayout(12, 12));
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     header.setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
     headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("method.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("method.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
+    headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
 
     JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -58,25 +59,29 @@ public final class MethodsPanel extends JPanel {
     refresh.addActionListener(event -> refresh());
     JButton create = new JButton(Messages.get("method.create"));
     UiComponents.withIcon(create, AppIcon.Name.PLUS, Messages.get("method.create"));
-    create.putClientProperty("JButton.buttonType", "roundRect");
+    UiComponents.primary(create);
     create.addActionListener(event -> editMethod(null));
     actions.add(refresh);
     actions.add(create);
     header.add(headings, BorderLayout.WEST);
     header.add(actions, BorderLayout.EAST);
 
-    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     controls.setOpaque(false);
     search.putClientProperty("JTextField.placeholderText", Messages.get("method.search"));
     search.getAccessibleContext().setAccessibleName(Messages.get("method.search"));
     controls.add(search);
-    JPanel top = new JPanel(new BorderLayout(0, 14));
+    JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     top.setOpaque(false);
     top.add(header, BorderLayout.NORTH);
     top.add(controls, BorderLayout.SOUTH);
-    add(top, BorderLayout.NORTH);
+    JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    pageTop.setOpaque(false);
+    pageTop.add(top, BorderLayout.NORTH);
+    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    add(pageTop, BorderLayout.NORTH);
 
-    table.setRowHeight(48);
+    table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
@@ -91,7 +96,7 @@ public final class MethodsPanel extends JPanel {
           }
         });
     JScrollPane scroll = new JScrollPane(table);
-    scroll.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
+    scroll.setBorder(DesignTokens.outline());
     add(scroll, BorderLayout.CENTER);
 
     JPanel rowActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
@@ -103,6 +108,7 @@ public final class MethodsPanel extends JPanel {
     UiComponents.withIcon(export, AppIcon.Name.EXPORT, Messages.get("method.export"));
     export.addActionListener(event -> exportSelected());
     JButton delete = new JButton(Messages.get("common.delete"));
+    UiComponents.danger(delete);
     UiComponents.withIcon(delete, AppIcon.Name.DELETE, Messages.get("common.delete"));
     delete.addActionListener(event -> deleteSelected());
     rowActions.add(edit);
@@ -200,11 +206,7 @@ public final class MethodsPanel extends JPanel {
 
   private void editMethod(Methode existing) {
     if (challenges.isEmpty()) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("method.challenge.required"),
-          Messages.get("method.challenge.none"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("method.challenge.required"));
       return;
     }
     JComboBox<Defi> challenge = new JComboBox<>(challenges.toArray(Defi[]::new));
@@ -317,11 +319,7 @@ public final class MethodsPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
-          JOptionPane.showMessageDialog(
-              MethodsPanel.this,
-              Messages.get("method.export.success"),
-              Messages.get("method.export.complete"),
-              JOptionPane.INFORMATION_MESSAGE);
+          statusMessage.success(Messages.get("method.export.success"));
         } catch (Exception exception) {
           showError(Messages.get("method.error.export"), rootCause(exception));
         }
@@ -364,11 +362,7 @@ public final class MethodsPanel extends JPanel {
   private MethodRow selectedMethod() {
     int row = table.getSelectedRow();
     if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("method.selection.prompt"),
-          Messages.get("method.selection.empty"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("method.selection.prompt"));
       return null;
     }
 
@@ -405,11 +399,7 @@ public final class MethodsPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private record LoadedMethods(

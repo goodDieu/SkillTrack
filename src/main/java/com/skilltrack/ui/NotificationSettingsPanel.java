@@ -41,20 +41,20 @@ final class NotificationSettingsPanel extends JPanel {
 
   NotificationSettingsPanel(NotificationSettingsStore settingsStore) {
     this.settingsStore = settingsStore;
-    setLayout(new BorderLayout(0, 10));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_M));
     setOpaque(true);
     setBackground(AppThemePalette.currentPalette().surface());
-    setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 14, 18));
+    setBorder(DesignTokens.card(DesignTokens.SPACE_L));
 
     JLabel title = new JLabel(Messages.get("notification.settings.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
+    title.setFont(DesignTokens.sectionTitleFont());
     JLabel description = new JLabel(Messages.get("notification.settings.description"));
-    description.setForeground(UIManager.getColor("Label.disabledForeground"));
+    description.setForeground(DesignTokens.muted());
     JPanel heading = new JPanel();
     heading.setOpaque(false);
     heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
     heading.add(title);
-    heading.add(Box.createVerticalStrut(4));
+    heading.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     heading.add(description);
     add(heading, BorderLayout.NORTH);
 
@@ -62,11 +62,11 @@ final class NotificationSettingsPanel extends JPanel {
     sections.setOpaque(false);
     sections.setLayout(new BoxLayout(sections, BoxLayout.Y_AXIS));
     sections.add(buildEmailSection());
-    sections.add(Box.createVerticalStrut(10));
+    sections.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
     sections.add(buildTelegramSection());
-    sections.add(Box.createVerticalStrut(10));
+    sections.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
     sections.add(buildSimpleSection(trayEnabled));
-    sections.add(Box.createVerticalStrut(10));
+    sections.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
     sections.add(buildJournalSection());
     sections.setAlignmentX(LEFT_ALIGNMENT);
     add(sections, BorderLayout.CENTER);
@@ -83,7 +83,7 @@ final class NotificationSettingsPanel extends JPanel {
     testButton.addActionListener(event -> saveAndTest());
     buttons.add(saveButton);
     buttons.add(testButton);
-    status.setForeground(UIManager.getColor("Label.disabledForeground"));
+    status.setForeground(DesignTokens.muted());
     footer.add(status, BorderLayout.CENTER);
     footer.add(buttons, BorderLayout.SOUTH);
     add(footer, BorderLayout.SOUTH);
@@ -92,10 +92,10 @@ final class NotificationSettingsPanel extends JPanel {
 
   void refreshThemeColors() {
     setBackground(AppThemePalette.currentPalette().surface());
-    setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 14, 18));
+    setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     for (JPanel sub : subSections) {
       sub.setBorder(
-          AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 8, 10, 8, 10));
+          DesignTokens.card(DesignTokens.SPACE_M));
     }
     revalidate();
     repaint();
@@ -136,7 +136,7 @@ final class NotificationSettingsPanel extends JPanel {
     enabled.setText(Messages.get("notification.settings.tray"));
     JPanel section = section(enabled, new JPanel());
     JLabel note = new JLabel(Messages.get("notification.settings.tray.note"));
-    note.setForeground(UIManager.getColor("Label.disabledForeground"));
+    note.setForeground(DesignTokens.muted());
     JPanel content = new JPanel(new BorderLayout());
     content.setOpaque(false);
     content.add(note, BorderLayout.CENTER);
@@ -148,7 +148,7 @@ final class NotificationSettingsPanel extends JPanel {
     JPanel section = new JPanel(new BorderLayout(6, 6));
     section.setOpaque(false);
     section.setBorder(
-        AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 8, 10, 8, 10));
+        DesignTokens.card(DesignTokens.SPACE_M));
     subSections.add(section);
     heading.setOpaque(false);
     section.add(heading, BorderLayout.NORTH);
@@ -210,6 +210,7 @@ final class NotificationSettingsPanel extends JPanel {
       saveButton.setEnabled(false);
       testButton.setEnabled(false);
       status.setText(Messages.format("notification.settings.load.error", exception.getMessage()));
+      status.setForeground(DesignTokens.muted());
     }
   }
 
@@ -236,6 +237,7 @@ final class NotificationSettingsPanel extends JPanel {
       validateSettings();
       settingsStore.save(currentSettings());
       status.setText(Messages.get("notification.settings.saved"));
+      status.setForeground(DesignTokens.muted());
     } catch (Exception exception) {
       showError(exception.getMessage());
     }
@@ -261,9 +263,11 @@ final class NotificationSettingsPanel extends JPanel {
       saveButton.setEnabled(true);
       testButton.setEnabled(true);
       status.setText(Messages.get("notification.settings.none"));
+      status.setForeground(DesignTokens.muted());
       return;
     }
     status.setText(Messages.get("notification.settings.sending"));
+    status.setForeground(DesignTokens.muted());
     SwingWorker<List<NotificationDeliveryService.DeliveryFailure>, Void> worker =
         new SwingWorker<>() {
           @Override
@@ -280,8 +284,10 @@ final class NotificationSettingsPanel extends JPanel {
               List<NotificationDeliveryService.DeliveryFailure> failures = get();
               if (failures.isEmpty()) {
                 status.setText(Messages.get("notification.settings.test.ok"));
+                status.setForeground(DesignTokens.muted());
               } else {
                 status.setText(Messages.get("notification.settings.test.failed"));
+                status.setForeground(DesignTokens.muted());
                 showError(
                     Messages.format(
                         "notification.settings.test.error",
@@ -291,6 +297,7 @@ final class NotificationSettingsPanel extends JPanel {
               }
             } catch (Exception exception) {
               status.setText(Messages.get("notification.settings.test.failed"));
+              status.setForeground(DesignTokens.muted());
               showError(
                   Messages.format("notification.settings.test.exception", exception.getMessage()));
             }
@@ -327,10 +334,7 @@ final class NotificationSettingsPanel extends JPanel {
   }
 
   private void showError(String message) {
-    JOptionPane.showMessageDialog(
-        this,
-        message,
-        Messages.get("notification.settings.dialog.title"),
-        JOptionPane.ERROR_MESSAGE);
+    status.setText(message);
+    status.setForeground(DesignTokens.danger());
   }
 }

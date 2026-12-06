@@ -15,13 +15,14 @@ import java.util.function.Consumer;
 import javax.swing.*;
 
 public final class SettingsPanel extends JPanel {
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final BackupService backupService = new BackupService(AppPaths.databaseFile());
   private final DatabaseManager databaseManager;
   private final DefaultListModel<BackupEntry> backups = new DefaultListModel<>();
   private final JList<BackupEntry> backupList = new JList<>(backups);
-  private final JPanel themeCard = new JPanel(new BorderLayout(0, 12));
-  private final JPanel languageCard = new JPanel(new BorderLayout(0, 12));
-  private final JPanel backupCard = new JPanel(new BorderLayout(0, 12));
+  private final JPanel themeCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
+  private final JPanel languageCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
+  private final JPanel backupCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
   private NotificationSettingsPanel notificationSettings;
   private JScrollPane backupListScroll;
   private JScrollPane settingsScroll;
@@ -31,19 +32,23 @@ public final class SettingsPanel extends JPanel {
       DatabaseManager databaseManager,
       Consumer<String> onLanguageChanged) {
     this.databaseManager = databaseManager;
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
     headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("settings.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("settings.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
+    headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
-    add(headings, BorderLayout.NORTH);
+    JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    pageTop.setOpaque(false);
+    pageTop.add(headings, BorderLayout.NORTH);
+    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    add(pageTop, BorderLayout.NORTH);
 
     themeCard.setBackground(AppThemePalette.currentPalette().surface());
     themeCard.setBorder(cardBorder());
@@ -51,13 +56,13 @@ public final class SettingsPanel extends JPanel {
     themeCopy.setOpaque(false);
     themeCopy.setLayout(new BoxLayout(themeCopy, BoxLayout.Y_AXIS));
     JLabel themeTitle = new JLabel(Messages.get("settings.appearance"));
-    themeTitle.setFont(themeTitle.getFont().deriveFont(Font.BOLD, 16f));
+    themeTitle.setFont(DesignTokens.sectionTitleFont());
     JLabel themeDescription = new JLabel(Messages.get("settings.appearance.description"));
-    themeDescription.setForeground(UIManager.getColor("Label.disabledForeground"));
+    themeDescription.setForeground(DesignTokens.muted());
     themeCopy.add(themeTitle);
-    themeCopy.add(Box.createVerticalStrut(4));
+    themeCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     themeCopy.add(themeDescription);
-    JPanel themeActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+    JPanel themeActions = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     themeActions.setOpaque(false);
     JButton light = new JButton(Messages.get("settings.light"));
     UiComponents.withIcon(light, AppIcon.Name.SUN, Messages.get("settings.activate.light"));
@@ -76,11 +81,11 @@ public final class SettingsPanel extends JPanel {
     languageCopy.setOpaque(false);
     languageCopy.setLayout(new BoxLayout(languageCopy, BoxLayout.Y_AXIS));
     JLabel languageTitle = new JLabel(Messages.get("settings.language"));
-    languageTitle.setFont(languageTitle.getFont().deriveFont(Font.BOLD, 16f));
+    languageTitle.setFont(DesignTokens.sectionTitleFont());
     JLabel languageDescription = new JLabel(Messages.get("settings.language.description"));
-    languageDescription.setForeground(UIManager.getColor("Label.disabledForeground"));
+    languageDescription.setForeground(DesignTokens.muted());
     languageCopy.add(languageTitle);
-    languageCopy.add(Box.createVerticalStrut(4));
+    languageCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     languageCopy.add(languageDescription);
     JComboBox<LanguageOption> language =
         new JComboBox<>(
@@ -94,7 +99,7 @@ public final class SettingsPanel extends JPanel {
       Messages.setLanguage(selected.code());
       onLanguageChanged.accept(selected.code());
     });
-    JPanel languageAction = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+    JPanel languageAction = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
     languageAction.setOpaque(false);
     languageAction.add(language);
     languageCard.add(languageCopy, BorderLayout.NORTH);
@@ -102,13 +107,13 @@ public final class SettingsPanel extends JPanel {
 
     backupCard.setBackground(AppThemePalette.currentPalette().surface());
     backupCard.setBorder(cardBorder());
-    JPanel backupHeader = new JPanel(new BorderLayout(0, 12));
+    JPanel backupHeader = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     backupHeader.setOpaque(false);
     JPanel backupCopy = new JPanel();
     backupCopy.setOpaque(false);
     backupCopy.setLayout(new BoxLayout(backupCopy, BoxLayout.Y_AXIS));
     JLabel backupTitle = new JLabel(Messages.get("settings.backups"));
-    backupTitle.setFont(backupTitle.getFont().deriveFont(Font.BOLD, 16f));
+    backupTitle.setFont(DesignTokens.sectionTitleFont());
     JTextArea backupDescription =
         new JTextArea(
             Messages.format(
@@ -121,9 +126,9 @@ public final class SettingsPanel extends JPanel {
     backupDescription.setFocusable(false);
     backupDescription.setOpaque(false);
     backupDescription.setBorder(BorderFactory.createEmptyBorder());
-    backupDescription.setForeground(UIManager.getColor("Label.disabledForeground"));
+    backupDescription.setForeground(DesignTokens.muted());
     backupCopy.add(backupTitle);
-    backupCopy.add(Box.createVerticalStrut(4));
+    backupCopy.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     backupCopy.add(backupDescription);
     JButton createBackup = new JButton(Messages.get("settings.backup.create"));
     UiComponents.withIcon(
@@ -136,18 +141,19 @@ public final class SettingsPanel extends JPanel {
     JButton exportJson = new JButton(Messages.get("settings.export"));
     UiComponents.withIcon(exportJson, AppIcon.Name.EXPORT, Messages.get("settings.export"));
     exportJson.addActionListener(event -> exportJson(exportJson));
-    JPanel backupActions = new JPanel(new GridLayout(1, 3, 8, 0));
+    JPanel backupActions = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     backupActions.setOpaque(false);
-    backupActions.add(exportJson);
-    backupActions.add(restoreBackup);
+    UiComponents.primary(createBackup);
     backupActions.add(createBackup);
+    backupActions.add(restoreBackup);
+    backupActions.add(exportJson);
     backupHeader.add(backupCopy, BorderLayout.NORTH);
     backupHeader.add(backupActions, BorderLayout.SOUTH);
     backupList.setVisibleRowCount(4);
     backupList.getAccessibleContext().setAccessibleName(Messages.get("settings.backups.available"));
     backupCard.add(backupHeader, BorderLayout.NORTH);
     backupListScroll = new JScrollPane(backupList);
-    backupListScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+    backupListScroll.setBorder(DesignTokens.outline());
     backupCard.add(backupListScroll, BorderLayout.CENTER);
 
     JPanel body = new SettingsContentPanel();
@@ -163,11 +169,11 @@ public final class SettingsPanel extends JPanel {
     backupCard.setAlignmentX(LEFT_ALIGNMENT);
     setFullWidth(backupCard);
     body.add(themeCard);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(languageCard);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(notificationSettings);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(backupCard);
     settingsScroll = new JScrollPane(body);
     settingsScroll.setBorder(BorderFactory.createEmptyBorder());
@@ -205,11 +211,8 @@ public final class SettingsPanel extends JPanel {
             try {
               Path path = get();
               refreshBackups();
-              JOptionPane.showMessageDialog(
-                  SettingsPanel.this,
-                  Messages.format("settings.backup.created", path.getFileName()),
-                  Messages.get("settings.backup.complete"),
-                  JOptionPane.INFORMATION_MESSAGE);
+              statusMessage.success(
+                  Messages.format("settings.backup.created", path.getFileName()));
             } catch (Exception exception) {
               showError(Messages.get("settings.backup.create.error"), rootCause(exception));
             }
@@ -254,7 +257,7 @@ public final class SettingsPanel extends JPanel {
     backupCard.setBackground(surface);
     backupCard.setBorder(cardBorder());
     if (backupListScroll != null) {
-      backupListScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+      backupListScroll.setBorder(DesignTokens.outline());
     }
     if (notificationSettings != null) {
       notificationSettings.refreshThemeColors();
@@ -264,7 +267,7 @@ public final class SettingsPanel extends JPanel {
   }
 
   private javax.swing.border.Border cardBorder() {
-    return AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 18, 18, 18, 18);
+    return DesignTokens.card(DesignTokens.SPACE_L);
   }
 
   private void setFullWidth(JComponent component) {
@@ -306,21 +309,13 @@ public final class SettingsPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private void restoreSelected(JButton button) {
     BackupEntry selected = backupList.getSelectedValue();
     if (selected == null) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("settings.backup.select"),
-          Messages.get("settings.backup.none.selected"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("settings.backup.select"));
       return;
     }
     if (JOptionPane.showConfirmDialog(
@@ -345,11 +340,7 @@ public final class SettingsPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
-          JOptionPane.showMessageDialog(
-              SettingsPanel.this,
-              Messages.get("settings.backup.restore.scheduled"),
-              Messages.get("settings.restart.required"),
-              JOptionPane.INFORMATION_MESSAGE);
+          statusMessage.success(Messages.get("settings.backup.restore.scheduled"));
         } catch (Exception exception) {
           showError(Messages.get("settings.backup.restore.error"), rootCause(exception));
         }
@@ -380,11 +371,7 @@ public final class SettingsPanel extends JPanel {
         setCursor(Cursor.getDefaultCursor());
         try {
           get();
-          JOptionPane.showMessageDialog(
-              SettingsPanel.this,
-              Messages.get("settings.export.success"),
-              Messages.get("settings.export.complete"),
-              JOptionPane.INFORMATION_MESSAGE);
+          statusMessage.success(Messages.get("settings.export.success"));
         } catch (Exception exception) {
           showError(Messages.get("settings.export.error"), rootCause(exception));
         }
@@ -395,9 +382,10 @@ public final class SettingsPanel extends JPanel {
   private record BackupEntry(Path path, long sizeBytes) {
     @Override
     public String toString() {
-      return path.getFileName()
-          + " · "
-          + Messages.format("settings.backup.size", sizeBytes / 1_048_576.0);
+      return Messages.format(
+          "settings.backup.entry",
+          path.getFileName(),
+          Messages.format("settings.backup.size", sizeBytes / 1_048_576.0));
     }
   }
 

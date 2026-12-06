@@ -42,6 +42,7 @@ public final class ProgrammesPanel extends JPanel {
   private final Timer ticker = new Timer(1000, event -> tick());
   private ProgrammeService.Overview overview;
   private JPanel creatorCard;
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private int selectedDay = 1;
   private int elapsedSeconds;
   private boolean updatingCombo;
@@ -50,27 +51,30 @@ public final class ProgrammesPanel extends JPanel {
   public ProgrammesPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = Objects.requireNonNull(controller);
     this.utilisateurService = Objects.requireNonNull(utilisateurService);
-    setLayout(new BorderLayout(0, 16));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
     JLabel title = new JLabel(Messages.get("programme.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JTextArea subtitle = new JTextArea(Messages.get("programme.subtitle"));
     styleWrapped(subtitle);
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     JPanel header = new JPanel();
     header.setOpaque(false);
     header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
     header.add(title);
-    header.add(Box.createVerticalStrut(4));
+    header.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     header.add(subtitle);
+    header.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
+    statusMessage.setAlignmentX(Component.LEFT_ALIGNMENT);
+    header.add(statusMessage);
     add(header, BorderLayout.NORTH);
 
     JPanel body = new JPanel();
     body.setOpaque(false);
     body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
     body.add(buildCreator());
-    body.add(Box.createVerticalStrut(18));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_L));
     body.add(buildDetail());
     JScrollPane scroll = new JScrollPane(body);
     scroll.setBorder(BorderFactory.createEmptyBorder());
@@ -82,17 +86,17 @@ public final class ProgrammesPanel extends JPanel {
   }
 
   private JPanel buildCreator() {
-    JPanel section = new JPanel(new BorderLayout(0, 12));
+    JPanel section = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     section.setOpaque(false);
     section.setAlignmentX(Component.LEFT_ALIGNMENT);
     JLabel heading = new JLabel(Messages.get("programme.create.title"));
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 16f));
+    heading.setFont(DesignTokens.sectionTitleFont());
     section.add(heading, BorderLayout.NORTH);
 
     JPanel form = new JPanel(new GridBagLayout());
     form.setOpaque(false);
     GridBagConstraints constraints = new GridBagConstraints();
-    constraints.insets = new Insets(0, 0, 10, 12);
+    constraints.insets = new Insets(0, 0, DesignTokens.SPACE_S, DesignTokens.SPACE_M);
     constraints.anchor = GridBagConstraints.WEST;
     constraints.fill = GridBagConstraints.HORIZONTAL;
     constraints.gridx = 0;
@@ -126,18 +130,15 @@ public final class ProgrammesPanel extends JPanel {
     form.add(planScroll, constraints);
 
     UiComponents.withIcon(createButton, AppIcon.Name.PLUS, Messages.get("programme.create.action"));
-    createButton.putClientProperty("JButton.buttonType", "roundRect");
+    UiComponents.primary(createButton);
     createButton.addActionListener(event -> createCustomProgramme());
     JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
     actions.setOpaque(false);
     actions.add(createButton);
 
-    creatorCard = new JPanel(new BorderLayout(0, 10));
+    creatorCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     creatorCard.setOpaque(true);
-    creatorCard.setBorder(
-        BorderFactory.createCompoundBorder(
-            AppThemePalette.cardBorder(AppThemePalette.currentStyle()),
-            BorderFactory.createEmptyBorder(16, 16, 14, 16)));
+    creatorCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     creatorCard.add(form, BorderLayout.CENTER);
     creatorCard.add(actions, BorderLayout.SOUTH);
     section.add(creatorCard, BorderLayout.CENTER);
@@ -149,14 +150,8 @@ public final class ProgrammesPanel extends JPanel {
     AppThemePalette.Palette palette = AppThemePalette.currentPalette();
     if (creatorCard != null) {
       creatorCard.setBackground(palette.surface());
-      creatorCard.setBorder(
-          BorderFactory.createCompoundBorder(
-              AppThemePalette.cardBorder(AppThemePalette.currentStyle()),
-              BorderFactory.createEmptyBorder(16, 16, 14, 16)));
+      creatorCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     }
-    createButton.setBackground(palette.accent());
-    createButton.setForeground(palette.dark() ? palette.canvas() : java.awt.Color.WHITE);
-    createButton.setOpaque(true);
   }
 
   private void createCustomProgramme() {
@@ -193,8 +188,8 @@ public final class ProgrammesPanel extends JPanel {
     section.setAlignmentX(Component.LEFT_ALIGNMENT);
 
     JLabel mine = new JLabel(Messages.get("programme.mine"));
-    mine.setFont(mine.getFont().deriveFont(Font.BOLD, 16f));
-    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+    mine.setFont(DesignTokens.sectionTitleFont());
+    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     top.setOpaque(false);
     programmeCombo.getAccessibleContext().setAccessibleName(Messages.get("programme.mine"));
     programmeCombo.addActionListener(event -> {
@@ -211,20 +206,20 @@ public final class ProgrammesPanel extends JPanel {
     top.add(editButton);
     top.add(deleteButton);
 
-    emptyLabel.setForeground(UIManager.getColor("Label.disabledForeground"));
-    statsLabel.setFont(statsLabel.getFont().deriveFont(Font.BOLD));
-    readingTitle.setFont(readingTitle.getFont().deriveFont(Font.BOLD, 18f));
+    emptyLabel.setForeground(DesignTokens.muted());
+    statsLabel.setFont(DesignTokens.bodyStrongFont());
+    readingTitle.setFont(DesignTokens.sectionTitleFont());
     styleWrapped(readingText);
-    readingText.setFont(readingText.getFont().deriveFont(15f));
+    readingText.setFont(DesignTokens.bodyFont());
     daysGrid.setOpaque(false);
 
-    markButton.putClientProperty("JButton.buttonType", "roundRect");
+    UiComponents.primary(markButton);
     markButton.addActionListener(event -> toggleSelectedDay());
     timerButton.addActionListener(event -> toggleTimer());
-    timerLabel.setFont(timerLabel.getFont().deriveFont(Font.BOLD, 20f));
+    timerLabel.setFont(DesignTokens.sectionTitleFont());
     noteField.putClientProperty("JTextField.placeholderText", Messages.get("programme.note"));
     noteField.getAccessibleContext().setAccessibleName(Messages.get("programme.note"));
-    JPanel timerRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+    JPanel timerRow = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     timerRow.setOpaque(false);
     timerRow.add(timerLabel);
     timerRow.add(timerButton);
@@ -414,14 +409,18 @@ public final class ProgrammesPanel extends JPanel {
 
   private JToggleButton dayButton(int day, ProgrammeService.Overview o) {
     boolean done = o.doneDays().contains(day);
-    JToggleButton button = new JToggleButton((done ? "\u2713 " : "") + day, day == selectedDay);
+    JToggleButton button = new JToggleButton(String.valueOf(day), day == selectedDay);
     button.setFocusable(true);
-    button.putClientProperty("JButton.buttonType", "roundRect");
+    if (done) {
+      button.setIcon(new AppIcon(AppIcon.Name.CHECK, DesignTokens.accent(), 12));
+      button.setIconTextGap(DesignTokens.SPACE_XS);
+    }
     button
         .getAccessibleContext()
-        .setAccessibleName(Messages.format("programme.day", day) + (done ? " \u2713" : ""));
+        .setAccessibleName(
+            Messages.format(done ? "programme.day.done" : "programme.day", day));
     if (day == o.currentDay() && !o.complete())
-      button.setFont(button.getFont().deriveFont(Font.BOLD));
+      button.setFont(DesignTokens.bodyStrongFont());
     button.addActionListener(event -> {
       selectedDay = day;
       renderOverview();
@@ -620,11 +619,7 @@ public final class ProgrammesPanel extends JPanel {
   private void showError(String title, Throwable exception) {
     Throwable cause = exception;
     while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, cause.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, cause.getMessage()));
   }
 
   private record ProgrammeItem(Programme programme, String title) {

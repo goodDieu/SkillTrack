@@ -39,23 +39,23 @@ public final class DatabasePassphraseDialog {
       explanation.setEditable(false);
       explanation.setFocusable(false);
       explanation.setOpaque(false);
-      explanation.setFont(UIManager.getFont("Label.font"));
-      explanation.setForeground(UIManager.getColor("Label.foreground"));
+      explanation.setFont(DesignTokens.bodyFont());
+      explanation.setForeground(DesignTokens.text());
       explanation.setAlignmentX(JLabel.LEFT_ALIGNMENT);
       panel.add(explanation);
-      panel.add(Box.createVerticalStrut(12));
+      panel.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
       JLabel passphraseLabel = new JLabel(Messages.get("database.key.label"));
       passphraseLabel.setLabelFor(passphrase);
       passphraseLabel.setAlignmentX(JLabel.LEFT_ALIGNMENT);
       panel.add(passphraseLabel);
-      panel.add(Box.createVerticalStrut(4));
+      panel.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
       passphrase.setPreferredSize(new Dimension(380, 38));
       passphrase.setMinimumSize(new Dimension(280, 38));
       passphrase.getAccessibleContext().setAccessibleName(Messages.get("database.key.label"));
       panel.add(passphraseInput(passphrase));
       JPasswordField confirmation = null;
       if (setup) {
-        panel.add(Box.createVerticalStrut(10));
+        panel.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
         confirmation = new JPasswordField(24);
         confirmation.setPreferredSize(new Dimension(380, 38));
         confirmation.setMinimumSize(new Dimension(280, 38));
@@ -63,7 +63,7 @@ public final class DatabasePassphraseDialog {
         confirmationLabel.setLabelFor(confirmation);
         confirmationLabel.setAlignmentX(JLabel.LEFT_ALIGNMENT);
         panel.add(confirmationLabel);
-        panel.add(Box.createVerticalStrut(4));
+        panel.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
         confirmation.getAccessibleContext().setAccessibleName(Messages.get("database.key.confirm"));
         panel.add(passphraseInput(confirmation));
       }

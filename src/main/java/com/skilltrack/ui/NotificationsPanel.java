@@ -17,6 +17,7 @@ import javax.swing.table.TableRowSorter;
 public final class NotificationsPanel extends JPanel {
   private static final DateTimeFormatter CREATED_DATE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final NotificationTableModel tableModel = new NotificationTableModel();
@@ -41,20 +42,20 @@ public final class NotificationsPanel extends JPanel {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
     initialLoadPending = !loadOnCreate;
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
-    JPanel header = new JPanel(new BorderLayout(12, 12));
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     header.setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
     headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("notification.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("notification.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
+    headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
     JButton refresh = new JButton(Messages.get("common.refresh"));
     UiComponents.withIcon(refresh, AppIcon.Name.REFRESH, Messages.get("common.refresh"));
@@ -65,9 +66,13 @@ public final class NotificationsPanel extends JPanel {
     refreshAction.setOpaque(false);
     refreshAction.add(refresh);
     header.add(refreshAction, BorderLayout.EAST);
-    add(header, BorderLayout.NORTH);
+    JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    pageTop.setOpaque(false);
+    pageTop.add(header, BorderLayout.NORTH);
+    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    add(pageTop, BorderLayout.NORTH);
 
-    table.setRowHeight(50);
+    table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
@@ -87,8 +92,8 @@ public final class NotificationsPanel extends JPanel {
             });
     table.getAccessibleContext().setAccessibleName(Messages.get("notification.list"));
     JScrollPane scroll = new JScrollPane(table);
-    scroll.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
-    emptyState.setForeground(UIManager.getColor("Label.disabledForeground"));
+    scroll.setBorder(DesignTokens.outline());
+    emptyState.setForeground(DesignTokens.muted());
     center.add(scroll, "list");
     center.add(emptyState, "empty");
     add(center, BorderLayout.CENTER);
@@ -102,6 +107,7 @@ public final class NotificationsPanel extends JPanel {
     UiComponents.withIcon(markAll, AppIcon.Name.CHECK, Messages.get("notification.read.all"));
     markAll.addActionListener(event -> markAllRead());
     JButton delete = new JButton(Messages.get("common.delete"));
+    UiComponents.danger(delete);
     UiComponents.withIcon(delete, AppIcon.Name.DELETE, Messages.get("notification.delete"));
     delete.addActionListener(event -> deleteSelected());
     actions.add(markRead);
@@ -176,11 +182,7 @@ public final class NotificationsPanel extends JPanel {
         failures.stream()
             .map(failure -> failure.channel() + " : " + failure.message())
             .collect(java.util.stream.Collectors.joining("\n"));
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("notification.delivery.partial", details),
-        Messages.get("notification.delivery.partial.title"),
-        JOptionPane.WARNING_MESSAGE);
+    statusMessage.error(Messages.format("notification.delivery.partial", details));
   }
 
   private void markSelectedRead() {
@@ -264,11 +266,7 @@ public final class NotificationsPanel extends JPanel {
   private Notification selectedNotification() {
     int row = table.getSelectedRow();
     if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("notification.selection.prompt"),
-          Messages.get("notification.selection.empty"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("notification.selection.prompt"));
       return null;
     }
     return tableModel.valueAt(table.convertRowIndexToModel(row));
@@ -288,11 +286,7 @@ public final class NotificationsPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private static final class NotificationTableModel extends AbstractTableModel {

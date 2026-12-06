@@ -10,13 +10,14 @@ import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
 
 public final class CareerPanel extends JPanel {
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final Runnable editProfile;
   private final CompetenceTableModel tableModel = new CompetenceTableModel();
   private final JTable table = new JTable(tableModel);
   private final JTextArea careerGoal = new JTextArea(3, 60);
-  private final JPanel goalCard = new JPanel(new BorderLayout(0, 8));
+  private final JPanel goalCard = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
   private JScrollPane tableScroll;
 
   public CareerPanel(
@@ -24,20 +25,20 @@ public final class CareerPanel extends JPanel {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
     this.editProfile = editProfile;
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
-    JPanel header = new JPanel(new BorderLayout(12, 12));
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     header.setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
     headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("career.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("career.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
+    headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
     JButton editProfileButton = new JButton(Messages.get("career.profile.edit"));
     UiComponents.withIcon(
@@ -52,39 +53,43 @@ public final class CareerPanel extends JPanel {
     profileAction.setOpaque(false);
     profileAction.add(editProfileButton);
     header.add(profileAction, BorderLayout.EAST);
-    add(header, BorderLayout.NORTH);
+    JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    pageTop.setOpaque(false);
+    pageTop.add(header, BorderLayout.NORTH);
+    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    add(pageTop, BorderLayout.NORTH);
 
     goalCard.setBackground(AppThemePalette.currentPalette().surface());
     goalCard.setBorder(
-        AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 16, 18, 16, 18));
+        DesignTokens.card(DesignTokens.SPACE_L));
     JLabel goalHeading = new JLabel(Messages.get("career.goal"));
-    goalHeading.setFont(goalHeading.getFont().deriveFont(Font.BOLD, 15f));
+    goalHeading.setFont(DesignTokens.sectionTitleFont());
     careerGoal.setEditable(false);
     careerGoal.setLineWrap(true);
     careerGoal.setWrapStyleWord(true);
     careerGoal.setFocusable(false);
     careerGoal.setOpaque(false);
     careerGoal.setBorder(BorderFactory.createEmptyBorder());
-    careerGoal.setForeground(UIManager.getColor("Label.disabledForeground"));
+    careerGoal.setForeground(DesignTokens.muted());
     goalCard.add(goalHeading, BorderLayout.NORTH);
     goalCard.add(careerGoal, BorderLayout.CENTER);
 
     JPanel skillsHeading = new JPanel(new BorderLayout());
     skillsHeading.setOpaque(false);
     JLabel skillsTitle = new JLabel(Messages.get("career.skills"));
-    skillsTitle.setFont(skillsTitle.getFont().deriveFont(Font.BOLD, 19f));
+    skillsTitle.setFont(DesignTokens.sectionTitleFont());
     JButton create = new JButton(Messages.get("career.skill.add"));
     UiComponents.withIcon(create, AppIcon.Name.PLUS, Messages.get("career.skill.add"));
     create.addActionListener(event -> editCompetence(null));
     skillsHeading.add(skillsTitle, BorderLayout.WEST);
     skillsHeading.add(create, BorderLayout.EAST);
 
-    table.setRowHeight(46);
+    table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(true);
     tableScroll = new JScrollPane(table);
-    tableScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+    tableScroll.setBorder(DesignTokens.outline());
 
     JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
     actions.setOpaque(false);
@@ -92,17 +97,18 @@ public final class CareerPanel extends JPanel {
     UiComponents.withIcon(edit, AppIcon.Name.EDIT, Messages.get("career.skill.edit"));
     edit.addActionListener(event -> editSelected());
     JButton delete = new JButton(Messages.get("career.skill.delete"));
+    UiComponents.danger(delete);
     UiComponents.withIcon(delete, AppIcon.Name.DELETE, Messages.get("career.skill.delete"));
     delete.addActionListener(event -> deleteSelected());
     actions.add(edit);
     actions.add(delete);
-    JPanel skills = new JPanel(new BorderLayout(0, 12));
+    JPanel skills = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     skills.setOpaque(false);
     skills.add(skillsHeading, BorderLayout.NORTH);
     skills.add(tableScroll, BorderLayout.CENTER);
     skills.add(actions, BorderLayout.SOUTH);
 
-    JPanel body = new JPanel(new BorderLayout(0, 18));
+    JPanel body = new JPanel(new BorderLayout(0, DesignTokens.SPACE_L));
     body.setOpaque(false);
     body.add(goalCard, BorderLayout.NORTH);
     body.add(skills, BorderLayout.CENTER);
@@ -114,9 +120,9 @@ public final class CareerPanel extends JPanel {
   void refreshThemeColors() {
     goalCard.setBackground(AppThemePalette.currentPalette().surface());
     goalCard.setBorder(
-        AppThemePalette.cardBorder(AppThemePalette.currentStyle(), false, 16, 18, 16, 18));
+        DesignTokens.card(DesignTokens.SPACE_L));
     if (tableScroll != null) {
-      tableScroll.setBorder(AppThemePalette.scrollPaneBorder(AppThemePalette.currentStyle()));
+      tableScroll.setBorder(DesignTokens.outline());
     }
     revalidate();
     repaint();
@@ -218,11 +224,7 @@ public final class CareerPanel extends JPanel {
   private Competence selectedCompetence() {
     int row = table.getSelectedRow();
     if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("career.skill.select"),
-          Messages.get("career.skill.none.selected"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("career.skill.select"));
       return null;
     }
     return tableModel.valueAt(table.convertRowIndexToModel(row));
@@ -251,11 +253,7 @@ public final class CareerPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private static final class CompetenceTableModel extends AbstractTableModel {

@@ -29,6 +29,7 @@ import javax.swing.table.TableRowSorter;
 public final class ObjectivesPanel extends JPanel {
   private static final DateTimeFormatter DEADLINE_FORMAT =
       DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final ObjectiveTableModel tableModel = new ObjectiveTableModel();
@@ -41,20 +42,20 @@ public final class ObjectivesPanel extends JPanel {
   public ObjectivesPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
-    setLayout(new BorderLayout(0, 18));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
     setOpaque(false);
 
-    JPanel header = new JPanel(new BorderLayout(12, 12));
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     header.setOpaque(false);
     JPanel headings = new JPanel();
     headings.setOpaque(false);
     headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("objective.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("objective.subtitle"));
-    subtitle.setForeground(UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     headings.add(title);
-    headings.add(Box.createVerticalStrut(4));
+    headings.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     headings.add(subtitle);
 
     JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -64,14 +65,14 @@ public final class ObjectivesPanel extends JPanel {
     refresh.addActionListener(event -> refresh());
     JButton create = new JButton(Messages.get("objective.create"));
     UiComponents.withIcon(create, AppIcon.Name.PLUS, Messages.get("objective.create"));
-    create.putClientProperty("JButton.buttonType", "roundRect");
+    UiComponents.primary(create);
     create.addActionListener(event -> editObjective(null));
     actions.add(refresh);
     actions.add(create);
     header.add(headings, BorderLayout.WEST);
     header.add(actions, BorderLayout.EAST);
 
-    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+    JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
     controls.setOpaque(false);
     search.putClientProperty("JTextField.placeholderText", Messages.get("objective.search"));
     search.getAccessibleContext().setAccessibleName(Messages.get("objective.search"));
@@ -79,13 +80,17 @@ public final class ObjectivesPanel extends JPanel {
     for (ObjectifStatut status : ObjectifStatut.values()) statusFilter.addItem(statusLabel(status));
     controls.add(search);
     controls.add(statusFilter);
-    JPanel top = new JPanel(new BorderLayout(0, 14));
+    JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     top.setOpaque(false);
     top.add(header, BorderLayout.NORTH);
     top.add(controls, BorderLayout.SOUTH);
-    add(top, BorderLayout.NORTH);
+    JPanel pageTop = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    pageTop.setOpaque(false);
+    pageTop.add(top, BorderLayout.NORTH);
+    pageTop.add(statusMessage, BorderLayout.SOUTH);
+    add(pageTop, BorderLayout.NORTH);
 
-    table.setRowHeight(48);
+    table.setRowHeight(40);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     table.getTableHeader().setReorderingAllowed(false);
     table.setAutoCreateRowSorter(false);
@@ -100,7 +105,7 @@ public final class ObjectivesPanel extends JPanel {
           }
         });
     JScrollPane scroll = new JScrollPane(table);
-    scroll.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
+    scroll.setBorder(DesignTokens.outline());
     add(scroll, BorderLayout.CENTER);
 
     JPanel rowActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
@@ -112,6 +117,7 @@ public final class ObjectivesPanel extends JPanel {
     UiComponents.withIcon(edit, AppIcon.Name.EDIT, Messages.get("common.edit"));
     edit.addActionListener(event -> editSelected());
     JButton delete = new JButton(Messages.get("common.delete"));
+    UiComponents.danger(delete);
     UiComponents.withIcon(delete, AppIcon.Name.DELETE, Messages.get("common.delete"));
     delete.addActionListener(event -> deleteSelected());
     rowActions.add(milestones);
@@ -526,6 +532,7 @@ public final class ObjectivesPanel extends JPanel {
       }
     });
     JButton deleteMilestone = new JButton(Messages.get("objective.milestones.delete"));
+    UiComponents.danger(deleteMilestone);
     UiComponents.withIcon(
         deleteMilestone, AppIcon.Name.DELETE, Messages.get("objective.milestones.delete"));
     deleteMilestone.addActionListener(event -> {
@@ -609,11 +616,7 @@ public final class ObjectivesPanel extends JPanel {
   private Objectif selectedObjective() {
     int row = table.getSelectedRow();
     if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          Messages.get("objective.selection.prompt"),
-          Messages.get("objective.selection.empty"),
-          JOptionPane.INFORMATION_MESSAGE);
+      statusMessage.info(Messages.get("objective.selection.prompt"));
       return null;
     }
     return tableModel.valueAt(table.convertRowIndexToModel(row)).objectif();
@@ -642,11 +645,7 @@ public final class ObjectivesPanel extends JPanel {
   }
 
   private void showError(String title, Throwable exception) {
-    JOptionPane.showMessageDialog(
-        this,
-        Messages.format("common.error.details", title, exception.getMessage()),
-        Messages.get("common.error"),
-        JOptionPane.ERROR_MESSAGE);
+    statusMessage.error(Messages.format("common.error.details", title, exception.getMessage()));
   }
 
   private record ObjectiveRow(Objectif objectif, double progress, int milestoneCount) {}

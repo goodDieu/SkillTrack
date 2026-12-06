@@ -33,17 +33,20 @@ public final class ProfileDialog extends JDialog {
   }
 
   private JPanel buildContent() {
-    JPanel content = new JPanel(new BorderLayout(0, 16));
-    content.setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
+    JPanel content = new JPanel(new BorderLayout(0, DesignTokens.SPACE_L));
+    content.setBorder(
+        BorderFactory.createEmptyBorder(
+            DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_L));
+    UiComponents.InlineMessage message = new UiComponents.InlineMessage();
 
     JPanel header = new JPanel();
     header.setLayout(new javax.swing.BoxLayout(header, javax.swing.BoxLayout.Y_AXIS));
     JLabel title = new JLabel(Messages.get("profile.configure"));
-    title.setFont(title.getFont().deriveFont(java.awt.Font.BOLD, 22f));
+    title.setFont(DesignTokens.pageTitleFont());
     JLabel subtitle = new JLabel(Messages.get("profile.local.description"));
-    subtitle.setForeground(javax.swing.UIManager.getColor("Label.disabledForeground"));
+    subtitle.setForeground(DesignTokens.muted());
     header.add(title);
-    header.add(javax.swing.Box.createVerticalStrut(6));
+    header.add(javax.swing.Box.createVerticalStrut(DesignTokens.SPACE_XS));
     header.add(subtitle);
 
     JPanel form = new JPanel(new GridBagLayout());
@@ -52,7 +55,6 @@ public final class ProfileDialog extends JDialog {
     JTextArea career = new JTextArea(5, 30);
     career.setLineWrap(true);
     career.setWrapStyleWord(true);
-    career.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
 
     Optional<Utilisateur> active = service.findActive();
     name.setText(active.map(Utilisateur::nom).orElse(""));
@@ -68,23 +70,20 @@ public final class ProfileDialog extends JDialog {
     careerScroll.setPreferredSize(new Dimension(300, 110));
     addField(form, 2, Messages.get("career.goal"), careerScroll);
 
-    JPanel actions = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+    JPanel actions =
+        new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     JButton cancel = new JButton(Messages.get("profile.later"));
-    UiComponents.withIcon(cancel, AppIcon.Name.CLOSE, Messages.get("profile.cancel"));
+    cancel.setToolTipText(Messages.get("profile.cancel"));
     cancel.addActionListener(event -> dispose());
     JButton save = new JButton(Messages.get("profile.continue"));
-    UiComponents.withIcon(save, AppIcon.Name.SAVE, Messages.get("profile.save"));
-    save.putClientProperty("JButton.buttonType", "roundRect");
+    save.setToolTipText(Messages.get("profile.save"));
+    UiComponents.primary(save);
     save.addActionListener(event -> {
       try {
         service.save(name.getText(), email.getText(), career.getText());
         dispose();
       } catch (ValidationException exception) {
-        JOptionPane.showMessageDialog(
-            this,
-            exception.getMessage(),
-            Messages.get("profile.invalid"),
-            JOptionPane.WARNING_MESSAGE);
+        message.error(exception.getMessage());
       }
     });
     actions.add(cancel);
@@ -92,7 +91,10 @@ public final class ProfileDialog extends JDialog {
 
     content.add(header, BorderLayout.NORTH);
     content.add(form, BorderLayout.CENTER);
-    content.add(actions, BorderLayout.SOUTH);
+    JPanel south = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    south.add(message, BorderLayout.NORTH);
+    south.add(actions, BorderLayout.SOUTH);
+    content.add(south, BorderLayout.SOUTH);
     return content;
   }
 
@@ -101,7 +103,7 @@ public final class ProfileDialog extends JDialog {
     labelConstraints.gridx = 0;
     labelConstraints.gridy = row;
     labelConstraints.anchor = GridBagConstraints.NORTHWEST;
-    labelConstraints.insets = new Insets(4, 0, 8, 12);
+    labelConstraints.insets = new Insets(6, 0, DesignTokens.SPACE_S, DesignTokens.SPACE_M);
     form.add(new JLabel(label), labelConstraints);
 
     GridBagConstraints fieldConstraints = new GridBagConstraints();
@@ -111,7 +113,7 @@ public final class ProfileDialog extends JDialog {
     fieldConstraints.weighty = row == 2 ? 1 : 0;
     fieldConstraints.anchor = GridBagConstraints.NORTHWEST;
     fieldConstraints.fill = row == 2 ? GridBagConstraints.BOTH : GridBagConstraints.HORIZONTAL;
-    fieldConstraints.insets = new Insets(0, 0, 8, 0);
+    fieldConstraints.insets = new Insets(0, 0, DesignTokens.SPACE_S, 0);
     form.add(field, fieldConstraints);
   }
 }
