@@ -49,7 +49,12 @@ public final class AppIcon implements Icon {
     STAR,
     KANBAN,
     LIST,
-    MORE
+    MORE,
+    CHEVRON_LEFT,
+    CHEVRON_RIGHT,
+    PIN,
+    PIN_FILLED,
+    CLOCK
   }
 
   private final Name name;
@@ -126,6 +131,20 @@ public final class AppIcon implements Icon {
       case KANBAN -> kanban(g);
       case LIST -> listView(g);
       case MORE -> more(g);
+      case CHEVRON_LEFT -> {
+        g.draw(new Line2D.Double(15, 6, 9, 12));
+        g.draw(new Line2D.Double(9, 12, 15, 18));
+      }
+      case CHEVRON_RIGHT -> {
+        g.draw(new Line2D.Double(9, 6, 15, 12));
+        g.draw(new Line2D.Double(15, 12, 9, 18));
+      }
+      case PIN, PIN_FILLED -> pin(g, name == Name.PIN_FILLED);
+      case CLOCK -> {
+        g.draw(new Ellipse2D.Double(4, 4, 16, 16));
+        g.draw(new Line2D.Double(12, 8, 12, 12));
+        g.draw(new Line2D.Double(12, 12, 15, 14));
+      }
     }
     g.dispose();
   }
@@ -418,5 +437,19 @@ public final class AppIcon implements Icon {
     g.fill(new Ellipse2D.Double(10, 4, 4, 4));
     g.fill(new Ellipse2D.Double(10, 10, 4, 4));
     g.fill(new Ellipse2D.Double(10, 16, 4, 4));
+  }
+
+  private void pin(Graphics2D g, boolean filled) {
+    Path2D head = new Path2D.Double();
+    head.moveTo(9, 4);
+    head.lineTo(15, 4);
+    head.lineTo(14, 10);
+    head.lineTo(17, 14);
+    head.lineTo(7, 14);
+    head.lineTo(10, 10);
+    head.closePath();
+    if (filled) g.fill(head);
+    g.draw(head);
+    g.draw(new Line2D.Double(12, 14, 12, 20));
   }
 }

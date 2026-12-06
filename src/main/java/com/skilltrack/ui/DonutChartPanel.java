@@ -6,10 +6,7 @@ import java.awt.geom.Ellipse2D;
 import java.util.List;
 import javax.swing.*;
 
-/**
- * Anti-aliased Java2D Donut chart component with centered KPI percentage and clean color-coded
- * legend synchronized with {@link AppThemePalette}.
- */
+/** Donut chart with a centered figure and a legend; colors come from {@link DesignTokens}. */
 public final class DonutChartPanel extends JPanel {
   private final DonutCanvas canvas = new DonutCanvas();
   private final JPanel legendPanel = new JPanel();
@@ -19,7 +16,7 @@ public final class DonutChartPanel extends JPanel {
 
   public DonutChartPanel() {
     setOpaque(false);
-    setLayout(new BorderLayout(16, 0));
+    setLayout(new BorderLayout(DesignTokens.SPACE_L, 0));
 
     legendPanel.setOpaque(false);
     legendPanel.setLayout(new BoxLayout(legendPanel, BoxLayout.Y_AXIS));
@@ -59,28 +56,27 @@ public final class DonutChartPanel extends JPanel {
     }
     for (int i = 0; i < slices.size(); i++) {
       Slice slice = slices.get(i);
-      JPanel row = new JPanel(new BorderLayout(10, 0));
+      JPanel row = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
       row.setOpaque(false);
-      row.setMaximumSize(new Dimension(260, 26));
+      row.setMaximumSize(new Dimension(260, 24));
       row.setAlignmentX(LEFT_ALIGNMENT);
 
-      JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
+      JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 2));
       left.setOpaque(false);
       left.add(new ColorDot(slice.color()));
       JLabel name = new JLabel(slice.label());
       name.setForeground(palette.text());
-      name.setFont(name.getFont().deriveFont(Font.PLAIN, 12.5f));
       left.add(name);
 
       JLabel count = new JLabel(String.valueOf(Math.round(slice.value())));
-      count.setForeground(palette.muted());
-      count.setFont(count.getFont().deriveFont(Font.BOLD, 12.5f));
+      count.setForeground(palette.text());
+      count.setFont(DesignTokens.bodyStrongFont());
 
       row.add(left, BorderLayout.WEST);
       row.add(count, BorderLayout.EAST);
       legendPanel.add(row);
       if (i < slices.size() - 1) {
-        legendPanel.add(Box.createVerticalStrut(6));
+        legendPanel.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
       }
     }
   }
@@ -137,7 +133,7 @@ public final class DonutChartPanel extends JPanel {
         g.setRenderingHint(
             RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         int size = Math.min(getWidth(), getHeight());
-        float thickness = Math.max(14f, size * 0.16f);
+        float thickness = Math.max(10f, size * 0.11f);
         double pad = thickness / 2.0 + 4.0;
         double diameter = Math.max(24.0, size - pad * 2.0);
         double x = (getWidth() - diameter) / 2.0;
@@ -145,19 +141,14 @@ public final class DonutChartPanel extends JPanel {
 
         AppThemePalette.Palette palette = AppThemePalette.currentPalette();
         g.setStroke(new BasicStroke(thickness, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND));
-        g.setColor(
-            new Color(
-                palette.border().getRed(),
-                palette.border().getGreen(),
-                palette.border().getBlue(),
-                palette.dark() ? 140 : 115));
+        g.setColor(DesignTokens.mix(palette.surface(), palette.text(), 0.07));
         g.draw(new Ellipse2D.Double(x, y, diameter, diameter));
 
         double total = slices.stream().mapToDouble(slice -> Math.max(0.0, slice.value())).sum();
         if (total > 0.0) {
           double startAngle = 90.0;
           long nonZeroCount = slices.stream().filter(s -> s.value() > 0.0).count();
-          double gap = nonZeroCount > 1 ? 2.5 : 0.0;
+          double gap = nonZeroCount > 1 ? 2.0 : 0.0;
           for (Slice slice : slices) {
             if (slice.value() <= 0.0) continue;
             double sweep = (slice.value() / total) * 360.0;
@@ -170,9 +161,7 @@ public final class DonutChartPanel extends JPanel {
 
         // Centered KPI percentage & caption
         g.setColor(palette.text());
-        Font valueFont =
-            new Font(Font.SANS_SERIF, Font.BOLD, Math.max(18, Math.round(size * 0.17f)));
-        g.setFont(valueFont);
+        g.setFont(DesignTokens.metricFont().deriveFont((float) Math.max(18, Math.round(size * 0.16f))));
         FontMetrics vfm = g.getFontMetrics();
         int vx = (getWidth() - vfm.stringWidth(centerValue)) / 2;
         int vy = getHeight() / 2 + (centerCaption.isBlank() ? vfm.getAscent() / 3 : 2);
@@ -180,9 +169,7 @@ public final class DonutChartPanel extends JPanel {
 
         if (!centerCaption.isBlank()) {
           g.setColor(palette.muted());
-          Font capFont =
-              new Font(Font.SANS_SERIF, Font.PLAIN, Math.max(10, Math.round(size * 0.08f)));
-          g.setFont(capFont);
+          g.setFont(DesignTokens.captionFont());
           FontMetrics cfm = g.getFontMetrics();
           int cx = (getWidth() - cfm.stringWidth(centerCaption)) / 2;
           int cy = vy + cfm.getHeight() + 1;

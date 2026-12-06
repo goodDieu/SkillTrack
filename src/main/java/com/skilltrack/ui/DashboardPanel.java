@@ -9,7 +9,6 @@ import com.skilltrack.model.Objectif;
 import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.model.TemplateAsset;
 import com.skilltrack.model.TemplateImageSlot;
-import com.skilltrack.model.TemplateStyle;
 import com.skilltrack.model.Utilisateur;
 import com.skilltrack.service.ProgressionCalculator;
 import com.skilltrack.service.UtilisateurService;
@@ -28,32 +27,35 @@ import java.util.Set;
 import javax.swing.*;
 
 /**
- * Home dashboard featuring circular Donut analytics (Challenges & Objectives), Top 3 Focus banner,
- * Priority Objectives progress bars, and an interactive Weekly Activity Journal.
+ * Home screen: key figures, challenge and objective breakdowns, priority objectives and the weekly
+ * activity journal.
  */
 public final class DashboardPanel extends JPanel {
-  private static final Color COLOR_TODO = new Color(100, 116, 139);
-  private static final Color COLOR_IN_PROGRESS = new Color(245, 158, 11);
-  private static final Color COLOR_DONE = new Color(16, 185, 129);
-  private static final Color COLOR_PLANNED = new Color(99, 102, 241);
 
   private final AppController controller;
   private final UtilisateurService utilisateurService;
   private final JLabel avatarLabel = new JLabel();
   private final JLabel greetingTitle;
   private final JLabel subtitle;
-  private final JPanel focusBanner = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 4));
-  private final JPanel metricCards = new JPanel(new GridLayout(1, 4, 12, 12));
-  private final JPanel challengeDonutCard = new JPanel(new BorderLayout(0, 12));
+  private final JPanel focusBanner =
+      new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
+  private final JPanel metricCards =
+      new JPanel(new GridLayout(1, 4, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
+  private final JPanel challengeDonutCard =
+      UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
   private final DonutChartPanel challengeDonut = new DonutChartPanel();
-  private final JPanel objectiveDonutCard = new JPanel(new BorderLayout(0, 12));
+  private final JPanel objectiveDonutCard =
+      UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
   private final DonutChartPanel objectiveDonut = new DonutChartPanel();
   private final JPanel topObjectivesPanel = new JPanel();
-  private final JPanel journalCard = new JPanel(new BorderLayout(0, 14));
+  private final JPanel journalCard =
+      UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
   private final JLabel weekTitleLabel = new JLabel();
-  private final JLabel weekSummaryLabel = new JLabel();
-  private final JPanel weekStripPanel = new JPanel(new GridLayout(1, 7, 8, 8));
+  private final JLabel weekSummaryLabel = UiComponents.caption("");
+  private final JPanel weekStripPanel =
+      new JPanel(new GridLayout(1, 7, DesignTokens.SPACE_S, DesignTokens.SPACE_S));
   private final JLabel selectedDayHeading = new JLabel();
+  private final UiComponents.InlineMessage statusMessage = new UiComponents.InlineMessage();
   private final JPanel selectedDayTimeline = new JPanel();
 
   private BufferedImage avatarImage;
@@ -80,12 +82,12 @@ public final class DashboardPanel extends JPanel {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
     setOpaque(false);
-    setLayout(new BorderLayout(0, 16));
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
 
-    // Header: avatar + greeting + Top 3 Focus chips
-    JPanel header = new JPanel(new BorderLayout(14, 0));
+    // Header: avatar, greeting and focused challenges
+    JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
     header.setOpaque(false);
-    avatarLabel.setPreferredSize(new Dimension(54, 54));
+    avatarLabel.setPreferredSize(new Dimension(48, 48));
     avatarLabel.setHorizontalAlignment(SwingConstants.CENTER);
     updateAvatarIcon();
 
@@ -93,23 +95,26 @@ public final class DashboardPanel extends JPanel {
     greeting.setOpaque(false);
     greeting.setLayout(new BoxLayout(greeting, BoxLayout.Y_AXIS));
     greetingTitle =
-        new JLabel(Messages.format("dashboard.greeting", Messages.get("dashboard.progress")));
-    greetingTitle.setFont(greetingTitle.getFont().deriveFont(Font.BOLD, 26f));
-    subtitle = new JLabel(formatTodaySubtitle());
+        UiComponents.pageTitle(
+            Messages.format("dashboard.greeting", Messages.get("dashboard.progress")));
+    subtitle = UiComponents.mutedBody(formatTodaySubtitle());
     subtitle.getAccessibleContext().setAccessibleName(subtitle.getText());
-    subtitle.setForeground(AppThemePalette.currentPalette().muted());
     greeting.add(greetingTitle);
-    greeting.add(Box.createVerticalStrut(4));
+    greeting.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     greeting.add(subtitle);
 
-    JPanel headerIdentity = new JPanel(new BorderLayout(14, 0));
+    JPanel headerIdentity = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
     headerIdentity.setOpaque(false);
     headerIdentity.add(avatarLabel, BorderLayout.WEST);
     headerIdentity.add(greeting, BorderLayout.CENTER);
     focusBanner.setOpaque(false);
     header.add(headerIdentity, BorderLayout.WEST);
     header.add(focusBanner, BorderLayout.EAST);
-    add(header, BorderLayout.NORTH);
+    JPanel top = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
+    top.setOpaque(false);
+    top.add(header, BorderLayout.NORTH);
+    top.add(statusMessage, BorderLayout.SOUTH);
+    add(top, BorderLayout.NORTH);
 
     // Scrollable main body
     JPanel body = new DashboardContentPanel();
@@ -120,7 +125,8 @@ public final class DashboardPanel extends JPanel {
     metricCards.setAlignmentX(LEFT_ALIGNMENT);
     metricCards.getAccessibleContext().setAccessibleName(Messages.get("dashboard.metrics"));
 
-    JPanel donutsRow = new JPanel(new GridLayout(1, 2, 16, 16));
+    JPanel donutsRow =
+        new JPanel(new GridLayout(1, 2, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     donutsRow.setOpaque(false);
     donutsRow.setAlignmentX(LEFT_ALIGNMENT);
     buildChallengeDonutCard();
@@ -132,11 +138,11 @@ public final class DashboardPanel extends JPanel {
     journalCard.setAlignmentX(LEFT_ALIGNMENT);
 
     body.add(metricCards);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(donutsRow);
-    body.add(Box.createVerticalStrut(16));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     body.add(journalCard);
-    body.add(Box.createVerticalStrut(8));
+    body.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
 
     JScrollPane scroll = new JScrollPane(body);
     scroll.setBorder(BorderFactory.createEmptyBorder());
@@ -151,22 +157,16 @@ public final class DashboardPanel extends JPanel {
   }
 
   private void buildChallengeDonutCard() {
-    challengeDonutCard.setBackground(AppThemePalette.currentPalette().surface());
-    challengeDonutCard.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle()));
-    JLabel heading = new JLabel(Messages.get("dashboard.donut.challenges"));
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 15f));
-    challengeDonutCard.add(heading, BorderLayout.NORTH);
+    challengeDonutCard.add(
+        UiComponents.sectionTitle(Messages.get("dashboard.donut.challenges")), BorderLayout.NORTH);
     challengeDonutCard.add(challengeDonut, BorderLayout.CENTER);
   }
 
   private void buildObjectiveDonutCard() {
-    objectiveDonutCard.setBackground(AppThemePalette.currentPalette().surface());
-    objectiveDonutCard.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle()));
-    JLabel heading = new JLabel(Messages.get("dashboard.donut.objectives"));
-    heading.setFont(heading.getFont().deriveFont(Font.BOLD, 15f));
-    objectiveDonutCard.add(heading, BorderLayout.NORTH);
+    objectiveDonutCard.add(
+        UiComponents.sectionTitle(Messages.get("dashboard.donut.objectives")), BorderLayout.NORTH);
 
-    JPanel center = new JPanel(new BorderLayout(0, 12));
+    JPanel center = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     center.setOpaque(false);
     center.add(objectiveDonut, BorderLayout.NORTH);
 
@@ -177,31 +177,27 @@ public final class DashboardPanel extends JPanel {
   }
 
   private void buildJournalCard() {
-    journalCard.setBackground(AppThemePalette.currentPalette().surface());
-    journalCard.setBorder(AppThemePalette.cardBorder(AppThemePalette.currentStyle()));
-
-    JPanel topBar = new JPanel(new BorderLayout(12, 8));
+    JPanel topBar = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_S));
     topBar.setOpaque(false);
 
     JPanel titleAndSummary = new JPanel();
     titleAndSummary.setOpaque(false);
     titleAndSummary.setLayout(new BoxLayout(titleAndSummary, BoxLayout.Y_AXIS));
-    JLabel title = new JLabel(Messages.get("dashboard.journal.title"));
-    title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
-    weekSummaryLabel.setForeground(AppThemePalette.currentPalette().muted());
-    titleAndSummary.add(title);
-    titleAndSummary.add(Box.createVerticalStrut(2));
+    titleAndSummary.add(UiComponents.sectionTitle(Messages.get("dashboard.journal.title")));
+    titleAndSummary.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
     titleAndSummary.add(weekSummaryLabel);
 
-    JPanel nav = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+    JPanel nav = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_XS, 0));
     nav.setOpaque(false);
-    JButton prevWeek = new JButton("◀");
-    prevWeek.putClientProperty("JButton.buttonType", "roundRect");
+    JButton prevWeek =
+        UiComponents.iconButton(
+            AppIcon.Name.CHEVRON_LEFT, Messages.get("dashboard.journal.previous"));
     prevWeek.addActionListener(event -> shiftWeek(-1));
-    weekTitleLabel.setFont(weekTitleLabel.getFont().deriveFont(Font.BOLD, 12.5f));
-    weekTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
-    JButton nextWeek = new JButton("▶");
-    nextWeek.putClientProperty("JButton.buttonType", "roundRect");
+    weekTitleLabel.setFont(DesignTokens.bodyStrongFont());
+    weekTitleLabel.setBorder(
+        BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS));
+    JButton nextWeek =
+        UiComponents.iconButton(AppIcon.Name.CHEVRON_RIGHT, Messages.get("dashboard.journal.next"));
     nextWeek.addActionListener(event -> shiftWeek(1));
     JButton thisWeek = new JButton(Messages.get("dashboard.journal.today"));
     thisWeek.addActionListener(event -> {
@@ -220,15 +216,15 @@ public final class DashboardPanel extends JPanel {
 
     weekStripPanel.setOpaque(false);
 
-    JPanel timelineBox = new JPanel(new BorderLayout(0, 8));
+    JPanel timelineBox = new JPanel(new BorderLayout(0, DesignTokens.SPACE_S));
     timelineBox.setOpaque(false);
-    selectedDayHeading.setFont(selectedDayHeading.getFont().deriveFont(Font.BOLD, 13f));
+    selectedDayHeading.setFont(DesignTokens.bodyStrongFont());
     selectedDayTimeline.setOpaque(false);
     selectedDayTimeline.setLayout(new BoxLayout(selectedDayTimeline, BoxLayout.Y_AXIS));
     timelineBox.add(selectedDayHeading, BorderLayout.NORTH);
     timelineBox.add(selectedDayTimeline, BorderLayout.CENTER);
 
-    JPanel body = new JPanel(new BorderLayout(0, 14));
+    JPanel body = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     body.setOpaque(false);
     body.add(weekStripPanel, BorderLayout.NORTH);
     body.add(timelineBox, BorderLayout.CENTER);
@@ -307,16 +303,14 @@ public final class DashboardPanel extends JPanel {
             setCursor(Cursor.getDefaultCursor());
             try {
               renderSnapshot(get());
+              statusMessage.clear();
             } catch (Exception exception) {
               Throwable cause = rootCause(exception);
-              JOptionPane.showMessageDialog(
-                  DashboardPanel.this,
+              statusMessage.error(
                   Messages.format(
                       "common.error.details",
                       Messages.get("challenge.error.load"),
-                      cause.getMessage()),
-                  Messages.get("common.error"),
-                  JOptionPane.ERROR_MESSAGE);
+                      cause.getMessage()));
             }
           }
         };
@@ -353,16 +347,6 @@ public final class DashboardPanel extends JPanel {
   }
 
   void refreshThemeColors() {
-    TemplateStyle style = AppThemePalette.currentStyle();
-    AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
-    subtitle.setForeground(palette.muted());
-    weekSummaryLabel.setForeground(palette.muted());
-    challengeDonutCard.setBackground(palette.surface());
-    challengeDonutCard.setBorder(AppThemePalette.cardBorder(style));
-    objectiveDonutCard.setBackground(palette.surface());
-    objectiveDonutCard.setBorder(AppThemePalette.cardBorder(style));
-    journalCard.setBackground(palette.surface());
-    journalCard.setBorder(AppThemePalette.cardBorder(style));
     challengeDonut.refreshThemeColors();
     objectiveDonut.refreshThemeColors();
     updateAvatarIcon();
@@ -402,26 +386,12 @@ public final class DashboardPanel extends JPanel {
             .toList();
     if (focused.isEmpty()) return;
 
-    AppThemePalette.Palette palette = AppThemePalette.currentPalette();
-    JLabel prefix = new JLabel(Messages.get("dashboard.focus.title") + ":");
-    prefix.setFont(prefix.getFont().deriveFont(Font.BOLD, 11.5f));
-    prefix.setForeground(palette.muted());
-    focusBanner.add(prefix);
-
+    focusBanner.add(UiComponents.caption(Messages.get("dashboard.focus.title")));
     for (Defi defi : focused) {
       String label =
-          defi.titre().length() > 22 ? defi.titre().substring(0, 20) + "…" : defi.titre();
-      JLabel pill = new JLabel("★ " + label);
-      pill.setOpaque(true);
-      pill.setBackground(
-          new Color(
-              palette.accent().getRed(),
-              palette.accent().getGreen(),
-              palette.accent().getBlue(),
-              palette.dark() ? 55 : 28));
-      pill.setForeground(palette.accent());
-      pill.setFont(pill.getFont().deriveFont(Font.BOLD, 11.5f));
-      pill.setBorder(BorderFactory.createEmptyBorder(4, 9, 4, 9));
+          defi.titre().length() > 24 ? defi.titre().substring(0, 22).strip() + "..." : defi.titre();
+      JLabel pill = UiComponents.neutralBadge(label);
+      pill.setIcon(new AppIcon(AppIcon.Name.PIN, DesignTokens.muted(), 12));
       pill.setToolTipText(defi.titre());
       focusBanner.add(pill);
     }
@@ -466,7 +436,7 @@ public final class DashboardPanel extends JPanel {
     metricCards.add(
         metric(
             Messages.get("dashboard.rate"),
-            resolution + " %",
+            Messages.format("common.percent", resolution),
             Messages.get("dashboard.rate.caption")));
   }
 
@@ -477,13 +447,13 @@ public final class DashboardPanel extends JPanel {
     long total = todo + doing + done;
     int pct = total == 0 ? 0 : (int) Math.round(done * 100.0 / total);
 
-    AppThemePalette.Palette palette = AppThemePalette.currentPalette();
+    Color[] tones = DesignTokens.chartColors();
     challengeDonut.setData(
         List.of(
-            new DonutChartPanel.Slice(Messages.get("kanban.column.todo"), todo, COLOR_TODO),
-            new DonutChartPanel.Slice(Messages.get("kanban.column.doing"), doing, palette.accent()),
-            new DonutChartPanel.Slice(Messages.get("kanban.column.done"), done, COLOR_DONE)),
-        pct + " %",
+            new DonutChartPanel.Slice(Messages.get("kanban.column.todo"), todo, tones[2]),
+            new DonutChartPanel.Slice(Messages.get("kanban.column.doing"), doing, tones[1]),
+            new DonutChartPanel.Slice(Messages.get("kanban.column.done"), done, tones[0])),
+        Messages.format("common.percent", pct),
         Messages.get("dashboard.donut.challenges.caption"));
   }
 
@@ -505,25 +475,22 @@ public final class DashboardPanel extends JPanel {
       avgProgress = sum / activeOrDone.size();
     }
 
+    Color[] tones = DesignTokens.chartColors();
     objectiveDonut.setData(
         List.of(
+            new DonutChartPanel.Slice(Messages.get("objective.status.planned"), planned, tones[2]),
             new DonutChartPanel.Slice(
-                Messages.get("objective.status.planned"), planned, COLOR_PLANNED),
-            new DonutChartPanel.Slice(
-                Messages.get("objective.status.inprogress"), inProgress, COLOR_IN_PROGRESS),
-            new DonutChartPanel.Slice(
-                Messages.get("objective.status.reached"), achieved, COLOR_DONE)),
-        Math.round(avgProgress) + " %",
+                Messages.get("objective.status.inprogress"), inProgress, tones[1]),
+            new DonutChartPanel.Slice(Messages.get("objective.status.reached"), achieved, tones[0])),
+        Messages.format("common.percent", Math.round(avgProgress)),
         Messages.get("dashboard.donut.objectives.caption"));
 
-    AppThemePalette.Palette palette = AppThemePalette.currentPalette();
     topObjectivesPanel.removeAll();
-    JLabel sub = new JLabel(Messages.get("dashboard.objectives.top"));
-    sub.setFont(sub.getFont().deriveFont(Font.BOLD, 12f));
-    sub.setForeground(palette.muted());
+    JLabel sub = UiComponents.caption(Messages.get("dashboard.objectives.top"));
+    sub.setFont(DesignTokens.captionStrongFont());
     sub.setAlignmentX(LEFT_ALIGNMENT);
     topObjectivesPanel.add(sub);
-    topObjectivesPanel.add(Box.createVerticalStrut(6));
+    topObjectivesPanel.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
 
     List<Objectif> topThree =
         activeOrDone.stream()
@@ -535,8 +502,7 @@ public final class DashboardPanel extends JPanel {
             .toList();
 
     if (topThree.isEmpty()) {
-      JLabel empty = new JLabel(Messages.get("dashboard.objectives.empty"));
-      empty.setForeground(palette.muted());
+      JLabel empty = UiComponents.mutedBody(Messages.get("dashboard.objectives.empty"));
       empty.setAlignmentX(LEFT_ALIGNMENT);
       topObjectivesPanel.add(empty);
       return;
@@ -545,13 +511,12 @@ public final class DashboardPanel extends JPanel {
     LocalDate today = LocalDate.now();
     for (Objectif objectif : topThree) {
       int progress = (int) Math.round(computeObjectiveProgress(objectif, milestonesByObjective));
-      JPanel row = new JPanel(new BorderLayout(8, 3));
+      JPanel row = new JPanel(new BorderLayout(DesignTokens.SPACE_S, DesignTokens.SPACE_XS));
       row.setOpaque(false);
       row.setAlignmentX(LEFT_ALIGNMENT);
-      row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+      row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
       JLabel name = new JLabel(objectif.titre());
-      name.setFont(name.getFont().deriveFont(Font.BOLD, 12f));
       String badgeText;
       if (objectif.statut() == ObjectifStatut.ATTEINT) {
         badgeText = Messages.get("dashboard.objectives.done");
@@ -562,17 +527,14 @@ public final class DashboardPanel extends JPanel {
                 ? Messages.get("dashboard.objectives.overdue")
                 : Messages.format("dashboard.objectives.days.left", days);
       }
-      JLabel meta = new JLabel(progress + " % · " + badgeText);
-      meta.setForeground(palette.muted());
-      meta.setFont(meta.getFont().deriveFont(Font.PLAIN, 11f));
+      JLabel meta =
+          UiComponents.caption(Messages.format("dashboard.objectives.meta", progress, badgeText));
 
       JProgressBar bar = new JProgressBar(0, 100);
       bar.setValue(progress);
-      bar.setPreferredSize(new Dimension(100, 7));
-      bar.setForeground(
-          objectif.statut() == ObjectifStatut.ATTEINT ? COLOR_DONE : palette.accent());
+      bar.setPreferredSize(new Dimension(100, 6));
 
-      JPanel labels = new JPanel(new BorderLayout(8, 0));
+      JPanel labels = new JPanel(new BorderLayout(DesignTokens.SPACE_S, 0));
       labels.setOpaque(false);
       labels.add(name, BorderLayout.CENTER);
       labels.add(meta, BorderLayout.EAST);
@@ -580,7 +542,7 @@ public final class DashboardPanel extends JPanel {
       row.add(labels, BorderLayout.NORTH);
       row.add(bar, BorderLayout.SOUTH);
       topObjectivesPanel.add(row);
-      topObjectivesPanel.add(Box.createVerticalStrut(6));
+      topObjectivesPanel.add(Box.createVerticalStrut(DesignTokens.SPACE_S));
     }
   }
 
@@ -616,8 +578,6 @@ public final class DashboardPanel extends JPanel {
               : summary.weekStart();
     }
 
-    TemplateStyle style = AppThemePalette.currentStyle();
-    AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
     DateTimeFormatter dayShortFmt = DateTimeFormatter.ofPattern("EEE", locale);
     LocalDate today = LocalDate.now();
 
@@ -628,46 +588,43 @@ public final class DashboardPanel extends JPanel {
       if (isSelected) activeEntry = entry;
       boolean isToday = entry.date().equals(today);
 
-      JPanel tile = new JPanel();
+      UiComponents.Card tile = UiComponents.card(null, DesignTokens.SPACE_S);
       tile.setLayout(new BoxLayout(tile, BoxLayout.Y_AXIS));
+      tile.setSelected(isSelected);
       tile.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-      tile.setBackground(
-          isSelected ? mix(palette.surface(), palette.accent(), 0.14) : palette.canvas());
-      tile.setBorder(AppThemePalette.cardBorder(style, isSelected, 8, 8, 8, 8));
+      if (isSelected) tile.setBackground(DesignTokens.accentSubtle());
 
-      JLabel dayName = new JLabel(capitalize(entry.date().format(dayShortFmt)));
+      JLabel dayName = UiComponents.caption(capitalize(entry.date().format(dayShortFmt)));
       dayName.setAlignmentX(CENTER_ALIGNMENT);
-      dayName.setFont(dayName.getFont().deriveFont(Font.BOLD, 11f));
-      dayName.setForeground(isSelected || isToday ? palette.accent() : palette.muted());
+      if (isToday) {
+        dayName.setForeground(DesignTokens.accent());
+        dayName.setFont(DesignTokens.captionStrongFont());
+      }
 
       JLabel dayNumber = new JLabel(String.valueOf(entry.date().getDayOfMonth()));
       dayNumber.setAlignmentX(CENTER_ALIGNMENT);
-      dayNumber.setFont(dayNumber.getFont().deriveFont(Font.BOLD, 17f));
+      dayNumber.setFont(DesignTokens.sectionTitleFont());
 
-      String pillText;
-      Color pillColor;
+      String activity;
       if (entry.activityCount() == 0) {
-        pillText = "—";
-        pillColor = palette.muted();
+        activity = Messages.get("dashboard.journal.none");
       } else if (entry.totalMinutes() > 0) {
-        pillText =
-            entry.activityCount()
-                + " · "
-                + WeeklyJournalAggregator.formatMinutes(entry.totalMinutes());
-        pillColor = COLOR_DONE;
+        activity =
+            Messages.format(
+                "dashboard.journal.count.time",
+                entry.activityCount(),
+                WeeklyJournalAggregator.formatMinutes(entry.totalMinutes()));
       } else {
-        pillText = entry.activityCount() + " ✓";
-        pillColor = COLOR_DONE;
+        activity = Messages.format("dashboard.journal.count", entry.activityCount());
       }
-      JLabel badge = new JLabel(pillText);
+      JLabel badge = UiComponents.caption(activity);
       badge.setAlignmentX(CENTER_ALIGNMENT);
-      badge.setFont(badge.getFont().deriveFont(Font.BOLD, 10.5f));
-      badge.setForeground(pillColor);
+      if (entry.activityCount() > 0) badge.setForeground(DesignTokens.text());
 
       tile.add(dayName);
-      tile.add(Box.createVerticalStrut(3));
+      tile.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
       tile.add(dayNumber);
-      tile.add(Box.createVerticalStrut(4));
+      tile.add(Box.createVerticalStrut(DesignTokens.SPACE_XS));
       tile.add(badge);
 
       LocalDate clickedDate = entry.date();
@@ -690,49 +647,38 @@ public final class DashboardPanel extends JPanel {
 
     selectedDayTimeline.removeAll();
     if (activeEntry == null || activeEntry.items().isEmpty()) {
-      JLabel empty = new JLabel(Messages.get("dashboard.journal.day.empty"));
-      empty.setForeground(palette.muted());
-      empty.setBorder(BorderFactory.createEmptyBorder(8, 4, 8, 4));
+      JLabel empty = UiComponents.mutedBody(Messages.get("dashboard.journal.day.empty"));
+      empty.setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S, 0));
       selectedDayTimeline.add(empty);
       return;
     }
 
     for (WeeklyJournalAggregator.ActivityItem item : activeEntry.items()) {
-      JPanel row = new JPanel(new BorderLayout(10, 0));
+      JPanel row = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
       row.setOpaque(false);
       row.setAlignmentX(LEFT_ALIGNMENT);
-      row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+      row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
       row.setBorder(
           BorderFactory.createCompoundBorder(
-              BorderFactory.createMatteBorder(0, 0, 1, 0, palette.border()),
-              BorderFactory.createEmptyBorder(6, 4, 6, 4)));
+              BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()),
+              BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S, 0)));
 
-      JLabel kindPill = new JLabel(kindLabel(item.kind()));
-      kindPill.setFont(kindPill.getFont().deriveFont(Font.BOLD, 10.5f));
-      Color kindColor = kindColor(item.kind(), palette);
-      kindPill.setForeground(kindColor);
-      kindPill.setOpaque(true);
-      kindPill.setBackground(
-          new Color(kindColor.getRed(), kindColor.getGreen(), kindColor.getBlue(), 30));
-      kindPill.setBorder(BorderFactory.createEmptyBorder(2, 8, 2, 8));
+      JLabel kindPill = UiComponents.neutralBadge(kindLabel(item.kind()));
+      JLabel label = new JLabel(item.title());
 
-      String text =
-          item.context() == null || item.context().isBlank()
-              ? item.title()
-              : item.title() + "  ·  " + item.context();
-      JLabel label = new JLabel(text);
-
-      JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+      JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, DesignTokens.SPACE_S, 0));
       left.setOpaque(false);
       left.add(kindPill);
       left.add(label);
+      if (item.context() != null && !item.context().isBlank()) {
+        left.add(UiComponents.caption(item.context()));
+      }
       row.add(left, BorderLayout.CENTER);
 
       if (item.minutesSpent() != null && item.minutesSpent() > 0) {
-        JLabel dur = new JLabel(WeeklyJournalAggregator.formatMinutes(item.minutesSpent()));
-        dur.setForeground(palette.muted());
-        dur.setFont(dur.getFont().deriveFont(Font.BOLD, 11.5f));
-        row.add(dur, BorderLayout.EAST);
+        row.add(
+            UiComponents.caption(WeeklyJournalAggregator.formatMinutes(item.minutesSpent())),
+            BorderLayout.EAST);
       }
       selectedDayTimeline.add(row);
     }
@@ -744,22 +690,6 @@ public final class DashboardPanel extends JPanel {
       case STEP_LOGGED -> Messages.get("dashboard.journal.kind.step");
       case MILESTONE_DONE -> Messages.get("dashboard.journal.kind.milestone");
     };
-  }
-
-  private static Color kindColor(
-      WeeklyJournalAggregator.ActivityKind kind, AppThemePalette.Palette palette) {
-    return switch (kind) {
-      case CHALLENGE_RESOLVED -> COLOR_DONE;
-      case STEP_LOGGED -> palette.accent();
-      case MILESTONE_DONE -> COLOR_IN_PROGRESS;
-    };
-  }
-
-  private static Color mix(Color base, Color accent, double ratio) {
-    return new Color(
-        (int) Math.round(base.getRed() * (1 - ratio) + accent.getRed() * ratio),
-        (int) Math.round(base.getGreen() * (1 - ratio) + accent.getGreen() * ratio),
-        (int) Math.round(base.getBlue() * (1 - ratio) + accent.getBlue() * ratio));
   }
 
   private static String capitalize(String value) {
@@ -790,25 +720,16 @@ public final class DashboardPanel extends JPanel {
   }
 
   private JPanel metric(String title, String value, String caption) {
-    TemplateStyle style = AppThemePalette.currentStyle();
-    AppThemePalette.Palette palette = AppThemePalette.forStyle(style);
-    JPanel panel = new JPanel(new BorderLayout());
-    panel.setBackground(palette.surface());
-    panel.setBorder(AppThemePalette.cardBorder(style, false, 16, 16, 14, 16));
+    JPanel panel = UiComponents.card(new BorderLayout(), DesignTokens.SPACE_M + 4);
     panel.getAccessibleContext().setAccessibleName(title + " : " + value + ", " + caption);
-
-    JLabel heading = new JLabel(title);
-    heading.setForeground(palette.muted());
-    panel.add(heading, BorderLayout.NORTH);
+    panel.add(UiComponents.mutedBody(title), BorderLayout.NORTH);
 
     JLabel number = new JLabel(value);
-    number.setFont(number.getFont().deriveFont(Font.BOLD, 30f));
-    number.setBorder(BorderFactory.createEmptyBorder(8, 0, 6, 0));
+    number.setFont(DesignTokens.metricFont());
+    number.setBorder(
+        BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_XS, 0));
     panel.add(number, BorderLayout.CENTER);
-
-    JLabel detail = new JLabel(caption);
-    detail.setForeground(palette.muted());
-    panel.add(detail, BorderLayout.SOUTH);
+    panel.add(UiComponents.caption(caption), BorderLayout.SOUTH);
     return panel;
   }
 
