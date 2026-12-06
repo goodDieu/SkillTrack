@@ -368,6 +368,50 @@ public final class UiComponents {
     header.addPropertyChangeListener("defaultRenderer", event -> apply.run());
   }
 
+  /**
+   * List that shows {@code emptyText} in the muted color, at the top left, while it has no item, so
+   * that an empty history reads as empty rather than as a blank box.
+   */
+  static <T> JList<T> listWithEmptyText(javax.swing.ListModel<T> model, String emptyText) {
+    JList<T> list =
+        new JList<>(model) {
+          @Override
+          protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            if (getModel().getSize() > 0) return;
+            Graphics2D g = (Graphics2D) graphics.create();
+            try {
+              g.setRenderingHint(
+                  RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+              g.setFont(DesignTokens.bodyFont());
+              g.setColor(DesignTokens.muted());
+              java.awt.FontMetrics metrics = g.getFontMetrics();
+              // Wrapped on words within the visible width: the text is never cut.
+              int maxWidth = Math.max(40, getVisibleRect().width - 2 * DesignTokens.SPACE_S);
+              int y = DesignTokens.SPACE_S + metrics.getAscent();
+              StringBuilder line = new StringBuilder();
+              for (String word : emptyText.split(" ")) {
+                String candidate = line.isEmpty() ? word : line + " " + word;
+                if (!line.isEmpty() && metrics.stringWidth(candidate) > maxWidth) {
+                  g.drawString(line.toString(), DesignTokens.SPACE_S, y);
+                  y += metrics.getHeight();
+                  line.setLength(0);
+                  line.append(word);
+                } else {
+                  line.setLength(0);
+                  line.append(candidate);
+                }
+              }
+              g.drawString(line.toString(), DesignTokens.SPACE_S, y);
+            } finally {
+              g.dispose();
+            }
+          }
+        };
+    list.getAccessibleContext().setAccessibleDescription(emptyText);
+    return list;
+  }
+
   /** Left-aligned row of controls that wraps onto new lines when the width runs out. */
   static JPanel wrapLeft(int gap) {
     JPanel panel = new JPanel(new WrapLayout(gap));

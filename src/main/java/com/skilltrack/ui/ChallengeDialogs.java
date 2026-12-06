@@ -202,7 +202,8 @@ final class ChallengeDialogs {
     content.add(summary, BorderLayout.NORTH);
 
     DefaultListModel<Demarche> steps = new DefaultListModel<>();
-    JList<Demarche> stepList = new JList<>(steps);
+    JList<Demarche> stepList =
+        UiComponents.listWithEmptyText(steps, Messages.get("challenge.steps.empty"));
     stepList.setCellRenderer((list, step, index, selectedValue, focused) -> {
       StringBuilder metaText =
           new StringBuilder(step.date().format(DATE_FORMAT))

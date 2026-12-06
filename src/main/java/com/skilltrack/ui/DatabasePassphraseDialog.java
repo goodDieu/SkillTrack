@@ -103,9 +103,10 @@ public final class DatabasePassphraseDialog {
   private static JPanel passphraseInput(JPasswordField field) {
     JPanel input = new JPanel(new BorderLayout());
     input.add(field, BorderLayout.CENTER);
-    input.add(
-        PasswordVisibilityControl.attach(field, "database.key.show", "database.key.hide"),
-        BorderLayout.EAST);
+    // Inside the field, like on the sign-in screen, not next to it.
+    field.putClientProperty(
+        "JTextField.trailingComponent",
+        PasswordVisibilityControl.attach(field, "database.key.show", "database.key.hide"));
     input.setAlignmentX(JLabel.LEFT_ALIGNMENT);
     input.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
     return input;

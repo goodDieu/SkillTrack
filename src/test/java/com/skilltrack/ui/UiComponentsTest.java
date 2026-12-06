@@ -117,4 +117,36 @@ class UiComponentsTest {
       assertThat(body.getFont()).isEqualTo(DesignTokens.bodyFont());
     });
   }
+
+  @Test
+  void emptyListShowsItsEmptyTextAndHidesItOnceFilled() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      javax.swing.DefaultListModel<String> model = new javax.swing.DefaultListModel<>();
+      javax.swing.JList<String> list = UiComponents.listWithEmptyText(model, "Aucune démarche");
+      list.setSize(300, 80);
+      assertThat(inkPixels(list)).isGreaterThan(0);
+      model.addElement("");
+      list.clearSelection();
+      assertThat(inkPixels(list)).isZero();
+      assertThat(list.getAccessibleContext().getAccessibleDescription())
+          .isEqualTo("Aucune démarche");
+    });
+  }
+
+  /** Pixels of the muted text color painted in the top band of the list. */
+  private static int inkPixels(javax.swing.JList<String> list) {
+    java.awt.image.BufferedImage image =
+        new java.awt.image.BufferedImage(300, 80, java.awt.image.BufferedImage.TYPE_INT_RGB);
+    java.awt.Graphics2D g = image.createGraphics();
+    list.paint(g);
+    g.dispose();
+    int background = list.getBackground().getRGB() & 0xFFFFFF;
+    int count = 0;
+    for (int x = 0; x < 300; x++) {
+      for (int y = 0; y < 24; y++) {
+        if ((image.getRGB(x, y) & 0xFFFFFF) != background) count++;
+      }
+    }
+    return count;
+  }
 }

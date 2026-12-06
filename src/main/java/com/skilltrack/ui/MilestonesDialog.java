@@ -52,7 +52,8 @@ final class MilestonesDialog {
   private final Objectif objective;
   private final boolean programme;
   private final DefaultListModel<Jalon> model = new DefaultListModel<>();
-  private final JList<Jalon> list = new JList<>(model);
+  private final JList<Jalon> list =
+      UiComponents.listWithEmptyText(model, Messages.get("objective.milestones.empty"));
   private final JLabel progress = new JLabel();
   private final InlineMessage message = new InlineMessage();
   private final JButton toggle = new JButton(Messages.get("objective.milestones.toggle"));
