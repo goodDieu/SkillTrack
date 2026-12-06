@@ -211,8 +211,7 @@ public final class SettingsPanel extends JPanel {
             try {
               Path path = get();
               refreshBackups();
-              statusMessage.success(
-                  Messages.format("settings.backup.created", path.getFileName()));
+              statusMessage.success(Messages.format("settings.backup.created", path.getFileName()));
             } catch (Exception exception) {
               showError(Messages.get("settings.backup.create.error"), rootCause(exception));
             }

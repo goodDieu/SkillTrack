@@ -260,10 +260,7 @@ public final class Main {
       LOGGER.error("Unhandled exception in {}", thread.getName(), throwable);
       EventQueue.invokeLater(() ->
           JOptionPane.showMessageDialog(
-              null,
-              Messages.get("startup.unexpected"),
-              "SkillTrack",
-              JOptionPane.ERROR_MESSAGE));
+              null, Messages.get("startup.unexpected"), "SkillTrack", JOptionPane.ERROR_MESSAGE));
     }
   }
 }

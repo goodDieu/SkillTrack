@@ -45,9 +45,8 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
 /**
- * Challenges screen: three-column Kanban board (to do, in progress, done) with drag and drop,
- * quick add and focus pins, plus a table view. Cards, columns and dialogs live in their own
- * classes.
+ * Challenges screen: three-column Kanban board (to do, in progress, done) with drag and drop, quick
+ * add and focus pins, plus a table view. Cards, columns and dialogs live in their own classes.
  */
 public final class ChallengesPanel extends JPanel {
   private static final DateTimeFormatter UPDATED_DATE_FORMAT =
@@ -111,7 +110,8 @@ public final class ChallengesPanel extends JPanel {
     search.putClientProperty("JTextField.showClearButton", true);
     search.getAccessibleContext().setAccessibleName(Messages.get("challenge.search"));
     statusFilter.addItem(Messages.get("common.all.statuses"));
-    for (DefiStatut status : DefiStatut.values()) statusFilter.addItem(ChallengeTexts.status(status));
+    for (DefiStatut status : DefiStatut.values())
+      statusFilter.addItem(ChallengeTexts.status(status));
     statusFilter.getAccessibleContext().setAccessibleName(Messages.get("challenge.column.status"));
     statusFilter.setVisible(false);
 
@@ -152,7 +152,8 @@ public final class ChallengesPanel extends JPanel {
     add(top, BorderLayout.NORTH);
 
     // Kanban view (default)
-    JPanel kanbanBoard = new JPanel(new GridLayout(1, 3, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
+    JPanel kanbanBoard =
+        new JPanel(new GridLayout(1, 3, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     kanbanBoard.setOpaque(false);
     addColumn(kanbanBoard, DefiStatut.OUVERT, "kanban.column.todo", true);
     addColumn(kanbanBoard, DefiStatut.EN_COURS, "kanban.column.doing", true);
@@ -203,8 +204,7 @@ public final class ChallengesPanel extends JPanel {
     tableRowActions.add(
         tableAction("challenge.resolve", defi -> handleMoveToStatus(defi, DefiStatut.RÉSOLU)));
     tableRowActions.add(tableAction("challenge.abandon", this::abandonChallenge));
-    tableRowActions.add(
-        UiComponents.danger(tableAction("common.delete", this::deleteChallenge)));
+    tableRowActions.add(UiComponents.danger(tableAction("common.delete", this::deleteChallenge)));
 
     JPanel tableWrapper = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     tableWrapper.setOpaque(false);

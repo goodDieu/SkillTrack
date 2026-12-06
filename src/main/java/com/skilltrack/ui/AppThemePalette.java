@@ -198,8 +198,15 @@ public final class AppThemePalette {
     Color inputSurface = p.dark() ? p.canvas() : p.surface();
     for (String key :
         new String[] {
-          "TextField", "TextArea", "FormattedTextField", "PasswordField", "ComboBox", "Spinner",
-          "List", "EditorPane", "TextPane"
+          "TextField",
+          "TextArea",
+          "FormattedTextField",
+          "PasswordField",
+          "ComboBox",
+          "Spinner",
+          "List",
+          "EditorPane",
+          "TextPane"
         }) {
       UIManager.put(key + ".background", inputSurface);
       UIManager.put(key + ".foreground", p.text());
@@ -222,7 +229,8 @@ public final class AppThemePalette {
     UIManager.put("TextField.placeholderForeground", p.muted());
     UIManager.put("List.selectionBackground", DesignTokens.mix(p.surface(), p.accent(), 0.16));
     UIManager.put("List.selectionForeground", p.text());
-    UIManager.put("List.selectionInactiveBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
+    UIManager.put(
+        "List.selectionInactiveBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
     UIManager.put("Table.background", p.surface());
     UIManager.put("Table.foreground", p.text());
     UIManager.put("Table.selectionBackground", DesignTokens.mix(p.surface(), p.accent(), 0.16));
@@ -233,7 +241,8 @@ public final class AppThemePalette {
     UIManager.put("Table.gridColor", p.border());
     UIManager.put("Table.showHorizontalLines", true);
     UIManager.put("Table.showVerticalLines", false);
-    UIManager.put("Table.cellMargins", new Insets(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
+    UIManager.put(
+        "Table.cellMargins", new Insets(0, DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S));
     UIManager.put("TableHeader.background", p.surface());
     UIManager.put("TableHeader.foreground", p.muted());
     UIManager.put("TableHeader.separatorColor", p.surface());
@@ -248,7 +257,8 @@ public final class AppThemePalette {
     UIManager.put("Button.focusedBorderColor", p.accent());
     UIManager.put("Button.toolbar.hoverBackground", DesignTokens.mix(p.surface(), p.text(), 0.06));
     UIManager.put("Button.toolbar.pressedBackground", DesignTokens.mix(p.surface(), p.text(), 0.1));
-    UIManager.put("Button.toolbar.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
+    UIManager.put(
+        "Button.toolbar.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
     UIManager.put("Button.default.background", p.accent());
     UIManager.put("Button.default.foreground", p.onAccent());
     UIManager.put("Button.default.borderColor", p.accent());
@@ -257,7 +267,8 @@ public final class AppThemePalette {
     UIManager.put("Button.default.boldText", false);
     UIManager.put("Button.margin", new Insets(6, 14, 6, 14));
     UIManager.put("Button.minimumHeight", DesignTokens.CONTROL_HEIGHT);
-    UIManager.put("ToggleButton.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
+    UIManager.put(
+        "ToggleButton.selectedBackground", DesignTokens.mix(p.surface(), p.accent(), 0.14));
     UIManager.put("ToggleButton.selectedForeground", p.text());
     UIManager.put("ToggleButton.background", p.surface());
     UIManager.put("ProgressBar.foreground", p.accent());

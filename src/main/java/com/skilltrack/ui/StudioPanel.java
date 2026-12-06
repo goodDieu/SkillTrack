@@ -307,7 +307,8 @@ public final class StudioPanel extends JPanel {
   }
 
   private JPanel imageSlotCard(TemplateImageSlot slot, String title, String hint) {
-    JPanel card = UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_S), DesignTokens.SPACE_S + 4);
+    JPanel card =
+        UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_S), DesignTokens.SPACE_S + 4);
 
     JPanel top = new JPanel();
     top.setOpaque(false);
@@ -578,7 +579,8 @@ public final class StudioPanel extends JPanel {
   }
 
   private JPanel cardSection(String title) {
-    JPanel card = UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
+    JPanel card =
+        UiComponents.card(new BorderLayout(0, DesignTokens.SPACE_M), DesignTokens.SPACE_L);
     card.add(UiComponents.sectionTitle(title), BorderLayout.NORTH);
     return card;
   }

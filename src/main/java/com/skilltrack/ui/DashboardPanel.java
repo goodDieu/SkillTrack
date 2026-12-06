@@ -125,8 +125,7 @@ public final class DashboardPanel extends JPanel {
     metricCards.setAlignmentX(LEFT_ALIGNMENT);
     metricCards.getAccessibleContext().setAccessibleName(Messages.get("dashboard.metrics"));
 
-    JPanel donutsRow =
-        new JPanel(new GridLayout(1, 2, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
+    JPanel donutsRow = new JPanel(new GridLayout(1, 2, DesignTokens.SPACE_M, DesignTokens.SPACE_M));
     donutsRow.setOpaque(false);
     donutsRow.setAlignmentX(LEFT_ALIGNMENT);
     buildChallengeDonutCard();
@@ -481,7 +480,8 @@ public final class DashboardPanel extends JPanel {
             new DonutChartPanel.Slice(Messages.get("objective.status.planned"), planned, tones[2]),
             new DonutChartPanel.Slice(
                 Messages.get("objective.status.inprogress"), inProgress, tones[1]),
-            new DonutChartPanel.Slice(Messages.get("objective.status.reached"), achieved, tones[0])),
+            new DonutChartPanel.Slice(
+                Messages.get("objective.status.reached"), achieved, tones[0])),
         Messages.format("common.percent", Math.round(avgProgress)),
         Messages.get("dashboard.donut.objectives.caption"));
 
@@ -648,7 +648,8 @@ public final class DashboardPanel extends JPanel {
     selectedDayTimeline.removeAll();
     if (activeEntry == null || activeEntry.items().isEmpty()) {
       JLabel empty = UiComponents.mutedBody(Messages.get("dashboard.journal.day.empty"));
-      empty.setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S, 0));
+      empty.setBorder(
+          BorderFactory.createEmptyBorder(DesignTokens.SPACE_S, 0, DesignTokens.SPACE_S, 0));
       selectedDayTimeline.add(empty);
       return;
     }

@@ -1,9 +1,16 @@
 package com.skilltrack.ui;
 
 import java.awt.AWTEvent;
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Cursor;
+import java.awt.FlowLayout;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.LayoutManager;
+import java.awt.RenderingHints;
 import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.event.AWTEventListener;
@@ -15,6 +22,9 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 import javax.swing.AbstractButton;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -26,19 +36,9 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTree;
 import javax.swing.ScrollPaneConstants;
-import javax.swing.text.JTextComponent;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import java.awt.LayoutManager;
+import javax.swing.text.JTextComponent;
 
 public final class UiComponents {
   private static final Set<Container> LISTENING_CONTAINERS =
@@ -193,8 +193,8 @@ public final class UiComponents {
   }
 
   /**
-   * Standard page header: title, optional subtitle, actions aligned right. Returns the header panel;
-   * the subtitle label is reachable with {@link #headerSubtitle(JPanel)}.
+   * Standard page header: title, optional subtitle, actions aligned right. Returns the header
+   * panel; the subtitle label is reachable with {@link #headerSubtitle(JPanel)}.
    */
   static JPanel pageHeader(String title, String subtitle, java.awt.Component... actions) {
     JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, 0));
@@ -380,7 +380,8 @@ public final class UiComponents {
       setFont(DesignTokens.bodyFont());
       setVisible(false);
       clearTimer.setRepeats(false);
-      setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
+      setBorder(
+          BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
     }
 
     void info(String text) {

@@ -94,8 +94,7 @@ final class NotificationSettingsPanel extends JPanel {
     setBackground(AppThemePalette.currentPalette().surface());
     setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     for (JPanel sub : subSections) {
-      sub.setBorder(
-          DesignTokens.card(DesignTokens.SPACE_M));
+      sub.setBorder(DesignTokens.card(DesignTokens.SPACE_M));
     }
     revalidate();
     repaint();
@@ -147,8 +146,7 @@ final class NotificationSettingsPanel extends JPanel {
   private JPanel section(JCheckBox heading, JPanel content) {
     JPanel section = new JPanel(new BorderLayout(6, 6));
     section.setOpaque(false);
-    section.setBorder(
-        DesignTokens.card(DesignTokens.SPACE_M));
+    section.setBorder(DesignTokens.card(DesignTokens.SPACE_M));
     subSections.add(section);
     heading.setOpaque(false);
     section.add(heading, BorderLayout.NORTH);

@@ -15,10 +15,10 @@ import java.awt.*;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
-import javax.swing.Icon;
 import java.util.Locale;
 import java.util.Map;
 import javax.swing.*;
+import javax.swing.Icon;
 import javax.swing.border.EmptyBorder;
 
 public final class MainFrame extends JFrame {
@@ -106,7 +106,10 @@ public final class MainFrame extends JFrame {
     brand.setOpaque(false);
     brand.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, DesignTokens.SPACE_M, DesignTokens.SPACE_L, DesignTokens.SPACE_M));
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_M,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_M));
     brand.add(new JLabel(AppLogo.createIcon(28)));
     JLabel brandName = new JLabel(Messages.get("app.name"));
     brandName.setFont(DesignTokens.sectionTitleFont());
@@ -137,7 +140,10 @@ public final class MainFrame extends JFrame {
     sidebarFooter.setOpaque(false);
     sidebarFooter.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_S, DesignTokens.SPACE_S + 4, DesignTokens.SPACE_M, DesignTokens.SPACE_S + 4));
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_S + 4,
+            DesignTokens.SPACE_M,
+            DesignTokens.SPACE_S + 4));
     themeButton = new JButton();
     themeButton.setHorizontalAlignment(SwingConstants.LEFT);
     themeButton.setIconTextGap(DesignTokens.SPACE_S + 4);
@@ -203,13 +209,14 @@ public final class MainFrame extends JFrame {
       setOpaque(false);
       setFocusPainted(false);
       setRolloverEnabled(true);
-      getModel().addChangeListener(event -> {
-        boolean rollover = getModel().isRollover();
-        if (rollover != hovered) {
-          hovered = rollover;
-          repaint();
-        }
-      });
+      getModel()
+          .addChangeListener(event -> {
+            boolean rollover = getModel().isRollover();
+            if (rollover != hovered) {
+              hovered = rollover;
+              repaint();
+            }
+          });
       applyState();
     }
 
@@ -268,7 +275,8 @@ public final class MainFrame extends JFrame {
     topbar.setBackground(DesignTokens.surface());
     topbar.setBorder(topbarBorder());
     JLabel localStatus = UiComponents.caption(Messages.get("topbar.local"));
-    localStatus.setIcon(new AppIcon(AppIcon.Name.KEY, DesignTokens.muted(), DesignTokens.ICON_SIZE));
+    localStatus.setIcon(
+        new AppIcon(AppIcon.Name.KEY, DesignTokens.muted(), DesignTokens.ICON_SIZE));
     localStatus.setIconTextGap(DesignTokens.SPACE_S);
 
     JPanel accountArea = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
@@ -284,14 +292,20 @@ public final class MainFrame extends JFrame {
     return BorderFactory.createCompoundBorder(
         BorderFactory.createMatteBorder(0, 0, 1, 0, DesignTokens.border()),
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_S, DesignTokens.SPACE_XL, DesignTokens.SPACE_S, DesignTokens.SPACE_XL));
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_XL,
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_XL));
   }
 
   private static javax.swing.border.Border footerBorder() {
     return BorderFactory.createCompoundBorder(
         BorderFactory.createMatteBorder(1, 0, 0, 0, DesignTokens.border()),
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_S, DesignTokens.SPACE_XL, DesignTokens.SPACE_S, DesignTokens.SPACE_XL));
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_XL,
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_XL));
   }
 
   private JButton buildAccountButton() {
@@ -536,7 +550,10 @@ public final class MainFrame extends JFrame {
     pageArea = new JPanel(new BorderLayout());
     pageArea.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, DesignTokens.SPACE_XL, DesignTokens.SPACE_L, DesignTokens.SPACE_XL));
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_XL,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_XL));
     pageArea.add(content, BorderLayout.CENTER);
     workspace.add(pageArea, BorderLayout.CENTER);
     appFooter = buildAppFooter();
@@ -617,7 +634,10 @@ public final class MainFrame extends JFrame {
     heading.setFont(DesignTokens.bodyStrongFont());
     heading.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_S, DesignTokens.SPACE_M, DesignTokens.SPACE_S, DesignTokens.SPACE_L));
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_M,
+            DesignTokens.SPACE_S,
+            DesignTokens.SPACE_L));
     heading.getAccessibleContext().setAccessibleName(Messages.format("account.menu.active", name));
     return heading;
   }

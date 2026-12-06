@@ -161,7 +161,8 @@ public final class DonutChartPanel extends JPanel {
 
         // Centered KPI percentage & caption
         g.setColor(palette.text());
-        g.setFont(DesignTokens.metricFont().deriveFont((float) Math.max(18, Math.round(size * 0.16f))));
+        g.setFont(
+            DesignTokens.metricFont().deriveFont((float) Math.max(18, Math.round(size * 0.16f))));
         FontMetrics vfm = g.getFontMetrics();
         int vx = (getWidth() - vfm.stringWidth(centerValue)) / 2;
         int vy = getHeight() / 2 + (centerCaption.isBlank() ? vfm.getAscent() / 3 : 2);

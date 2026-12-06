@@ -14,7 +14,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -36,7 +35,10 @@ public final class ProfileDialog extends JDialog {
     JPanel content = new JPanel(new BorderLayout(0, DesignTokens.SPACE_L));
     content.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_L));
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_L));
     UiComponents.InlineMessage message = new UiComponents.InlineMessage();
 
     JPanel header = new JPanel();

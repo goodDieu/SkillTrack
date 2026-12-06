@@ -643,7 +643,8 @@ public final class AuthDialog extends JDialog {
     JButton button = new JButton(label);
     button.putClientProperty("JButton.buttonType", "borderless");
     button.setContentAreaFilled(false);
-    button.setBorder(BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
+    button.setBorder(
+        BorderFactory.createEmptyBorder(DesignTokens.SPACE_XS, 0, DesignTokens.SPACE_XS, 0));
     button.setForeground(DesignTokens.accent());
     button.setHorizontalAlignment(JButton.LEFT);
     return button;
@@ -661,7 +662,8 @@ public final class AuthDialog extends JDialog {
     JPasswordField field = new JPasswordField();
     field.setPreferredSize(new Dimension(FIELD_WIDTH, DesignTokens.CONTROL_HEIGHT + 4));
     field.putClientProperty("JPasswordField.showCapsLock", Boolean.TRUE);
-    field.putClientProperty("JTextField.trailingComponent", PasswordVisibilityControl.attach(field));
+    field.putClientProperty(
+        "JTextField.trailingComponent", PasswordVisibilityControl.attach(field));
     return field;
   }
 

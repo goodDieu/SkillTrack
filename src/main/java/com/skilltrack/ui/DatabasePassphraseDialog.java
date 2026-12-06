@@ -16,7 +16,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
-import javax.swing.UIManager;
 
 public final class DatabasePassphraseDialog {
   private DatabasePassphraseDialog() {}

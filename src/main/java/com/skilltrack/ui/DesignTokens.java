@@ -146,7 +146,9 @@ public final class DesignTokens {
   public static Color[] chartColors() {
     AppThemePalette.Palette p = palette();
     return new Color[] {
-      p.accent(), mix(p.surface(), p.accent(), p.dark() ? 0.45 : 0.40), mix(p.surface(), p.text(), 0.22)
+      p.accent(),
+      mix(p.surface(), p.accent(), p.dark() ? 0.45 : 0.40),
+      mix(p.surface(), p.text(), 0.22)
     };
   }
 

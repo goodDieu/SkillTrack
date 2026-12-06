@@ -417,10 +417,8 @@ public final class ProgrammesPanel extends JPanel {
     }
     button
         .getAccessibleContext()
-        .setAccessibleName(
-            Messages.format(done ? "programme.day.done" : "programme.day", day));
-    if (day == o.currentDay() && !o.complete())
-      button.setFont(DesignTokens.bodyStrongFont());
+        .setAccessibleName(Messages.format(done ? "programme.day.done" : "programme.day", day));
+    if (day == o.currentDay() && !o.complete()) button.setFont(DesignTokens.bodyStrongFont());
     button.addActionListener(event -> {
       selectedDay = day;
       renderOverview();

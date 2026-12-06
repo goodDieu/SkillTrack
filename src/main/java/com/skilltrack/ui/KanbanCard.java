@@ -39,7 +39,10 @@ final class KanbanCard extends UiComponents.Card {
     JPanel titleRow = new JPanel(new BorderLayout(DesignTokens.SPACE_S, 0));
     titleRow.setOpaque(false);
     JLabel title =
-        new JLabel("<html><body style='width:190px'>" + HtmlSanitizer.escape(defi.titre()) + "</body></html>");
+        new JLabel(
+            "<html><body style='width:190px'>"
+                + HtmlSanitizer.escape(defi.titre())
+                + "</body></html>");
     title.setFont(DesignTokens.bodyStrongFont());
     title.setForeground(DesignTokens.text());
     titleRow.add(title, BorderLayout.CENTER);
@@ -50,7 +53,8 @@ final class KanbanCard extends UiComponents.Card {
       JButton pin =
           UiComponents.iconButton(
               focused ? AppIcon.Name.PIN_FILLED : AppIcon.Name.PIN,
-              Messages.get(focused ? "kanban.focus.remove.tooltip" : "kanban.focus.toggle.tooltip"));
+              Messages.get(
+                  focused ? "kanban.focus.remove.tooltip" : "kanban.focus.toggle.tooltip"));
       pin.setIcon(
           new AppIcon(
               focused ? AppIcon.Name.PIN_FILLED : AppIcon.Name.PIN,

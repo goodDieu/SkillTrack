@@ -18,8 +18,8 @@ import java.awt.dnd.DropTargetEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.List;
-import java.util.Set;
 import java.util.Map;
+import java.util.Set;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -28,8 +28,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
-import javax.swing.Scrollable;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
@@ -91,10 +91,14 @@ final class KanbanColumn extends JPanel {
     countBadge.setText(String.valueOf(items.size()));
     cardsList.removeAll();
     if (items.isEmpty()) {
-      JLabel empty = UiComponents.caption(
-          "<html><body style='width:180px'>" + Messages.get("kanban.column.empty") + "</body></html>");
+      JLabel empty =
+          UiComponents.caption(
+              "<html><body style='width:180px'>"
+                  + Messages.get("kanban.column.empty")
+                  + "</body></html>");
       empty.setBorder(
-          BorderFactory.createEmptyBorder(DesignTokens.SPACE_M, DesignTokens.SPACE_XS, DesignTokens.SPACE_M, 0));
+          BorderFactory.createEmptyBorder(
+              DesignTokens.SPACE_M, DesignTokens.SPACE_XS, DesignTokens.SPACE_M, 0));
       empty.setAlignmentX(LEFT_ALIGNMENT);
       cardsList.add(empty);
     } else {
@@ -191,7 +195,8 @@ final class KanbanColumn extends JPanel {
             event.acceptDrop(DnDConstants.ACTION_MOVE);
             try {
               Long defiId =
-                  (Long) event.getTransferable().getTransferData(DefiTransferHandler.DEFI_ID_FLAVOR);
+                  (Long)
+                      event.getTransferable().getTransferData(DefiTransferHandler.DEFI_ID_FLAVOR);
               event.dropComplete(true);
               if (defiId != null) {
                 SwingUtilities.invokeLater(() -> actions.moveById(defiId, status));

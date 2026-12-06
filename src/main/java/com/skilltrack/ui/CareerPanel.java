@@ -60,8 +60,7 @@ public final class CareerPanel extends JPanel {
     add(pageTop, BorderLayout.NORTH);
 
     goalCard.setBackground(AppThemePalette.currentPalette().surface());
-    goalCard.setBorder(
-        DesignTokens.card(DesignTokens.SPACE_L));
+    goalCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     JLabel goalHeading = new JLabel(Messages.get("career.goal"));
     goalHeading.setFont(DesignTokens.sectionTitleFont());
     careerGoal.setEditable(false);
@@ -119,8 +118,7 @@ public final class CareerPanel extends JPanel {
 
   void refreshThemeColors() {
     goalCard.setBackground(AppThemePalette.currentPalette().surface());
-    goalCard.setBorder(
-        DesignTokens.card(DesignTokens.SPACE_L));
+    goalCard.setBorder(DesignTokens.card(DesignTokens.SPACE_L));
     if (tableScroll != null) {
       tableScroll.setBorder(DesignTokens.outline());
     }

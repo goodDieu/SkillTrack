@@ -158,7 +158,10 @@ final class ChallengeDialogs {
     JPanel content = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     content.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_M, DesignTokens.SPACE_L));
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_M,
+            DesignTokens.SPACE_L));
 
     JPanel summary = new JPanel();
     summary.setOpaque(false);
@@ -174,7 +177,8 @@ final class ChallengeDialogs {
     if (selected.categorie() != null && !selected.categorie().isBlank()) {
       meta.add(UiComponents.neutralBadge(selected.categorie()));
     }
-    meta.add(UiComponents.caption(Messages.format("kanban.card.difficulty", selected.difficulte())));
+    meta.add(
+        UiComponents.caption(Messages.format("kanban.card.difficulty", selected.difficulte())));
     summary.add(meta);
     summary.add(Box.createVerticalStrut(DesignTokens.SPACE_M));
     String descriptionText =
@@ -214,7 +218,10 @@ final class ChallengeDialogs {
                   + "</html>");
       label.setBorder(
           BorderFactory.createEmptyBorder(
-              DesignTokens.SPACE_S, DesignTokens.SPACE_S, DesignTokens.SPACE_S, DesignTokens.SPACE_S));
+              DesignTokens.SPACE_S,
+              DesignTokens.SPACE_S,
+              DesignTokens.SPACE_S,
+              DesignTokens.SPACE_S));
       label.setOpaque(selectedValue);
       if (selectedValue) {
         label.setBackground(list.getSelectionBackground());
@@ -373,7 +380,10 @@ final class ChallengeDialogs {
     JPanel root = new JPanel(new BorderLayout(0, DesignTokens.SPACE_M));
     root.setBorder(
         BorderFactory.createEmptyBorder(
-            DesignTokens.SPACE_L, DesignTokens.SPACE_L, DesignTokens.SPACE_M, DesignTokens.SPACE_L));
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_L,
+            DesignTokens.SPACE_M,
+            DesignTokens.SPACE_L));
     JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, DesignTokens.SPACE_S, 0));
     JButton close = new JButton(Messages.get("common.close"));
     close.addActionListener(event -> dialog.dispose());
@@ -395,7 +405,10 @@ final class ChallengeDialogs {
                     + "</html>");
         row.setBorder(
             BorderFactory.createEmptyBorder(
-                DesignTokens.SPACE_S, DesignTokens.SPACE_S + 4, DesignTokens.SPACE_S, DesignTokens.SPACE_S + 4));
+                DesignTokens.SPACE_S,
+                DesignTokens.SPACE_S + 4,
+                DesignTokens.SPACE_S,
+                DesignTokens.SPACE_S + 4));
         row.setOpaque(isSelected);
         if (isSelected) {
           row.setBackground(l.getSelectionBackground());

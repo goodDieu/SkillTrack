@@ -16,7 +16,8 @@ public final class AppVersion {
   }
 
   private static String load() {
-    try (InputStream input = AppVersion.class.getResourceAsStream("/skilltrack-version.properties")) {
+    try (InputStream input =
+        AppVersion.class.getResourceAsStream("/skilltrack-version.properties")) {
       if (input == null) return FALLBACK;
       Properties properties = new Properties();
       properties.load(input);
