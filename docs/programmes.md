@@ -2,7 +2,7 @@
 
 ## What it is
 
-A programme is created from a blank form: the user enters its name, duration (1–366 days), and one
+A programme is created from a blank form: the user enters its name, duration (1 to 366 days), and one
 step per day. Nothing is prefilled. The programme becomes a normal *Objectif* with one *Jalon*
 (milestone) per user-defined day. Bundled reading packs remain available internally only to keep
 programmes created by earlier versions readable.
@@ -27,8 +27,11 @@ programmes created by earlier versions readable.
 - **Milestone removal.** Ordinary objective milestones can be deleted and the remaining order is
   compacted. Programme-backed milestones are managed through the programme editor so the plan
   duration and its daily steps cannot drift apart.
-- **Theme coherence.** Text inputs, multi-line fields, lists, selectors and disabled states use the
-  active palette; the create action uses that palette's accent color.
+- **Programme days are read-only elsewhere.** The milestones dialog of the Objectives screen shows
+  programme days as read-only and points to the Programmes screen; `ObjectifService` refuses to
+  add, edit or delete them.
+- **Inline feedback.** Validation errors (empty name, invalid duration, wrong number of steps)
+  are shown with `InlineMessage` next to the faulty field; the form keeps what was typed.
 
 ## Architecture
 
@@ -46,7 +49,7 @@ erDiagram
 | DAO | `ProgrammeDao`, `ProgrammeDaoJdbc` (every query scoped by `user_id`) |
 | Pure logic | `ReadingPlan` (legacy pack loading and carry-over), `StreakCalculator` |
 | Service | `ProgrammeService` (wired in `AppController`) |
-| UI | `ProgrammesPanel` (DB work in `SwingWorker`, timer is a `javax.swing.Timer`) |
+| UI | `ProgrammesPanel` (DB work in `SwingWorker`, timer is a `javax.swing.Timer`, layout with `ViewportWidthPanel` and `WrapLayout`) |
 | Data | `src/main/resources/packs/*.json` (adding a pack needs no logic change) |
 
 Deviation from the original plan: there is **no `jour_courant` column**. The current day is derived
@@ -62,18 +65,15 @@ from the milestones, so it cannot drift out of sync.
 
 ## Verification
 
-- `mvn clean test`: **155 tests, 0 failures** (new: `StreakCalculatorTest`, `ReadingPlanTest`,
-  `ProgrammeServiceTest` against the real Flyway migrations V1-V10, `ProgrammeMessagesTest` for
-  EN/FR key parity).
-- `docs/screenshots/programme-form-light.png` and
-  `docs/screenshots/programme-form-dark.png` capture the actual Swing panel in both themes.
-- Windows installers rebuilt with `scripts/package-windows.ps1`.
+- `ProgrammeServiceTest` runs against the real Flyway migrations V1 to V10; `StreakCalculatorTest`,
+  `ReadingPlanTest`, `MilestoneEditingTest` (programme days refused), `ProgrammeMessagesTest`
+  (FR and EN key parity) and `ProgrammesPanelMessagesTest` cover the rest.
+- `mvn -B clean verify` runs the whole suite (212 tests in version 1.1.0).
+- `docs/screenshots/reference/programmes-clair.png` and `programmes-sombre.png` show the screen
+  in both themes.
 
 ## Known limitations / follow-ups
 
 - Legacy reading-pack references should be checked against the reader's own source material.
 - Time sessions are not yet shown in the Weekly journal (ticked days are).
 - No daily reminder yet (planned via `NotificationService`).
-- Snyk Code scan could **not** be run: the Snyk MCP is not authenticated on the build machine.
-- Full user interaction has not been exercised in the installed app; the panel was rendered and
-  inspected in both themes, and UI palette/icon behavior is covered by tests.
