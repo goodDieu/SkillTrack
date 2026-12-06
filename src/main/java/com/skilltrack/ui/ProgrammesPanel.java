@@ -134,7 +134,7 @@ public final class ProgrammesPanel extends JPanel {
     actions.add(createButton);
     JPanel footer = new JPanel(new BorderLayout(0, DesignTokens.SPACE_XS));
     footer.setOpaque(false);
-    footer.add(formMessage, BorderLayout.NORTH);
+    footer.add(InlineMessage.reservedLine(formMessage), BorderLayout.NORTH);
     footer.add(actions, BorderLayout.SOUTH);
     programmeTitleField
         .getAccessibleContext()

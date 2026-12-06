@@ -37,7 +37,8 @@ public final class MethodsPanel extends JPanel {
   public MethodsPanel(AppController controller, UtilisateurService utilisateurService) {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
-    setLayout(new BorderLayout(0, DesignTokens.SPACE_L));
+    // The reserved message line under the header already separates it from the content.
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
     setOpaque(false);
 
     JPanel header = new JPanel(new BorderLayout(DesignTokens.SPACE_M, DesignTokens.SPACE_M));

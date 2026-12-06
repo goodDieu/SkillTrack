@@ -159,9 +159,9 @@ public final class StudioPanel extends JPanel {
   }
 
   void refreshThemeColors() {
-    for (var entry : styleCards.entrySet()) {
-      ((UiComponents.Card) entry.getValue()).setSelected(entry.getKey() == selectedStyle);
-    }
+    // The theme may have been changed elsewhere (header button, Settings, Ctrl+D): the selected
+    // card follows the theme in use.
+    applyStyleSelection(AppThemePalette.currentStyle(), false);
     for (JLabel preview : slotPreviews.values()) {
       preview.setForeground(DesignTokens.muted());
       preview.setBorder(DesignTokens.outline());

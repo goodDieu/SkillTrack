@@ -71,7 +71,10 @@ public final class ProfileDialog extends JDialog {
     addField(form, 0, Messages.get("profile.name"), name);
     addField(form, 1, Messages.get("profile.email"), email);
     JScrollPane careerScroll = UiComponents.wrappingScrollPane(career);
-    careerScroll.setPreferredSize(new Dimension(300, 110));
+    // GridBagLayout falls back to minimum sizes when the preferred ones do not fit: the area
+    // keeps its height in both cases.
+    careerScroll.setPreferredSize(new Dimension(240, 110));
+    careerScroll.setMinimumSize(new Dimension(120, 110));
     addField(form, 2, Messages.get("career.goal"), careerScroll);
     GridBagConstraints filler = new GridBagConstraints();
     filler.gridy = 3;

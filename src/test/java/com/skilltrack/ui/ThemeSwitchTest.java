@@ -116,6 +116,36 @@ class ThemeSwitchTest {
     });
   }
 
+  @Test
+  void appearanceSelectsTheThemeChangedElsewhere() throws Exception {
+    database = DatabaseManager.forPath(tempDirectory.resolve("skilltrack.db"));
+    database.initialize();
+    AppController controller = new AppController(database::openConnection);
+    UtilisateurService users =
+        new UtilisateurService(new UtilisateurDaoJdbc(database::openConnection));
+    users.save("Awa", "awa@example.org", "Développeuse");
+    EventQueue.invokeAndWait(() -> {
+      AppThemePalette.applyToFlatLaf(TemplateStyle.PAPER_CUTOUT);
+      StudioPanel studio = new StudioPanel(controller, users);
+      AppThemePalette.applyToFlatLaf(TemplateStyle.MOTION_3D);
+      studio.refreshThemeColors();
+      javax.swing.JToggleButton selected = selectedRadio(studio);
+      assertThat(selected).isNotNull();
+      assertThat(selected.getText()).isEqualTo(Messages.get("studio.style.3d"));
+    });
+  }
+
+  private static javax.swing.JToggleButton selectedRadio(Container root) {
+    for (Component child : root.getComponents()) {
+      if (child instanceof JRadioButton radio && radio.isSelected()) return radio;
+      if (child instanceof Container container) {
+        javax.swing.JToggleButton found = selectedRadio(container);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
   private static javax.swing.JToggleButton toggle(Container root, String text) {
     for (Component child : root.getComponents()) {
       if (child instanceof javax.swing.JToggleButton button && text.equals(button.getText())) {

@@ -79,7 +79,8 @@ public final class ChallengesPanel extends JPanel {
     this.controller = controller;
     this.utilisateurService = utilisateurService;
     this.dialogs = new ChallengeDialogs(this, controller, utilisateurService, this::showError);
-    setLayout(new BorderLayout(0, DesignTokens.SPACE_M));
+    // The reserved message line under the header already separates it from the content.
+    setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
     setOpaque(false);
 
     // Header
