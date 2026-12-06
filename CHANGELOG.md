@@ -1,5 +1,40 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- No horizontal scroll bar on any screen at the default or minimum window size, also with a long
+  error. Programmes was the reported case: its body now follows the viewport width
+  (`ui/ViewportWidthPanel`, shared with Dashboard, Settings and Appearance) and the Mes programmes
+  and timer rows wrap onto a new line (`ui/WrapLayout`). Settings cards are stacked by
+  `ui/ColumnLayout`, so wrapped text is no longer cut by a height fixed at startup.
+  `HorizontalScrollTest` lays out every screen at 1024 and 1280 px, light and dark, with a long
+  error, and checks for scroll bars and controls drawn outside their container.
+- Sign-up and Change password: the password policy caption wraps instead of being cut, in French
+  and English, light and dark. The sign-up form is titled Create an account.
+- Messages no longer move the layout under the pointer: page messages, the Programmes form, the
+  milestones dialog, notification settings and dialog forms reserve one line for their message. A
+  dialog reopened with an error keeps its size and position; the Profile goal area keeps its height.
+- Programmes opened scrolled down after loading a programme (read-only text moved its caret).
+- Read-only text kept or lost its font and indent after a theme change (Programmes subtitle, day
+  step, theme descriptions, sign-in brand text, backups description).
+- Methods offered no challenge to attach to after a challenge was created in the same session.
+- Settings: an invalid notification setting brings the first faulty field back into view and focuses
+  it; the backups title is left aligned.
+- Appearance: a refused image is explained in the interface language and the profile photo has its
+  own wording; the selected theme follows a change made from the header, Settings or Ctrl+D.
+- Table headers are left aligned with the same margin as the cells; the focused cell no longer
+  shifts its text.
+
+### Changed
+
+- Notifications: the channel column shows a translated name instead of `IN_APP`; the message
+  column is wider.
+- Settings: the button of the theme in use is shown pressed.
+- The passphrase dialog shows the visibility toggle inside the field, as on the sign-in screen.
+- Empty step history and empty milestone list show a short explanation instead of a blank box.
+
 ## 1.1.0 - 2026-12-06
 
 ### Added
