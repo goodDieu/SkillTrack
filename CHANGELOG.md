@@ -26,6 +26,16 @@
 - Forms (objective, milestone, challenge, step, method, skill, programme) stay open after a
   validation error, keep what was typed and focus the faulty field.
 - Keyboard shortcuts: Ctrl+B (sidebar), Ctrl+D (light or dark theme), Ctrl+F (Challenges).
+- Unread notification counter on the Notifications entry of the sidebar: a pill in the danger
+  color of the theme (text contrast of at least 4.5:1 in every theme), right of the label when
+  the sidebar is expanded and at the top right of the icon when it is collapsed, 99+ above 99,
+  hidden when everything is read. The tooltip and the accessible name include the count
+  (Notifications, 3 unread). The count comes from a `COUNT` query scoped to the active profile
+  (`NotificationDao.countUnread`), run off the Swing thread; it is updated after reminders and
+  the weekly recap are created, after marking one or all notifications as read, after a
+  deletion, every minute in the background and after signing in again. It follows hot theme
+  switches and language changes. Double-clicking a notification marks it as read. The existing
+  `lu` column (V1) is used: no migration.
 
 ### Changed
 

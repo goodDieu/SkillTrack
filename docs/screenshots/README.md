@@ -35,6 +35,8 @@ README.
 - `messages/` : messages en ligne, cycle erreur, correction, succès, et jalons modifiables.
 - `barre-laterale/` : barre latérale repliable en français et en anglais, aux largeurs 880, 1024
   et 1280 px, et points corrigés de la même série (`points-a/`).
+- `badge-notifications/` : pastille des notifications non lues, barre agrandie et réduite, clair
+  et sombre, français et anglais, « 99+ » et pastille masquée une fois tout lu.
 
 Les anciennes captures (palette avant la refonte, thème sombre avant correction) ont été retirées ;
 elles restent disponibles dans l'historique Git.

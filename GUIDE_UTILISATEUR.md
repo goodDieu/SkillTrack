@@ -252,7 +252,18 @@ clair et sombre ; l’écran Apparence suit ce changement.
 La boîte de réception crée un rappel pour les objectifs planifiés ou en cours dont l’échéance est
 passée ou arrive dans les sept jours, ainsi qu’un récapitulatif par semaine. Un rappel n’est créé
 qu’une fois par objectif. Vous pouvez **Marquer comme lu**, **Tout marquer comme lu** ou
-**Supprimer la notification**.
+**Supprimer la notification**. Un double clic sur une notification la marque aussi comme lue.
+
+Une pastille rouge sur l’entrée **Notifications** de la barre latérale indique le nombre de
+notifications non lues (99+ au-delà de 99). Elle se place à droite du libellé quand la barre est
+agrandie et en haut à droite de l’icône quand elle est réduite ; l’infobulle l’annonce aussi, par
+exemple « Notifications, 3 non lues ». La pastille disparaît quand tout est lu. Elle se met à jour
+sans redémarrer : à la création d’un rappel ou du récapitulatif, quand vous marquez ou supprimez
+une notification, et toutes les minutes en arrière-plan.
+
+| Barre agrandie | Barre réduite |
+|---|---|
+| ![Pastille, barre agrandie](docs/screenshots/verification/badge-notifications/fr-agrandie-clair.png) | ![Pastille, barre réduite](docs/screenshots/verification/badge-notifications/fr-reduite-infobulle-clair.png) |
 
 Dans **Paramètres > Canaux de notification**, vous pouvez activer une ou plusieurs sorties pour les
 nouveaux rappels d’échéance :
