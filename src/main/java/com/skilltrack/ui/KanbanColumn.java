@@ -7,6 +7,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DropTarget;
@@ -165,6 +166,8 @@ final class KanbanColumn extends JPanel {
   }
 
   private void installDropTarget(Component target) {
+    // Sans ecran (CI, mode headless), DropTarget leve HeadlessException : pas de glisser-deposer.
+    if (GraphicsEnvironment.isHeadless()) return;
     new DropTarget(
         target,
         DnDConstants.ACTION_MOVE,
