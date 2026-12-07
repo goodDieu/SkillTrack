@@ -9,6 +9,7 @@ import java.awt.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.function.IntConsumer;
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -30,6 +31,7 @@ public final class NotificationsPanel extends JPanel {
       new NotificationSettingsStore();
   private final NotificationDeliveryService notificationDeliveryService =
       new NotificationDeliveryService();
+  private final IntConsumer onUnreadCount;
   private boolean initialLoadPending;
   private SwingWorker<RefreshResult, Void> activeRefresh;
 
@@ -39,7 +41,20 @@ public final class NotificationsPanel extends JPanel {
 
   NotificationsPanel(
       AppController controller, UtilisateurService utilisateurService, boolean loadOnCreate) {
+    this(controller, utilisateurService, loadOnCreate, count -> {});
+  }
+
+  /**
+   * @param onUnreadCount receives, on the Swing thread, the number of unread notifications after
+   *     each load: creation of reminders, marking as read, deletion
+   */
+  NotificationsPanel(
+      AppController controller,
+      UtilisateurService utilisateurService,
+      boolean loadOnCreate,
+      IntConsumer onUnreadCount) {
     this.controller = controller;
+    this.onUnreadCount = onUnreadCount;
     this.utilisateurService = utilisateurService;
     initialLoadPending = !loadOnCreate;
     // The reserved message line under the header already separates it from the content.
@@ -97,6 +112,18 @@ public final class NotificationsPanel extends JPanel {
       table.getColumnModel().getColumn(column).setPreferredWidth(widths[column]);
     }
     table.getAccessibleContext().setAccessibleName(Messages.get("notification.list"));
+    // Opening a notification (double click) marks it as read.
+    table.addMouseListener(
+        new java.awt.event.MouseAdapter() {
+          @Override
+          public void mouseClicked(java.awt.event.MouseEvent event) {
+            if (event.getClickCount() != 2 || !SwingUtilities.isLeftMouseButton(event)) return;
+            int row = table.rowAtPoint(event.getPoint());
+            if (row < 0) return;
+            Notification opened = tableModel.valueAt(table.convertRowIndexToModel(row));
+            if (!opened.lu()) markRead(opened);
+          }
+        });
     JScrollPane scroll = new JScrollPane(table);
     scroll.setBorder(DesignTokens.outline());
     emptyState.setForeground(DesignTokens.muted());
@@ -160,7 +187,10 @@ public final class NotificationsPanel extends JPanel {
                 failures.add(new NotificationDeliveryService.DeliveryFailure("SETTINGS", message));
               }
             }
-            return new RefreshResult(controller.notificationService().findAll(userId), failures);
+            return new RefreshResult(
+                controller.notificationService().findAll(userId),
+                controller.notificationService().countUnread(userId),
+                failures);
           }
 
           @Override
@@ -174,6 +204,7 @@ public final class NotificationsPanel extends JPanel {
               ((CardLayout) center.getLayout())
                   .show(center, notifications.isEmpty() ? "empty" : "list");
               statusMessage.clearError();
+              onUnreadCount.accept(result.unread());
               if (!result.failures().isEmpty()) showDeliveryFailures(result.failures());
             } catch (Exception exception) {
               showError(Messages.get("notification.error.load"), rootCause(exception));
@@ -195,6 +226,10 @@ public final class NotificationsPanel extends JPanel {
   private void markSelectedRead() {
     Notification selected = selectedNotification();
     if (selected == null) return;
+    markRead(selected);
+  }
+
+  private void markRead(Notification selected) {
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     new SwingWorker<Void, Void>() {
       @Override
@@ -362,5 +397,6 @@ public final class NotificationsPanel extends JPanel {
 
   private record RefreshResult(
       List<Notification> notifications,
+      int unread,
       List<NotificationDeliveryService.DeliveryFailure> failures) {}
 }

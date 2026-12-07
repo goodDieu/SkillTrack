@@ -46,6 +46,13 @@ public final class MainFrame extends JFrame {
   private NotificationsPanel notificationsPanel;
   private String currentScreen = "Dashboard";
 
+  /** Interval of the background check of unread notifications. */
+  static final int UNREAD_REFRESH_MS = 60_000;
+
+  private final Timer unreadTimer = new Timer(UNREAD_REFRESH_MS, event -> refreshUnreadCount());
+  private int unreadNotifications;
+  private int unreadGeneration;
+
   public MainFrame() {
     super(Messages.get("app.name"));
     setIconImages(AppLogo.createWindowIcons());
@@ -84,6 +91,15 @@ public final class MainFrame extends JFrame {
             if (sidebar != null) sidebar.setWindowWidth(getWidth());
           }
         });
+    unreadTimer.setRepeats(true);
+    unreadTimer.start();
+    addWindowListener(
+        new java.awt.event.WindowAdapter() {
+          @Override
+          public void windowClosed(java.awt.event.WindowEvent event) {
+            unreadTimer.stop();
+          }
+        });
     getRootPane()
         .registerKeyboardAction(
             event -> navigateTo("Défis"),
@@ -116,6 +132,7 @@ public final class MainFrame extends JFrame {
             this::widenForExpandedSidebar,
             getWidth() > 0 && getWidth() < Sidebar.AUTO_COLLAPSE_BELOW);
     built.select(currentScreen);
+    built.setUnreadNotifications(unreadNotifications);
     return built;
   }
 
@@ -367,7 +384,9 @@ public final class MainFrame extends JFrame {
         new StudioPanel(
             controller, utilisateurService, this::applyAppStyle, this::refreshAccountAvatar);
     content.add(studioPanel, "Studio");
-    notificationsPanel = new NotificationsPanel(controller, utilisateurService, loadNotifications);
+    notificationsPanel =
+        new NotificationsPanel(
+            controller, utilisateurService, loadNotifications, this::showUnreadNotifications);
     content.add(notificationsPanel, "Notifications");
     settingsPanel =
         new SettingsPanel(
@@ -423,6 +442,41 @@ public final class MainFrame extends JFrame {
     sidebar.select(screen);
     content.revalidate();
     content.repaint();
+  }
+
+  /** Counts the unread notifications of the active profile off the Swing thread. */
+  void refreshUnreadCount() {
+    int generation = ++unreadGeneration;
+    new SwingWorker<Integer, Void>() {
+      @Override
+      protected Integer doInBackground() {
+        return utilisateurService
+            .findActive()
+            .map(user -> controller.notificationService().countUnread(user.id()))
+            .orElse(0);
+      }
+
+      @Override
+      protected void done() {
+        // A newer count (from the Notifications screen or a later check) wins.
+        if (generation != unreadGeneration) return;
+        try {
+          applyUnreadCount(get());
+        } catch (Exception ignored) {
+          // The counter keeps its last value; the next check tries again.
+        }
+      }
+    }.execute();
+  }
+
+  private void showUnreadNotifications(int count) {
+    unreadGeneration++;
+    applyUnreadCount(count);
+  }
+
+  private void applyUnreadCount(int count) {
+    unreadNotifications = count;
+    if (sidebar != null) sidebar.setUnreadNotifications(count);
   }
 
   private DashboardPanel createDashboardPanel() {
@@ -552,6 +606,7 @@ public final class MainFrame extends JFrame {
         }
       }
       refreshAccountAvatar();
+      refreshUnreadCount();
       navigateTo("Dashboard");
       setVisible(true);
     } else {
