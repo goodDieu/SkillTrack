@@ -139,7 +139,7 @@ public final class SettingsPanel extends JPanel {
     JButton exportJson = new JButton(Messages.get("settings.export"));
     UiComponents.withIcon(exportJson, AppIcon.Name.EXPORT, Messages.get("settings.export"));
     exportJson.addActionListener(event -> exportJson(exportJson));
-    JPanel backupActions = UiComponents.flowLeft(DesignTokens.SPACE_S);
+    JPanel backupActions = UiComponents.wrapLeft(DesignTokens.SPACE_S);
     UiComponents.primary(createBackup);
     backupActions.add(createBackup);
     backupActions.add(restoreBackup);
