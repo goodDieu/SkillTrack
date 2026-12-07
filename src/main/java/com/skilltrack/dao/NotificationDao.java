@@ -13,6 +13,9 @@ public interface NotificationDao {
 
   boolean exists(long userId, String type, String referenceType, long referenceId);
 
+  /** Number of notifications of {@code userId} that are not read yet. */
+  int countUnread(long userId);
+
   boolean markRead(long userId, long id);
 
   int markAllRead(long userId);

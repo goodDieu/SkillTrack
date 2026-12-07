@@ -80,4 +80,44 @@ class NotificationDaoJdbcTest {
       assertThat(dao.findAllForUser(12)).hasSize(1);
     }
   }
+
+  @Test
+  void countsUnreadNotificationsOfTheActiveProfileOnly() throws Exception {
+    try (Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        Statement statement = connection.createStatement()) {
+      statement.execute(
+          "CREATE TABLE notification (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, type TEXT NOT NULL, "
+              + "message TEXT NOT NULL, date_creation TEXT NOT NULL, lu INTEGER NOT NULL DEFAULT 0, "
+              + "ref_type TEXT, ref_id INTEGER, canal TEXT NOT NULL)");
+      connection.setAutoCommit(false);
+      NotificationDaoJdbc dao = new NotificationDaoJdbc(connection);
+      Notification first = dao.create(notification(12, false));
+      dao.create(notification(12, false));
+      dao.create(notification(12, true));
+      dao.create(notification(30, false));
+
+      assertThat(dao.countUnread(12)).isEqualTo(2);
+      assertThat(dao.countUnread(30)).isEqualTo(1);
+      assertThat(dao.countUnread(99)).isZero();
+
+      assertThat(dao.markRead(12, first.id())).isTrue();
+      assertThat(dao.countUnread(12)).isEqualTo(1);
+      // Another profile cannot mark or delete these notifications.
+      assertThat(dao.markRead(30, first.id())).isFalse();
+
+      assertThat(dao.markAllRead(12)).isEqualTo(1);
+      assertThat(dao.countUnread(12)).isZero();
+      assertThat(dao.countUnread(30)).isEqualTo(1);
+
+      Notification extra = dao.create(notification(12, false));
+      assertThat(dao.countUnread(12)).isEqualTo(1);
+      assertThat(dao.delete(12, extra.id())).isTrue();
+      assertThat(dao.countUnread(12)).isZero();
+    }
+  }
+
+  private static Notification notification(long userId, boolean read) {
+    return new Notification(
+        0, userId, "ECHEANCE_OBJECTIF", "Rappel", LocalDateTime.now(), read, null, null, "IN_APP");
+  }
 }

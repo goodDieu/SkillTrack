@@ -109,6 +109,22 @@ public final class NotificationDaoJdbc implements NotificationDao {
   }
 
   @Override
+  public int countUnread(long userId) {
+    return connections.read(
+        "Unable to count unread notifications",
+        connection -> {
+          try (PreparedStatement statement =
+              connection.prepareStatement(
+                  "SELECT COUNT(*) FROM notification WHERE user_id=? AND lu=0")) {
+            statement.setLong(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+              return result.next() ? result.getInt(1) : 0;
+            }
+          }
+        });
+  }
+
+  @Override
   public boolean markRead(long userId, long id) {
     return connections.write(
         "Unable to mark notification as read",

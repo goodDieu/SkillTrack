@@ -36,6 +36,12 @@ public final class NotificationService {
     return dao.findAllForUser(userId);
   }
 
+  /** Unread notifications of the profile, counted by the database. */
+  public int countUnread(long userId) {
+    requireUserId(userId);
+    return dao.countUnread(userId);
+  }
+
   public boolean markRead(long userId, long id) {
     requireUserId(userId);
     return dao.markRead(userId, id);

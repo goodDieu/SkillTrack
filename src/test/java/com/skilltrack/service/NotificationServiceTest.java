@@ -165,4 +165,18 @@ class NotificationServiceTest {
     assertThatThrownBy(() -> service.findAll(0)).isInstanceOf(ValidationException.class);
     assertThatThrownBy(() -> service.createWeeklyRecap(-1)).isInstanceOf(ValidationException.class);
   }
+
+  @Test
+  void countsUnreadThroughTheDaoForTheGivenProfile() {
+    NotificationDao notificationDao = mock(NotificationDao.class);
+    when(notificationDao.countUnread(9)).thenReturn(3);
+    NotificationService service =
+        new NotificationService(
+            notificationDao, mock(ObjectifService.class), mock(DefiService.class));
+
+    assertThat(service.countUnread(9)).isEqualTo(3);
+    verify(notificationDao).countUnread(9);
+    assertThatThrownBy(() -> service.countUnread(0)).isInstanceOf(ValidationException.class);
+    verifyNoMoreInteractions(notificationDao);
+  }
 }
