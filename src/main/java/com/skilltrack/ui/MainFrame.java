@@ -7,6 +7,8 @@ import com.skilltrack.model.TemplateAsset;
 import com.skilltrack.model.TemplateImageSlot;
 import com.skilltrack.model.TemplateStyle;
 import com.skilltrack.model.Utilisateur;
+import com.skilltrack.notification.DueNotificationGenerator;
+import com.skilltrack.notification.NotificationScheduler;
 import com.skilltrack.service.AuthService;
 import com.skilltrack.service.RememberedSessionStore;
 import com.skilltrack.service.UtilisateurService;
@@ -46,12 +48,21 @@ public final class MainFrame extends JFrame {
   private NotificationsPanel notificationsPanel;
   private String currentScreen = "Dashboard";
 
-  /** Interval of the background check of unread notifications. */
+  /**
+   * Interval of the background cycle: creation of the notifications that became due, then count of
+   * the unread ones.
+   */
   static final int UNREAD_REFRESH_MS = 60_000;
 
-  private final Timer unreadTimer = new Timer(UNREAD_REFRESH_MS, event -> refreshUnreadCount());
+  private final NotificationScheduler notificationScheduler;
   private int unreadNotifications;
-  private int unreadGeneration;
+
+  /**
+   * Incremented whenever the counter receives a fresher value; a background result computed before
+   * is ignored. Read off the Swing thread by the notification cycle.
+   */
+  private final java.util.concurrent.atomic.AtomicLong unreadGeneration =
+      new java.util.concurrent.atomic.AtomicLong();
 
   public MainFrame() {
     super(Messages.get("app.name"));
@@ -91,13 +102,36 @@ public final class MainFrame extends JFrame {
             if (sidebar != null) sidebar.setWindowWidth(getWidth());
           }
         });
-    unreadTimer.setRepeats(true);
-    unreadTimer.start();
+    notificationScheduler =
+        new NotificationScheduler(
+            new DueNotificationGenerator(controller.notificationService()),
+            controller.notificationService(),
+            this::activeUserIdIfOpen,
+            new NotificationScheduler.Listener() {
+              @Override
+              public long cycleStarting() {
+                return unreadGeneration.get();
+              }
+
+              @Override
+              public void cycleCompleted(NotificationScheduler.CycleResult result, long token) {
+                SwingUtilities.invokeLater(() -> applyCycleResult(result, token));
+              }
+            },
+            java.time.Duration.ofMillis(UNREAD_REFRESH_MS));
+    notificationScheduler.start();
     addWindowListener(
         new java.awt.event.WindowAdapter() {
+          // Closing the window exits the application, whose shutdown closes the database: the
+          // cycle ends first.
+          @Override
+          public void windowClosing(java.awt.event.WindowEvent event) {
+            notificationScheduler.close();
+          }
+
           @Override
           public void windowClosed(java.awt.event.WindowEvent event) {
-            unreadTimer.stop();
+            notificationScheduler.close();
           }
         });
     getRootPane()
@@ -444,33 +478,28 @@ public final class MainFrame extends JFrame {
     content.repaint();
   }
 
-  /** Counts the unread notifications of the active profile off the Swing thread. */
-  void refreshUnreadCount() {
-    int generation = ++unreadGeneration;
-    new SwingWorker<Integer, Void>() {
-      @Override
-      protected Integer doInBackground() {
-        return utilisateurService
-            .findActive()
-            .map(user -> controller.notificationService().countUnread(user.id()))
-            .orElse(0);
-      }
+  /**
+   * Profile of the background cycle, read on the scheduler thread; none once the database is
+   * closed, so that a late cycle never reopens it.
+   */
+  private java.util.OptionalLong activeUserIdIfOpen() {
+    if (DatabaseManager.isClosedOrAbsent()) return java.util.OptionalLong.empty();
+    return utilisateurService
+        .findActive()
+        .map(user -> java.util.OptionalLong.of(user.id()))
+        .orElseGet(java.util.OptionalLong::empty);
+  }
 
-      @Override
-      protected void done() {
-        // A newer count (from the Notifications screen or a later check) wins.
-        if (generation != unreadGeneration) return;
-        try {
-          applyUnreadCount(get());
-        } catch (Exception ignored) {
-          // The counter keeps its last value; the next check tries again.
-        }
-      }
-    }.execute();
+  /** Result of a background cycle, on the Swing thread. */
+  private void applyCycleResult(NotificationScheduler.CycleResult result, long token) {
+    if (!notificationScheduler.isRunning()) return;
+    // A newer count (from the Notifications screen) wins over one computed before it.
+    if (token == unreadGeneration.get()) applyUnreadCount(result.unread());
+    if (!result.created().isEmpty() && notificationsPanel != null) notificationsPanel.reloadList();
   }
 
   private void showUnreadNotifications(int count) {
-    unreadGeneration++;
+    unreadGeneration.incrementAndGet();
     applyUnreadCount(count);
   }
 
@@ -563,6 +592,8 @@ public final class MainFrame extends JFrame {
             JOptionPane.YES_NO_OPTION,
             JOptionPane.QUESTION_MESSAGE);
     if (choice != JOptionPane.YES_OPTION) return;
+    // No background work for a signed-out profile; the cycle restarts after the next sign-in.
+    notificationScheduler.stop();
     setVisible(false);
     try {
       new RememberedSessionStore().clear();
@@ -573,6 +604,7 @@ public final class MainFrame extends JFrame {
           Messages.format("logout.error", exception.getMessage()),
           Messages.get("logout.error.title"),
           JOptionPane.ERROR_MESSAGE);
+      notificationScheduler.start();
       setVisible(true);
       return;
     }
@@ -606,7 +638,8 @@ public final class MainFrame extends JFrame {
         }
       }
       refreshAccountAvatar();
-      refreshUnreadCount();
+      // First cycle at once: notifications due for this profile, then its unread count.
+      notificationScheduler.start();
       navigateTo("Dashboard");
       setVisible(true);
     } else {

@@ -90,6 +90,78 @@ class NotificationsPanelTest {
     assertThat(controller.notificationService().countUnread(userId)).isZero();
   }
 
+  @Test
+  void backgroundReloadKeepsTheSelectedNotificationAndTheScrollPosition() throws Exception {
+    database = DatabaseManager.forPath(tempDirectory.resolve("skilltrack.db"));
+    database.initialize();
+    AppController controller = new AppController(database::openConnection);
+    UtilisateurService users =
+        new UtilisateurService(new UtilisateurDaoJdbc(database::openConnection));
+    users.save("Awa", "awa@example.org", "Développeuse");
+    long userId = users.findActive().orElseThrow().id();
+    NotificationDaoJdbc dao = new NotificationDaoJdbc(database::openConnection);
+    for (int index = 0; index < 40; index++) {
+      dao.create(
+          new Notification(
+              0,
+              userId,
+              "INFO",
+              "Rappel " + index,
+              LocalDateTime.now().minusMinutes(100 - index),
+              false,
+              null,
+              null,
+              "IN_APP"));
+    }
+    AtomicInteger reported = new AtomicInteger(-1);
+    AtomicReference<NotificationsPanel> panel = new AtomicReference<>();
+    EventQueue.invokeAndWait(() -> {
+      NotificationsPanel built = new NotificationsPanel(controller, users, false, reported::set);
+      built.setSize(900, 500);
+      panel.set(built);
+      // Before the first visit the screen does not reload.
+      built.reloadList();
+      assertThat(built.isLoaded()).isFalse();
+      built.loadIfNeeded();
+    });
+    // 40 notifications and the weekly recap created by the load.
+    awaitReported(reported, 41);
+    AtomicReference<Long> selectedId = new AtomicReference<>();
+    AtomicInteger scrollY = new AtomicInteger();
+    EventQueue.invokeAndWait(() -> {
+      NotificationsPanel shown = panel.get();
+      layout(shown);
+      shown.tableForTest().setRowSelectionInterval(25, 25);
+      selectedId.set(shown.selectedForTest().id());
+      shown.scrollForTest().getViewport().setViewPosition(new java.awt.Point(0, 400));
+      scrollY.set(shown.scrollForTest().getViewport().getViewPosition().y);
+    });
+    assertThat(scrollY.get()).isEqualTo(400);
+
+    // A notification arrives from the background cycle.
+    dao.create(
+        new Notification(
+            0, userId, "INFO", "Nouvelle", LocalDateTime.now(), false, null, null, "IN_APP"));
+    EventQueue.invokeAndWait(() -> panel.get().reloadList());
+    awaitReported(reported, 42);
+
+    EventQueue.invokeAndWait(() -> {
+      NotificationsPanel shown = panel.get();
+      layout(shown);
+      assertThat(shown.tableForTest().getRowCount()).isEqualTo(42);
+      assertThat(shown.selectedForTest()).isNotNull();
+      assertThat(shown.selectedForTest().id()).isEqualTo(selectedId.get());
+      assertThat(shown.scrollForTest().getViewport().getViewPosition().y).isEqualTo(400);
+    });
+  }
+
+  private static void layout(Container container) {
+    container.doLayout();
+    for (Component child : container.getComponents()) {
+      if (child instanceof Container nested) layout(nested);
+    }
+  }
+
   private static Notification notification(long userId, boolean read) {
     return new Notification(
         0, userId, "INFO", "Rappel", LocalDateTime.now(), read, null, null, "IN_APP");

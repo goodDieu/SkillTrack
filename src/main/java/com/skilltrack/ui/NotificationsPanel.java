@@ -2,8 +2,8 @@ package com.skilltrack.ui;
 
 import com.skilltrack.controller.AppController;
 import com.skilltrack.model.Notification;
+import com.skilltrack.notification.DueNotificationGenerator;
 import com.skilltrack.notification.NotificationDeliveryService;
-import com.skilltrack.notification.NotificationSettingsStore;
 import com.skilltrack.service.UtilisateurService;
 import java.awt.*;
 import java.time.LocalDateTime;
@@ -27,13 +27,12 @@ public final class NotificationsPanel extends JPanel {
   private final JPanel center = new JPanel(new CardLayout());
   private final JLabel emptyState =
       new JLabel(Messages.get("notification.empty"), SwingConstants.CENTER);
-  private final NotificationSettingsStore notificationSettingsStore =
-      new NotificationSettingsStore();
-  private final NotificationDeliveryService notificationDeliveryService =
-      new NotificationDeliveryService();
+  private final DueNotificationGenerator dueNotifications;
+  private final JScrollPane scroll;
   private final IntConsumer onUnreadCount;
   private boolean initialLoadPending;
   private SwingWorker<RefreshResult, Void> activeRefresh;
+  private boolean activeRefreshCreates;
 
   public NotificationsPanel(AppController controller, UtilisateurService utilisateurService) {
     this(controller, utilisateurService, true);
@@ -56,6 +55,7 @@ public final class NotificationsPanel extends JPanel {
     this.controller = controller;
     this.onUnreadCount = onUnreadCount;
     this.utilisateurService = utilisateurService;
+    this.dueNotifications = new DueNotificationGenerator(controller.notificationService());
     initialLoadPending = !loadOnCreate;
     // The reserved message line under the header already separates it from the content.
     setLayout(new BorderLayout(0, DesignTokens.SPACE_S));
@@ -124,7 +124,7 @@ public final class NotificationsPanel extends JPanel {
             if (!opened.lu()) markRead(opened);
           }
         });
-    JScrollPane scroll = new JScrollPane(table);
+    scroll = new JScrollPane(table);
     scroll.setBorder(DesignTokens.outline());
     emptyState.setForeground(DesignTokens.muted());
     center.add(scroll, "list");
@@ -156,37 +156,41 @@ public final class NotificationsPanel extends JPanel {
     refresh();
   }
 
+  /** Whether the list has been loaded at least once (the screen was opened). */
+  boolean isLoaded() {
+    return !initialLoadPending;
+  }
+
+  /**
+   * Reloads the list after notifications were created in the background, without creating any: the
+   * selected notification and the scroll position are kept. Does nothing before the first load of
+   * the screen.
+   */
+  void reloadList() {
+    if (initialLoadPending) return;
+    load(false);
+  }
+
   private void refresh() {
+    load(true);
+  }
+
+  private void load(boolean createDue) {
     if (activeRefresh != null && !activeRefresh.isDone()) {
-      activeRefresh.cancel(true);
+      // A full load on its way reads the list after creating: it already covers a reload.
+      if (!createDue && activeRefreshCreates) return;
+      // Not interrupted: notifications being created must still be sent on their channels.
+      activeRefresh.cancel(false);
     }
-    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    activeRefreshCreates = createDue;
+    if (createDue) setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     SwingWorker<RefreshResult, Void> worker =
         new SwingWorker<>() {
           @Override
           protected RefreshResult doInBackground() {
             long userId = activeUserId();
-            List<Notification> created =
-                new java.util.ArrayList<>(
-                    controller.notificationService().createDueObjectiveNotifications(userId));
-            created.addAll(controller.notificationService().createWeeklyRecap(userId));
             List<NotificationDeliveryService.DeliveryFailure> failures =
-                new java.util.ArrayList<>();
-            if (!created.isEmpty()) {
-              try {
-                var settings = notificationSettingsStore.load();
-                for (Notification notification : created) {
-                  failures.addAll(
-                      notificationDeliveryService.deliver(notification.message(), settings));
-                }
-              } catch (Exception exception) {
-                String message =
-                    exception.getMessage() == null || exception.getMessage().isBlank()
-                        ? exception.getClass().getSimpleName()
-                        : exception.getMessage();
-                failures.add(new NotificationDeliveryService.DeliveryFailure("SETTINGS", message));
-              }
-            }
+                createDue ? dueNotifications.generate(userId).failures() : List.of();
             return new RefreshResult(
                 controller.notificationService().findAll(userId),
                 controller.notificationService().countUnread(userId),
@@ -199,11 +203,8 @@ public final class NotificationsPanel extends JPanel {
             setCursor(Cursor.getDefaultCursor());
             try {
               RefreshResult result = get();
-              List<Notification> notifications = result.notifications();
-              tableModel.setValues(notifications);
-              ((CardLayout) center.getLayout())
-                  .show(center, notifications.isEmpty() ? "empty" : "list");
-              statusMessage.clearError();
+              showNotifications(result.notifications());
+              if (createDue) statusMessage.clearError();
               onUnreadCount.accept(result.unread());
               if (!result.failures().isEmpty()) showDeliveryFailures(result.failures());
             } catch (Exception exception) {
@@ -213,6 +214,49 @@ public final class NotificationsPanel extends JPanel {
         };
     activeRefresh = worker;
     worker.execute();
+  }
+
+  /** Shows the notifications, keeping the selected one and the scroll position. */
+  private void showNotifications(List<Notification> notifications) {
+    Long selectedId = null;
+    int selectedRow = table.getSelectedRow();
+    if (selectedRow >= 0) {
+      selectedId = tableModel.valueAt(table.convertRowIndexToModel(selectedRow)).id();
+    }
+    Point scrollPosition = scroll.getViewport().getViewPosition();
+    tableModel.setValues(notifications);
+    ((CardLayout) center.getLayout()).show(center, notifications.isEmpty() ? "empty" : "list");
+    if (selectedId != null) {
+      int modelRow = tableModel.indexOf(selectedId);
+      if (modelRow >= 0) {
+        int viewRow = table.convertRowIndexToView(modelRow);
+        if (viewRow >= 0) table.setRowSelectionInterval(viewRow, viewRow);
+      }
+    }
+    table.revalidate();
+    scroll.getViewport().validate();
+    Dimension view = table.getPreferredSize();
+    Dimension extent = scroll.getViewport().getExtentSize();
+    scroll
+        .getViewport()
+        .setViewPosition(
+            new Point(
+                Math.max(0, Math.min(scrollPosition.x, view.width - extent.width)),
+                Math.max(0, Math.min(scrollPosition.y, view.height - extent.height))));
+  }
+
+  /** Notification shown on the selected row, if any. */
+  Notification selectedForTest() {
+    int row = table.getSelectedRow();
+    return row < 0 ? null : tableModel.valueAt(table.convertRowIndexToModel(row));
+  }
+
+  JTable tableForTest() {
+    return table;
+  }
+
+  JScrollPane scrollForTest() {
+    return scroll;
   }
 
   private void showDeliveryFailures(List<NotificationDeliveryService.DeliveryFailure> failures) {
@@ -345,6 +389,13 @@ public final class NotificationsPanel extends JPanel {
 
     Notification valueAt(int row) {
       return values.get(row);
+    }
+
+    int indexOf(long id) {
+      for (int row = 0; row < values.size(); row++) {
+        if (values.get(row).id() == id) return row;
+      }
+      return -1;
     }
 
     @Override

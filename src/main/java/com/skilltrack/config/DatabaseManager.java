@@ -40,6 +40,11 @@ public final class DatabaseManager implements AutoCloseable {
     return instance;
   }
 
+  /** Whether no unlocked database is available: never opened, or closed (application exit). */
+  public static synchronized boolean isClosedOrAbsent() {
+    return instance == null || instance.closed;
+  }
+
   public static synchronized DatabaseManager forPath(java.nio.file.Path path) {
     return new DatabaseManager(path, path.toAbsolutePath().getParent().resolve("backups"), null);
   }
