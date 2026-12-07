@@ -38,20 +38,21 @@ class NotificationServiceTest {
             LocalDateTime.now(),
             LocalDateTime.now());
     when(objectifService.findAll(9)).thenReturn(List.of(objective));
-    when(notificationDao.exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4)).thenReturn(false);
-    when(notificationDao.create(any()))
+    when(notificationDao.wasEmitted(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4)).thenReturn(false);
+    when(notificationDao.createOnce(any()))
         .thenAnswer(invocation -> {
           Notification input = invocation.getArgument(0);
-          return new Notification(
-              42L,
-              input.userId(),
-              input.type(),
-              input.message(),
-              input.dateCreation(),
-              input.lu(),
-              input.refType(),
-              input.refId(),
-              input.canal());
+          return Optional.of(
+              new Notification(
+                  42L,
+                  input.userId(),
+                  input.type(),
+                  input.message(),
+                  input.dateCreation(),
+                  input.lu(),
+                  input.refType(),
+                  input.refId(),
+                  input.canal()));
         });
     NotificationService service =
         new NotificationService(notificationDao, objectifService, mock(DefiService.class));
@@ -65,13 +66,13 @@ class NotificationServiceTest {
         .contains("18:30")
         .doesNotContain("  ");
     verify(notificationDao)
-        .create(
+        .createOnce(
             argThat(notification ->
                 notification.userId() == 9
                     && notification.refId() == 4L
                     && "IN_APP".equals(notification.canal())
                     && !notification.lu()));
-    verify(notificationDao).exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4);
+    verify(notificationDao).wasEmitted(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4);
   }
 
   @Test
@@ -97,8 +98,9 @@ class NotificationServiceTest {
             now.minusDays(1),
             now.minusDays(1));
     when(objectifService.findAll(9)).thenReturn(List.of(objective));
-    when(notificationDao.exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 7)).thenReturn(false);
-    when(notificationDao.create(any())).thenAnswer(invocation -> invocation.getArgument(0));
+    when(notificationDao.wasEmitted(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 7)).thenReturn(false);
+    when(notificationDao.createOnce(any()))
+        .thenAnswer(invocation -> Optional.of(invocation.getArgument(0)));
 
     var created =
         new NotificationService(notificationDao, objectifService, mock(DefiService.class))
@@ -130,12 +132,12 @@ class NotificationServiceTest {
             LocalDateTime.now(),
             LocalDateTime.now());
     when(objectifService.findAll(9)).thenReturn(List.of(objective));
-    when(notificationDao.exists(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4)).thenReturn(true);
+    when(notificationDao.wasEmitted(9, "ECHEANCE_OBJECTIF", "OBJECTIF", 4)).thenReturn(true);
 
     new NotificationService(notificationDao, objectifService, mock(DefiService.class))
         .createDueObjectiveNotifications(9);
 
-    verify(notificationDao, never()).create(any());
+    verify(notificationDao, never()).createOnce(any());
   }
 
   @Test

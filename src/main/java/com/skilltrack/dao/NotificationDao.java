@@ -9,6 +9,18 @@ public interface NotificationDao {
 
   Optional<Notification> createWeeklyRecapIfAbsent(Notification notification);
 
+  /**
+   * Creates a generated notification (deadline reminder, weekly recap) only if none was ever
+   * emitted for its profile, type and reference, even one deleted since. The check and the
+   * insertion are one transaction guarded by the database, so concurrent callers create it once.
+   *
+   * @return the created notification, empty when it had already been emitted
+   */
+  Optional<Notification> createOnce(Notification notification);
+
+  /** Whether a generated notification was already emitted for this reference. */
+  boolean wasEmitted(long userId, String type, String referenceType, long referenceId);
+
   List<Notification> findAllForUser(long userId);
 
   boolean exists(long userId, String type, String referenceType, long referenceId);

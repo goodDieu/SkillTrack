@@ -22,6 +22,7 @@ class NotificationDaoJdbcTest {
           "CREATE UNIQUE INDEX idx_notification_weekly_recap "
               + "ON notification(user_id,ref_id) "
               + "WHERE type='RECAP_HEBDO' AND ref_type='SEMAINE'");
+      createEmissionRegister(statement);
       connection.setAutoCommit(false);
       NotificationDaoJdbc dao = new NotificationDaoJdbc(connection);
       Notification created =
@@ -61,6 +62,7 @@ class NotificationDaoJdbcTest {
           "CREATE UNIQUE INDEX idx_notification_weekly_recap "
               + "ON notification(user_id,ref_id) "
               + "WHERE type='RECAP_HEBDO' AND ref_type='SEMAINE'");
+      createEmissionRegister(statement);
       connection.setAutoCommit(false);
       NotificationDaoJdbc dao = new NotificationDaoJdbc(connection);
       Notification recap =
@@ -114,6 +116,51 @@ class NotificationDaoJdbcTest {
       assertThat(dao.delete(12, extra.id())).isTrue();
       assertThat(dao.countUnread(12)).isZero();
     }
+  }
+
+  @Test
+  void generatedNotificationIsCreatedOnceEvenAfterBeingDeleted() throws Exception {
+    try (Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        Statement statement = connection.createStatement()) {
+      statement.execute(
+          "CREATE TABLE notification (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, type TEXT NOT NULL, "
+              + "message TEXT NOT NULL, date_creation TEXT NOT NULL, lu INTEGER NOT NULL DEFAULT 0, "
+              + "ref_type TEXT, ref_id INTEGER, canal TEXT NOT NULL)");
+      createEmissionRegister(statement);
+      connection.setAutoCommit(false);
+      NotificationDaoJdbc dao = new NotificationDaoJdbc(connection);
+      Notification reminder =
+          new Notification(
+              0,
+              12,
+              "ECHEANCE_OBJECTIF",
+              "Échéance proche",
+              LocalDateTime.now(),
+              false,
+              "OBJECTIF",
+              6L,
+              "IN_APP");
+
+      assertThat(dao.wasEmitted(12, "ECHEANCE_OBJECTIF", "OBJECTIF", 6)).isFalse();
+      Notification created = dao.createOnce(reminder).orElseThrow();
+      assertThat(dao.wasEmitted(12, "ECHEANCE_OBJECTIF", "OBJECTIF", 6)).isTrue();
+      assertThat(dao.createOnce(reminder)).isEmpty();
+      assertThat(dao.findAllForUser(12)).hasSize(1);
+
+      // Deleted by the user: the reminder does not come back.
+      assertThat(dao.delete(12, created.id())).isTrue();
+      assertThat(dao.createOnce(reminder)).isEmpty();
+      assertThat(dao.findAllForUser(12)).isEmpty();
+      // Same objective, other profile: its own reminder.
+      assertThat(dao.wasEmitted(30, "ECHEANCE_OBJECTIF", "OBJECTIF", 6)).isFalse();
+    }
+  }
+
+  private static void createEmissionRegister(Statement statement) throws Exception {
+    statement.execute(
+        "CREATE TABLE notification_emise (user_id INTEGER NOT NULL, type TEXT NOT NULL, "
+            + "ref_type TEXT NOT NULL, ref_id INTEGER NOT NULL, date_emission TEXT NOT NULL, "
+            + "PRIMARY KEY (user_id, type, ref_type, ref_id))");
   }
 
   private static Notification notification(long userId, boolean read) {

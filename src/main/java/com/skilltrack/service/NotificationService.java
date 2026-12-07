@@ -5,6 +5,7 @@ import com.skilltrack.model.Notification;
 import com.skilltrack.model.Objectif;
 import com.skilltrack.model.ObjectifStatut;
 import com.skilltrack.util.ValidationException;
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,12 +24,33 @@ public final class NotificationService {
   private final NotificationDao dao;
   private final ObjectifService objectifService;
   private final DefiService defiService;
+  private final Clock clock;
 
   public NotificationService(
       NotificationDao dao, ObjectifService objectifService, DefiService defiService) {
+    this(dao, objectifService, defiService, Clock.systemDefaultZone());
+  }
+
+  /**
+   * @param clock source of the current time, injectable for tests
+   */
+  public NotificationService(
+      NotificationDao dao, ObjectifService objectifService, DefiService defiService, Clock clock) {
     this.dao = dao;
     this.objectifService = objectifService;
     this.defiService = defiService;
+    this.clock = java.util.Objects.requireNonNull(clock);
+  }
+
+  /**
+   * Creates the notifications that are due for the profile: deadline reminders, then the weekly
+   * recap. Each one is created once (see {@link NotificationDao#createOnce}); only the newly
+   * created ones are returned, so that the caller sends each of them once on the external channels.
+   */
+  public List<Notification> createDueNotifications(long userId) {
+    List<Notification> created = new java.util.ArrayList<>(createDueObjectiveNotifications(userId));
+    created.addAll(createWeeklyRecap(userId));
+    return List.copyOf(created);
   }
 
   public List<Notification> findAll(long userId) {
@@ -60,7 +82,7 @@ public final class NotificationService {
   public List<Notification> createDueObjectiveNotifications(long userId) {
     requireUserId(userId);
     List<Notification> created = new java.util.ArrayList<>();
-    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime now = LocalDateTime.now(clock);
     LocalDate today = now.toLocalDate();
     LocalDateTime reminderWindow = now.plusDays(7);
     for (Objectif objectif : objectifService.findAll(userId)) {
@@ -69,7 +91,7 @@ public final class NotificationService {
               || objectif.statut() == ObjectifStatut.EN_COURS;
       if (!active
           || objectif.dateCible().isAfter(reminderWindow)
-          || dao.exists(userId, DEADLINE_TYPE, "OBJECTIF", objectif.id())) continue;
+          || dao.wasEmitted(userId, DEADLINE_TYPE, "OBJECTIF", objectif.id())) continue;
       LocalDate deadlineDate = objectif.dateCible().toLocalDate();
       boolean isToday = deadlineDate.isEqual(today);
       String dueDescription;
@@ -92,25 +114,18 @@ public final class NotificationService {
               + objectif.dateCible().format(DEADLINE_TIME_FORMAT);
       Notification notification =
           new Notification(
-              0,
-              userId,
-              DEADLINE_TYPE,
-              message,
-              LocalDateTime.now(),
-              false,
-              "OBJECTIF",
-              objectif.id(),
-              "IN_APP");
-      Notification persisted = dao.create(notification);
-      created.add(persisted != null ? persisted : notification);
+              0, userId, DEADLINE_TYPE, message, now, false, "OBJECTIF", objectif.id(), "IN_APP");
+      dao.createOnce(notification).ifPresent(created::add);
     }
     return List.copyOf(created);
   }
 
   public List<Notification> createWeeklyRecap(long userId) {
     requireUserId(userId);
-    LocalDate weekStart = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+    LocalDate weekStart =
+        LocalDate.now(clock).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
     long weekReference = weekStart.toEpochDay();
+    if (dao.wasEmitted(userId, WEEKLY_RECAP_TYPE, "SEMAINE", weekReference)) return List.of();
 
     LocalDateTime start = weekStart.atStartOfDay();
     LocalDateTime end = start.plusWeeks(1);
@@ -133,7 +148,7 @@ public final class NotificationService {
             userId,
             WEEKLY_RECAP_TYPE,
             message,
-            LocalDateTime.now(),
+            LocalDateTime.now(clock),
             false,
             "SEMAINE",
             weekReference,

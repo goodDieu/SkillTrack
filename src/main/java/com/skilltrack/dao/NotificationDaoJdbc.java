@@ -50,21 +50,60 @@ public final class NotificationDaoJdbc implements NotificationDao {
         || notification.refId() == null) {
       throw new IllegalArgumentException("Invalid weekly recap notification");
     }
-    return connections.write(
-        "Unable to create weekly recap notification",
+    return createOnce(notification);
+  }
+
+  @Override
+  public Optional<Notification> createOnce(Notification notification) {
+    if (notification.refType() == null || notification.refId() == null) {
+      throw new IllegalArgumentException("A generated notification needs a reference");
+    }
+    return connections.transaction(
+        "Unable to create generated notification",
         connection -> {
+          try (PreparedStatement emission =
+              connection.prepareStatement(
+                  "INSERT INTO notification_emise(user_id,type,ref_type,ref_id,date_emission) "
+                      + "VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING")) {
+            emission.setLong(1, notification.userId());
+            emission.setString(2, notification.type());
+            emission.setString(3, notification.refType());
+            emission.setLong(4, notification.refId());
+            emission.setString(5, notification.dateCreation().toString());
+            if (emission.executeUpdate() == 0) return Optional.empty();
+          }
+          // The unique indexes on notification stay a second guard for rows older than the
+          // emission register.
           String sql =
               "INSERT INTO notification(user_id,type,message,date_creation,lu,ref_type,ref_id,canal) "
-                  + "VALUES(?,?,?,?,?,?,?,?) "
-                  + "ON CONFLICT(user_id,ref_id) WHERE type='RECAP_HEBDO' AND ref_type='SEMAINE' "
-                  + "DO NOTHING";
+                  + "VALUES(?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING";
           try (PreparedStatement statement =
               connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             bind(statement, notification);
             if (statement.executeUpdate() == 0) return Optional.empty();
             try (ResultSet keys = statement.getGeneratedKeys()) {
-              if (!keys.next()) throw new SQLException("Generated key missing for weekly recap");
+              if (!keys.next()) throw new SQLException("Generated key missing");
               return Optional.of(withId(notification, keys.getLong(1)));
+            }
+          }
+        });
+  }
+
+  @Override
+  public boolean wasEmitted(long userId, String type, String referenceType, long referenceId) {
+    return connections.read(
+        "Unable to check emitted notifications",
+        connection -> {
+          String sql =
+              "SELECT 1 FROM notification_emise WHERE user_id=? AND type=? AND ref_type=? "
+                  + "AND ref_id=? LIMIT 1";
+          try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, userId);
+            statement.setString(2, type);
+            statement.setString(3, referenceType);
+            statement.setLong(4, referenceId);
+            try (ResultSet result = statement.executeQuery()) {
+              return result.next();
             }
           }
         });
