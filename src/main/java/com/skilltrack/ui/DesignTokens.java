@@ -152,6 +152,22 @@ public final class DesignTokens {
     return ThemeColor.of(ThemeColor.Role.RAISED);
   }
 
+  /**
+   * Fill and text of the unread counter on the Notifications entry: the danger color of the
+   * palette, with whichever of the surface and text colors reads best on it (at least 4.5:1 in
+   * every theme).
+   */
+  public static Color counterBackground() {
+    return danger();
+  }
+
+  public static Color counterForeground() {
+    Color background = counterBackground();
+    Color surface = surface();
+    Color text = text();
+    return contrastRatio(surface, background) >= contrastRatio(text, background) ? surface : text;
+  }
+
   /** Background tint for a discreet badge of the given foreground color. */
   public static Color badgeBackground(Color foreground) {
     return mix(surface(), foreground, palette().dark() ? 0.20 : 0.10);

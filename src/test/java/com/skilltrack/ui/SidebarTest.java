@@ -201,4 +201,158 @@ class SidebarTest {
         .isGreaterThanOrEqualTo(1024 - Sidebar.EXPANDED_WIDTH);
     assertThat(Sidebar.MIN_WINDOW_WIDTH).isLessThan(Sidebar.AUTO_COLLAPSE_BELOW);
   }
+
+  private static Sidebar.NavigationButton notifications(Sidebar sidebar) {
+    return sidebar.items().stream()
+        .filter(item -> "Notifications".equals(item.screen()))
+        .findFirst()
+        .orElseThrow();
+  }
+
+  private static java.awt.image.BufferedImage paint(Sidebar.NavigationButton button) {
+    java.awt.image.BufferedImage image =
+        new java.awt.image.BufferedImage(
+            button.getWidth(), button.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+    java.awt.Graphics2D g = image.createGraphics();
+    try {
+      g.setColor(DesignTokens.sidebar());
+      g.fillRect(0, 0, image.getWidth(), image.getHeight());
+      button.paint(g);
+    } finally {
+      g.dispose();
+    }
+    return image;
+  }
+
+  @Test
+  void unreadCounterIsHiddenAtZeroAndCappedAbove99() throws Exception {
+    Sidebar sidebar = sidebar(false);
+    EventQueue.invokeAndWait(() -> {
+      layOut(sidebar);
+      Sidebar.NavigationButton item = notifications(sidebar);
+      assertThat(item.counterBounds()).isNull();
+      assertThat(item.getAccessibleContext().getAccessibleName())
+          .isEqualTo("Ouvrir la section Notifications");
+
+      sidebar.setUnreadNotifications(3);
+      assertThat(sidebar.unreadNotifications()).isEqualTo(3);
+      assertThat(item.counterText()).isEqualTo("3");
+      assertThat(item.counterBounds()).isNotNull();
+      assertThat(item.getAccessibleContext().getAccessibleName())
+          .isEqualTo("Ouvrir la section Notifications, 3 non lues");
+      assertThat(item.getToolTipText()).contains("Notifications, 3 non lues");
+
+      sidebar.setUnreadNotifications(1);
+      assertThat(item.getToolTipText()).contains("Notifications, 1 non lue");
+
+      sidebar.setUnreadNotifications(99);
+      assertThat(item.counterText()).isEqualTo("99");
+      sidebar.setUnreadNotifications(100);
+      assertThat(item.counterText()).isEqualTo("99+");
+      assertThat(item.getAccessibleContext().getAccessibleName()).contains("100 non lues");
+
+      sidebar.setUnreadNotifications(0);
+      assertThat(item.counterBounds()).isNull();
+      assertThat(item.getToolTipText()).isEqualTo("Ouvrir la section Notifications");
+      // Only the Notifications entry carries a counter.
+      assertThat(sidebar.items())
+          .filteredOn(other -> other != item)
+          .allSatisfy(other -> assertThat(other.counterBounds()).isNull());
+    });
+  }
+
+  @Test
+  void expandedCounterSitsRightOfTheLabelAndIsPainted() throws Exception {
+    Sidebar sidebar = sidebar(false);
+    EventQueue.invokeAndWait(() -> {
+      sidebar.setUnreadNotifications(5);
+      layOut(sidebar);
+      Sidebar.NavigationButton item = notifications(sidebar);
+      Rectangle counter = item.counterBounds();
+      int labelRight =
+          item.getInsets().left
+              + DesignTokens.ICON_SIZE
+              + item.getIconTextGap()
+              + item.getFontMetrics(item.getFont()).stringWidth(item.label());
+      assertThat(counter.x).isGreaterThan(labelRight);
+      assertThat(counter.x + counter.width).isLessThanOrEqualTo(item.getWidth());
+      // Vertically centred on the row, like the label.
+      assertThat(counter.y + counter.height / 2)
+          .isBetween(item.getHeight() / 2 - 1, item.getHeight() / 2 + 1);
+
+      java.awt.image.BufferedImage image = paint(item);
+      java.awt.Color painted =
+          new java.awt.Color(image.getRGB(counter.x + 3, counter.y + counter.height / 2));
+      assertThat(painted.getRGB()).isEqualTo(DesignTokens.counterBackground().getRGB());
+    });
+  }
+
+  @Test
+  void collapsedCounterStaysAtTheTopRightOfTheIconWithoutMovingIt() throws Exception {
+    Sidebar sidebar = sidebar(false);
+    EventQueue.invokeAndWait(() -> {
+      sidebar.toggle();
+      layOut(sidebar);
+      Sidebar.NavigationButton item = notifications(sidebar);
+      int iconBefore = iconCentre(sidebar, item);
+
+      for (int count : new int[] {3, 100}) {
+        sidebar.setUnreadNotifications(count);
+        layOut(sidebar);
+        Rectangle counter = item.counterBounds();
+        int iconLeft = item.getInsets().left;
+        int iconTop = (item.getHeight() - DesignTokens.ICON_SIZE) / 2;
+        // Inside the row, right half of the icon, above its centre: the icon stays readable.
+        assertThat(counter.x).isGreaterThanOrEqualTo(iconLeft + DesignTokens.ICON_SIZE / 2 - 3);
+        Rectangle inSidebar = SwingUtilities.convertRectangle(item, counter, sidebar);
+        assertThat(inSidebar.x + inSidebar.width).isLessThan(sidebar.getWidth());
+        assertThat(counter.y).isGreaterThanOrEqualTo(0);
+        assertThat(counter.y + counter.height)
+            .isLessThanOrEqualTo(iconTop + DesignTokens.ICON_SIZE / 2);
+        assertThat(iconCentre(sidebar, item)).isEqualTo(iconBefore);
+        assertThat(item.getToolTipText()).startsWith("Notifications, " + count + " non lues");
+      }
+      assertThat(sidebar.getWidth()).isEqualTo(Sidebar.COLLAPSED_WIDTH);
+    });
+  }
+
+  @Test
+  void counterIsReadableInBothThemesAndFollowsLanguageAndHotThemeSwitch() throws Exception {
+    for (TemplateStyle style : TemplateStyle.values()) {
+      EventQueue.invokeAndWait(() -> AppThemePalette.applyToFlatLaf(style));
+      assertThat(
+              DesignTokens.contrastRatio(
+                  DesignTokens.counterForeground(), DesignTokens.counterBackground()))
+          .as("counter contrast in %s", style)
+          .isGreaterThanOrEqualTo(4.5);
+      assertThat(DesignTokens.counterBackground().getRGB())
+          .isEqualTo(AppThemePalette.forStyle(style).danger().getRGB());
+    }
+
+    EventQueue.invokeAndWait(() -> AppThemePalette.applyToFlatLaf(TemplateStyle.PAPER_CUTOUT));
+    Messages.setLanguage("en");
+    Sidebar sidebar = sidebar(false);
+    EventQueue.invokeAndWait(() -> {
+      sidebar.setUnreadNotifications(3);
+      layOut(sidebar);
+      Sidebar.NavigationButton item = notifications(sidebar);
+      assertThat(item.getAccessibleContext().getAccessibleName())
+          .isEqualTo("Open the Notifications section, 3 unread");
+
+      AppThemePalette.applyToFlatLaf(TemplateStyle.MOTION_3D);
+      SwingUtilities.updateComponentTreeUI(sidebar);
+      sidebar.refreshThemeColors(true);
+      layOut(sidebar);
+      assertThat(sidebar.unreadNotifications()).isEqualTo(3);
+      Rectangle counter = item.counterBounds();
+      java.awt.Color painted =
+          new java.awt.Color(paint(item).getRGB(counter.x + 3, counter.y + counter.height / 2));
+      assertThat(painted.getRGB())
+          .isEqualTo(AppThemePalette.forStyle(TemplateStyle.MOTION_3D).danger().getRGB());
+
+      sidebar.toggle();
+      layOut(sidebar);
+      assertThat(item.getToolTipText()).isEqualTo("Notifications, 3 unread");
+    });
+  }
 }

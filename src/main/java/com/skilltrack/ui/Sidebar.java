@@ -1,11 +1,14 @@
 package com.skilltrack.ui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +21,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 /**
@@ -48,6 +52,12 @@ final class Sidebar extends JPanel {
   private static final int ITEM_INSET = 10;
 
   private static final int LOGO_SIZE = 28;
+
+  /** Unread counter of the Notifications entry, expanded and collapsed. */
+  private static final int COUNTER_HEIGHT = 18;
+
+  private static final int COMPACT_COUNTER_HEIGHT = 14;
+  private static final int COMPACT_COUNTER_FONT = 9;
 
   private final List<NavigationButton> items = new ArrayList<>();
   private final JLabel brandName = new JLabel(Messages.get("app.name"));
@@ -98,7 +108,17 @@ final class Sidebar extends JPanel {
     brandName.setBorder(BorderFactory.createEmptyBorder(0, DesignTokens.SPACE_S + 4, 0, 0));
     brand.add(brandName);
 
-    JPanel navigation = new JPanel();
+    JPanel navigation =
+        new JPanel() {
+          @Override
+          protected void paintChildren(Graphics graphics) {
+            super.paintChildren(graphics);
+            // Collapsed, the counter may run past the row into the side margin: painted here.
+            for (NavigationButton item : items) {
+              if (item.compactMode) item.paintCounterFrom(this, graphics);
+            }
+          }
+        };
     navigation.setOpaque(false);
     navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
     navigation.setBorder(BorderFactory.createEmptyBorder(0, ROW_INSET, 0, ROW_INSET));
@@ -204,6 +224,22 @@ final class Sidebar extends JPanel {
     if (nowNarrow == narrow) return;
     narrow = nowNarrow;
     update();
+  }
+
+  /**
+   * Shows the number of unread notifications on the Notifications entry; nothing is shown at zero.
+   */
+  void setUnreadNotifications(int count) {
+    for (NavigationButton item : items) {
+      if ("Notifications".equals(item.screen)) item.setUnreadCount(count);
+    }
+  }
+
+  int unreadNotifications() {
+    for (NavigationButton item : items) {
+      if ("Notifications".equals(item.screen)) return item.unreadCount();
+    }
+    return 0;
   }
 
   void select(String screen) {
@@ -344,13 +380,13 @@ final class Sidebar extends JPanel {
     private boolean selected;
     private boolean hovered;
     private boolean compactMode;
+    private int unreadCount;
 
     NavigationButton(String screen) {
       super(Messages.get(Messages.navigationKey(screen)));
       this.screen = screen;
       this.label = getText();
-      getAccessibleContext().setAccessibleName(Messages.format("nav.open", label));
-      setToolTipText(Messages.format("nav.open", label));
+      applyTexts();
       setAlignmentX(Component.LEFT_ALIGNMENT);
       setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
       setPreferredSize(new Dimension(200, 36));
@@ -396,7 +432,118 @@ final class Sidebar extends JPanel {
     void setCompact(boolean value) {
       compactMode = value;
       setText(value ? null : label);
-      setToolTipText(value ? label : Messages.format("nav.open", label));
+      applyTexts();
+      repaint();
+    }
+
+    int unreadCount() {
+      return unreadCount;
+    }
+
+    void setUnreadCount(int count) {
+      int value = Math.max(0, count);
+      if (value == unreadCount) return;
+      unreadCount = value;
+      applyTexts();
+      repaint();
+      if (getParent() != null) getParent().repaint();
+    }
+
+    /** "3", or "99+" above 99; empty when there is nothing unread. */
+    String counterText() {
+      if (unreadCount <= 0) return "";
+      return unreadCount > 99 ? "99+" : Integer.toString(unreadCount);
+    }
+
+    /** "3 non lues", or empty when there is nothing unread. */
+    private String unreadText() {
+      if (unreadCount <= 0) return "";
+      return unreadCount == 1
+          ? Messages.get("nav.unread.one")
+          : Messages.format("nav.unread.many", Integer.toString(unreadCount));
+    }
+
+    /** The label with the unread count, as announced: "Notifications, 3 non lues". */
+    String labelWithCount() {
+      return unreadCount <= 0 ? label : label + ", " + unreadText();
+    }
+
+    private void applyTexts() {
+      String open = Messages.format("nav.open", label);
+      if (unreadCount > 0) open = open + ", " + unreadText();
+      getAccessibleContext().setAccessibleName(open);
+      setToolTipText(compactMode ? labelWithCount() : open);
+    }
+
+    /** Bounds of the unread counter in button coordinates, or null when it is hidden. */
+    Rectangle counterBounds() {
+      if (unreadCount <= 0) return null;
+      java.awt.FontMetrics metrics = getFontMetrics(counterFont());
+      int height = compactMode ? COMPACT_COUNTER_HEIGHT : COUNTER_HEIGHT;
+      int padding = compactMode ? 2 : 6;
+      int width = Math.max(height, metrics.stringWidth(counterText()) + 2 * padding);
+      if (!compactMode) {
+        // Right of the label, at the end of the row.
+        return new Rectangle(
+            getWidth() - ITEM_INSET - width, (getHeight() - height) / 2, width, height);
+      }
+      // Top right of the icon, mostly above it; a long count runs into the side margin.
+      int iconTop = (getHeight() - DesignTokens.ICON_SIZE) / 2;
+      int iconRight = getInsets().left + DesignTokens.ICON_SIZE;
+      int x = Math.min(iconRight - height / 2, getWidth() + ROW_INSET - 2 - width);
+      int y = Math.max(0, iconTop - height / 2 - 1);
+      return new Rectangle(x, y, width, height);
+    }
+
+    private Font counterFont() {
+      Font base = DesignTokens.captionStrongFont();
+      return compactMode ? base.deriveFont((float) COMPACT_COUNTER_FONT) : base;
+    }
+
+    private void paintCounter(Graphics2D g, Rectangle bounds) {
+      g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      g.setRenderingHint(
+          RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+      if (compactMode) {
+        // A thin ring of the row color keeps the icon readable under the counter.
+        g.setColor(rowBackground());
+        g.fillRoundRect(
+            bounds.x - 1,
+            bounds.y - 1,
+            bounds.width + 2,
+            bounds.height + 2,
+            bounds.height + 2,
+            bounds.height + 2);
+      }
+      g.setColor(DesignTokens.counterBackground());
+      g.fillRoundRect(
+          bounds.x, bounds.y, bounds.width, bounds.height, bounds.height, bounds.height);
+      g.setColor(DesignTokens.counterForeground());
+      g.setFont(counterFont());
+      java.awt.FontMetrics metrics = g.getFontMetrics();
+      String text = counterText();
+      int textX = bounds.x + (bounds.width - metrics.stringWidth(text) + 1) / 2;
+      int textY = bounds.y + (bounds.height - metrics.getHeight()) / 2 + metrics.getAscent();
+      g.drawString(text, textX, textY);
+    }
+
+    /** Paints the collapsed counter on {@code parent}, whose graphics may go past this row. */
+    void paintCounterFrom(java.awt.Container parent, Graphics graphics) {
+      Rectangle counter = counterBounds();
+      if (counter == null || !isVisible()) return;
+      Rectangle inParent = SwingUtilities.convertRectangle(this, counter, parent);
+      Graphics2D g = (Graphics2D) graphics.create();
+      try {
+        paintCounter(g, inParent);
+      } finally {
+        g.dispose();
+      }
+    }
+
+    private Color rowBackground() {
+      if (selected) return DesignTokens.accentSubtle();
+      if (hovered) return DesignTokens.hover();
+      return DesignTokens.sidebar();
     }
 
     @Override
@@ -447,6 +594,15 @@ final class Sidebar extends JPanel {
         }
       }
       super.paintComponent(graphics);
+      Rectangle counter = compactMode ? null : counterBounds();
+      if (counter != null) {
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+          paintCounter(g, counter);
+        } finally {
+          g.dispose();
+        }
+      }
       if (isFocusOwner()) {
         // Keyboard focus stays visible, also when only the icon is shown.
         Graphics2D g = (Graphics2D) graphics.create();
