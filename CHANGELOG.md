@@ -36,6 +36,23 @@
   deletion, every minute in the background and after signing in again. It follows hot theme
   switches and language changes. Double-clicking a notification marks it as read. The existing
   `lu` column (V1) is used: no migration.
+- Due notifications are created in the background during the session: every minute, off the
+  Swing thread and for the active profile only, the cycle creates the deadline reminders and the
+  weekly recap that became due, sends each new one once on the enabled channels (email,
+  Telegram, system tray, file journal) and recounts the unread notifications. A reminder that
+  becomes due while the application is open shows in the sidebar counter at the next cycle,
+  without opening the Notifications screen. The cycle (`notification/NotificationScheduler`)
+  starts after sign-in, stops at sign-out and ends before the database is closed when the window
+  closes; its errors are logged once per series, without dialogs. The Notifications screen and
+  the cycle share the same code (`notification/DueNotificationGenerator`). When notifications
+  arrive, an opened Notifications screen reloads its list and keeps the selection and the scroll
+  position.
+- Register of emitted notifications (`notification_emise`, migration
+  `V11__notification_emissions.sql`): a deadline reminder or weekly recap is created, and sent,
+  once per profile and reference, checked and inserted in one transaction, so that the cycle and
+  the Notifications screen running together cannot duplicate it. Duplicate deadline reminders of
+  older databases are removed at upgrade (the oldest is kept, unread if one of the copies was),
+  a unique index then refuses them, and existing reminders and recaps are registered as emitted.
 
 ### Changed
 
@@ -75,6 +92,8 @@
 
 ### Fixed
 
+- Notifications: a deleted deadline reminder or weekly recap is no longer created and sent again
+  at the next start or visit of the Notifications screen.
 - Switching between light and dark at runtime left text fields, text areas, combo boxes and
   buttons white in the dark theme. Look-and-feel values are now installed as `UIResource`,
   colors taken from `DesignTokens` carry their role (`ThemeColor`) and are resolved again on
